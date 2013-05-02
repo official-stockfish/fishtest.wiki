@@ -1,6 +1,6 @@
 ## Initial setup
 
-Create a fork of the Stockfish repository: https://github.com/mcostalba/Stockfish and create a git clone of your forked version.
+Create a fork of the Stockfish repository: https://github.com/mcostalba/Stockfish/fork and create a git clone of your forked version.
 
 Github has good help on this process: https://help.github.com/articles/fork-a-repo
 
