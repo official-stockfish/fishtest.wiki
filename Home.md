@@ -1,4 +1,4 @@
 Welcome to the fishtest wiki!
 
-* [Running Worker](Running-Worker)
+* [Running the worker](Running-Worker)
 * [Creating Tests](Running-Tests)
