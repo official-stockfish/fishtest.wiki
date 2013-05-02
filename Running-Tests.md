@@ -1,0 +1,22 @@
+## Initial setup
+
+Create a fork of the Stockfish repository: https://github.com/mcostalba/Stockfish and create a git clone of your forked version.
+
+## Create your test
+
+Note: the branch name/signature are just examples
+
+1. Create a branch for your work `git checkout -b passed_pawns`
+1. Edit the Stockfish source to make your changes
+1. Compile `make build ARCH=x86-64`
+1. Get signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
+1. Push your branch to Github: `git push origin passed_pawns`
+
+## Run your test
+
+1. Go to http://tests.stockfishchess.org/tests/run (if you can't access it, please e-mail us)
+1. Fill in test branch `passed_pawns` and test signature `4190940`
+1. Fill in base branch (usually master) and base signature (bench output for master branch)
+1. Fill in the notes describing your change
+1. Don't change the defaults, unless you have good reason!
+1. Click run test
