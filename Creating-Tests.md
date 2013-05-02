@@ -2,6 +2,8 @@
 
 Create a fork of the Stockfish repository: https://github.com/mcostalba/Stockfish and create a git clone of your forked version.
 
+Github has good help on this process: https://help.github.com/articles/fork-a-repo
+
 ## Create your test
 
 Note: the branch name/signature are just examples
