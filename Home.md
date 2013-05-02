@@ -4,5 +4,5 @@ for Stockfish is http://tests.stockfishchess.org
 It is currently being used for testing changes on Stockfish, using tens of thousands
 of games, both on Linux and Windows.
 
-* [Running the worker](Running-the-worker)
-* [Creating Tests](Creating-Tests)
+* [[Running the worker]]
+* [[Creating Tests]]
