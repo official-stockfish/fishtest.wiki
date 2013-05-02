@@ -1,12 +1,3 @@
-## Overview
-
-Fishtest is a distributed task queue for testing chess engines.  The main instance
-for Stockfish is http://tests.stockfishchess.org
-
-It is currently being used for testing changes on Stockfish, using tens of thousands
-of games, both on Linux and Windows.  The following setup describes a step-by-step
-installation for a machine that will run test matches (a worker).
-
 ### Setup Python on Windows
 
 On Windows you will need to install Python 2.7.x for x86 (not 3.x series and not
