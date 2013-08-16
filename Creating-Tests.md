@@ -6,7 +6,7 @@ Github has good help on this process: https://help.github.com/articles/fork-a-re
 
 ## Create your test
 
-Note: the branch name/signature are just examples
+Note: the branch name/signature are just examples. We assume the test branch is called `passed_pawns` and the bench signature is `4190940`
 
 1. Create a branch for your work `git checkout -b passed_pawns`
 1. Edit the Stockfish source to make your changes
