@@ -6,3 +6,4 @@ of games, both on Linux and Windows.
 
 * [[Running the worker]]
 * [[Creating Tests]]
+* [[Fishtest FAQ]]
