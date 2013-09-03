@@ -1,4 +1,4 @@
-**Can I run any test I want?***
+**Can I run any test I want?**
 
 You should first check if the test has not been run previously. You can look at tests history, follow the corresponding link on the left of fishtest main view.
 
