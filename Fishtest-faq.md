@@ -1,0 +1,17 @@
+**What TC/method should I use for my test?**
+
+Most tests should use the two stage approach, starting with stage 1, and if that passes, using
+the reschedule button to create the stage 2 test.
+1. Stage 1 - TC 15+0.05, stop rule SPRT - fast button
+2. Stage 2 - TC 60+0.05, stop rule SPRT - slow button
+
+**What if my test is tuning parameters?**
+You can use the NumGames stop rule, with 20000 games TC 15+0.05, and schedule a few tests around the
+direction you want to tune in.
+
+**How many tries on an idea is too many?**
+Generally, four or five tries is the limit.  It's a good balance between exploring the change and not
+giving lucky tries too much of a chance to pass.
+
+**Can I test a fork of SF?**
+No.  For various reasons, please base your tests of current SF master.
