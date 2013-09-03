@@ -12,7 +12,7 @@ the reschedule button to create the stage 2 test.
 **What if my test is tuning parameters?**
 
 You can use the NumGames stop rule, with 20000 games TC 15+0.05, and schedule a few tests around the
-direction you want to tune in.
+direction you want to tune in.  If you find a tuning that looks good, you can then schedule a two stage SPRT test.
 
 **How many tries on an idea is too many?**
 
@@ -21,5 +21,5 @@ giving lucky tries too much of a chance to pass.
 
 **Can I test a fork of SF?**
 
-No.  For various reasons, please base your tests of current SF master.
+No.  For various reasons, please base your tests off current SF master.
 
