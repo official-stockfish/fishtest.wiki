@@ -2,8 +2,8 @@
 
 Most tests should use the two stage approach, starting with stage 1, and if that passes, using
 the reschedule button to create the stage 2 test.
-1. Stage 1 - TC 15+0.05, stop rule SPRT - fast button
-2. Stage 2 - TC 60+0.05, stop rule SPRT - slow button
+  1. Stage 1 - TC 15+0.05, stop rule SPRT - fast button
+  2. Stage 2 - TC 60+0.05, stop rule SPRT - slow button
 
 **What if my test is tuning parameters?**
 
