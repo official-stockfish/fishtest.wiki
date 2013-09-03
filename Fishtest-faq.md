@@ -1,3 +1,7 @@
+**Can I run any test I want?***
+
+You should first check if the test has not been run previously. You can look at tests history, follow the corresponding link on the left of fishtest main view.
+
 **What TC/method should I use for my test?**
 
 Most tests should use the two stage approach, starting with stage 1, and if that passes, using
@@ -18,3 +22,4 @@ giving lucky tries too much of a chance to pass.
 **Can I test a fork of SF?**
 
 No.  For various reasons, please base your tests of current SF master.
+
