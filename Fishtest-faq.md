@@ -23,3 +23,9 @@ giving lucky tries too much of a chance to pass.
 
 No.  For various reasons, please base your tests off current SF master.
 
+**What is an union patch?**
+
+A union is the bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
+
+  1. Maximum 2 patches per union
+  2. Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
