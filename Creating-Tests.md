@@ -16,7 +16,7 @@ Note: the branch name/signature are just examples. We assume the test branch is 
 
 ## Run your test
 
-1. Go to http://tests.stockfishchess.org/tests/run (if you can't access it, please e-mail us)
+1. Go to http://tests.stockfishchess.org/tests/run
 1. Fill in test branch `passed_pawns` and test signature `4190940`
 1. Fill in base branch (usually master) and base signature (bench output for master branch)
 1. Make sure your test repo is correct (ie. https://github.com/glinscott/Stockfish)
