@@ -19,7 +19,7 @@ Note: the branch name/signature are just examples. We assume the test branch is 
 1. Go to http://tests.stockfishchess.org/tests/run
 1. Fill in test branch `passed_pawns` and test signature `4190940`
 1. Fill in base branch (usually master) and base signature (bench output for master branch)
-1. Make sure your test repo is correct (ie. https://github.com/glinscott/Stockfish)
+1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Don't change the defaults, unless you have good reason!
 1. Click run test
