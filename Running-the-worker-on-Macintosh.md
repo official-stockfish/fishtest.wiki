@@ -66,5 +66,5 @@ Once launched, fishtest will automatically connect to host, download the book,
 the cutechess-cli game manager and the engine sources that will be compiled
 according to the type of worker platform. If default make command is not suitable
 for you, for instance if you need to use some other compiler than gcc,
-then you can create a `custom_make.txt` file in *fishtest/worker* directory,
+then you can create a `custom_make.txt` file in *fishtest-master/worker* directory,
 containing a single line command that fishtest will run to compile the sources.
