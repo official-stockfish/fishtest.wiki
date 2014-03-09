@@ -10,9 +10,11 @@ or, in case you have a git installation, you can clone it.
 git clone https://github.com/glinscott/fishtest.git
 ```
 
-### Get username/password
+### Get username/password for fishnet
 
-Please e-mail me at gmail.com, username "glinscott", and we will give you your username and password.
+In case you have not done so already, get a new account/password on fishnet:
+
+http://tests.stockfishchess.org/signup
 
 ## Launching the worker
 
