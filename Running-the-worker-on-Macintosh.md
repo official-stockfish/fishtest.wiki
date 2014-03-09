@@ -32,9 +32,9 @@ curl http://cassio.free.fr/stockfish/macintosh-INSTALL -o macintosh-INSTALL
 
 ### Get username/password for fishnet
 
-In case you have not done so already, get a new account on fishnet :
+In case you have not done so already, get a new account/password on fishnet:
 
-https://github.com/glinscott/fishtest/archive/master.zip
+http://tests.stockfishchess.org/signup
 
 ## Launching the worker
 
