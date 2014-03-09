@@ -1,4 +1,4 @@
-***I am a Stockfish fan. How can I give computer time to the Stockfish community?***
+###I am a Stockfish fan. How can I give computer time to the Stockfish community?###
 
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the fishnet. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
 
