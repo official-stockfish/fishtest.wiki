@@ -13,7 +13,7 @@ git clone https://github.com/glinscott/fishtest.git
 ### Finishing installation on your Macintosh 
 
 To terminate installation on your Macintosh open a Terminal window, navigate 
-to the *fishtest* directory and type the following command. You will be prompted
+to the *fishtest-master* directory and type the following command. You will be prompted
 by the password of your Mac user account.
 
 ```
@@ -21,7 +21,7 @@ by the password of your Mac user account.
 ```
 
 Note : if the previous command doesn't work, it may be that you don't have the 
-**macintosh-INSTALL** script in your *fishtest* directory yet. If that is the case,
+**macintosh-INSTALL** script in your *fishtest-master* directory yet. If that is the case,
 you can download it first and then run it, by typing or copying the following two commands
 in the Terminal window.
 
@@ -32,13 +32,15 @@ curl http://cassio.free.fr/stockfish/macintosh-INSTALL -o macintosh-INSTALL
 
 ### Get username/password for fishnet
 
-Please e-mail me at gmail.com, username "glinscott", and we will give you your username and password.
+In case you have not done so already, get a new account on fishnet :
+
+https://github.com/glinscott/fishtest/archive/master.zip
 
 ## Launching the worker
 
-To launch the worker open a Terminal window in *fishtest/worker* directory and run
+To launch the worker open a Terminal window in *fishtest-master/worker* directory and run
 the following command (after changing *concurrency* to the correct value for
-your system, see below), providing username and password you've been given.
+your system, see below), providing username and password you've chosen on fishnet.
 
 ```
 python worker.py --concurrency 3 username password
