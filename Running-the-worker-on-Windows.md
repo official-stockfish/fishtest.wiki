@@ -1,3 +1,6 @@
+The following instructions are for installation for a Windows machine that will run test matches (a worker).
+If something is not clear please you can read windows-step-by-step-installation.txt or view https://www.youtube.com/watch?v=jePuj9-T4oU
+
 ### Setup Python on Windows
 
 On Windows you will need to install Python 2.7.x for x86 (not 3.x series and not
