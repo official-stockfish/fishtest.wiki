@@ -56,11 +56,6 @@ Option *concurrency* refers to the number of available cores in your system (not
 including Hyperthreaded cores!), leaving one core for the OS.  For example,
 on my 4 core machine, I use `--concurrency 3`.
 
-You can use the `nohup` command to run the worker as a background task.
-
-```
-nohup python worker.py &
-```
 
 ### Override default make command
 
