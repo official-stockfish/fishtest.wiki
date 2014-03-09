@@ -9,7 +9,7 @@ Instructions on how to connect you computer on the fishtest network are given th
 
 ----------------------------------
 
-_The following questions are more technical and aimed at potential Stockfish developers:_
+
 
 ***Can I run any test I want?***
 
