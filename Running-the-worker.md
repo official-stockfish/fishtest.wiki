@@ -1,4 +1,4 @@
-In case you have not installed the worker on your computer yet
+In case you have not installed the worker on your computer yet,
 follow the installation instructions on these pages :
 
 * [[Running the worker on Windows]]
