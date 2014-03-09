@@ -9,34 +9,32 @@ Instructions on how to connect you computer on the fishtest network are given th
 
 ----------------------------------
 
-
-
-#Can I program or run any test I want?#
+####Can I program or run any test I want?####
 
 You should first check if the test has not been run previously. You can look at tests history, follow the corresponding link on the left of fishtest main view.
 
-##What TC/method should I use for my test?##
+####What TC/method should I use for my test?####
 
 Most tests should use the two stage approach, starting with stage 1, and if that passes, using
 the reschedule button to create the stage 2 test.
   1. Stage 1 - TC 15+0.05, stop rule SPRT - fast button
   2. Stage 2 - TC 60+0.05, stop rule SPRT - slow button
 
-##What if my test is tuning parameters?##
+####What if my test is tuning parameters?####
 
 You can use the NumGames stop rule, with 20000 games TC 15+0.05, and schedule a few tests around the
 direction you want to tune in.  If you find a tuning that looks good, you can then schedule a two stage SPRT test.
 
-##How many tries on an idea is too many?##
+####How many tries on an idea is too many?####
 
 Generally, four or five tries is the limit.  It's a good balance between exploring the change and not
 giving lucky tries too much of a chance to pass.
 
-##Can I test a fork of SF?##
+####Can I test a fork of SF?####
 
 No.  For various reasons, please base your tests off current SF master.
 
-##What is an union patch?##
+####What is an union patch?####
 
 A union is the bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
 
