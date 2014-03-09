@@ -1,4 +1,4 @@
-**I am a Stockfish fan. How can I give computer time to the Stockfish community?**
+***I am a Stockfish fan. How can I give computer time to the Stockfish community?***
 
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the fishnet. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
 
@@ -7,10 +7,11 @@ Instructions on how to connect you computer on the fishtest network are given th
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 
+----------------------------------
 
 _The following questions are more technical and aimed at potential Stockfish developers:_
 
-**Can I run any test I want?**
+***Can I run any test I want?***
 
 You should first check if the test has not been run previously. You can look at tests history, follow the corresponding link on the left of fishtest main view.
 
