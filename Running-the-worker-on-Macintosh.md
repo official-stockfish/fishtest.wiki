@@ -13,10 +13,11 @@ git clone https://github.com/glinscott/fishtest.git
 ### Finishing installation on your Macintosh 
 
 To terminate installation on your Macintosh open a Terminal window, navigate 
-to the *fishtest* directory and type the following command.
+to the *fishtest* directory and type the following command. You will be prompted
+by the password of your user account.
 
 ```
-*./macintosh-INSTALL*
+./macintosh-INSTALL
 ```
 
 ### Get username/password for fishnet
