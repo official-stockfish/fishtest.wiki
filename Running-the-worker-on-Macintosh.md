@@ -14,7 +14,7 @@ git clone https://github.com/glinscott/fishtest.git
 
 To terminate installation on your Macintosh open a Terminal window, navigate 
 to the *fishtest-master* directory and type the following command. You will be prompted
-by the password of your Mac user account.
+for the password of your Mac user account.
 
 ```
 sh  macintosh-INSTALL
