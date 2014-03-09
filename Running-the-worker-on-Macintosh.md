@@ -22,7 +22,7 @@ by the password of your Mac user account.
 
 Note : if the previous command doesn't work, it may be that you don't have the 
 **macintosh-INSTALL** script in your *fishtest* directory yet. If that is the case,
-you can download it first and then run it, by typing the following two commands
+you can download it first and then run it, by typing or copying the following two commands
 in the Terminal window.
 
 ```
