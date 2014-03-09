@@ -17,7 +17,7 @@ to the *fishtest-master* directory and type the following command. You will be p
 by the password of your Mac user account.
 
 ```
-./macintosh-INSTALL
+sh  macintosh-INSTALL
 ```
 
 Note : if the previous command doesn't work, it may be that you don't have the 
