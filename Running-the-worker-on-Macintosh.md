@@ -1,10 +1,3 @@
-### Setup Python on Windows
-
-On Windows you will need to install Python 2.7.x for x86 (not 3.x series and not
-64 bit)
-
-http://www.python.org/ftp/python/2.7.4/python-2.7.4.msi
-
 ### Setup fishtest
 
 You can download fishtest directly from Github:
@@ -17,13 +10,18 @@ or, in case you have a git installation, you can clone it.
 git clone https://github.com/glinscott/fishtest.git
 ```
 
-### Get username/password
+### Finishing installation on your Macintosh 
+
+To terminate installation on your Macintosh open a Terminal window, navigate 
+to the *fishtest* directory and type *./macintosh-INSTALL*
+
+### Get username/password for fishnet
 
 Please e-mail me at gmail.com, username "glinscott", and we will give you your username and password.
 
 ## Launching the worker
 
-To launch the worker open a console window in *fishtest/worker* directory and run
+To launch the worker open a Terminal window in *fishtest/worker* directory and run
 the following command (after changing *concurrency* to the correct value for
 your system, see below), providing username and password you've been given.
 
