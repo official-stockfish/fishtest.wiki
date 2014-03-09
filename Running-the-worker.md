@@ -1,25 +1,9 @@
-### Setup Python on Windows
+In case you have not installed the worker on your computer yet
+follow the installation instructions on these pages :
 
-On Windows you will need to install Python 2.7.x for x86 (not 3.x series and not
-64 bit)
-
-http://www.python.org/ftp/python/2.7.4/python-2.7.4.msi
-
-### Setup fishtest
-
-You can download fishtest directly from Github:
-
-https://github.com/glinscott/fishtest/archive/master.zip
-
-or, in case you have a git installation, you can clone it.
-
-```
-git clone https://github.com/glinscott/fishtest.git
-```
-
-### Get username/password
-
-Please e-mail me at gmail.com, username "glinscott", and we will give you your username and password.
+* [[Running the worker on Windows]]
+* [[Running the worker on Linux]]
+* [[Running the worker on Macintosh]]
 
 ## Launching the worker
 
