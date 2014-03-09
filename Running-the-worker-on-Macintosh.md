@@ -22,7 +22,7 @@ sh  macintosh-INSTALL
 
 Note : if the previous command doesn't work, it may be that you don't have yet the 
 **macintosh-INSTALL** script in your *fishtest-master* directory. If that is the case,
-you can download it first and then run it, by typing or copying the following two commands
+you can download it first, and then run it, by typing or copying the following two commands
 in the Terminal window.
 
 ```
