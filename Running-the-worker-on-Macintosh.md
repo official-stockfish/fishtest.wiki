@@ -29,7 +29,7 @@ in the Terminal window.
 curl http://cassio.free.fr/stockfish/macintosh-INSTALL -o macintosh-INSTALL
 ```
 ```
-./macintosh-INSTALL
+sh  macintosh-INSTALL
 ```
 
 ### Get username/password for fishnet
