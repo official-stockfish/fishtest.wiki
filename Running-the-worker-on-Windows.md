@@ -1,6 +1,4 @@
-The following instructions are for fishtest installation on a Windows machine that will run test matches (a worker). 
-
-Other sources of information on the same subject include [windows-step-by-step-installation.txt](https://github.com/glinscott/fishtest/blob/master/windows-step-by-step-installation.txt) and the video https://www.youtube.com/watch?v=jePuj9-T4oU .
+The following instructions are for fishtest installation on a Windows machine that will run test matches (a worker). Other sources of information on the same subject include [windows-step-by-step-installation.txt](https://github.com/glinscott/fishtest/blob/master/windows-step-by-step-installation.txt) and the video https://www.youtube.com/watch?v=jePuj9-T4oU .
 
 ### Setup Python on Windows
 
