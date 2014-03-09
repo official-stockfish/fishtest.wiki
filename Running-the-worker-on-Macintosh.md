@@ -20,6 +20,16 @@ by the password of your Mac user account.
 ./macintosh-INSTALL
 ```
 
+Note : if the previous command doesn't work, it may be that you don't have the 
+**macintosh-INSTALL** script in your *fishtest* directory yet. If that is the case,
+you can download it first and then run it, by typing the following two commands
+in the Terminal window.
+
+```
+curl http://cassio.free.fr/stockfish/macintosh-INSTALL -o macintosh-INSTALL
+./macintosh-INSTALL
+```
+
 ### Get username/password for fishnet
 
 Please e-mail me at gmail.com, username "glinscott", and we will give you your username and password.
