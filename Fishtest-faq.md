@@ -9,6 +9,8 @@ Instructions on how to connect you computer on the fishtest network are given th
 
 ----------------------------------
 
+_The following questions are more technical and aimed at potential Stockfish developers:_
+
 ####Can I program or run any test I want?####
 
 You should first check if the test has not been run previously. You can look at tests history, follow the corresponding link on the left of fishtest main view.
