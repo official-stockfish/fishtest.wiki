@@ -7,5 +7,5 @@ of games.
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
-* [[Creating Tests]]
+* [[Creating my first test]]
 * [[Fishtest FAQ]]
