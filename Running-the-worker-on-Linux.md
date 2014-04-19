@@ -10,6 +10,16 @@ or, in case you have a git installation, you can clone it.
 git clone https://github.com/glinscott/fishtest.git
 ```
 
+It is recommended for security reasons to create a separate user for the fishtest worker since you're essentially running arbitrary code/instructions. This way testing stockfish can have no impact on your primary accounts and configuration.
+```
+sudo useradd -m fishtest
+```
+Download fishtest:
+```
+sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zip
+sudo -i -u fishtest unzip master.zip
+```
+
 ### Get username/password for fishnet
 
 In case you have not done so already, get a new account/password on fishnet:
@@ -18,26 +28,31 @@ http://tests.stockfishchess.org/signup
 
 ## Launching the worker
 
-To launch the worker open a console window in *fishtest-master/worker* directory and run
-the following command (after changing *concurrency* to the correct value for
-your system, see below), providing username and password you've been given.
+To launch the worker open a console window and run the following command (after changing *CONCURRENCY* to the correct value for your system, see below), providing username and password you've been given.
 
 ```
-python worker.py --concurrency 3 username password
+sudo -i -u fishtest python fishtest-master/worker/worker.py --concurrency CONCURRENCY USERNAME PASSWORD
 ```
 or, after the first access, a simple
 ```
-python worker.py
+sudo -i -u fishtest python fishtest-master/worker/worker.py
 ```
 
 Option *concurrency* refers to the number of available cores in your system (not
 including Hyperthreaded cores!), leaving one core for the OS.  For example,
-on my 4 core machine, I use `--concurrency 3`.
+on my 4 core machine, I use `--concurrency 3`. If you do not know the number of cores on your system, execute
+```
+grep '^core id' /proc/cpuinfo | sort | uniq | wc -l
+```
 
 On Linux, you can use the `nohup` command to run the worker as a background task.
-
 ```
-nohup python worker.py &
+sudo -i -u fishtest nohup python fishtest-master/worker/worker.py &
+```
+
+You can also lower the priority of the process using the `nice` command, e.g.
+```
+sudo -i -u fishtest nohup nice -n5 python fishtest-master/worker/worker.py &
 ```
 
 ### Override default make command
