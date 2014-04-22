@@ -12,6 +12,7 @@ Note: the branch name/signature are just examples. We assume the test branch is 
 1. Edit the Stockfish source to make your changes
 1. Compile `make build ARCH=x86-64`
 1. Get signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
+1. Commit your changes locally with `git commit -a`
 1. Push your branch to Github: `git push origin passed_pawns`
 
 ### Run your test
