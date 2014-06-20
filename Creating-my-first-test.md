@@ -1,10 +1,10 @@
-### Initial setup
+## Initial setup
 
-Create a fork of the Stockfish repository: https://github.com/mcostalba/Stockfish/fork and create a git clone of your forked version.
+Create a fork of the Stockfish repository: https://github.com/official-stockfish/Stockfish/fork and create a git clone of your forked version.
 
 Github has good help on this process: https://help.github.com/articles/fork-a-repo
 
-### Create your test
+## Create your test
 
 Note: the branch name/signature are just examples. We assume the test branch is called `passed_pawns` and the bench signature is `4190940`
 
@@ -15,12 +15,50 @@ Note: the branch name/signature are just examples. We assume the test branch is 
 1. Commit your changes locally with `git commit -am "My commit message"`
 1. Push your branch to Github: `git push origin passed_pawns`
 
-### Run your test
+## Run your test
 
 1. Go to http://tests.stockfishchess.org/tests/run
 1. Fill in test branch `passed_pawns` and test signature `4190940`
 1. Fill in base branch (usually master) and base signature (bench output for master branch)
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
-1. Don't change the defaults, unless you have good reason!
+1. Don't change the defaults, unless you have good reason (see SPRT parameters below)
 1. Click run test
+1. If your test passes, first, congratulations!  Second, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes, it is not guaranteed to be committed.
+
+## SPRT parameters
+
+STC = Short time control (15+0.01)
+LTC = Long time control (60+0.01)
+
+### Standard
+
+Used for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding complexity (this last point is very important).
+
+STC@SPRT[-1.5, 4.5]  +  LTC@SPRT[0, 6]
+
+Pass-rate for  0 ELO patches:    1%
+Pass-rate for -1 ELO patches:    0.05%
+Pass-rate for +1 ELO patches:    10%
+Average run for zero ELO patch:  24.5K + 17.5K
+
+### Parameter tweaks
+
+LTC@SPRT[0, 4]
+Pass-rate for  0 ELO patches:    5%
+Pass-rate for -1 ELO patches:    0.34%
+Pass-rate for +1 ELO patches:    41%    
+Average run for zero ELO patch:  34K
+
+For parameters tweak only, i.e. patches where the only change is in the value of one or more parameters. The rationale is that a parameter tweak does not introduces new code and is also more sensible to this kind of tests because usually even a successful parameter tweak falls in the +1-3 ELO ball park.
+
+### No-regression
+
+This is used for small simplifications, even one-liners, when removed code is suspected to be detrimental to SF strength. We try to reject an ELO loss and even a neutral patch can fail, nevertheless because the code under test is simpler/smaller than original, we don't require the stricter standard mode. This test is used also for bug fixes and other special cases, but only after being discussed and approved in advance to avoid people testing with no-regression mode their preferred toy, instead of using standard mode.
+
+STC@SPRT[-3, 1]  +  LTC@SPRT[-3, 1]
+
+Pass-rate for  0 ELO patches:    67%
+Pass-rate for -1 ELO patches:    12%
+Pass-rate for +1 ELO patches:    96%
+Average run for zero ELO patch:  54.5K + 54.5K
