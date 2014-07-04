@@ -33,14 +33,17 @@ Note: the branch name/signature are just examples. We assume the test branch is 
 
 ## SPRT parameters
 
-STC = Short time control (15+0.01)
-LTC = Long time control (60+0.01)
+* STC = Short time control (15+0.05)
+* LTC = Long time control (60+0.05)
+* SPRT(x,y) = SPRT test with elo0 = x and elo1 = y
 
 ### Standard
 
-Used for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding complexity (this last point is very important).
+Used for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
 
-STC@SPRT[-1.5, 4.5]  +  LTC@SPRT[0, 6]  
+1. STC: SPRT(-1.5, 4.5)
+1. LTC: SPRT(0, 6)
+
 Pass-rate for  0 ELO patches:    1%  
 Pass-rate for -1 ELO patches:    0.05%  
 Pass-rate for +1 ELO patches:    10%  
@@ -50,7 +53,9 @@ Average run for zero ELO patch:  24.5K + 17.5K
 
 For parameters tweak only, i.e. patches where the only change is in the value of one or more parameters. The rationale is that a parameter tweak does not introduces new code and is also more sensible to this kind of tests because usually even a successful parameter tweak falls in the +1-3 ELO ball park.
 
-LTC@SPRT[0, 4]  
+1. STC: SPRT(0, 4)
+1. LTC: SPRT(0, 4)
+  
 Pass-rate for  0 ELO patches:    5%  
 Pass-rate for -1 ELO patches:    0.34%  
 Pass-rate for +1 ELO patches:    41%  
@@ -60,7 +65,9 @@ Average run for zero ELO patch:  34K
 
 This is used for small simplifications, even one-liners, when removed code is suspected to be detrimental to SF strength. We try to reject an ELO loss and even a neutral patch can fail, nevertheless because the code under test is simpler/smaller than original, we don't require the stricter standard mode. This test is used also for bug fixes and other special cases, but only after being discussed and approved in advance to avoid people testing with no-regression mode their preferred toy, instead of using standard mode.
 
-STC@SPRT[-3, 1]  +  LTC@SPRT[-3, 1]  
+1. STC: SPRT(-3, 1)
+1. LTC: SPRT(-3, 1)
+  
 Pass-rate for  0 ELO patches:    67%  
 Pass-rate for -1 ELO patches:    12%  
 Pass-rate for +1 ELO patches:    96%  
