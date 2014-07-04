@@ -6,9 +6,8 @@ Github has good help on this process: https://help.github.com/articles/fork-a-re
 
 ## Contributor Guidelines
 
-1. Keep your final change as small and neat as possible (intermediate tests on the framework can be as messy as you like though :)
+1. Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
 1. Even if a change passes the fishtest tests, it is not a guarantee that it will be merged.  Patches that add significant complexity will need to show a big benefit to be considered.
-1. http://tirania.org/blog/archive/2010/Dec-31.html
 
 ## Create your test
 
