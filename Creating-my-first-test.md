@@ -4,6 +4,11 @@ Create a fork of the Stockfish repository: https://github.com/official-stockfish
 
 Github has good help on this process: https://help.github.com/articles/fork-a-repo
 
+## Contributor Guidelines
+
+1. Keep your final change as small and neat as possible (intermediate tests on the framework can be as messy as you like though :)
+1. Even if a change passes the fishtest tests, it is not a guarantee that it will be included.  Patches that add significant complexity will need to show a big benefit to be considered.
+
 ## Create your test
 
 Note: the branch name/signature are just examples. We assume the test branch is called `passed_pawns` and the bench signature is `4190940`
