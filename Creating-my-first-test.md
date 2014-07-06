@@ -27,11 +27,11 @@ Note: the branch name/signature are just examples. We assume the test branch is 
 1. Fill in base branch (usually master) and base signature (bench output for master branch)
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
-1. Don't change the defaults, unless you have good reason (see SPRT parameters below)
+1. Please follow the testing methodology below, unless you have a good reason to do differently.
 1. Click run test
 1. If your test passes, first, congratulations!  Second, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes, it is not guaranteed to be committed.
 
-## SPRT parameters
+## Testing methodology
 
 * STC = Short time control (15+0.05)
 * LTC = Long time control (60+0.05)
@@ -71,4 +71,22 @@ This is used for small simplifications, even one-liners, when removed code is su
 Pass-rate for  0 ELO patches:    67%  
 Pass-rate for -1 ELO patches:    12%  
 Pass-rate for +1 ELO patches:    96%  
-Average run for zero ELO patch:  54.5K + 54.5K  
+Average run for zero ELO patch:  54.5K + 54.5K
+
+### Non-functional changes
+
+If your patch is a non functional change, you do not need to run it through fishtest.
+
+#### Code refactoring
+
+Send a pull request directly, explaining the rationale of your changes.
+
+#### Speed optimization
+
+Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant.
+
+Then send us a pull request. We will verify the speed up, for 3 reasons:
+
+1. The speedup needs to be statistically significant and not just random noise.
+1. The speedup needs to be confirmed on different machines. Sometimes a speedup on one machine is a slowdown on another.
+1. The speedup needs to be put in perspective with the code changes. If the code changes are invasive and/or ugly, only to achieve a small speedup, we will probably not accept the patch. This is subject to our appreciation.
