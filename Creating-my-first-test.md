@@ -83,7 +83,7 @@ Send a pull request directly, explaining the rationale of your changes.
 
 #### Speed optimization
 
-Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant.
+Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant, for windows you can use [FishBench](https://github.com/zardav/FishBench/releases/latest).
 
 Then send us a pull request. We will verify the speed up, for 3 reasons:
 
