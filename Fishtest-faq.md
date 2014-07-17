@@ -22,6 +22,10 @@ the reschedule button to create the stage 2 test.
   1. Stage 1 - TC 15+0.05, stop rule SPRT - fast button
   2. Stage 2 - TC 60+0.05, stop rule SPRT - slow button
 
+#### What is SPRT? ####
+
+SPRT stands for sequential probability ratio test.
+
 ####What if my test is tuning parameters?####
 
 You can use the NumGames stop rule, with 20000 games TC 15+0.05, and schedule a few tests around the
