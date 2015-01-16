@@ -1,3 +1,11 @@
+### Requirements
+
+To use fishtest on a minimal Debian/Ubuntu Server ensure that your system meets the requirements:
+```
+sudo apt-get update
+sudo apt-get install python git build-essential libqtcore4
+```
+
 ### Setup fishtest
 
 You can download fishtest directly from Github:
