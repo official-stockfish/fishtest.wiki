@@ -63,6 +63,17 @@ You can also lower the priority of the process using the `nice` command, e.g.
 sudo -i -u fishtest nohup nice -n5 python fishtest-master/worker/worker.py &
 ```
 
+### Running the worker on RHEL6/Centos6
+Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC.  It installs side-by-side seamlessly: https://access.redhat.com/documentation/en-US/Red_Hat_Developer_Toolset/2/html/User_Guide/sect-Red_Hat_Developer_Toolset-Install.html
+
+Then, create a file called launch_worker.sh, with these commands:
+```
+#!/bin/bash
+source /opt/rh/devtoolset-2/enable
+sudo -i -u fishtest nohup python fishtest-master/worker/worker.py &
+```
+And use that to launch the worker.
+
 ### Override default make command
 
 Once launched, fishtest will automatically connect to host, download the book,
