@@ -1,28 +1,78 @@
 ## Initial setup
 
-Create a fork of the Stockfish repository: https://github.com/official-stockfish/Stockfish/fork and create a git clone of your forked version.
-
-Github has good help on this process: https://help.github.com/articles/fork-a-repo
-
-## Contributor Guidelines
-
-1. Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
-1. Even if a change passes the fishtest tests, it is not a guarantee that it will be merged.  Patches that add significant complexity will need to show a big benefit to be considered.
-1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
-1. Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will likely get valuable feedback.
+Create a fork of the official Stockfish repository and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
 
 ## Create your test
 
-Note: the branch name/signature are just examples. We assume the test branch is called `passed_pawns` and the bench signature is `4190940`
+### Standard tests
 
-1. Create a branch for your work `git checkout -b passed_pawns`
+1. In terminal, browse to the Stockfish folder
+1. Create a branch for your work `git checkout -b my_branch`
 1. Edit the Stockfish source to make your changes
-1. Compile `make build ARCH=x86-64`
-1. Get signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
+1. Compile the source with `make build ARCH=x86-64`
+1. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
 1. Commit your changes locally with `git commit -am "My commit message"`
-1. Push your branch to Github: `git push origin passed_pawns`
+1. Push your branch to Github: `git push origin my_branch`
+
+Some things to keep in mind:
+
+* Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
+* Never create a test that is a bundle of multiple ideas. Create an individual test for each idea.
+* Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with project maintainers and other developers. If your patch is complex, prior to making a pull request, create a new thread on fishcooking and explain to others how it works. You will likely get valuable feedback.
+
+### Tuning with SPSA
+
+1. In terminal, browse to the Stockfish folder
+1. Add the official repo as remote with `git remote add official-stockfish https://github.com/official-stockfish/Stockfish`
+1. Create your branch using this command `git fetch official-stockfish tune:my_tuning_branch`. Change `my_tuning_branch` to whatever you want to name your branch.
+1. Switch to your newly created branch `git checkout my_tuning_branch`
+1. Remove `const` qualifiers from the variables in the source code that you want to tune.
+1. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
+
+ ```c++
+ int myKing = 10, myQueen = 20; 
+ Score myBonus = S(5, 15); 
+ Value myValue[][2] = { { V(100), V(20) }, { V(7), V(78) } }; 
+ ``` 
+ simply add the following line somewhere after it
+ ```c++
+ TUNE(myKing, myBonus, myValue);
+ ```
+ Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions.
+1. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
+ 
+ ```c++
+ TUNE(myKing, myBonus, myValue, my_post_update);
+ ```
+ You can add multiple functions and they will be called in the order you add them.
+
+1. By default, a variable `v` is tuned in the range `v / 2` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
+ 
+ ```c++
+ TUNE(SetRange(-100, 100), myKing, myQueen); 
+ ```
+ This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables
+
+  ```c++
+ TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen); 
+ ```
+ Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
+
+ Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
+
+1. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
+
+1. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
+
+1. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature. 
+
+1. Commit your changes locally by running the command `git commit -am "My commit message"`
+
+1. Push your changes to Github with `git push origin my_tuning_branch`
 
 ## Run your test
+
+### Standard tests
 
 1. Go to http://tests.stockfishchess.org/tests/run
 1. Fill in test branch `passed_pawns` and test signature `4190940`
@@ -30,8 +80,21 @@ Note: the branch name/signature are just examples. We assume the test branch is 
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
-1. Click run test
-1. If your test passes, first, congratulations!  Second, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes, it is not guaranteed to be committed.
+1. Click run test.
+1. If your test passes, first, congratulations!  Second, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes, it is not guaranteed to be committed. Patches that add significant complexity will need to show a big benefit to be considered.
+
+### SPSA tests
+1. Go to http://tests.stockfishchess.org/tests/run
+1. Set the test branch and base branch both to the tuning branch and fill in the branch signatures.
+1. Change `Test options` to read `Hash=128 nodestime=600`. 
+1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
+
+ Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
+
+1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
+1. Fill in the notes describing your change
+1. Click run test.
+1. Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm. 
 
 ## Testing methodology
 
