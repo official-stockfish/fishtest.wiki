@@ -1,3 +1,10 @@
+## Contributor Guidelines
+
+1. Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
+1. Even if a change passes the fishtest tests, it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a big benefit to be considered.
+1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
+1. Participate in the fishcooking forum. This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will likely get valuable feedback.
+
 ## Initial setup
 
 Create a fork of the official Stockfish repository and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
@@ -13,12 +20,6 @@ Create a fork of the official Stockfish repository and create a git clone of you
 1. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
 1. Commit your changes locally with `git commit -am "My commit message"`
 1. Push your branch to Github: `git push origin my_branch`
-
-Some things to keep in mind:
-
-* Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
-* Never create a test that is a bundle of multiple ideas. Create an individual test for each idea.
-* Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with project maintainers and other developers. If your patch is complex, prior to making a pull request, create a new thread on fishcooking and explain to others how it works. You will likely get valuable feedback.
 
 ### Tuning with SPSA
 
@@ -75,12 +76,13 @@ Some things to keep in mind:
 1. Fill in the notes describing your change
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
 1. Click run test.
-1. If your test passes, first, congratulations!  Second, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes, it is not guaranteed to be committed. Patches that add significant complexity will need to show a big benefit to be considered.
+1. If your test passes, first, congratulations!  Second, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes, it is not guaranteed to be committed.
 
 ### SPSA tests
 1. Go to http://tests.stockfishchess.org/tests/run
 1. Set the test branch and base branch both to the tuning branch and fill in the branch signatures.
-1. Change `Test options` to read `Hash=128 nodestime=600`. 
+1. Change `Test options` to read `Hash=128 nodestime=600`
+1. Set the time control to `30+0.05`
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
 
  Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
