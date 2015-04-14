@@ -45,7 +45,6 @@ Some things to keep in mind:
  TUNE(myKing, myBonus, myValue, my_post_update);
  ```
  You can add multiple functions and they will be called in the order you add them.
-
 1. By default, a variable `v` is tuned in the range `v / 2` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
  
  ```c++
@@ -59,15 +58,10 @@ Some things to keep in mind:
  Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
 
  Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
-
 1. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
-
 1. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
-
 1. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature. 
-
 1. Commit your changes locally by running the command `git commit -am "My commit message"`
-
 1. Push your changes to Github with `git push origin my_tuning_branch`
 
 ## Run your test
@@ -90,7 +84,6 @@ Some things to keep in mind:
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
 
  Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
-
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Click run test.
