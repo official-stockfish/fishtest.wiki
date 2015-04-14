@@ -3,7 +3,7 @@
 1. Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
 1. Even if a change passes the fishtest tests, it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a big benefit to be considered.
 1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
-1. Participate in the fishcooking forum. This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will likely get valuable feedback.
+1. Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will likely get valuable feedback.
 
 ## Initial setup
 
@@ -53,7 +53,7 @@ Create a fork of the official Stockfish repository and create a git clone of you
  ```
  This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables
 
-  ```c++
+ ```c++
  TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen); 
  ```
  Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
