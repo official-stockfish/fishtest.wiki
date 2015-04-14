@@ -89,7 +89,8 @@ Create a fork of the official Stockfish repository and create a git clone of you
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Click run test.
-1. Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm. 
+
+ Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm. 
 
 ## Testing methodology
 
