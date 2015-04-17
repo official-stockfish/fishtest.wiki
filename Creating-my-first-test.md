@@ -39,7 +39,16 @@ Create a fork of the official Stockfish repository and create a git clone of you
  ```c++
  TUNE(myKing, myBonus, myValue);
  ```
- Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions.
+ Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. 
+
+ You can have multiple invocations of `TUNE` in different places. For example the code below is equivalent to the one above:
+
+ ```c++
+ TUNE(myKing);
+ ...
+ TUNE(myQueen, myValue); 
+ ```
+
 1. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
  
  ```c++
@@ -57,6 +66,12 @@ Create a fork of the official Stockfish repository and create a git clone of you
  TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen); 
  ```
  Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
+
+ To return to range to default use `SetDefaultRange` 
+ ```c++
+ TUNE(SetRange(-100, 100), myKing, SetDefaultRange, myQueen);
+ ```
+ so that the range for `myQueen` is default.
 
  Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
 1. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
