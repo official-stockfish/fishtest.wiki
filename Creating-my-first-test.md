@@ -152,8 +152,8 @@ For parameters tweak only, i.e. patches where the only change is in the value of
 Pass-rate for  0 ELO patches:    5%  
 Pass-rate for -1 ELO patches:    0.34%  
 Pass-rate for +1 ELO patches:    41%  
-Average run for zero ELO patch:  34K + 34K
-Average run for one Elo patch:  64K + 64K 
+Average run for zero ELO patch:  34K + 34K    
+Average run for one Elo patch:  64K + 64K   
 
 ### No-regression
 
