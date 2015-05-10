@@ -132,7 +132,7 @@ Create a fork of the official Stockfish repository and create a git clone of you
 
 ### Standard
 
-Used for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
+Use this for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
 
 1. STC: SPRT(-1.5, 4.5)
 1. LTC: SPRT(0, 6)
@@ -144,7 +144,7 @@ Average run for zero ELO patch:  24.5K + 17.5K
 
 ### Parameter tweaks
 
-For parameters tweak only, i.e. patches where the only change is in the value of one or more parameters. The rationale is that a parameter tweak does not introduces new code and is also more sensible to this kind of tests because usually even a successful parameter tweak falls in the +1-3 ELO ball park.
+For parameters tweak only, i.e. patches where the only change is in the value of one or more parameters, you can use the following SPRT parameters. The rationale is that a parameter tweak does not introduces new code and is also more sensible to this kind of tests because usually even a successful parameter tweak falls in the +1-3 ELO ball park.
 
 1. STC: SPRT(0, 4)
 1. LTC: SPRT(0, 4)
@@ -152,7 +152,8 @@ For parameters tweak only, i.e. patches where the only change is in the value of
 Pass-rate for  0 ELO patches:    5%  
 Pass-rate for -1 ELO patches:    0.34%  
 Pass-rate for +1 ELO patches:    41%  
-Average run for zero ELO patch:  34K  
+Average run for zero ELO patch:  34K + 34K
+Average run for one Elo patch:  64K + 64K 
 
 ### No-regression
 
