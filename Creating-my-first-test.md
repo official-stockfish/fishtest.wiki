@@ -24,9 +24,25 @@ Create a fork of the official Stockfish repository and create a git clone of you
 ### Tuning with SPSA
 
 1. In terminal, browse to the Stockfish folder
-1. Add the official repo as remote with `git remote add official-stockfish https://github.com/official-stockfish/Stockfish`
-1. Create your branch using this command `git fetch official-stockfish tune:my_tuning_branch`. Change `my_tuning_branch` to whatever you want to name your branch.
-1. Switch to your newly created branch `git checkout my_tuning_branch`
+1. Add the official repo as remote with 
+
+```
+git remote add official-stockfish https://github.com/official-stockfish/Stockfish
+```
+
+1. Create your branch using this command 
+
+```
+git fetch official-stockfish tune:my_tuning_branch
+```
+
+ Change `my_tuning_branch` to whatever you want to name your branch.
+1. Switch to your newly created branch
+
+```
+git checkout my_tuning_branch
+```
+
 1. Remove `const` qualifiers from the variables in the source code that you want to tune.
 1. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
 
