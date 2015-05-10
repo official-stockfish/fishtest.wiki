@@ -132,7 +132,7 @@ Create a fork of the official Stockfish repository and create a git clone of you
 
 ### Standard
 
-Use this for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
+We use this for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
 
 1. STC: SPRT(-1.5, 4.5)
 1. LTC: SPRT(0, 6)
