@@ -137,10 +137,15 @@ We use this for almost all the tests. It is our workhorse, designed to commit on
 1. STC: SPRT(0, 5)
 1. LTC: SPRT(0, 5)
 
-Pass-rate for  0 ELO patches:    0.25%  
-Pass-rate for +1 ELO patches:    8.52%  
-Pass-rate for +2 ELO patches:    57.0%  
-Average run for zero ELO patch:  25.7K + 28.6K  
+Pass-rate and Cost analysis:
+
+Elo|%Pass|CPU days
+---|-----|--------
+0.0|0.25%|12.82
+1.0|8.52%|33.13
+2.0|56.95%|57.13
+3.0|91.69%|44.33
+4.0|98.80%|30.16
 
 ### Parameter tweaks
 
