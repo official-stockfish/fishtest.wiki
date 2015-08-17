@@ -137,7 +137,7 @@ We use this for almost all the tests. It is our workhorse, designed to commit on
 1. STC: SPRT(0, 5)
 1. LTC: SPRT(0, 5)
 
-Pass-rate and Cost analysis:
+**Pass-rate and Cost analysis:**
 
 Elo|%Pass|CPU days
 ---|-----|--------
@@ -153,12 +153,16 @@ For parameters tweak only, i.e. patches where the only change is in the value of
 
 1. STC: SPRT(0, 4)
 1. LTC: SPRT(0, 4)
+
+**Pass-rate and Cost analysis:**
   
-Pass-rate for  0 ELO patches:    5%  
-Pass-rate for -1 ELO patches:    0.34%  
-Pass-rate for +1 ELO patches:    41%  
-Average run for zero ELO patch:  34K + 34K    
-Average run for +1 ELO patch:  64K + 64K   
+Elo|%Pass|CPU days
+---|-----|--------
+0|0.25%|20.02
+1|16.43%|64.99
+2|79.72%|82.61
+3|97.94%|51.59
+4|99.84%|34.57
 
 ### No-regression
 
