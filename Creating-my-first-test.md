@@ -141,11 +141,11 @@ We use this for almost all the tests. It is our workhorse, designed to commit on
 
 Elo|%Pass|CPU days
 ---|-----|--------
-0.0|0.25%|12.82
-1.0|8.52%|33.13
-2.0|56.95%|57.13
-3.0|91.69%|44.33
-4.0|98.80%|30.16
+0|0.25%|12.8
+1|8.5%|33.1
+2|57.0%|57.1
+3|91.7%|44.3
+4|98.8%|30.2
 
 ### Parameter tweaks
 
@@ -158,11 +158,11 @@ For parameters tweak only, i.e. patches where the only change is in the value of
   
 Elo|%Pass|CPU days
 ---|-----|--------
-0|0.25%|20.02
-1|16.43%|64.99
-2|79.72%|82.61
-3|97.94%|51.59
-4|99.84%|34.57
+0|0.25%|20.0
+1|16.4%|65.0
+2|79.7%|82.6
+3|97.9%|51.6
+4|99.8%|34.6
 
 ### No-regression
 
@@ -170,11 +170,16 @@ This is used for small simplifications, even one-liners, when removed code is su
 
 1. STC: SPRT(-3, 1)
 1. LTC: SPRT(-3, 1)
-  
-Pass-rate for  0 ELO patches:    67%  
-Pass-rate for -1 ELO patches:    12%  
-Pass-rate for +1 ELO patches:    96%  
-Average run for zero ELO patch:  54.5K + 54.5K
+
+**Pass-rate and Cost analysis:**
+
+Elo|%Pass|CPU days
+---|-----|--------
+-2|0.06%|17.3
+-1|6.2%|52.6
+0|66.2%|97.0
+1|96.5%|61.5
+2|99.7%|39.1
 
 ### Non-functional changes
 
