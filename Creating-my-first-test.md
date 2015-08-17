@@ -134,13 +134,13 @@ Create a fork of the official Stockfish repository and create a git clone of you
 
 We use this for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
 
-1. STC: SPRT(-1.5, 4.5)
-1. LTC: SPRT(0, 6)
+1. STC: SPRT(0, 5)
+1. LTC: SPRT(0, 5)
 
-Pass-rate for  0 ELO patches:    1%  
-Pass-rate for -1 ELO patches:    0.05%  
-Pass-rate for +1 ELO patches:    10%  
-Average run for zero ELO patch:  24.5K + 17.5K  
+Pass-rate for  0 ELO patches:    0.25%  
+Pass-rate for +1 ELO patches:    8.52%  
+Pass-rate for +2 ELO patches:    57.0%  
+Average run for zero ELO patch:  25.7K + 28.6K  
 
 ### Parameter tweaks
 
