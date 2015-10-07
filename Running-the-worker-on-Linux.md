@@ -48,10 +48,15 @@ sudo -i -u fishtest python fishtest-master/worker/worker.py
 
 Option *concurrency* refers to the number of available cores in your system (not
 including Hyperthreaded cores!), leaving one core for the OS.  For example,
-on my 4 core machine, I use `--concurrency 3`. If you do not know the number of cores on your system, execute
+on my 4 core machine, I use `--concurrency 3`. If you do not know the number of physical cores on your system, execute
 ```
-grep '^core id' /proc/cpuinfo | sort | uniq | wc -l
+lscpu | awk '/^Core\(s\) per socket:/ {cores=$NF}; /^Socket\(s\):/ {sockets=$NF}; END{print cores*sockets}'
 ```
+if lscpu is not installed a portable way to report the total (physical + hyperthreaded) core is
+```
+getconf _NPROCESSORS_ONLN
+```
+
 
 On Linux, you can use the `nohup` command to run the worker as a background task.
 ```
