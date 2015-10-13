@@ -19,8 +19,8 @@ You should first check if the test has not been run previously. You can look at 
 
 Most tests should use the two stage approach, starting with stage 1, and if that passes, using
 the reschedule button to create the stage 2 test.
-  1. Stage 1 - TC 15+0.05, stop rule SPRT - fast button
-  2. Stage 2 - TC 60+0.05, stop rule SPRT - slow button
+  1. Stage 1 - TC 10+0.1, stop rule SPRT - fast button
+  2. Stage 2 - TC 40+0.4, stop rule SPRT - slow button
 
 #### What is SPRT? ####
 
@@ -28,7 +28,7 @@ SPRT stands for sequential probability ratio test. In SPRT, we have a null hypot
 
 ####What if my test is tuning parameters?####
 
-You can use the NumGames stop rule, with 20000 games TC 15+0.05, and schedule a few tests around the
+You can use the NumGames stop rule, with 20000 games TC 10+0.1, and schedule a few tests around the
 direction you want to tune in.  If you find a tuning that looks good, you can then schedule a two stage SPRT test.
 
 ####How many tries on an idea is too many?####
