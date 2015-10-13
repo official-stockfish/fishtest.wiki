@@ -113,7 +113,7 @@ Create a fork of the official Stockfish repository and create a git clone of you
 1. Go to http://tests.stockfishchess.org/tests/run
 1. Set the test branch and base branch both to the tuning branch and fill in the branch signatures.
 1. Change `Test options` to read `Hash=128 nodestime=600`
-1. Set the time control to `30+0.05`
+1. Set the time control to `20+0.15`
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
 
  Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
@@ -125,8 +125,8 @@ Create a fork of the official Stockfish repository and create a git clone of you
 
 ## Testing methodology
 
-* STC = Short time control (15+0.05)
-* LTC = Long time control (60+0.05)
+* STC = Short time control (10+0.1)
+* LTC = Long time control (40+0.4)
 * SPRT(x,y) = SPRT test with elo0 = x and elo1 = y
 * The following recommendations can be best understood with the graphical SPRT calculator at http://chess-sprt-calc.azurewebsites.net , which draws nice curves displaying pass-rate and average length of runs for various values of (x,y).
 
