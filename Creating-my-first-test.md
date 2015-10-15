@@ -113,7 +113,7 @@ Create a fork of the official Stockfish repository and create a git clone of you
 1. Go to http://tests.stockfishchess.org/tests/run
 1. Set the test branch and base branch both to the tuning branch and fill in the branch signatures.
 1. Change `Test options` to read `Hash=128 nodestime=600`
-1. Set the time control to `20+0.15`
+1. Set the time control to `20+0.2`
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
 
  Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
