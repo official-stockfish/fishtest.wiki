@@ -19,7 +19,7 @@ _The following questions are more technical and aimed at potential Stockfish dev
 
 You should first check if the test has not been run previously. You can look at tests history, follow the corresponding link on the left of fishtest main view.
 
-####What TC/method should I use for my test?####
+####What time-control/method should I use for my test?####
 
 Most tests should use the two stage approach, starting with stage 1, and if that passes, using
 the reschedule button to create the stage 2 test.
