@@ -127,7 +127,7 @@ Create a fork of the official Stockfish repository and create a git clone of you
 
 Definitions:
 
-* *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same, with the same number of processor instructions.
+* *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same complexity (aiming at same number of processor instructions).
 * *simplification* = the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down.
 * *bug* = a bug which has been discussed in the Fishcooking forum and confirmed as such by the maintainers. Bug fix solutions shall be best discussed in the forum, then tested in the framework.
 * *STC* = Short time control (10+0.1)
@@ -136,9 +136,9 @@ Definitions:
 
 The following recommendations to chose the right parameters can be best understood with the graphical SPRT calculator at http://chess-sprt-calc.azurewebsites.net , which draws nice curves displaying pass-rate and average length of runs for various values of (x,y).
 
-### Standard
+### Standard tests
 
-We use this for almost all the tests. It is our workhorse, designed to commit only patches that (almost) surely work. Its goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
+We use these for almost all our tests. It is our workhorse, designed to commit only patches that (almost) surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
 
 1. STC: SPRT(0, 5)
 1. LTC: SPRT(0, 5)
@@ -153,9 +153,9 @@ Elo|%Pass|CPU days
 3|91.7%|44.3
 4|98.8%|30.2
 
-### Parameter tweaks
+### Parameter tweaks tests
 
-For parameters tweak only, i.e. patches where the only change is in the value of one or more parameters, you can use the following SPRT parameters. The rationale is that a parameter tweak does not introduces new code and is also more sensible to this kind of tests because usually even a successful parameter tweak falls in the +1-3 ELO ball park.
+For parameters tweaks only, i.e. patches where the only change is in the value of one or more parameters, you can use the following (more sensitive) SPRT parameters. The rationale is that parameter tweaks do not introduces new code and usually a successful parameter tweak falls in the +1-3 ELO ball park.
 
 Among parameter tweaks a special sub-case is the so called **union patch** or **combo patch**, that is a bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
 
@@ -176,9 +176,9 @@ Elo|%Pass|CPU days
 3|97.9%|51.6
 4|99.8%|34.6
 
-### No-regression
+### No-regression tests
 
-This is used for small simplifications, even one-liners, when removed code is suspected to be detrimental to SF strength. We try to reject an ELO loss and even a neutral patch can fail, nevertheless because the code under test is simpler/smaller than original, we don't require the stricter standard mode. This test is used also for bug fixes and other special cases, but only after being discussed and approved in advance to avoid people testing with no-regression mode their preferred toy, instead of using standard mode.
+These are used for small simplifications, even one-liners, when removed code is suspected to be detrimental to SF strength. We try to reject an ELO loss and even a neutral patch can fail, nevertheless because the code under test is simpler/smaller than original, we don't require the stricter standard mode. This test is used also for bug fixes and other special cases, but only after being discussed and approved in advance to avoid people testing with no-regression mode their preferred toy, instead of using standard mode.
 
 1. STC: SPRT(-3, 1)
 1. LTC: SPRT(-3, 1)
@@ -199,7 +199,7 @@ If your patch is a non functional change, you do not need to run it through fish
 
 #### Code refactoring
 
-Send a pull request directly, explaining the rationale of your changes.
+Send a pull request directly, explaining the rationale of your changes in the pull request.
 
 #### Speed optimization
 
