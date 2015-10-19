@@ -138,7 +138,7 @@ The following recommendations to chose the right parameters can be best understo
 
 ### Standard tests
 
-We use these for almost all our tests. It is our workhorse, designed to commit only patches that (almost) surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
+We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity. Standard tests are also the fastest tests in the framework.
 
 1. STC: SPRT(0, 5)
 1. LTC: SPRT(0, 5)
