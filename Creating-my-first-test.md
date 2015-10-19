@@ -126,7 +126,7 @@ Create a fork of the official Stockfish repository and create a git clone of you
 ## Testing methodology
 
 * STC = Short time control (10+0.1)
-* LTC = Long time control (40+0.4)
+* LTC = Long time control (60+0.4)
 * SPRT(x,y) = SPRT test with elo0 = x and elo1 = y
 * The following recommendations can be best understood with the graphical SPRT calculator at http://chess-sprt-calc.azurewebsites.net , which draws nice curves displaying pass-rate and average length of runs for various values of (x,y).
 
