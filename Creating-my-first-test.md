@@ -130,7 +130,6 @@ Definitions:
 * *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same, with the same number of processor instructions.
 * *simplification* = the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down.
 * *bug* = a bug which has been discussed in the Fishcooking forum and confirmed as such by the maintainers. Bug fix solutions shall be best discussed in the forum, then tested in the framework.
-
 * *STC* = Short time control (10+0.1)
 * *LTC* = Long time control (60+0.4)
 * *SPRT(x,y)* = SPRT test with elo0 = x and elo1 = y
