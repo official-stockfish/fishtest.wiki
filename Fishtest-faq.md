@@ -24,7 +24,7 @@ You should first check if the test has not been run previously. You can look at 
 Most tests should use the two stage approach, starting with stage 1, and if that passes, using
 the reschedule button to create the stage 2 test.
   1. Stage 1 - TC 10+0.1, stop rule SPRT - fast button
-  2. Stage 2 - TC 40+0.4, stop rule SPRT - slow button
+  2. Stage 2 - TC 60+0.4, stop rule SPRT - slow button
 
 #### What is SPRT? ####
 
