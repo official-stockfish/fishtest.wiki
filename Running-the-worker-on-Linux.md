@@ -68,6 +68,13 @@ You can also lower the priority of the process using the `nice` command, e.g.
 sudo -i -u fishtest nohup nice -n5 python fishtest-master/worker/worker.py &
 ```
 
+If you get an error message like:
+```
+File "fishtest-master/worker/worker.py", line 60
+    print 'Incorrect username/password'
+```
+You should probably be running ```python3```. As a workaround, simply replace ```python``` by ```python2``` in the above commands.
+
 ### Running the worker on RHEL6/Centos6
 Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC.  It installs side-by-side seamlessly: https://access.redhat.com/documentation/en-US/Red_Hat_Developer_Toolset/2/html/User_Guide/sect-Red_Hat_Developer_Toolset-Install.html
 
