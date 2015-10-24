@@ -54,5 +54,6 @@ with the above two user names and passwords, you can launch instances relatively
 
 ### Manage your instance
    1. Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with 17 cores (provided there are pending/running tests). See http://tests.stockfishchess.org/tests . The flag will depend on the location aws selected, but is typically a US one. If your instance does not appear after a couple of minutes, termination might be in order.
-   2. To terminate a running instance (and stop billing your credit card), go to the aws dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Note that spot instances can be terminated by aws at anytime, if the maximum price you selected is not competitive anymore.
+   2. To terminate a running instance (and stop billing your credit card), go to the aws dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Confirm that it is OK to loose all storage.
+   3. Note that spot instances can be terminated by aws at anytime, if the maximum price you selected is not competitive anymore.
    
