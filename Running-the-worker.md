@@ -4,6 +4,7 @@ follow the installation instructions on these pages :
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
+* [[Running the worker in the cloud]]
 
 ## Launching the worker
 
