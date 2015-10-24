@@ -72,6 +72,8 @@ If you get an error message like this:
 ```
 File "fishtest-master/worker/worker.py", line 60
     print 'Incorrect username/password'
+                                      ^
+SyntaxError: Missing parentheses in call to 'print'
 ```
 You should probably be running ```python3```. As a workaround, simply replace ```python``` by ```python2``` above.
 
