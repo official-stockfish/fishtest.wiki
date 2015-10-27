@@ -30,22 +30,30 @@ with the above two user names and passwords, you can launch instances relatively
   2. Instance type: Compute optimized: c4.8xlarge
      It is essential to take this high-quality instance type, other instances will not perform nearly as well with fishtest. This choice limits the impact of running on virtualized hardware. Carefully check the name of the instance (that is c4.8xlarge, not c3.8xlarge).
   3. Next: Configure instance details:
-     1. Number of instances: start with 1. Up to 20 instances can be started easily, although new aws users have [a lower limit](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html).
+     1. Number of instances: start with 1. Currently fishtest can only deal with at most 6 instances started at the same time. New aws users have [a lower limit](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html).
      2. Maximum price: up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.4-0.5$/hour seems to work well.
      3. Request valid from / Request valid to : restrict the time duration of your bid (not your instance). Set this to better control how long you will be bidding, e.g. a 1 hour or 1 day range.
      4. A crucial step, open the 'advanced details' section (scroll to the bottom of the page) and fill out the 'User data' section with the following script, where you replace USERNAME and PASSWORD (last line) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
 
 ***
     #!/bin/bash
+    # update software
     apt-get update -y
     apt-get install -y python git build-essential libqtcore4 unzip
     useradd -m fishtest
     sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zip
     sudo -i -u fishtest unzip master.zip
+    # disable hyperthreads
     for cpunum in $(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
          echo 0 > /sys/devices/system/cpu/cpu$cpunum/online
     done
-    sudo -i -u fishtest python fishtest-master/worker/worker.py --concurrency 17 USERNAME PASSWORD
+    # put fishtest in a loop restarting every 2h to deal with eventual hangs or crashes
+    while [ true ]; do
+      # some random delay to avoid starting too many fishtest workers at the same time
+      sleep "$((RANDOM%20)).$((RANDOM%100))"
+      # 17 = the number of physical cores -1
+      sudo -i -u fishtest timeout 2h python fishtest-master/worker/worker.py --concurrency 17 USERNAME PASSWORD
+    done
 ***
    4. Click Review and Launch, ignore the warnings.
    5. Click Launch
