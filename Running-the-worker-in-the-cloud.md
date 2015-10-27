@@ -33,7 +33,7 @@ with the above two user names and passwords, you can launch instances relatively
      1. Number of instances: start with 1. Up to 20 instances can be started easily, although new aws users have [a lower limit](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html).
      2. Maximum price: up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.4-0.5$/hour seems to work well.
      3. Request valid from / Request valid to : restrict the time duration of your bid (not your instance). Set this to better control how long you will be bidding, e.g. a 1 hour or 1 day range.
-     4. A crucial step, open the advanced details section and fill out the 'User data' section with the following script, where you replace USERNAME and PASSWORD (last line) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
+     4. A crucial step, open the 'advanced details' section (scroll to the bottom of the page) and fill out the 'User data' section with the following script, where you replace USERNAME and PASSWORD (last line) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
 
 ***
     #!/bin/bash
@@ -49,11 +49,11 @@ with the above two user names and passwords, you can launch instances relatively
 ***
    4. Click Review and Launch, ignore the warnings.
    5. Click Launch
-   6. You will not need to use the key pair, since you don't need to login. Select: Proceed without a key pair. Click: Request Spot Instances.
+   6. You will not need to use the key pair, since you don't need to login. Select: Proceed without a key pair. Click: I acknowledge that I will not be able to connect.. Click: Request Spot Instances.
    7. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes a green : 'active'.
 
 ### Manage your instance
    1. Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with 17 cores (provided there are pending/running tests). See http://tests.stockfishchess.org/tests . The flag will depend on the location aws selected, but is typically a US one. If your instance does not appear after a couple of minutes, termination might be in order.
-   2. To terminate a running instance (and stop billing your credit card), go to the aws dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Confirm that it is OK to loose all storage.
+   2. To terminate a running instance (and stop billing your credit card), go to the aws dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Confirm that it is OK to lose all storage.
    3. Note that spot instances can be terminated by aws at anytime, if the maximum price you selected is not competitive anymore.
    
