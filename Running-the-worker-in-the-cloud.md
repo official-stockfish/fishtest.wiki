@@ -22,8 +22,9 @@ with the above two user names and passwords, you can launch instances relatively
 
 ### create your instance
 
-1. After login to aws, go to the EC2 dashboard.
-2. Go to instances / spot requests : request spot instances. Spot requests allow for getting 'spare time' at reduced cost. They might be terminated by aws, but this is no problem for fishtest.
+0. After login to aws, go to the EC2 dashboard.
+1. Go to instances / spot requests : pricing history. Spot requests allow for getting 'spare time' at reduced cost. A spot instance might be terminated by aws, but this is no problem for fishtest. To optimize your cost find the region and zone which seems best for the 'instance type c4.8xlarge'. The region (EU/US/etc) can be selected on the top-right of the page. 
+2. Go to instances / spot requests : request spot instances. 
 3. Go through the various instance configuration steps
   1. select (near the top of the list) AMI: Ubuntu Server 14.04 LTS (HVM), SSD Volume Type
      A suitable ami is currently ami-5189a661 (but this might change in the future), be sure to select ubuntu for the following scripts to work.
@@ -33,7 +34,8 @@ with the above two user names and passwords, you can launch instances relatively
      1. Number of instances: start with 1. The maximum aws allows by default is 20, but new aws users have [a lower limit](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html).
      2. Maximum price: up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.4-0.5$/hour seems to work well.
      3. Request valid from / Request valid to : restrict the time duration of your bid (not your instance). Set this to better control how long you will be bidding, e.g. a 1 hour or 1 day range.
-     4. A crucial step, open the 'advanced details' section (scroll to the bottom of the page, at the left) and fill out the 'User data' section with the following script (just copy and paste), where you replace USERNAME and PASSWORD (last line) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
+     4. Subnet: select the zone you prefer from a cost point of view, leave at default if no preference.
+     5. A crucial step, open the 'advanced details' section (scroll to the bottom of the page, at the left) and fill out the 'User data' section with the following script (just copy and paste), where you replace USERNAME and PASSWORD (last line) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
 
 ***
     #!/bin/bash
