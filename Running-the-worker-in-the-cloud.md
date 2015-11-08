@@ -35,7 +35,7 @@ with the above two user names and passwords, you can launch instances relatively
      2. Maximum price: up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.4-0.5$/hour seems to work well.
      3. Request valid from / Request valid to : restrict the time duration of your bid (not your instance). Set this to better control how long you will be bidding, e.g. a 1 hour or 1 day range.
      4. Subnet: select the zone you prefer from a cost point of view, leave at default if no preference.
-     5. A crucial step, open the 'advanced details' section (scroll to the bottom of the page, at the left) and fill out the 'User data' section with the following script (just copy and paste), where you replace USERNAME and PASSWORD (last line) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
+     5. A crucial step, open the 'advanced details' section (scroll to the bottom of the page, at the left) and fill out the 'User data' section with the following script (just copy and paste), where you replace USERNAME and PASSWORD (last line, mind the quote needed for PASSWORD with symbols) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
 
 ***
     #!/bin/bash
@@ -54,7 +54,7 @@ with the above two user names and passwords, you can launch instances relatively
       # some random delay to avoid starting too many fishtest workers at the same time
       sleep "$((RANDOM%20)).$((RANDOM%100))"
       # 17 = the number of physical cores -1
-      sudo -i -u fishtest timeout 2h python fishtest-master/worker/worker.py --concurrency 17 USERNAME PASSWORD
+      sudo -i -u fishtest timeout 2h python fishtest-master/worker/worker.py --concurrency 17 USERNAME 'PASSWORD'
     done
 ***
    4. Click Review and Launch, ignore the warnings.
