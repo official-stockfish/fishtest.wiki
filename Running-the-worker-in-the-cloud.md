@@ -44,18 +44,42 @@ with the above two user names and passwords, you can launch instances relatively
     apt-get install -y python git build-essential libqtcore4 unzip
     useradd -m fishtest
     sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zip
-    sudo -i -u fishtest unzip master.zip
+
     # disable hyperthreads
     for cpunum in $(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
          echo 0 > /sys/devices/system/cpu/cpu$cpunum/online
     done
-    # put fishtest in a loop restarting every 2h to deal with eventual hangs or crashes
-    while [ true ]; do
-      # some random delay to avoid starting too many fishtest workers at the same time
-      sleep "$((RANDOM%20)).$((RANDOM%100))"
-      # 17 = the number of physical cores -1
-      sudo -i -u fishtest timeout 2h python fishtest-master/worker/worker.py --concurrency 17 USERNAME 'PASSWORD'
+
+    # generate a script for running fishtest
+    cat << EOF > runscript.sh
+    #!/bin/bash
+    partitionid=0
+    # partition the available cores in independent fishtest workers
+    # the sum of the partitions should be 17 = the number of physical cores -1
+    # the choice 3 14 is optimized for allowing both 7 threads and 1 thread runs
+    for partition in 3 14
+    do
+      partitionid=\$((partitionid+1))
+      mkdir part_\$partitionid
+      cd part_\$partitionid
+      unzip ../master.zip
+      (
+      # put fishtest in a loop restarting every 2h to deal with eventual hangs or crashes
+      while [ true ]; do
+        # some random delay to avoid starting too many fishtest workers at the same time
+        sleep "\$((RANDOM%20)).\$((RANDOM%100))"
+        timeout 2h python fishtest-master/worker/worker.py --concurrency \$partition USERNAME 'PASSWORD' >& out
+      done
+      ) &
+      cd ..
     done
+    wait
+    EOF
+    chmod a+rx runscript.sh
+
+    # execute script
+    sudo -i -u fishtest /bin/bash `pwd`/runscript.sh
+
 ***
    4. Click Review and Launch, ignore the warnings.
    5. Click Launch
@@ -63,7 +87,7 @@ with the above two user names and passwords, you can launch instances relatively
    7. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes a green : 'active'.
 
 ### Manage your instance
-   1. Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with 17 cores (provided there are pending/running tests). See http://tests.stockfishchess.org/tests . The flag will depend on the location aws selected, but is typically a US one. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
+   1. Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with 14 and 3 cores (depending on the choice of partition in the script, and provided there are pending/running tests). See http://tests.stockfishchess.org/tests . The flag will depend on the region you selected in aws. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
    2. To terminate a running instance (and stop billing your credit card), go to the aws dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Confirm that it is OK to lose all storage.
    3. Note that spot instances can be terminated by aws at anytime, if the maximum price you selected is not competitive anymore.
    4. To get an overview of your ec2 usage and costs, go to the aws dashboard / reports / EC2 Instance Usage Report
