@@ -7,5 +7,6 @@ of games.
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
+* [[Running the worker in the cloud]]
 * [[Creating my first test]]
 * [[Fishtest FAQ]]
