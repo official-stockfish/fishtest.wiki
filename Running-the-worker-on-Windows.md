@@ -44,7 +44,7 @@ on my 4 core machine, I use `--concurrency 3`.
 
 ## (Optional) Installing MinGW
 
-You can install MinGW: in this way fishtest will be able to run also during the outage of the official windows builder machine.
+You can install MinGW in order to build the executables during occasional outages of the official windows builder machine.
 There are several distributions of MinGW suitable for fishtest, here below the instructions about the MSYS and MSYS2 releases for 64-bit machines.
 
 ### MSYS
