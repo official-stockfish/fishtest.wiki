@@ -80,7 +80,7 @@ with the above two user names and passwords, you can launch instances relatively
       cd part_\$partitionid
       unzip ../master.zip
       (
-      # put fishtest in a loop restarting every 2h to deal with eventual hangs or crashes
+      # put fishtest in a loop restarting every 4h to deal with eventual hangs or crashes
       while [ true ]; do
         # some random delay to avoid starting too many fishtest workers at the same time
         sleep "\$((RANDOM%20)).\$((RANDOM%100))"
