@@ -2,10 +2,13 @@ The following instructions are for fishtest installation on a Windows machine th
 
 ### Setup Python on Windows
 
-On Windows you will need to install Python 2.7.x for x86 (not 3.x series and not
-64 bit)
+On Windows you will need to install Python 2.7.x (not 3.x series)
 
-http://www.python.org/ftp/python/2.7.4/python-2.7.4.msi
+32 bit (works also for 64 bit windows)
+https://www.python.org/ftp/python/2.7.10/python-2.7.10.msi
+
+64 bit
+https://www.python.org/ftp/python/2.7.10/python-2.7.10.amd64.msi
 
 ### Setup fishtest
 
