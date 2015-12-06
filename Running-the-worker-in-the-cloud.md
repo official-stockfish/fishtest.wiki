@@ -40,7 +40,7 @@ with the above two user names and passwords, you can launch instances relatively
         ````
         #!/bin/bash
         # replace USERNAME and PASSWORD with your fishtest username and password
-        # the double quotes are needed for symbols
+        # the double quotes deal with symbols in username or password: don't delete they
         username="USERNAME"
         password="PASSWORD"
         
