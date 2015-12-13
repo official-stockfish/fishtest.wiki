@@ -131,7 +131,7 @@ Definitions:
 * *simplification* = the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down.
 * *bug* = a bug which has been discussed in the Fishcooking forum and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
 * *STC* = Short time control (10+0.1)
-* *LTC* = Long time control (60+0.4)
+* *LTC* = Long time control (60+0.6)
 * *SPRT(x,y)* = SPRT test with elo0 = x and elo1 = y
 
 The following recommendations to choose the right parameters can be best understood with the graphical SPRT calculator at http://chess-sprt-calc.azurewebsites.net , which draws nice curves displaying pass-rate and average length of runs for various values of (x,y). When in doubt, stick with the standard tests parameters.
@@ -145,13 +145,18 @@ We use these for almost all our tests. It is our workhorse, designed to commit o
 
 **Pass-rate and Cost analysis:**
 
-Elo|%Pass|CPU days
----|-----|--------
-0|0.25%|12.8
-1|8.5%|33.1
-2|57.0%|57.1
-3|91.7%|44.3
-4|98.8%|30.2
+BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
+--------|-------|-------|-----|--------
+-2|-1.2|-1.0|0.0%|6.0
+-1|-0.6|-0.5|0.0%|8.2
+0|0.0|0.0|0.25%|12.9
+1|0.6|0.5|2.1%|25.5
+2|1.2|1.0|12.7%|53.5
+3|1.9|1.5|41.2%|84.2
+4|2.5|2.0|73.0%|88.7
+5|3.1|2.5|90.2%|74.0
+6|3.7|3.0|96.8%|58.6
+7|4.3|3.4|99.0%|47.1
 
 ### Parameter tweaks tests
 
@@ -166,15 +171,20 @@ Among parameter tweaks a special sub-case is the so called **union patch** or **
 1. STC: SPRT(0, 4)
 1. LTC: SPRT(0, 4)
 
-**Pass-rate and Cost analysis:**
-  
-Elo|%Pass|CPU days
----|-----|--------
-0|0.25%|20.0
-1|16.4%|65.0
-2|79.7%|82.6
-3|97.9%|51.6
-4|99.8%|34.6
+**Expected pass-rate and cost**
+
+BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
+--------|-------|-------|-----|--------
+-2|-1.2|-1.0|0.0%|8.4
+-1|-0.6|-0.5|0.0%|11.6
+0|0.0|0.0|0.25%|20.2
+1|0.6|0.5|3.5%|48.2
+2|1.2|1.0|25.0%|110.7
+3|1.9|1.5|66.1%|140.3
+4|2.5|2.0|90.2%|115.6
+5|3.1|2.5|97.5%|86.4
+6|3.7|3.0|99.4%|66.5
+7|4.3|3.4|99.9%|53.6  
 
 ### No-regression tests
 
@@ -183,15 +193,19 @@ These must be used for all simplifications, even one-liners, to test if the remo
 1. STC: SPRT(-3, 1)
 1. LTC: SPRT(-3, 1)
 
-**Pass-rate and Cost analysis:**
+**Expected pass-rate and cost**
 
-Elo|%Pass|CPU days
----|-----|--------
--2|0.06%|17.3
--1|6.2%|52.6
-0|66.2%|97.0
-1|96.5%|61.5
-2|99.7%|39.1
+BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
+--------|-------|-------|-----|--------
+-5|-3.1|-2.5|0.0%|8.3
+-4|-2.5|-2.0|0.0%|11.6
+-3|-1.9|-1.5|0.25%|20.2
+-2|-1.2|-1.0|3.5%|48.2
+-1|-0.6|-0.5|25.0%|110.5
+0|0.0|0.0|66.2%|140.7
+1|0.6|0.5|90.2%|115.5
+2|1.2|1.0|97.7%|86.5
+3|1.9|1.5|99.5%|66.6
 
 ### Non-functional changes
 
