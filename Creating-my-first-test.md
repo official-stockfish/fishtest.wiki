@@ -71,7 +71,7 @@ Create a fork of the official Stockfish repository and create a git clone of you
  TUNE(myKing, myBonus, myValue, my_post_update);
  ```
  You can add multiple functions and they will be called in the order you add them.
-8. By default, a variable `v` is tuned in the range `v / 2` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
+8. By default, a variable `v` is tuned in the range `0` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
  
  ```c++
  TUNE(SetRange(-100, 100), myKing, myQueen); 
