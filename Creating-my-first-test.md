@@ -7,7 +7,7 @@
 
 ## Initial setup
 
-Create a fork of the official Stockfish repository and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
+Create a fork of the official Stockfish repository at https://github.com/official-stockfish/Stockfish and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
 
 ## Create your test
 
