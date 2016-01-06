@@ -8,5 +8,6 @@ of games.
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the cloud]]
+* [[Installing a development server on Ubuntu]]
 * [[Creating my first test]]
 * [[Fishtest FAQ]]
