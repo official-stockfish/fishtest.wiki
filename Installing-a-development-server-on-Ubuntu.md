@@ -118,8 +118,8 @@ Instructions to install a development fishtest server, tested working with Ubunt
   ````
 
 4. Connect to the web server using port 6543 (http://ip_address:6543) and create some tests with these users:
-  a. user00 (with password user00), to approve test
-  b. user01 (with password user01), to create test
+  1. user00 (with password user00), to approve test
+  2. user01 (with password user01), to create test
 
 5. Start some workers using the ip_address of the fishtest server and the port 6543. Here the fishtest.cfg for user00
 
