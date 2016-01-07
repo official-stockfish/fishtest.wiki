@@ -117,7 +117,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   sudo bash setup-fishtest.sh
   ````
 
-4. Connect to the web server using port 6543 (http://ip_address:6543) and create some tests with these users:
+4. Open a web browser using the ip_address of the fishtest server and the port 6543 (http://ip_address:6543) and create some tests with these users:
   1. user00 (with password user00), to approve test
   2. user01 (with password user01), to create test
 
@@ -134,7 +134,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   concurrency = 1
   ````
 
-6. To debug the server run "start_dev.sh" and connect using the port 6542 (http://ip_address:6542)
+6. To debug the server, login on Ubuntu, run "start_dev.sh" using the commands below, and open a browser using the port 6542 (http://ip_address:6542)
 
   ````
   sudo su - fishtest
