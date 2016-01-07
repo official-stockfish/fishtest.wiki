@@ -107,7 +107,8 @@ Create a fork of the official Stockfish repository at https://github.com/officia
 1. Fill in the notes describing your change
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
 1. Click run test.
-1. If your test passes, first, congratulations!  Second, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes, it is not guaranteed to be committed.
+1. If your STC test passes, you can move on to a LTC test (see below for parameters).
+1. If your LTC test passes, congratulations!  Now, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
 
 ### SPSA tests
 1. Go to http://tests.stockfishchess.org/tests/run
