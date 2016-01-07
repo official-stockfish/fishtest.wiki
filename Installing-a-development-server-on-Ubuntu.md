@@ -100,8 +100,8 @@ Instructions to install a development fishtest server, tested working with Ubunt
   EOF
   sudo -i -u fishtest patch -p0 < mako.patch
   
-  # setup fishtest
   
+  # setup fishtest
   cd /home/fishtest/fishtest/fishtest
   python setup.py develop
   cat /dev/null > /home/fishtest/fishtest.secret
