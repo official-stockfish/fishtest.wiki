@@ -67,7 +67,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # write and apply a patch to make Mako template working.
   # as of Pyramid 1.5, Mako templates are no longer configured by default.
   # see http://docs.pylonsproject.org/projects/pyramid/en/1.5-branch/whatsnew-1.5.html
-  # this serve until pull #43 will be merged
+  # this serves until pull #43 will be merged
   # https://github.com/glinscott/fishtest/pull/43
   
   cat << EOF > mako.patch
