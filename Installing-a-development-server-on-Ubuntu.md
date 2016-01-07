@@ -121,7 +121,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   1. user00 (with password user00), to approve test
   2. user01 (with password user01), to create test
 
-5. Start some workers using the ip_address of the fishtest server and the port 6543. Here the fishtest.cfg for user00
+5. Connect a worker using the ip_address of the fishtest server and the port 6543. To have multiple workers make some copies of "worker" folder. To automate the connection write a fishtest.cfg in each folder, here an example for user00
 
   ````
   [login]
