@@ -111,7 +111,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   sudo -i -u fishtest /home/fishtest/fishtest/fishtest/start.sh
   ````
 
-3. Run the setup script as root
+3. Run the setup script using sudo
 
   ````
   sudo bash setup-fishtest.sh
