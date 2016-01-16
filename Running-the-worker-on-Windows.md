@@ -90,12 +90,23 @@ Below the instructions for installing MinGW-w64 MSYS or MinGW-w64 MSYS2.
  ````
 
 6. You MUST override the default make command writing a `custom_make.txt` file in *fishtest-master/worker* directory, according the architecture of your CPU, e.g.:
- * old CPU: `make profile-build ARCH=x86-64 COMP=mingw -j <n_cores>`
+ * old CPU:
 
- * Sandy Bridge and Ivy Bridge CPU: `make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>`
+   ``
+    make profile-build ARCH=x86-64 COMP=mingw -j <n_cores>
+   ``
 
- * Haswell and later CPU: `make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_cores>`
+ * Sandy Bridge and Ivy Bridge CPU:
 
+   ``
+     make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+   ``
+
+ * Haswell and later CPU:
+
+   ``
+    make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_cores>
+   ``
 7. execute *fishtest.bat* to launch the worker
 
 
