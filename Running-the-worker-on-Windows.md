@@ -45,7 +45,7 @@ on my 4 core machine, I use `--concurrency 3`.
 ## (Optional) Installing MinGW
 
 You can install MinGW in order to build the executables during occasional outages of the official windows builder machine.
-Below the instructions for installing MinGW-w64 MSYS or MinGW-w64 MSYS2.
+Below the instructions to install MinGW-w64 MSYS or MinGW-w64 MSYS2.
 
 ### MinGW-w64 MSYS (only 64 bit)
 
