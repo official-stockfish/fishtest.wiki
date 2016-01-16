@@ -45,7 +45,9 @@ on my 4 core machine, I use `--concurrency 3`.
 ## (Optional) Installing MinGW
 
 You can install MinGW in order to build the executables during occasional outages of the official windows builder machine.
-Below the instructions for 64-bit machines.
+Below the instructions for installing MinGW-w64 MSYS or MinGW-w64 MSYS2.
+
+### MinGW-w64 MSYS (only 64 bit)
 
 1. install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), select only the package *msys-base*
 
@@ -58,6 +60,44 @@ Below the instructions for 64-bit machines.
  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
  ````
 4. execute *fishtest.bat* to launch the worker
+
+### MinGW-w64 MSYS2 (64 bit or 32 bit)
+
+[MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
+
+1. download and install MSYS2 (64 bit or 32 bit)
+  * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
+  * [MSYS2 32 bit](http://sourceforge.net/projects/msys2/files/Base/i686/msys2-i686-20150916.exe/download)
+
+2. update the system packages: 
+  1. start *MSYS2 Shell* by executing *msys2_shell.bat*
+  2. at prompt run `update-core`
+  3. after the update you MUST close the window pressing the X red button (top right) 
+
+3. update the other packages:
+  1. start *MSYS2 Shell* by executing *msys2_shell.bat*
+  2. at prompt run `pacman -Su`
+
+4. install *make* and *MinGW* packages (64 bit or 32 bit):
+  * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
+  * 32 bit: at prompt run `pacman -S make mingw-w64-i686-gcc`
+
+5. in *fishtest-master/worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
+ ````
+ @echo off
+ PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
+ C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+ ````
+
+6. You MUST override the default make command writing a `custom_make.txt` file in *fishtest-master/worker* directory, according the architecture of your CPU, e.g.:
+ * old CPU: `make profile-build ARCH=x86-64 COMP=mingw -j <n_cores>`
+
+ * Sandy Bridge and Ivy Bridge CPU: `make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>`
+
+ * Haswell and later CPU: `make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_cores>`
+
+7. execute *fishtest.bat* to launch the worker
+
 
 ### Override default make command
 
