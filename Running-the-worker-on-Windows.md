@@ -44,23 +44,21 @@ on my 4 core machine, I use `--concurrency 3`.
 
 ### Override default make command
 
-Once launched, fishtest will automatically connect to host, download the book,
-the cutechess-cli game manager and the engine sources that will be compiled
-according to the type of worker platform. If default make command is not suitable
-for you, for instance if you need to use some other compiler than gcc/mingw,
-then you can create a `custom_make.txt` file in *fishtest-master/worker* directory,
-containing a single line command that fishtest will run to compile the sources.
+Once launched, fishtest will automatically connect to host, download the book, the cutechess-cli game manager and the engine sources that will be compiled according to the type of worker platform. If default make command is not suitable for you, for instance if you need to use some other compiler than gcc/mingw, then you can create a `custom_make.txt` file in *fishtest-master/worker* directory, containing a single line command that fishtest will run to compile the sources.
 
-## (Optional) Installing MinGW
+## (Optional) Installing MinGW-w64 (GCC compiler for Windows 64 & 32 bit)
 
-You can install MinGW in order to build the executables during occasional outages of the official windows builder machine.
-Below the instructions to install MinGW-w64 MSYS or MinGW-w64 MSYS2.
+You can install MinGW-w64 to have the worker building the stockfish executables during occasional outages of the official windows builder machine.
 
-### MinGW-w64 MSYS (only 64 bit)
+Below the instructions to install or MinGW-w64 & MSYS (default in Fishtest for historical reason) or the more actively developed MinGW-w64 & MSYS2.
+
+### MinGW-w64 & MSYS (only 64 bit)
+
+MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW and the deficiencies of the cmd shell.
 
 1. install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), select only the package *msys-base*
 
-2. download [MinGW (64-bit) GCC 4.9.2](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/4.9.2/threads-posix/seh/x86_64-4.9.2-release-posix-seh-rt_v4-rev4.7z/download) and extract the mingw64 folder to C:\MinGW, so the directory C:\MinGW\mingw64 should exist
+2. download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the mingw64 folder to C:\MinGW, so the directory C:\MinGW\mingw64 should exist
 
 3. in *fishtest-master/worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
  ````
@@ -70,11 +68,11 @@ Below the instructions to install MinGW-w64 MSYS or MinGW-w64 MSYS2.
  ````
 4. execute *fishtest.bat* to launch the worker
 
-### MinGW-w64 MSYS2 (64 bit or 32 bit)
+### MinGW-w64 & MSYS2 (64 bit or 32 bit)
 
 [MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
 
-1. download and install MSYS2 (64 bit or 32 bit)
+1. download and install MSYS2 (64 bit or 32 bit):
   * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
   * [MSYS2 32 bit](http://sourceforge.net/projects/msys2/files/Base/i686/msys2-i686-20150916.exe/download)
 
@@ -98,7 +96,7 @@ Below the instructions to install MinGW-w64 MSYS or MinGW-w64 MSYS2.
  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
  ````
 
-6. You MUST override the default make command writing a `custom_make.txt` file in *fishtest-master/worker* directory, according the architecture of your CPU, e.g.:
+6. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master/worker* directory, according the architecture of your CPU:
  * old CPU:
 
    ``
