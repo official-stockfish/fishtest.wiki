@@ -13,9 +13,8 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # to use fishtest connect to:
   # http://<ip-address>:6543
   
-  # upgrade the system
-  apt-get -y update
-  apt-get -y upgrade
+  # update the system
+  apt-get update
   
   # install other packages
   apt-get install -y unzip zsh
