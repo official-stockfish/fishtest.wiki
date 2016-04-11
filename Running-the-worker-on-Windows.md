@@ -76,23 +76,28 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
   * [MSYS2 32 bit](http://sourceforge.net/projects/msys2/files/Base/i686/msys2-i686-20150916.exe/download)
 
-2. update the system packages and other packages: 
+2. first update of the system packages: 
+  1. start *MSYS2 Shell* by executing *msys2_shell.bat*
+  2. at prompt run `update-core`
+  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*
+
+3. update the system packages and other packages: 
   1. start *MSYS2 Shell* by executing *msys2_shell.bat*
   2. at prompt run `pacman -Syuu` (repeat until all packages are updated)
   3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*
 
-3. install *make* and *MinGW* packages (64 bit or 32 bit):
+4. install *make* and *MinGW* packages (64 bit or 32 bit):
   * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
   * 32 bit: at prompt run `pacman -S make mingw-w64-i686-gcc`
 
-4. in *fishtest-master/worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
+5. in *fishtest-master/worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
  ````
  @echo off
  PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
  ````
 
-5. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master/worker* directory, according the architecture of your CPU:
+6. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master/worker* directory, according the architecture of your CPU:
  * old CPU:
 
    ``
@@ -110,4 +115,4 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
    ``
     make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_cores>
    ``
-6. execute *fishtest.bat* to launch the worker
+7. execute *fishtest.bat* to launch the worker
