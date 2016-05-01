@@ -54,13 +54,13 @@ Below the instructions to install or MinGW-w64 & MSYS (default in Fishtest for h
 
 ### MinGW-w64 & MSYS (only 64 bit)
 
-MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW and the deficiencies of the cmd shell.
+MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW and the deficiencies of the cmd Windows shell.
 
-1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings and select only the package *msys-base*
+1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings and select only the package *msys-base*. When finished the directory *C:\MinGW\msys\1.0\bin* should exist
 
-2. download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the mingw64 folder to C:\MinGW, so the directory C:\MinGW\mingw64 should exist
+2. download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the *mingw64* folder to *C:\MinGW*, so the directory *C:\MinGW\mingw64\bin* should exist
 
-3. in *fishtest-master/worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
+3. in *fishtest-master\worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
  ````
  @echo off
  SET PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
@@ -97,7 +97,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
  ````
 
-6. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master/worker* directory, according the architecture of your CPU:
+6. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU:
  * old CPU:
 
    ``
