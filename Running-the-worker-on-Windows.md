@@ -56,7 +56,12 @@ Below the instructions to install or MinGW-w64 & MSYS (default in Fishtest for h
 
 MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW and the deficiencies of the cmd Windows shell.
 
-1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings and select only the package *msys-base*. When finished the directory *C:\MinGW\msys\1.0\bin* should exist
+1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings. When the installation is completed select *Continue* to start the *MinGW Installation Manager*:
+ 1. in the packages section right click on the package *msys-base* (last package) and select *Mark for Installation*
+ 2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
+ 3. select *Apply*
+ 4. close the *MinGW Installation Manager*
+ 5. when finished the folder *C:\MinGW\msys\1.0\bin* should exist
 
 2. download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the *mingw64* folder to *C:\MinGW*, so the directory *C:\MinGW\mingw64\bin* should exist
 
