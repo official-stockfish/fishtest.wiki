@@ -11,3 +11,4 @@ of games.
 * [[Installing a development server on Ubuntu]]
 * [[Creating my first test]]
 * [[Fishtest FAQ]]
+* [[OT: building stockfish on Windows]]
