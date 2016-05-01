@@ -56,7 +56,7 @@ Below the instructions to install or MinGW-w64 & MSYS (default in Fishtest for h
 
 MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW and the deficiencies of the cmd shell.
 
-1. install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), select only the package *msys-base*
+1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings and select only the package *msys-base*
 
 2. download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the mingw64 folder to C:\MinGW, so the directory C:\MinGW\mingw64 should exist
 
@@ -72,7 +72,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 [MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
 
-1. download and install MSYS2 (64 bit or 32 bit):
+1. download and install MSYS2 (64 bit or 32 bit according your operating system):
   * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
   * [MSYS2 32 bit](http://sourceforge.net/projects/msys2/files/Base/i686/msys2-i686-20150916.exe/download)
 
@@ -84,7 +84,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 3. update the system packages and other packages: 
   1. start *MSYS2 Shell* by executing *msys2_shell.bat*
   2. at prompt run `pacman -Syuu` (repeat until all packages are updated)
-  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*
+  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*: this is required when msys2 has updated some core files
 
 4. install *make* and *MinGW* packages (64 bit or 32 bit):
   * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
