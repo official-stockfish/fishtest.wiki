@@ -1,0 +1,101 @@
+Here the instructions to build stockfish.exe on Windows using or MinGW-w64 & MSYS (default in Fishtest/Stockfish for historical reason) or the more actively developed MinGW-w64 & MSYS2.
+
+### MinGW-w64 & MSYS (only 64 bit)
+
+MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW and the deficiencies of the cmd windows shell.
+
+1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings and select only the package *msys-base*. When finished the folder *C:\MinGW\msys\1.0\bin* should exist
+
+2. download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the mingw64 folder to *C:\MinGW*, so the directory *C:\MinGW\mingw64\bin* should exist
+
+3. in *C:\MinGW* directory, write a file *mingw-530.bat* with:
+ ````
+ echo off
+ set PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
+ cd "C:\MinGW"
+ "cmd.exe"
+ ````
+4. download the [Stockfish source code](https://github.com/official-stockfish/Stockfish/archive/master.zip) from GitHub and extract the content in *C:\MinGW* so that the directory *C:\MinGW\Stockfish-master\src* exist
+
+5. open a cmd shell double clicking on *mingw-530.bat* (file *C:\MinGW\mingw-530.bat*) and then change the working directory with the command `cd Stockfish-master\src`
+
+6. compile the source code according the architecture of your CPU (the *-j* flag is optional, *n_cores* is the number the cpu cores used to lower the compile time):
+ * old CPU:
+
+   ``
+    mingw32-make profile-build ARCH=x86-64 COMP=mingw -j <n_cores>
+   ``
+
+ * Sandy Bridge and Ivy Bridge CPU:
+
+   ``
+    mingw32-make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+   ``
+
+ * Haswell and later CPU:
+
+   ``
+    mingw32-make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_cores>
+   ``
+7. reduce the size of the binary file with the command `strip stockfish.exe`
+
+8. rename *stockfish.exe* to a sensible name e.g. *stockfish-160501.exe* (the following command deletes the file *stockfish.exe*)
+
+9. delete the files used to build *stockfish.exe* with the command `make clean`
+
+### MinGW-w64 & MSYS2 (64 bit or 32 bit)
+
+[MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
+
+1. download and install MSYS2 using the default settings (64 bit or 32 bit according your operating system):
+  * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
+  * [MSYS2 32 bit](http://sourceforge.net/projects/msys2/files/Base/i686/msys2-i686-20150916.exe/download)
+
+2. first update of the system packages: 
+  1. start *MSYS2 Shell* by executing *msys2_shell.bat* (file *C:\msys64\msys2_shell.bat*)
+  2. at prompt run `update-core`
+  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*
+
+3. update the system packages and other packages: 
+  1. start *MSYS2 Shell* by executing *msys2_shell.bat*
+  2. at prompt run `pacman -Syuu` (repeat until all packages are updated)
+  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*: this is required when msys2 has updated some core files
+
+4. install *make* and *MinGW* packages (64 bit or 32 bit):
+  * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
+  * 32 bit: at prompt run `pacman -S make mingw-w64-i686-gcc`
+
+5. download the [Stockfish source code](https://github.com/official-stockfish/Stockfish/archive/master.zip) from GitHub and extract the content in *C:\msys64\home\YOUR_USERNAME* so that the directory *C:\msys64\home\YOUR_USERNAME\Stockfish-master\src* exist
+
+6. start a *MingGW Shell* then change the working directory with the command `cd Stockfish-master/src`
+  * 64 bit: run *mingw64_shell.bat* (file *C:\msys64\mingw64_shell.bat*) 
+  * 32 bit: run *mingw32_shell.bat* (file *C:\msys64\mingw32_shell.bat*) 
+
+7. compile the source code according the architecture of your CPU (the *-j* flag is optional, *n_cores* is the number the cpu cores used to lower the compile time):
+ * 32 bit OS (you must have installed *mingw-w64-i686-gcc*):
+
+   ``
+    make profile-build ARCH=x86-32 COMP=mingw -j <n_cores>
+   ``
+ * old CPU:
+
+   ``
+    make profile-build ARCH=x86-64 COMP=mingw -j <n_cores>
+   ``
+
+ * Sandy Bridge and Ivy Bridge CPU:
+
+   ``
+    make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+   ``
+
+ * Haswell and later CPU:
+
+   ``
+    make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_cores>
+   ``
+8. reduce the size of the binary file with the command `strip stockfish.exe`
+
+9. rename *stockfish.exe* to a sensible name e.g. *stockfish-160501.exe* (the following command deletes the file *stockfish.exe*)
+
+10. delete the files used to build *stockfish.exe* with the command `make clean`
