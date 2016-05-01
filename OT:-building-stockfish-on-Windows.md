@@ -1,6 +1,6 @@
 Here the instructions to build stockfish.exe on Windows using or MinGW-w64 & MSYS (default in Fishtest/Stockfish for historical reason) or the more actively developed MinGW-w64 & MSYS2.
 
-### MinGW-w64 & MSYS (only 64 bit)
+## MinGW-w64 & MSYS (only 64 bit)
 
 MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW and the deficiencies of the cmd windows shell.
 
@@ -48,7 +48,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 9. delete the files used to build *stockfish.exe* with the command `make clean`
 
-### MinGW-w64 & MSYS2 (64 bit or 32 bit)
+## MinGW-w64 & MSYS2 (64 bit or 32 bit)
 
 [MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
 
@@ -104,3 +104,43 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 9. rename *stockfish.exe* to a sensible name e.g. *stockfish-160501.exe* (the following command deletes the file *stockfish.exe*)
 
 10. delete the files used to build *stockfish.exe* with the command `make clean`
+
+## Advanced topics
+### Building stockfish with Link Time Optimization (LTO)
+It is possible to build stockfish with Link Time Optimization: on Haswell and newer cpu this gave a speedup of 3-4%, on Ivy Bridge and older cpu at the moment the speedup is less then 1%. Without modifying the Makefile, the simple way is to use the linux compile directive *COMP=gcc*:
+
+ ``
+  make profile-build ARCH=x86-64-bmi2 COMP=gcc
+ ``
+
+Due to a bug in MinGW for Windows, it not possible to have at the moment a static LTO build, so it needs to copy, along stockfish.exe, these three dll:
+  * *libgcc_s_seh-1.dll*
+  * *libstdc++-6.dll*
+  * *libwinpthread-1.dll*
+
+You find them in:
+  * for MinGW/Msys: *C:\MinGW\mingw64\x86_64-w64-mingw32\lib*
+  * for MinGW/Msys2: *C:\msys64\mingw64\bin*
+
+### Building stockfish with *-mtune=native -march=native*
+It is possible to build stockfish with compiler flags optimized for your cpu. Open Makefile, in *Section 3. Low-level configuration*, search the first occurrence of the *CXXFLAGS* variable, and after it just add this line:
+
+``
+CXXFLAGS += -march=native -mtune=native 
+``
+
+This a high level meaning of the flags, view the [gcc manual](https://gcc.gnu.org/onlinedocs/gcc-5.3.0/gcc/x86-Options.html#x86-Options) for more technically sound details:
+
+  * *-march=*: determines what instruction sets are used in the binary. An instruction set is the list of commands implemented by the cpu. The generate code may not run at all on processors other than the one indicated.
+
+  * *-mtune=* determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
+
+To view the flags added for your cpu, use this command: 
+
+``
+gcc -Q -march=native -mtune=native --help=target |egrep "(march|mtune|enabled)" 
+``
+
+
+
+
