@@ -107,7 +107,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 ## Advanced topics
 ### Building stockfish with Link Time Optimization (LTO)
-It is possible to build stockfish with Link Time Optimization: on Haswell and newer cpu this gave a speedup of 3-4%, on Ivy Bridge and older cpu at the moment the speedup is less then 1%. Without modifying the Makefile, the simple way is to use the linux compile directive *COMP=gcc*:
+It is possible to build stockfish with Link Time Optimization: on Haswell and newer cpu this gave a speedup of 2%, on Ivy Bridge and older cpu at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the linux compile directive *COMP=gcc*, e.g. for Haswell cpu and newer:
 
  ``
   make profile-build ARCH=x86-64-bmi2 COMP=gcc
@@ -122,25 +122,23 @@ You find them in:
   * for MinGW/Msys: *C:\MinGW\mingw64\x86_64-w64-mingw32\lib*
   * for MinGW/Msys2: *C:\msys64\mingw64\bin*
 
-### Building stockfish with *-mtune=native -march=native*
-It is possible to build stockfish with compiler flags optimized for your cpu. Open Makefile, in *Section 3. Low-level configuration*, search the first occurrence of the *CXXFLAGS* variable, and after it just add this line:
+### Building stockfish optimized for your cpu with *-march=native*
+It is possible to build stockfish with compiler flags optimized for your cpu in order to get a further speedup (1% on Ivy Bridge).
+Open Makefile, in *Section 3. Low-level configuration*, search the first occurrence of the *CXXFLAGS +=* variable, and just after it just add this line:
 
 ``
-CXXFLAGS += -march=native -mtune=native 
+CXXFLAGS += -march=native
 ``
 
-This a high level meaning of the flags, view the [gcc manual](https://gcc.gnu.org/onlinedocs/gcc-5.3.0/gcc/x86-Options.html#x86-Options) for more technically sound details:
-
-  * *-march=*: determines what instruction sets are used in the binary. An instruction set is the list of commands implemented by the cpu. The generate code may not run at all on processors other than the one indicated.
-
-  * *-mtune=* determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
-
-To view the flags added for your cpu, use this command: 
+To view the compiler flags added for your cpu, use this command: 
 
 ``
-gcc -Q -march=native -mtune=native --help=target |egrep "(march|mtune|enabled)" 
+gcc -Q -march=native --help=target |egrep "(march|mtune|enabled)" 
 ``
 
+*-march=native* implies *-mtune=native*, below a high level explanation of the compiler flags *-march* and *-mtune*, view the [gcc manual](https://gcc.gnu.org/onlinedocs/gcc-5.3.0/gcc/x86-Options.html#x86-Options) for more technically sound details:
 
+  * *-march*: determines what instruction sets are used in the binary. An instruction set is the list of commands implemented by the cpu. The generate code may not run at all on processors other than the one indicated.
 
+  * *-mtune*: determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
 
