@@ -9,7 +9,7 @@ Instructions on how to connect you computer on the fishtest network are given th
 
 ####Can I take my computer off at anytime without wasting work?####
 
-Each result of each game played by your computer when connected to fishtest is immediately sent to the fishtest database and is used to update the statistics of the current test. So can take your computer off fishtest at anytime with a free mind, if you have more important work to do, without wasting the games you have already finished.
+Each result of each game played by your computer when connected to fishtest is immediately sent to the fishtest database and is used to update the statistics of the current test. So you can take your computer off fishtest at anytime with a free mind, if you have more important work to do, without wasting the games you have already finished.
 
 ----------------------------------
 
