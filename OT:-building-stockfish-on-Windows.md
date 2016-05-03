@@ -28,19 +28,19 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
  * old CPU:
 
    ``
-    mingw32-make profile-build ARCH=x86-64 COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-64 COMP=mingw
    ``
 
  * Sandy Bridge and Ivy Bridge CPU:
 
    ``
-    mingw32-make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-64-modern COMP=mingw
    ``
 
  * Haswell and later CPU:
 
    ``
-    mingw32-make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-64-bmi2 COMP=mingw
    ``
 7. reduce the size of the binary file with the command `strip stockfish.exe`
 
@@ -51,6 +51,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 ## MinGW-w64 & MSYS2 (64 bit or 32 bit)
 
 [MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
+Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
 1. download and install MSYS2 using the default settings (64 bit or 32 bit according your operating system):
   * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
@@ -76,22 +77,22 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   * 64 bit: run *mingw64_shell.bat* (file *C:\msys64\mingw64_shell.bat*) 
   * 32 bit: run *mingw32_shell.bat* (file *C:\msys64\mingw32_shell.bat*) 
 
-7. compile the source code according the architecture of your CPU (the *-j* flag is optional, *n_cores* is the number the cpu cores used to lower the compile time):
+7. compile the source code according the architecture of your CPU:
  * 32 bit OS (you must have installed *mingw-w64-i686-gcc*):
 
    ``
-    make profile-build ARCH=x86-32 COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-32 COMP=mingw
    ``
  * old CPU:
 
    ``
-    make profile-build ARCH=x86-64 COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-64 COMP=mingw
    ``
 
  * Sandy Bridge and Ivy Bridge CPU:
 
    ``
-    make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-64-modern COMP=mingw
    ``
 
  * Haswell and later CPU:
@@ -107,7 +108,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 ## Advanced topics
 ### Building stockfish with Link Time Optimization (LTO)
-It is possible to build stockfish with Link Time Optimization: on Haswell and newer cpu this gave a speedup of 2%, on Ivy Bridge and older cpu at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the linux compile directive *COMP=gcc*, e.g. for Haswell cpu and newer:
+It is possible to build stockfish with Link Time Optimization: on Haswell and newer cpu this gave a speedup of 2%, on Ivy Bridge and older cpu at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell cpu and newer:
 
  ``
   make profile-build ARCH=x86-64-bmi2 COMP=gcc
@@ -119,8 +120,8 @@ Due to a bug in MinGW for Windows, it not possible to have at the moment a stati
   * *libwinpthread-1.dll*
 
 You find them in:
-  * for MinGW/Msys: *C:\MinGW\mingw64\x86_64-w64-mingw32\lib*
-  * for MinGW/Msys2: *C:\msys64\mingw64\bin*
+  * for MinGW/MSYS: *C:\MinGW\mingw64\x86_64-w64-mingw32\lib*
+  * for MinGW/MSYS2: *C:\msys64\mingw64\bin*
 
 ### Building stockfish optimized for your cpu with *-march=native*
 It is possible to build stockfish with compiler flags optimized for your cpu in order to get a further speedup (1% on Ivy Bridge).
@@ -142,3 +143,17 @@ gcc -Q -march=native --help=target |egrep "(march|mtune|enabled)"
 
   * *-mtune*: determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
 
+### Lower the compile time with the *-j flags*
+It is possible to lower the compile time on cpu multi core using the flag *-j n_cores*, where *n_cores* is the number of cores used to spreading the compile jobs. 
+
+ * MinGW-w64/MSYS: *make* is the old application of MSYS and does not support the *-j* flag: use *mingw32-make*, the new application of MinGW-w64 (warning: *mingw32-make* might not work in Windows XP and Windows Server 2003). Here an example:
+
+   ``
+    mingw32-make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+   ``
+
+ *  MinGW-w64/MSYS2: simply add the *-j* flag
+
+   ``
+    make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+   ``
