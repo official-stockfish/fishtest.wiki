@@ -73,9 +73,28 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
  ````
 4. execute *fishtest.bat* to launch the worker
 
+* the worker uses `mingw32-make`, this might not work with Windows XP and Windows Server 2003. Wiht these OS you MUST override the default `mingw32-make` writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU:
+ * old CPU:
+
+   ``
+    make profile-build ARCH=x86-64 COMP=mingw
+   ``
+
+ * Sandy Bridge and Ivy Bridge CPU:
+
+   ``
+     make profile-build ARCH=x86-64-modern COMP=mingw
+   ``
+
+ * Haswell and later CPU:
+
+   ``
+    make profile-build ARCH=x86-64-bmi2 COMP=mingw  
+   ``
+
 ### MinGW-w64 & MSYS2 (64 bit or 32 bit)
 
-[MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
+[MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64. Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
 1. download and install MSYS2 (64 bit or 32 bit according your operating system):
   * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
