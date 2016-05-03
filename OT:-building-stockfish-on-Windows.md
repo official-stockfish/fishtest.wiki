@@ -56,15 +56,15 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
   * [MSYS2 32 bit](http://sourceforge.net/projects/msys2/files/Base/i686/msys2-i686-20150916.exe/download)
 
-2. first update of the system packages: 
+2. first time update of the system packages: 
   1. start *MSYS2 Shell* by executing *msys2_shell.bat* (file *C:\msys64\msys2_shell.bat*)
   2. at prompt run `update-core`
-  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*
+  3. when required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*
 
-3. update the system packages and other packages: 
+3. furthers updates of the system packages and other packages: 
   1. start *MSYS2 Shell* by executing *msys2_shell.bat*
   2. at prompt run `pacman -Syuu` (repeat until all packages are updated)
-  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*: this is required when msys2 has updated some core files
+  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*: this is required only when msys2 has updated some core files
 
 4. install *make* and *MinGW* packages (64 bit or 32 bit):
   * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
