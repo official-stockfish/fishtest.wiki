@@ -1,6 +1,6 @@
-Here the instructions to build stockfish.exe on Windows using or MinGW-w64 & MSYS (default in Fishtest/Stockfish for historical reason) or the more actively developed MinGW-w64 & MSYS2.
+Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) using or MinGW-w64 & MSYS (default in Fishtest/Stockfish for historical reason) or the more actively developed MinGW-w64 & MSYS2.
 
-## MinGW-w64 & MSYS (64 bit or 32 bit Windows)
+## MinGW-w64 & MSYS
 
 Mingw-w64 is a project created to support the GCC compiler on Windows systems.
 MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW-w64 and the deficiencies of the cmd windows shell.
@@ -76,7 +76,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   "cmd.exe"
   ````
 
-## MinGW-w64 & MSYS2 (64 bit or 32 bit Windows)
+## MinGW-w64 & MSYS2
 
 [MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
 Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
@@ -187,9 +187,12 @@ It is possible to lower the compile time on cpu multi core using the flag *-j n_
     make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
    ``
 
-### How to bench the speedup of stockfish
-You can bench the speedup of your builds of stockfish using:
+### How to measure the speedup of stockfish
+To measure the speedup of several builds of stockfish use one of these applications:
 * [FishBench](https://github.com/zardav/FishBench): download the latest release [Fishbench v6.0](https://github.com/zardav/FishBench/releases/download/v6.0/FishBench.zip)
 * [Buildtester](http://software.farseer.org/): download the latest release [Buildtester 1.4.6.0](http://software.farseer.org/Software/BuildTester.7z)
 
-Don't run other applications when measuring the speedup of stockfish.
+NB:
+* Don't run other applications when measuring the speedup of stockfish (i.e. stop fishtest)
+* Run at least 50 benches for each build of stockfish to have accurate measures
+* A speedup of 0.3% could be meaningless (i.e. within the measurement noise) 
