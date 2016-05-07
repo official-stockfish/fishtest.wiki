@@ -195,4 +195,6 @@ To measure the speedup of several builds of stockfish use one of these applicati
 NB:
 * Don't run other applications when measuring the speedup of stockfish (i.e. stop fishtest)
 * Run at least 50 benches for each build of stockfish to have accurate measures
-* A speedup of 0.3% could be meaningless (i.e. within the measurement noise) 
+* A speedup of 0.3% could be meaningless (i.e. within the measurement noise)
+* PGO builds (Profile Guided Optimization, i.e. ``make profile-build ...``) from the same source code can have different binaries and different speeds 
+ 
