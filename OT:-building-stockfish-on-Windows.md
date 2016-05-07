@@ -186,3 +186,10 @@ It is possible to lower the compile time on cpu multi core using the flag *-j n_
    ``
     make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
    ``
+
+### How to bench the speedup of stockfish
+You can bench the speedup of your builds of stockfish using:
+* [FishBench](https://github.com/zardav/FishBench): download the latest release [Fishbench v6.0](https://github.com/zardav/FishBench/releases/download/v6.0/FishBench.zip)
+* [Buildtester](http://software.farseer.org/): download the latest release [Buildtester 1.4.6.0](http://software.farseer.org/Software/BuildTester.7z)
+
+Don't run other applications when measuring the speedup of stockfish.
