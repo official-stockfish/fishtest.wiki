@@ -46,13 +46,13 @@ on my 4 core machine, I use `--concurrency 3`.
 
 Once launched, fishtest will automatically connect to host, download the book, the cutechess-cli game manager and the engine sources that will be compiled according to the type of worker platform. If default make command is not suitable for you, for instance if you need to use some other compiler than gcc/mingw, then you can create a `custom_make.txt` file in *fishtest-master/worker* directory, containing a single line command that fishtest will run to compile the sources.
 
-## (Optional) Installing MinGW-w64 (GCC compiler for Windows 64 & 32 bit)
+## (Optional) Installing MinGW-w64
 
-You can install MinGW-w64 to have the worker building the stockfish executables during occasional outages of the official windows builder machine.
+You can install MinGW-w64 (GCC compiler for Windows 64 & 32 bit) to have the worker building the stockfish executables during occasional outages of the official windows builder machine.
 
 Below the instructions to install or MinGW-w64 & MSYS (default in Fishtest for historical reason) or the more actively developed MinGW-w64 & MSYS2.
 
-### MinGW-w64 & MSYS (only 64 bit)
+### MinGW-w64 & MSYS
 
 MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW and the deficiencies of the cmd Windows shell.
 
@@ -61,19 +61,36 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
  2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
  3. select *Apply* in the following window
  4. when the installation is fished, close the *MinGW Installation Manager*
- 5. check that the directory *C:\MinGW\msys\1.0\bin* exist
+ 5. check to have the directory *C:\MinGW\msys\1.0\bin*
 
-2. download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the *mingw64* folder to *C:\MinGW*, so the directory *C:\MinGW\mingw64\bin* should exist
+2. install MinGW-w64 (64 bit or 32 bit according your operating system):
+  * 64 bit: download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the *mingw64* folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
+  * 32 bit: download [MinGW-w64 (32-bit) GCC 5.3.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/5.3.0/threads-posix/dwarf/i686-5.3.0-release-posix-dwarf-rt_v4-rev0.7z/download) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
 
 3. in *fishtest-master\worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
+ * 64 bit:
  ````
  @echo off
  SET PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
  ````
+ * 32 bit:
+ ````
+ @echo off
+ SET PATH=C:\MinGW\mingw32\bin;C:\MinGW\msys\1.0\bin;%PATH%
+ C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+ ````
+
+
 4. execute *fishtest.bat* to launch the worker
 
 * the worker uses `mingw32-make`, this might not work with Windows XP and Windows Server 2003. Wiht these OS you MUST override the default `mingw32-make` writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU:
+ * Windows 32 bit:
+
+   ``
+    make profile-build ARCH=x86-32 COMP=mingw
+   ``
+
  * old CPU:
 
    ``
@@ -92,7 +109,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
     make profile-build ARCH=x86-64-bmi2 COMP=mingw  
    ``
 
-### MinGW-w64 & MSYS2 (64 bit or 32 bit)
+### MinGW-w64 & MSYS2
 
 [MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64. Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
