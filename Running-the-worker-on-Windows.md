@@ -85,7 +85,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 4. execute *fishtest.bat* to launch the worker
 
 * the worker uses `mingw32-make`, this might not work with Windows XP and Windows Server 2003. Wiht these OS you MUST override the default `mingw32-make` writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU:
- * Windows 32 bit:
+ * 32 bit Windows:
 
    ``
     make profile-build ARCH=x86-32 COMP=mingw
@@ -111,49 +111,51 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 ### MinGW-w64 & MSYS2
 
-[MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64. Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
+[MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
+Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
-1. download and install MSYS2 (64 bit or 32 bit according your operating system):
-  * [MSYS2 64 bit](http://sourceforge.net/projects/msys2/files/latest/download?source=files)
-  * [MSYS2 32 bit](http://sourceforge.net/projects/msys2/files/Base/i686/msys2-i686-20150916.exe/download)
+1. download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages.
 
-2. first time update of the system packages (only once): 
-  1. start *MSYS2 Shell* by executing *msys2_shell.bat* (file *C:\msys64\msys2_shell.bat*)
-  2. at prompt run `update-core`
-  3. when required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*
-
-3. furthers updates of the system packages and other packages: 
-  1. start *MSYS2 Shell* by executing *msys2_shell.bat*
-  2. at prompt run `pacman -Syuu` (repeat until all packages are updated)
-  3. if required you MUST close the window pressing the X red button (top right) and restart the *MSYS2 Shell*: this is required only when msys2 has updated some core files
-
-4. install *make* and *MinGW* packages (64 bit or 32 bit):
+2. install *make* and *MinGW* packages (64 bit or 32 bit according your operating system):
   * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
   * 32 bit: at prompt run `pacman -S make mingw-w64-i686-gcc`
 
-5. in *fishtest-master/worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
- ````
- @echo off
- PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
- C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
- ````
+3. in *fishtest-master/worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
+  * 64 bit Windows:
+  ````
+  @echo off
+  PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
+  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  ````
+  * 32 bit Windows:
+  ````
+  @echo off
+  PATH=C:\msys32\mingw32\bin;C:\msys32\usr\bin;%PATH%
+  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  ````
 
-6. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU:
+4. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU (you can also add the flag `-j n_cores` to lower the compile time):
+ * 32 bit Windows:
+
+   ``
+    make profile-build ARCH=x86-32 COMP=mingw
+   ``
+
  * old CPU:
 
    ``
-    make profile-build ARCH=x86-64 COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-64 COMP=mingw
    ``
 
  * Sandy Bridge and Ivy Bridge CPU:
 
    ``
-     make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+     make profile-build ARCH=x86-64-modern COMP=mingw
    ``
 
  * Haswell and later CPU:
 
    ``
-    make profile-build ARCH=x86-64-bmi2 COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-64-bmi2 COMP=mingw
    ``
-7. execute *fishtest.bat* to launch the worker
+5. execute *fishtest.bat* to launch the worker
