@@ -1,6 +1,6 @@
 # Installing a development server on Ubuntu
 
-Instructions to install a development fishtest server, tested working with Ubuntu 14.04 LTS and Ubuntu 15.10:
+Instructions to install a development fishtest server, tested working with Ubuntu 16.04 LTS, Ubuntu 15.10 and Ubuntu 14.04 LTS:
 
 1. Make a clean install of Ubuntu in a virtual machine or start an EC2 instance of AWS (e.g. t2.micro)
 2. Login to Ubuntu and create this script "setup-fishtest.sh"
@@ -13,13 +13,11 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # to use fishtest connect to:
   # http://<ip-address>:6543
   
-  # update the system
-  apt-get update
-  
-  # install other packages
-  apt-get install -y unzip zsh
-  apt-get install -y python python-dev python-pip python-numpy python-scipy python-zmq
-  apt-get install -y mongodb-server
+  # install required packages
+  apt update
+  apt install -y unzip zsh
+  apt install -y python python-dev python-pip python-numpy python-scipy python-zmq
+  apt install -y mongodb-server
   
   pip install pyramid
   pip install waitress
@@ -115,7 +113,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   sudo bash setup-fishtest.sh
   ````
 
-4. Open a web browser using the ip_address of the fishtest server and the port 6543 (http://ip_address:6543) and create some tests with these users:
+4. Open a web browser using the ip_address of the fishtest server and the port 6543 (http://ip_address:6543/login) and create some tests with these users:
   1. user00 (with password user00), to approve test
   2. user01 (with password user01), to create test
 
