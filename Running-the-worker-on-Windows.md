@@ -64,25 +64,24 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
  5. check to have the directory *C:\MinGW\msys\1.0\bin*
 
 2. install MinGW-w64 (64 bit or 32 bit according your operating system):
-  * 64 bit: download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the *mingw64* folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
-  * 32 bit: download [MinGW-w64 (32-bit) GCC 5.3.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/5.3.0/threads-posix/dwarf/i686-5.3.0-release-posix-dwarf-rt_v4-rev0.7z/download) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
+  * 64 bit Windows: download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the *mingw64* folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
+  * 32 bit Windows: download [MinGW-w64 (32-bit) GCC 5.3.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/5.3.0/threads-posix/dwarf/i686-5.3.0-release-posix-dwarf-rt_v4-rev0.7z/download) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
 
-3. in *fishtest-master\worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
- * 64 bit:
- ````
- @echo off
- SET PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
- C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
- ````
- * 32 bit:
- ````
- @echo off
- SET PATH=C:\MinGW\mingw32\bin;C:\MinGW\msys\1.0\bin;%PATH%
- C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
- ````
+3. in *fishtest-master\worker* directory, create a text file named *fishtest.bat* and copy in it the text below (write the \<n_cores\> that you want dedicate to fishtest, and your fishtest's \<username\> and \<password\>)
+ * 64 bit Windows:
+  ````
+  @echo off
+  SET PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
+  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  ````
+ * 32 bit Windows:
+  ````
+  @echo off
+  SET PATH=C:\MinGW\mingw32\bin;C:\MinGW\msys\1.0\bin;%PATH%
+  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  ````
 
-
-4. execute *fishtest.bat* to launch the worker
+4. start the worker executing *fishtest.bat* (e.g. double click on *fishtest.bat*)
 
 * the worker uses `mingw32-make`, this might not work with Windows XP and Windows Server 2003. Wiht these OS you MUST override the default `mingw32-make` writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU:
  * 32 bit Windows:
@@ -120,7 +119,7 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
   * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
   * 32 bit: at prompt run `pacman -S make mingw-w64-i686-gcc`
 
-3. in *fishtest-master/worker* directory, write a *fishtest.bat* (with your n_cores, username and password)
+3. in *fishtest-master/worker* directory, create a text file named *fishtest.bat* and copy in it the text below (write the \<n_cores\> that you want dedicate to fishtest, and your fishtest's \<username\> and \<password\>)
   * 64 bit Windows:
   ````
   @echo off
@@ -134,7 +133,7 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
   C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ````
 
-4. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU (you can also add the flag `-j n_cores` to lower the compile time):
+4. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU (you can also add the flag `-j <n_cores>` to lower the compile time):
  * 32 bit Windows:
 
    ``
@@ -158,4 +157,4 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
    ``
     make profile-build ARCH=x86-64-bmi2 COMP=mingw
    ``
-5. execute *fishtest.bat* to launch the worker
+5. start the worker executing *fishtest.bat* (e.g double click on *fishtest.bat*)
