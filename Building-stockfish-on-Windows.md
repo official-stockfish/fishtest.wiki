@@ -83,16 +83,16 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 1. download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages.
 
 2. install *make* and *MinGW* packages (64 bit or 32 bit according your operating system):
-  * 64 bit: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
-  * 32 bit: at prompt run `pacman -S make mingw-w64-i686-gcc`
+  * 64 bit Windows: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
+  * 32 bit Windows: at prompt run `pacman -S make mingw-w64-i686-gcc`
 
 3. download the [Stockfish source code](https://github.com/official-stockfish/Stockfish/archive/master.zip) from GitHub and extract the content in:
-  * 64 bit: *C:\msys64\home\YOUR_USERNAME*, check to have the directory *C:\msys64\home\YOUR_USERNAME\Stockfish-master\src*
-  * 32 bit: *C:\msys32\home\YOUR_USERNAME*, check to have the directory *C:\msys32\home\YOUR_USERNAME\Stockfish-master\src*
+  * 64 bit Windows: *C:\msys64\home\YOUR_USERNAME*, check to have the directory *C:\msys64\home\YOUR_USERNAME\Stockfish-master\src*
+  * 32 bit Windows: *C:\msys32\home\YOUR_USERNAME*, check to have the directory *C:\msys32\home\YOUR_USERNAME\Stockfish-master\src*
 
 4. start a *MingGW Shell* then change the working directory with the command `cd Stockfish-master/src`
-  * 64 bit: run *mingw64_shell.bat* (file *C:\msys64\mingw64_shell.bat*) 
-  * 32 bit: run *mingw32_shell.bat* (file *C:\msys32\mingw32_shell.bat*) 
+  * 64 bit Windows: run *mingw64_shell.bat* (file *C:\msys64\mingw64_shell.bat*) 
+  * 32 bit Windows: run *mingw32_shell.bat* (file *C:\msys32\mingw32_shell.bat*) 
 
 5. compile the source code according the architecture of your CPU:
  * for 32 bit Windows (you must have installed *mingw-w64-i686-gcc*):
@@ -153,7 +153,7 @@ You find them in:
   * for MSYS: *C:\MinGW\mingw64\x86_64-w64-mingw32\lib*
   * for MSYS2: *C:\msys64\mingw64\bin*
 
-### Building stockfish optimized for your cpu with the flag *-march=native*
+### Building stockfish optimized for your cpu with *-march=native*
 It is possible to build stockfish with compiler flags optimized for your cpu in order to get a further speedup (1% on Ivy Bridge).
 Open Makefile, in *Section 3. Low-level configuration*, search the first occurrence of the *CXXFLAGS +=* variable, and just after it just add this line:
 
