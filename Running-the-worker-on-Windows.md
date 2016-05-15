@@ -72,13 +72,13 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   ````
   @echo off
   SET PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
-  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ````
  * 32 bit Windows:
   ````
   @echo off
   SET PATH=C:\MinGW\mingw32\bin;C:\MinGW\msys\1.0\bin;%PATH%
-  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ````
 
 4. start the worker executing *fishtest.bat* (e.g. double click on *fishtest.bat*)
@@ -124,13 +124,13 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
   ````
   @echo off
   PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
-  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ````
   * 32 bit Windows:
   ````
   @echo off
   PATH=C:\msys32\mingw32\bin;C:\msys32\usr\bin;%PATH%
-  C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ````
 
 4. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU (you can also add the flag `-j <n_cores>` to lower the compile time):
