@@ -2,7 +2,7 @@ The following instructions are for fishtest installation on a Windows machine th
 
 ### Setup Python on Windows
 
-On Windows you will need to install Python 2.7.x (not 3.x series):
+On Windows you will need to install Python 2.7.x (not 3.x series), choose 32 or 64 bit according your Windows version:
 * [Python 2.7.11 32-bit](https://www.python.org/ftp/python/2.7.11/python-2.7.11.msi)
 * [Python 2.7.11 64-bit](https://www.python.org/ftp/python/2.7.11/python-2.7.11.amd64.msi)
 
@@ -44,13 +44,13 @@ on my 4 core machine, I use `--concurrency 3`.
 
 ### Override default make command
 
-Once launched, fishtest will automatically connect to host, download the book, the cutechess-cli game manager and the engine sources that will be compiled according to the type of worker platform. If default make command is not suitable for you, for instance if you need to use some other compiler than gcc/mingw, then you can create a `custom_make.txt` file in *fishtest-master/worker* directory, containing a single line command that fishtest will run to compile the sources.
+Once launched, fishtest will automatically connect to host, download the book, the cutechess-cli game manager and the test applications base.exe and stockfish.exe compiled by the official Windows builder. If the official Windows builder is down, fishtest download the engine sources that will be compiled according to the type of worker platform. If default make command is not suitable for you, for instance if you need to use some other compiler than gcc/mingw, then you can create a `custom_make.txt` file in *fishtest-master/worker* directory, containing a single line command that fishtest will run to compile the sources.
 
 ## (Optional) Installing MinGW-w64
 
-You can install MinGW-w64 (GCC compiler for Windows 64 & 32 bit) to have the worker building the stockfish executables during occasional outages of the official windows builder machine.
+You can install MinGW-w64 (GCC compiler for Windows 64 & 32 bit) to have the worker building the stockfish executables during occasional outages of the official Windows builder machine.
 
-Below the instructions to install or MinGW-w64 & MSYS (default in Fishtest for historical reason) or the more actively developed MinGW-w64 & MSYS2.
+Below the instructions to install MinGW-w64 or with MSYS (default in Fishtest for historical reason) or with the more actively developed MSYS2.
 
 ### MinGW-w64 & MSYS
 
@@ -60,7 +60,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
  1. in the packages section, right click on the package *msys-base* (the last package) and select *Mark for Installation*
  2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
  3. select *Apply* in the following window
- 4. when the installation is fished, close the *MinGW Installation Manager*
+ 4. when the installation is finished, close the *MinGW Installation Manager*
  5. check to have the directory *C:\MinGW\msys\1.0\bin*
 
 2. install MinGW-w64 (64 bit or 32 bit according your operating system):
@@ -83,7 +83,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 4. start the worker executing *fishtest.bat* (e.g. double click on *fishtest.bat*)
 
-* the worker uses `mingw32-make`, this might not work with Windows XP and Windows Server 2003. Wiht these OS you MUST override the default `mingw32-make` writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU:
+* the worker uses the compiling directive `mingw32-make ARCH=x86-64-modern ...`. `mingw32-make` that might not work with Windows XP and Windows Server 2003, `ARCH=x86-64-modern` does not work with CPU older than Sandy Bridge. In these cases you MUST override the default settings writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU:
  * 32 bit Windows:
 
    ``
