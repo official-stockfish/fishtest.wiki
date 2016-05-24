@@ -1,5 +1,3 @@
-# Installing a development server on Ubuntu
-
 Instructions to install a development fishtest server, tested working with Ubuntu 16.04 LTS, Ubuntu 15.10 and Ubuntu 14.04 LTS:
 
 1. Make a clean install of Ubuntu in a virtual machine or start an EC2 instance of AWS (e.g. t2.micro)
@@ -140,4 +138,4 @@ Instructions to install a development fishtest server, tested working with Ubunt
 
 7. Some notes:
   1. the setup script installs only the strictly necessary packages using, when possible, the standard Ubuntu packages.
-  2. the server is not able (for the moment) to make builds for windows workers. Install MinGW on windows in order to have the worker making native builds.
+  2. the server is not able to make builds for windows workers. Install MinGW on windows in order to have the worker making native builds.
