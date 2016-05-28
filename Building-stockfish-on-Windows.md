@@ -91,8 +91,8 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
   * 32 bit Windows: *C:\msys32\home\YOUR_USERNAME*, check to have the directory *C:\msys32\home\YOUR_USERNAME\Stockfish-master\src*
 
 4. start a *MingGW Shell* then change the working directory with the command `cd Stockfish-master/src`
-  * 64 bit Windows: run *mingw64_shell.bat* (file *C:\msys64\mingw64_shell.bat*) 
-  * 32 bit Windows: run *mingw32_shell.bat* (file *C:\msys32\mingw32_shell.bat*) 
+  * 64 bit Windows: run *mingw64.exe* (file *C:\msys64\mingw64.exe*) 
+  * 32 bit Windows: run *mingw32.exe* (file *C:\msys32\mingw32.exe*) 
 
 5. compile the source code according the architecture of your CPU:
  * for 32 bit Windows (you must have installed *mingw-w64-i686-gcc*):
