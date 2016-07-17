@@ -13,7 +13,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 2. install MinGW-w64 according your OS:
   * 64 bit Windows:
-    1. download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the mingw64 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
+    1. download [MinGW-w64 (64-bit) GCC 6.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/6.1.0/threads-posix/seh/x86_64-6.1.0-release-posix-seh-rt_v5-rev0.7z/download) and extract the mingw64 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
 
     2. in *C:\MinGW* directory, create a text file named *makefish64.bat* and copy in it the text below (keep only the section that fits your CPU architecture, delete the others sections):
     ````
@@ -45,7 +45,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
     ````
   * 32 bit Windows:
-    1. download [MinGW-w64 (32-bit) GCC 5.3.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/5.3.0/threads-posix/dwarf/i686-5.3.0-release-posix-dwarf-rt_v4-rev0.7z/download) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
+    1. download [MinGW-w64 (32-bit) GCC 6.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/6.1.0/threads-posix/dwarf/i686-6.1.0-release-posix-dwarf-rt_v5-rev0.7z/download) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
 
     2.  in *C:\MinGW* directory, write a file *makefish32.bat* with:
     ````
@@ -66,7 +66,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   * 64 bit Windows: double click on *makefish64.bat*
   * 32 bit Windows: double click on *makefish32.bat*
 
-* to build stockfish manually, write a file *mingw-530.bat* to start a cmd prompt with the PATH variable set in order:
+* to build stockfish manually, write a file *mingw-610.bat* to start a cmd prompt with the PATH variable set in order:
 
   ````
   @echo off
