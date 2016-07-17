@@ -3,8 +3,8 @@ The following instructions are for fishtest installation on a Windows machine th
 ### Setup Python on Windows
 
 On Windows you will need to install Python 2.7.x (not 3.x series), choose 32 or 64 bit according your Windows version:
-* [Python 2.7.11 32-bit](https://www.python.org/ftp/python/2.7.11/python-2.7.11.msi)
-* [Python 2.7.11 64-bit](https://www.python.org/ftp/python/2.7.11/python-2.7.11.amd64.msi)
+* [Python 2.7.12 32-bit](https://www.python.org/ftp/python/2.7.12/python-2.7.12.msi)
+* [Python 2.7.12 64-bit](https://www.python.org/ftp/python/2.7.12/python-2.7.12.amd64.msi)
 
 ### Setup fishtest
 
@@ -64,8 +64,8 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
  5. check to have the directory *C:\MinGW\msys\1.0\bin*
 
 2. install MinGW-w64 (64 bit or 32 bit according your operating system):
-  * 64 bit Windows: download [MinGW-w64 (64-bit) GCC 5.3.0](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/5.3.0/threads-posix/seh/x86_64-5.3.0-release-posix-seh-rt_v4-rev0.7z/download) and extract the *mingw64* folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
-  * 32 bit Windows: download [MinGW-w64 (32-bit) GCC 5.3.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/5.3.0/threads-posix/dwarf/i686-5.3.0-release-posix-dwarf-rt_v4-rev0.7z/download) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
+  * 64 bit Windows: download [MinGW-w64 (64-bit) GCC 6.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/6.1.0/threads-posix/seh/x86_64-6.1.0-release-posix-seh-rt_v5-rev0.7z/download) and extract the *mingw64* folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
+  * 32 bit Windows: download [MinGW-w64 (32-bit) GCC 6.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/6.1.0/threads-posix/dwarf/i686-6.1.0-release-posix-dwarf-rt_v5-rev0.7z/download) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
 
 3. in *fishtest-master\worker* directory, create a text file named *fishtest.bat* and copy in it the text below (write the \<n_cores\> that you want dedicate to fishtest, and your fishtest's \<username\> and \<password\>)
  * 64 bit Windows:
