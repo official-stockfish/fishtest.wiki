@@ -1,39 +1,40 @@
-# Running the worker in the cloud
+# Running the stockfish fishtest worker in the cloud
 
-If you have a credit card, an easy and safe way to run the worker is to rent (and pay) for computer time by launching compute instances at, for example, Amazon web services (aws). If you have never done this before, it is a great experience, and quite easy, but don't forget this bills your credit card (at a rate that you can control). Expect to pay a few dollar to try this out, a first time user might need 1-2h to get this going.
+If you have a credit card, an easy and safe way to run the worker is to rent (and pay) for computer time by launching compute instances at, for example, Amazon Web Services (AWS) Elastic Compute Cloud (EC2). If you have never done this before, it is a great experience, and quite easy, but don't forget this bills your credit card (at a rate that you can monitor and control). Expect to pay a few dollars to try this out.  A conservative estimate is that a first-time user might need an hour to follow the instructions here and launch a compute instance.
 
 The following explains the process.
 
-## Get your personal account and password for fishnet 
+## Get your personal account and password for fishtest 
 
 http://tests.stockfishchess.org/signup
 
-make a note of your username and password, you will need it later.
+Make a note of your username and password, you will need them later.
 
-## Get your personal account at Amazon web services (aws)
+## Get your personal account at Amazon Web Services (AWS)
 
 http://aws.amazon.com/
 
-creating your account is free, but requires a credit card. Using your account on the correct hardware will cost (typically < 1$ / hour, for the high grade 18 core instance needed for fishtest). Keep your password and username secure (and use one that is different from the fishtest one!), it is needed to start and terminate compute instances.
+Creating your Amazon Web Services (AWS) account is free, but requires a credit card. Using your account on the correct hardware will cost (typically < 50 cents per hour, for the high grade 18 core instance needed to run the worker). Register for AWS using a name and password that is different from the fishtest one!  Keep your AWS password and username secure.
 
 ## Starting instances to contribute to fishtest
 
-with the above two user names and passwords, you can launch instances relatively easily. Ignore the wide variety of options offered by aws, the defaults will work fine.
+With the above two user names and passwords, you can launch AWS Elastic Compute Cloud (EC2) instances relatively easily. Ignore the wide variety of options offered by AWS, the defaults will work fine.
 
 ### Create your instance
 
-1. After login to aws, go to the EC2 dashboard.
-2. Go to instances / spot requests : pricing history. Spot requests allow for getting 'spare time' at reduced cost. A spot instance might be terminated by aws, but this is no problem for fishtest. To optimize your cost find the region and zone which seems best for the 'instance type c4.8xlarge'. The region (EU/US/etc) can be selected on the top-right of the page. 
-3. Go to instances / spot requests : request spot instances. 
-4. Go through the various instance configuration steps
+1. After login to AWS, go to the EC2 dashboard.
+2. From the top right hand corner, select the geographic region where you will be launching your instance.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region.  Once an instance is launched, it will continue to run in that geographic region.
+3. Go to instances / spot requests : pricing history. Spot requests allow for getting 'spare time' at reduced cost. A spot instance might be terminated by AWS, but this is no problem for fishtest. To optimize your cost you might iterate between steps 2 and 3-5 to find the region and zone which seems best for the 'instance type c4.8xlarge'. The region (EU/US/etc) can be selected on the top-right of the page.  Best (lowest) prices are typically available in the following geographic regions, so you might want to consider them first: US West (Oregon), US East (N. Virginia), EU (Ireland), Asia Pacific (Sydney).
+4. Go to instances / spot requests : request spot instances. 
+5. Go through the various instance configuration steps:
   1. Select (near the top of the list) AMI: Ubuntu Server 14.04 LTS (HVM), SSD Volume Type
-     A suitable ami is currently ami-5189a661 (but this might change in the future), be sure to select ubuntu for the following scripts to work.
+     A suitable ami is currently ami-5189a661 (but this might change in the future), be sure to select Ubuntu for the following scripts to work.
   2. Instance type: Compute optimized: c4.8xlarge
-     It is essential to take this high-quality instance type, other instances will not perform nearly as well with fishtest. This choice limits the impact of running on virtualized hardware. Carefully check the name of the instance (that is c4.8xlarge, not c3.8xlarge).
+     It is essential to take this high-quality instance type.  Other instances will not perform nearly as well with fishtest. This choice limits the impact of running on virtualized hardware. Carefully check the name of the instance (that is c4.8xlarge, not c3.8xlarge).
   3. Next: Configure instance details:
      1. Number of instances: start with 1. The maximum aws allows by default is 20, but new aws users have [a lower limit](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html).
-     2. Maximum price: up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.4-0.5$/hour seems to work well.
-     3. Request valid from / Request valid to : restrict the time duration of your bid (not your instance). Set this to better control how long you will be bidding, e.g. a 1 hour or 1 day range.
+     2. Maximum price: up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.35-0.5$/hour seems to work well.
+     3. Request valid from / Request valid to : restrict the time duration of your bid (not your instance). Set this to better control how long you will be bidding, e.g., a 1 hour or 1 day range.
      4. Subnet: select the zone you prefer from a cost point of view, leave at default if no preference.
      5. A crucial step, open the 'advanced details' section (scroll to the bottom of the page, at the left) and fill out the 'User data' section with the following script (just copy and paste), where you replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
         
@@ -107,12 +108,12 @@ with the above two user names and passwords, you can launch instances relatively
   4. Click Review and Launch, ignore the warnings.
   5. Click Launch
   6. You will not need to use the key pair, since you don't need to login. Select: Proceed without a key pair. Click: I acknowledge that I will not be able to connect.. Click: Request Spot Instances.
-  7. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes a green : 'active'.
+  7. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green : 'active'.
 
 ### Manage your instance
-   1. Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with 14 and 3 cores (depending on the choice of partition in the script, and provided there are pending/running tests). See http://tests.stockfishchess.org/tests . The flag will depend on the region you selected in aws. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
+   1. Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with two workers, one with 14 and another with 3 cores (depending on the choice of partition in the script, and provided there are pending/running tests). See http://tests.stockfishchess.org/tests . The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
    2. The instance will be terminated if no tests are available, or if fishtest is down.
-   3. To manually terminate a running instance (and stop billing your credit card), go to the aws dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Confirm that it is OK to lose all storage.
-   4. Note that spot instances can be terminated by aws at anytime, if the maximum price you selected is not competitive anymore.
-   5. To get an overview of your ec2 usage and costs, go to the aws dashboard / reports / EC2 Instance Usage Report
+   3. To manually terminate a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Confirm that it is OK to lose all storage.
+   4. Note that spot instances can be terminated by AWS at anytime, if the maximum price you selected is not competitive anymore.
+   5. To get an overview of your EC2 usage and costs, go to the AWS dashboard / reports / EC2 Instance Usage Report
    
