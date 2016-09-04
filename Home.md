@@ -12,3 +12,4 @@ of games.
 * [[Creating my first test]]
 * [[Fishtest FAQ]]
 * [[Building stockfish on Windows]]
+* [[Portable setup of fishtest worker for Windows 64-bit]]
