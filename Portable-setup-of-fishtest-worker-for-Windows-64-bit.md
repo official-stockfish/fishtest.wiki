@@ -1,11 +1,12 @@
 #What Is This?
 
-This is a portable setup that will run the fishtest worker on a Windows 64-bit machine.
+This is a [portable setup](https://www.dropbox.com/s/5jyb8izqtga2bnh/StockfishTesting.7z) that will run the fishtest worker on a Windows 64-bit machine.
 
 It makes it easy for a Windows user to begin contributing CPU time to testing and improving the popular open source chess engine [Stockfish](https://stockfishchess.org/).
 
 #Instructions
 
+0. Download the zipped (7-zip) file: [StockfishTesting.7z](https://www.dropbox.com/s/5jyb8izqtga2bnh/StockfishTesting.7z)
 1. Unzip the contents of the `StockfishTesting.7z` file into any folder.
 2. Run the file named: `run_stockfish_worker.bat`
 3. That's it!
