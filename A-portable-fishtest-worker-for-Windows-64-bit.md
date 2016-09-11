@@ -28,9 +28,9 @@ You can track your individual CPU contribution here: [http://tests.stockfishches
 
 #Setting Up: Running on Fewer Cores (Only Part of Your CPU)
 
-The script by default launches on all but one of the cores of your CPU, leaving once core for the Windows Operating System.  
+The script by default launches on all but one of the cores of your CPU, leaving one core for the Windows Operating System.  
 
-Optionally, you can answer Y to the question of whether you want to run on fewer cores and enter the number of cores you want the worker to run on.  Just read the prompts and respond as you wish.
+Optionally, you can answer Y to the question in the script of whether you want to run on fewer cores and enter the number of cores you want the worker to run on.  Just read the prompts and respond as you wish.
 
 #Setting Up: Multiple Instances?  No!   Multiple Machines? YES
 
