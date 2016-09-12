@@ -211,7 +211,7 @@ BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
 
 ### Non-functional changes
 
-If your patch is a non functional change, you do not need to run it through fishtest.
+If your patch is a non functional change, you usually do not need to run it through fishtest.
 
 #### Code refactoring
 
@@ -226,3 +226,14 @@ Then send us a pull request. We will verify the speed up, for 3 reasons:
 1. The speedup needs to be statistically significant and not just random noise.
 1. The speedup needs to be confirmed on different machines. Sometimes a speedup on one machine is a slowdown on another.
 1. The speedup needs to be put in perspective with the code changes. If the code changes are invasive and/or ugly, only to achieve a small speedup, we will probably not accept the patch. This is subject to our appreciation.
+
+If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under a special
+test: **Reverse simplification test**
+
+Reverse simplification test
+
+This test is used for speed optimization and does not replace all the above detailed steps, in particular does not replace `stockfish bench` runs confirmed by different machines. Reverse simplification test is used in case the above steps are not enough, possibly because bench results are not clear and, although adding complexity, the patch is still considered worth of being committed in case it proves stronger. The test answers the question _If the patch is applied to master, a simplification test run with SPRT[-3, 1] that reverts it would pass?_
+
+To verify the above a STC: SPRT(-3, 1) simplification test is run but with master and the patch flipped: master will be submitted as 'new' branch and the optimization patch as 'base' branch.
+
+Because speed optimization is a non functional change, STC is enough, no need to further run the LTC.
