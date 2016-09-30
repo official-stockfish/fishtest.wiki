@@ -1,74 +1,54 @@
-#What Is This?
+# Fishtest Worker Portable Install for any Windows 64-bit PC
 
-This is a portable setup that will run the fishtest worker on a Windows 64-bit machine.
+### Features
+* Enter username and password only one time.
+* The install script updates itself.
+* Worker can run automatically at logon.
+* No administrative privileges needed.
 
-The portable fishtest worker is available in three alternative download formats (and you only need to download one of these files):
+***
 
-+ [Fishtest-Worker-Portable-20160910.exe](https://s3-us-west-2.amazonaws.com/stockfish-fishtest/w64-portable/Fishtest-Worker-Portable-20160910.exe) (self-extracting executable, 64MB)
-+ [Fishtest-Worker-Portable-20160910.7z](https://s3-us-west-2.amazonaws.com/stockfish-fishtest/w64-portable/Fishtest-Worker-Portable-20160910.7z) (7-zip format, 64MB) 
-+ [Fishtest-Worker-Portable-20160910.zip](https://s3-us-west-2.amazonaws.com/stockfish-fishtest/w64-portable/Fishtest-Worker-Portable-20160910.zip) (regular zip file, 143MB)
+## Step-by-Step Instructions
 
-Fishtest workers are run by users contributing CPU time to testing and improving the popular open source chess engine [Stockfish](https://stockfishchess.org/).
+### Running the Worker
+Launch the `ONE_CLICK_RUN.bat` file. That's it.
 
-#Instructions
+**You don't have that file?  Download the portable worker setup and run the `PROFILER` file.  See instructions below.**
 
-1. Download the `Fishtest-Worker-Portable` file using any of the links above and unzip contents into a folder.
-2. Double-click the `run_stockfish_worker.bat` file and (only the first time) enter your fishtest username/password.
-3. If you want to, you can optionally answer the questions you get asked, but you don't have to!  That's it!
+***
 
-#Setting Up: Username/Password
+### Setting Up the Very First Time: Using the `PROFILER`
+1. Download the [`Fishtest-Worker-Portable.exe`](https://s3-us-west-2.amazonaws.com/stockfish-fishtest/w64-portable/Fishtest-Worker-Portable.exe).
+2. Extract the `Fishtest-Worker-Portable.exe` file to the folder where your fishtest worker will be.
+3. Launch the `RUN_FIRST_PROFILER.bat` file.
+   The `RUN_FIRST_PROFILER.bat` file examines your CPU and sets optimal settings for running the fishtest worker.  Then it asks for your fishtest `username` and `password`, while pointing your browser to [http://tests.stockfishchess.org/signup](http://tests.stockfishchess.org/signup) so you can get a fishtest `username` and `password` if you don’t have them already.
+4. Enter your fishtest `username` and `password` in the profiler.  That's it!  On this initial run, the profiler will launch the worker without any more input from you.  It also creates a file `ONE_CLICK_RUN.bat` that can be used to launch the worker with a single click.
 
-If you haven't already, go to [http://tests.stockfishchess.org/signup](http://tests.stockfishchess.org/signup) and pick out a username and a password. The script will ask you for these the very first time it runs. You also need them to track your contributed CPU time.
+   In case you need to edit any settings (e.g. you made a typo), after you enter username and password, press S before the 10 seconds are up and follow the prompts.
 
-The very first time you run the `run_stockfish_worker.bat` file it will ask you for this username/password combination. Enter them with no spaces or extra symbols. Capitalization also matters.
+   In case you need to edit any settings at a later time, run the `PROFILER` again as needed.  It will generate a new `ONE_CLICK_RUN.bat` file.
 
-From then on, the script will ask you a couple of optional questions, but if you do not answer, it will go on and do the rest!
+***
 
-You can track your individual CPU contribution here: [http://tests.stockfishchess.org/tests](http://tests.stockfishchess.org/tests). On that page, search (ctrl+f) for your username to see your worker.
+### Optional: Setting the Worker to Run at Logon
+1. Double-click `SCHEDULER.bat` and follow the prompts.  Pressing S (for schedule) places a shortcut to the `ONE_CLICK_RUN.bat` file in your startup folder.  Pressing D deletes that shortcut so the worker will no longer run automatically at logon.
+2. If you have administrative privileges, you can set the `ONE_CLICK_RUN.bat` file to run at logon for any user, or at PC startup.  See [here](http://www.howtogeek.com/138159/how-to-enable-programs-and-custom-scripts-to-run-at-boot/) for instructions.
 
-#Setting Up: Running on Fewer Cores (Only Part of Your CPU)
+***
 
-The script by default launches on all but one of the cores of your CPU, leaving one core for the Windows Operating System.  
+### NOTES:
+The `PROFILER` also launches the open source file RBTray.  Right-clicking on the minimize button of the fishtest worker window (or many other windows) will place it in the system tray.  If you like the program, put a shortcut to the RBTray.exe file in your Startup folder.
 
-Optionally, you can answer Y to the question in the script of whether you want to run on fewer cores and enter the number of cores you want the worker to run on.  Just read the prompts and respond as you wish.
+If you run the `PROFILER` and then try to move the portable install folder, make sure nothing is running. You might need to use Task Manager to terminate the RBTray process launched by `PROFILER` (or just restart your PC).
 
-#Setting Up: Multiple Instances?  No!   Multiple Machines? YES
+If the `PROFILER` says that the worker is already running, but you think it is not, use Task Manager to see if any of the following processes are running: stockfish.exe, g++.exe, cc1plus.exe, python.exe. The `PROFILER` will not proceed to launch the worker if any such processes are already running.
 
-You can download this set up on more than one machine and launch workers with same username from multiple machines. 
+***
 
-However, **NEVER** launch this script multiple times concurrently on the same machine.  Be patient as the worker first downloads a task, compiles binaries, and only then starts crunching chess games.  It may take a minute or two for you to see your worker among the other machines in the stockfish testing framework.  
-
-Be patient and do not re-launch the script multiple times.  Give it time to work.
-
-**Always have one and only one worker running on each machine.**
-
-#Updating
-
-The most fool-proof way to update the portable worker is to delete the folder with your previous portable worker before you download and unzip the new one. 
-
-Alternatively, you can unzip in the new portable in the same folder as the old one, overwriting everything.
-
-Very often, the only thing that changes between versions is the batch script.  In such cases, I will post the small batch script here.  You can download it and overwrite the file with the same name and that will complete the update.
-
-To update from 201160909 to 20169010 download this file: [`run_stockfish_worker.bat`](https://s3-us-west-2.amazonaws.com/stockfish-fishtest/w64-portable/run_stockfish_worker.bat)
-
-#Keeping It Out Of The Way In the System Tray
-
-Look into [RBTray](http://rbtray.sourceforge.net/), a small and free Windows program that runs in the background and lets you minimize the fishtest worker window to the system tray.
-
-#Support and Questions
-
-For any support/questions start a discussion in our discussion forum, [https://groups.google.com/forum/?fromgroups=#!forum/fishcooking](https://groups.google.com/forum/?fromgroups=#!forum/fishcooking). Put "Portable Windows Worker" or something similar in subject.
-
-#Thank You
-
-THANK YOU for contributing to the Stockfish testing framework!
-
-#Package contents
-
-This portable install is a full and unaltered bundle of the following:
-
+### Contents:
 + [Python 2.7.12 64-bit](https://www.python.org/downloads/release/python-2712/)
 + Package `msys-base` from [MinGW (32-bit)](https://sourceforge.net/projects/mingw/files/latest/download)
 + [MinGW-w64 (64-bit) GCC 6.2.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/6.2.0/threads-posix/seh/x86_64-6.2.0-release-posix-seh-rt_v5-rev0.7z/download)
-+ [Fishtest](https://github.com/glinscott/fishtest/archive/master.zip) uses PGO builds
++ [Fishtest](https://github.com/glinscott/fishtest/archive/master.zip)
++ [RBTray](http://rbtray.sourceforge.net/)
++ A recent popcnt and bmi2 Stockfish build from [abrok.eu](http://abrok.eu/stockfish/)
