@@ -1,9 +1,10 @@
-# Fishtest Worker Portable Install for any Windows 64-bit PC
+# Fishtest Worker Portable Install
 
 ### Features
-* Enter username and password only one time.
+* Runs on any Windows 64-bit PC
+* Enter fishtest username and password only one time.
 * The install script updates itself.
-* Worker can run automatically at logon.
+* Fishtest worker can run automatically at logon.
 * No administrative privileges needed.
 
 ***
