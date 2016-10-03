@@ -2,9 +2,9 @@
 
 ### Features
 * Runs on any Windows 64-bit PC
-* Enter fishtest username and password only one time.
 * The install script updates itself.
-* Fishtest worker can run automatically at logon.
+* Easy: enter fishtest username and password only one time.
+* Fishtest worker can be scheduled to run automatically at logon.
 * Coexists with any other Python and C++ installs you have. No need to remove them.
 * No administrative privileges needed.
 
