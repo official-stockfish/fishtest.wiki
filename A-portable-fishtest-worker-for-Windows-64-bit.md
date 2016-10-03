@@ -40,7 +40,7 @@ On this initial run, the `PROFILER` will launch the worker without any more inpu
 ***
 
 ### NOTES:
-The `PROFILER` also launches the open source program RBTray.  Right-clicking on the minimize button of the fishtest worker window (or many other windows) will place the windows in the system tray.  If you like the program, put a shortcut to the `RBTray.exe` file in your Startup folder (C:\Users\\`username`\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup) where `username` is your username on the PC.
+The `PROFILER` also launches the open source program RBTray.  Right-clicking on the minimize button of the fishtest worker window (or many other windows) will place the windows in the system tray.  If you like the program and want it to start every time you log on, put a shortcut to the `RBTray.exe` file in the Startup folder (C:\Users\\`username`\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup) where `username` is your username on the PC.
 
 If you run the `PROFILER` and then try to move the portable install folder, make sure the worker is not running and that `RBTRay` is not running. You might need to use Task Manager to terminate the `RBTray.exe` process launched by `PROFILER` (or just restart your PC).
 
