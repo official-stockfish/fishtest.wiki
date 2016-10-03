@@ -5,6 +5,7 @@
 * Enter fishtest username and password only one time.
 * The install script updates itself.
 * Fishtest worker can run automatically at logon.
+* Coexists with any other Python and C++ installs you have. No need to remove them.
 * No administrative privileges needed.
 
 ***
