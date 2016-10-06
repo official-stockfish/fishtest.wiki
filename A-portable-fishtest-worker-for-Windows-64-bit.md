@@ -55,4 +55,3 @@ If the `PROFILER` says that the worker is already running, but you think it is n
 + [MinGW-w64 (64-bit) GCC 6.2.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/6.2.0/threads-posix/seh/x86_64-6.2.0-release-posix-seh-rt_v5-rev0.7z/download)
 + [Fishtest](https://github.com/glinscott/fishtest/archive/master.zip)
 + [RBTray](http://rbtray.sourceforge.net/)
-+ A recent popcnt and bmi2 Stockfish build from [abrok.eu](http://abrok.eu/stockfish/)
