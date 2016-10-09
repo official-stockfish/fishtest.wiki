@@ -87,7 +87,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   * `mingw32-make`does not work with Windows XP and Windows Server 2003, you need to use `make`
   * `ARCH=x86-64-modern` does not work with CPU older than Sandy Bridge or with 32 bit Windows
 
-  In these cases you MUST override the default settings writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU and/or your OS:
+  In these cases you MUST override the default settings writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU and/or your OS (you can also add the flag `-j <n_jobs>` to lower the compile time):
  * 32 bit Windows:
 
    ``
@@ -137,7 +137,7 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
   cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ````
 
-4. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU (you can also add the flag `-j <n_cores>` to lower the compile time):
+4. you MUST override the default `mingw32-make` command (the non standard MSYS's make command used by the worker) writing a `custom_make.txt` file in *fishtest-master\worker* directory, according the architecture of your CPU (you can also add the flag `-j <n_jobs>` to lower the compile time):
  * 32 bit Windows:
 
    ``
