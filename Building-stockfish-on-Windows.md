@@ -173,18 +173,10 @@ gcc -Q -march=native --help=target |egrep "(march|mtune|enabled)"
 
   * *-mtune*: determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
 
-### Lower the compile time with the flag *-j \<n_cores\>*
-It is possible to lower the compile time on cpu multi core using the flag *-j \<n_cores\>*, where \<n_cores\> is the number of cores used to spreading the compile jobs. 
-
- * MinGW-w64/MSYS: *make* is the old application of MSYS and does not support the *-j* flag: use *mingw32-make*, the new application of MinGW-w64 (warning: *mingw32-make* might not work in Windows XP and Windows Server 2003). Here an example:
+### Lower the compile time using make with the flag *-j \<n_jobs\>*
+It is possible to lower the compile time on cpu multi core using make with the flag *-j \<n_jobs\>*, where \<n_jobs\> is the number of jobs (commands) to run simultaneously.
 
    ``
-    mingw32-make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
-   ``
-
- *  MinGW-w64/MSYS2: simply add the *-j* flag
-
-   ``
-    make profile-build ARCH=x86-64-modern COMP=mingw -j <n_cores>
+    make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
    ``
 
