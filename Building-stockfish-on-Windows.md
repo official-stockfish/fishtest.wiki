@@ -130,6 +130,7 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 To measure the speedup of several builds of stockfish use one of these applications:
 * [FishBench](https://github.com/zardav/FishBench): download the latest release [Fishbench v6.0](https://github.com/zardav/FishBench/releases/download/v6.0/FishBench.zip)
 * [Buildtester](http://software.farseer.org/): download the latest release [Buildtester 1.4.7.0](http://software.farseer.org/Software/BuildTester.7z)
+* [pyshbench](https://github.com/hazzl/pyshbench): download the latest release [pyshbench] (https://github.com/hazzl/pyshbench/archive/master.zip)
 
 NB:
 * Don't run other applications when measuring the speedup of stockfish (i.e. stop fishtest)
