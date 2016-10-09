@@ -135,7 +135,7 @@ To measure the speedup of several builds of stockfish use one of these applicati
 NB:
 * Don't run other applications when measuring the speedup of stockfish (i.e. stop fishtest)
 * Run at least 50 benches for each build of stockfish to have accurate measures
-* PGO builds (Profile Guided Optimization, i.e. ``make profile-build ...``) from the same source code can have different binaries and different speeds 
+* PGO builds (Profile Guided Optimization, i.e. ``make profile-build ...``) from the same source code have different binaries and different speeds (the speed difference is negligible after switching to fixed depth bench during PGO) 
 * A speedup of 0.3% could be meaningless (i.e. within the measurement noise, due to different PGO etc.)
  
 ### Building stockfish with Link Time Optimization (LTO)
@@ -180,4 +180,28 @@ It is possible to lower the compile time on cpu multi core using make with the f
    ``
     make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
    ``
+
+### Cross compilation from Ubuntu
+It is possible to build windows stockfish from Ubuntu 14.04 and 15.04 (at the moment Ubuntu 16.04 has problems with PGO build). Simply copy this text in a crossfish.sh file (change the make directive according your CPU architecture) and run `bash crossfish.sh`
+
+  ````
+  #!/bin/bash
+  sudo dpkg --add-architecture i386 && sudo apt update -y && sudo apt install -y \
+    make \
+    mingw-w64 \
+    unzip \
+    wine
+  
+  wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+  unzip master.zip
+  cd Stockfish-master/src
+  make clean
+  make profile-build ARCH=x86-64-modern COMP=mingw -j 3
+  strip stockfish
+  wine ./stockfish bench
+  mv stockfish ../../stockfish-cross.exe
+  make clean
+ ````
+
+
 
