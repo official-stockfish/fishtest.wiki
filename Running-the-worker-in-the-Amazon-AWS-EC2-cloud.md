@@ -24,12 +24,12 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
 
 1. After login to AWS, go to the EC2 dashboard.
 2. From the top right hand corner, select the geographic region where you will be launching your instance.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region.  Once an instance is launched, it will continue to run in that geographic region.
-3. Go to instances / spot requests : pricing history. Spot requests allow for getting 'spare time' at reduced cost. A spot instance might be terminated by AWS, but this is no problem for fishtest. To optimize your cost you might iterate between steps 2 and 3-5 to find the region and zone which seems best for the 'instance type c4.8xlarge'. The region (EU/US/etc) can be selected on the top-right of the page.  Best (lowest) prices are typically available in the following geographic regions, so you might want to consider them first: US West (Oregon), US East (N. Virginia), EU (Ireland), Asia Pacific (Sydney).
-4. Go to instances / spot requests : request spot instances. 
+3. Go to INSTANCES / Spot Requests : Pricing History. Spot requests allow for getting 'spare time' at reduced cost. A spot instance might be terminated by AWS, but this is no problem for fishtest. To optimize your cost you might iterate between steps 2 and 3-5 to find the region and zone which seems best for the 'instance type c4.8xlarge'. The region (EU/US/etc) can be selected on the top-right of the page.  Best (lowest) prices are typically available in the following geographic regions, so you might want to consider them first: US West (Oregon), US East (N. Virginia), EU (Ireland), Asia Pacific (Sydney).
+4. Go to INSTANCES / Spot Requests : Request Spot Instances. 
 5. Go through the various instance configuration steps:
-  1. Select (near the top of the list) AMI: Ubuntu Server 14.04 LTS (HVM), SSD Volume Type
-     A suitable ami is currently ami-5189a661 (but this might change in the future), be sure to select Ubuntu for the following scripts to work.
-  2. Instance type: Compute optimized: c4.8xlarge
+  1. Select (near the top of the list) AMI: Ubuntu Server 14.04 LTS (HVM), SSD Volume Type.
+     Be sure to select Ubuntu for the following scripts to work.
+  2. Instance type: Compute optimized: c4.8xlarge.
      It is essential to take this high-quality instance type.  Other instances will not perform nearly as well with fishtest. This choice limits the impact of running on virtualized hardware. Carefully check the name of the instance (that is c4.8xlarge, not c3.8xlarge).
   3. Next: Configure instance details:
      1. Number of instances: start with 1. The maximum aws allows by default is 20, but new aws users have [a lower limit](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html).
@@ -41,7 +41,7 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
         ````
         #!/bin/bash
         # replace USERNAME and PASSWORD with your fishtest username and password
-        # the double quotes deal with symbols in username or password: don't delete they
+        # the double quotes deal with symbols in username or password: don't delete them
         username="USERNAME"
         password="PASSWORD"
         
