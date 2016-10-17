@@ -9,7 +9,7 @@ of games.
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
-* [[Installing a development server on Ubuntu]]
+* [[Installing a development fishtest server on Ubuntu]]
 * [[Creating my first test]]
 * [[Fishtest FAQ]]
 * [[Building stockfish on Windows]]
