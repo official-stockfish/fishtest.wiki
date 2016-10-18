@@ -103,7 +103,7 @@ Create a fork of the official Stockfish repository at https://github.com/officia
 1. Go to http://tests.stockfishchess.org/tests/run
 1. Fill in test branch `passed_pawns` and test signature `4190940`
 1. Fill in base branch (usually master) and base signature (bench output for master branch)
-1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
+1. Make sure your test repo is correct (has no trailing slash, eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
 1. Click run test.
