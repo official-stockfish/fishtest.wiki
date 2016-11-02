@@ -66,7 +66,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   * 64 bit Windows: double click on *makefish64.bat*
   * 32 bit Windows: double click on *makefish32.bat*
 
-* to build stockfish manually, write a file *mingw-610.bat* to start a cmd prompt with the PATH variable set in order:
+* to build stockfish manually, write a file *mingw-shell.bat* to start a cmd prompt with the PATH variable set in order:
 
   ````
   @echo off
