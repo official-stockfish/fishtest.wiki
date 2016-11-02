@@ -5,7 +5,7 @@ Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) usin
 MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW-w64 and the deficiencies of the cmd windows shell.
 
 1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings. When the installation is completed select *Continue* to start the *MinGW Installation Manager*:
- 1. in the packages section, right click on the package *msys-base* (the last package in the list) and select *Mark for Installation*. Do not install others packages because are all obsolete, you will install the up to date MingW64-w64 later
+ 1. in the packages section, right click on the package *msys-base* (the last package in the list) and select *Mark for Installation*. Do not install others packages because are all obsolete, you will install the up to date MinGW-w64 later
  2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
  3. select *Apply* in the following window
  4. when the installation is fished, close the *MinGW Installation Manager*
