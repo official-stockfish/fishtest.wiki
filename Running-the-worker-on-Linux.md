@@ -3,7 +3,7 @@
 To use fishtest on a minimal Debian/Ubuntu Server ensure that your system meets the requirements:
 ```
 sudo apt-get update
-sudo apt-get install python git build-essential libqtcore4
+sudo apt-get install python git build-essential libqtcore4 libnuma-dev
 ```
 
 ### Setup fishtest
