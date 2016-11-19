@@ -11,10 +11,10 @@ Create a fork of the official Stockfish repository at https://github.com/officia
 
 ## Synchronize your master branch with the official master branch
 
+Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the official Stockfish. You can use the following script to ensure this. Save this script in a file named "sync-with-official.sh", then type the following command in a terminal: `sh sync-with-official.sh`.
+
 ````
 #!/bin/sh
-# usage : save this file with the name "sync-with-official.sh" then type the following command in a terminal
-#         sh sync-with-official.sh
 
 # change directory to the path of the script
 cd "${0%/*}"
@@ -23,7 +23,6 @@ cd "${0%/*}"
 cd ./GitHub/stockfish/src
 echo
 echo "This command will sync with master (of official-stockfish)"
-echo "Tip: my login / password pair on GitHub.com is snicolet / compoth0"
 echo
 
 echo "Adding official Stockfish's public GitHub repository URL as a remote in my local git repository..."
