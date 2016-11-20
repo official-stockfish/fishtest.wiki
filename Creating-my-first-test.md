@@ -21,6 +21,7 @@ cd "${0%/*}"
 
 # go to the src directory for Stockfish on my hard drive (edit accordingly)
 cd ./GitHub/stockfish/src
+
 echo
 echo "This command will sync with master of official-stockfish"
 echo
