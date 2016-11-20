@@ -42,7 +42,7 @@ echo "Updating my local master branch with the new commits from official Stockfi
 git reset --hard official/master
 
 echo
-echo "Pushing my local master branch to my GitHub repository..."
+echo "Pushing my local master branch to my online GitHub repository..."
 git push origin master --force
 
 echo
