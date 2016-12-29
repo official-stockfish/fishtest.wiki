@@ -37,6 +37,7 @@ On this initial run, the `PROFILER` will launch the worker without any more inpu
    In general, you should not have to re-run the `PROFILER` again.  However, running the `PROFILER` again will make sure the most updated `PROFILER` script is downloaded and used to generate a new `ONE_CLICK_RUN.bat` file.
 
 You should run the `PROFILER` again in the following cases:
+
 1. You want to edit any settings at a later time, but don't want to edit the `ONE_CLICK_RUN.bat` file directly.
 2. You have made changes to the CPU (e.g., installed a new CPU).
 3. You have toggled hyperthreading from `on` to `off` (or the other way around) in the BIOS.
@@ -45,6 +46,7 @@ You should run the `PROFILER` again in the following cases:
 ### Q&A: How Can I Change the Concurrency While Worker Is Running?
 
 Some people ask for advice of how . In general, a convenient way to change the number of concurrences of the worker while it is running so no data is lost is to:
+
 1. Interrupt the current run by pressing `Ctrl+C` and
 2. Re-launch the worker via a different `ONE_CLICK_RUN.bat` file that sets the desired concurrency.
 
