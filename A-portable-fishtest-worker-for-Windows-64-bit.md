@@ -30,7 +30,27 @@ On this initial run, the `PROFILER` will launch the worker without any more inpu
 
    In case you need to edit any settings (e.g. you made a typo), after you enter username and password, press S before the 10 seconds are up and follow the prompts.
 
-   In case you need to edit any settings at a later time, run the `PROFILER` again as needed.  It will generate a new `ONE_CLICK_RUN.bat` file.
+***
+
+### Q&A: Should I Rerun the `PROFILER` again?
+
+   In general, you should not have to re-run the `PROFILER` again.  However, running the `PROFILER` again will make sure the most updated `PROFILER` script is downloaded and used to generate a new `ONE_CLICK_RUN.bat` file.
+
+You should run the `PROFILER` again in the following cases:
+1. You want to edit any settings at a later time, but don't want to edit the `ONE_CLICK_RUN.bat` file directly.
+2. You have made changes to the CPU (e.g., installed a new CPU).
+3. You have toggled hyperthreading from `on` to `off` (or the other way around) in the BIOS.
+4. You have observed an issue with the `ONE_CLICK_RUN.bat` file, reported it, and a fix has been pushed through.
+
+### Q&A: How Can I Change the Concurrency While Worker Is Running?
+
+Some people ask for advice of how . In general, a convenient way to change the number of concurrences of the worker while it is running so no data is lost is to:
+1. Interrupt the current run by pressing `Ctrl+C` and
+2. Re-launch the worker via a different `ONE_CLICK_RUN.bat` file that sets the desired concurrency.
+
+Suppose you have a `ONE_CLICK_RUN.bat` file that launches the worker with concurrency of 2.  Rename that file to `ONE_CLICK_RUN-C2.bat`.  Suppose sometimes you want to run the worker with concurrency of 3.  Make a copy of the `ONE_CLICK_RUN-C2.bat` file and call it `ONE_CLICK_RUN-C3.bat`.  Then open that file in a plain text editor, e.g., Start->All Programs->Accessories->Notepad, and on the next to last line change the `2` in `--concurrency 2`, to a `3` so it reads `--concurrency 3`, and save that file (as `ONE_CLICK_RUN-C3.bat`).
+
+From that point on, you can launch the worker with a concurrency of 2 or 3 as you wish using the appropriate `.bat` file.  Remember to first interrupt any ongoing runs by pressing Ctrl+C in the worker window.
 
 ***
 
