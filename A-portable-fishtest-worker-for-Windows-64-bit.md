@@ -45,14 +45,20 @@ You should run the `PROFILER` again in the following cases:
 
 ### Q&A: How Can I Change the Concurrency While Worker Is Running?
 
-Some people ask for advice of how . In general, a convenient way to change the number of concurrences of the worker while it is running so no data is lost is to:
+There is a convenient way to change the number of concurrences of the worker while it is running so no data is lost.  You need to do two things:
 
 1. Interrupt the current run by pressing `Ctrl+C` and
 2. Re-launch the worker via a different `ONE_CLICK_RUN.bat` file that sets the desired concurrency.
 
-Suppose you have a `ONE_CLICK_RUN.bat` file that launches the worker with concurrency of 2.  Rename that file to `ONE_CLICK_RUN-C2.bat`.  Suppose sometimes you want to run the worker with concurrency of 3.  Make a copy of the `ONE_CLICK_RUN-C2.bat` file and call it `ONE_CLICK_RUN-C3.bat`.  Then open that file in a plain text editor, e.g., Start->All Programs->Accessories->Notepad, and on the next to last line change the `2` in `--concurrency 2`, to a `3` so it reads `--concurrency 3`, and save that file (as `ONE_CLICK_RUN-C3.bat`).
+Often people are interested in running the worker with low concurrency when the computer is under use, and with max possible concurrency when their computer is idle.  Here is how to accomplish this for a sample scenario of a 4-core CPU.
 
-From that point on, you can launch the worker with a concurrency of 2 or 3 as you wish using the appropriate `.bat` file.  Remember to first interrupt any ongoing runs by pressing Ctrl+C in the worker window.
+Suppose you have run the profile and already a `ONE_CLICK_RUN.bat` file that launches the worker with concurrency of 2 (on a 4-core CPU that would be the default`ONE_CLICK_RUN.bat` file produced by the `PROFILER`).  
+
+Rename the `ONE_CLICK_RUN.bat` file to `ONE_CLICK_RUN-C2.bat`.  From then on, you can always use it to launch the worker with a concurrency of 2.
+
+Suppose sometimes your PC is idle and you want to run the worker with concurrency of 3 during these times.  Make a copy of the `ONE_CLICK_RUN-C2.bat` file and call it `ONE_CLICK_RUN-C3.bat`.  Then open that file in a plain text editor, e.g., Start->All Programs->Accessories->Notepad, and on the next to last line change the `2` in `--concurrency 2`, to a `3` so it reads `--concurrency 3`, and save that file (as `ONE_CLICK_RUN-C3.bat`).
+
+From that point on, you can launch the worker with a concurrency of 2 or 3 as you wish using the appropriate `.bat` file.  Remember to first interrupt the running worker by pressing Ctrl+C in the worker window.
 
 ***
 
