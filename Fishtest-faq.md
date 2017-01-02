@@ -62,12 +62,10 @@ Abusing Stockfish can eat your files. But so can abusing the DEL command. If you
 
 Anyway, have you thought about what you would want SF to do?
 
-Silently accept corrupted input and produce nonsensical output? (Komodo8 swallows your fen without crashing and happily searches it. I say that is worse than crashing from the point of view of someone who refuses to check the correctness of what he is feeding the engine.)
+Silently accept corrupted input and produce nonsensical output? (An engine could swallows an incorrect fen without crashing and happily searches it. I say that is worse than crashing from the point of view of someone who refuses to check the correctness of what he is feeding the engine.)
 
 Output an error message? Please let us know which UCI diagnostic you are thinking of... none exists.
 
 I guess SF could be made to exit(1) upon encountering illegal input. But there is no need for that and it would needlessly clutter the code.
-
-If Stockfish becomes another internet worm, then to blame are not the Stockfish developers, but the person who decided to abuse Stockfish to make it do something it was never supposed to do.
 
 On the other hand, the GUI must carefully check fens and pgns. If you find a GUI through which you can crash Stockfish or any other engine, then by all means report it to that GUI's developers.
