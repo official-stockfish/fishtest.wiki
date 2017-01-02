@@ -51,3 +51,23 @@ A union is the bundling of patches that failed SPRT but with positive or near po
 
   1. Maximum 2 patches per union
   2. Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
+
+####Why SF crashes on incorrect fen?####
+
+Stockfish simply is not supposed to be fed uncontrolled data. If you still feed it uncontrolled data, then that is your mistake and you will just have to live with the disaster it may cause.
+
+If this one crash is "fixed", then 999,999 ways of crashing Stockfish remain. What you are asking for is to be provided with an false sense of security. You would like to think that you can rely on Stockfish being secure, but it is not and it will never be. Not if this crash is "fixed" and not if the next 100 crashes you will report are "fixed". So better wisen up and accept this before your hard disk gets eaten by corrupted fens.
+
+Abusing Stockfish can eat your files. But so can abusing the DEL command. If you cannot handle dangerous commands, stick to the GUI.
+
+Anyway, have you thought about what you would want SF to do?
+
+Silently accept corrupted input and produce nonsensical output? (Komodo8 swallows your fen without crashing and happily searches it. I say that is worse than crashing from the point of view of someone who refuses to check the correctness of what he is feeding the engine.)
+
+Output an error message? Please let us know which UCI diagnostic you are thinking of... none exists.
+
+I guess SF could be made to exit(1) upon encountering illegal input. But there is no need for that and it would needlessly clutter the code.
+
+If Stockfish becomes another internet worm, then to blame are not the Stockfish developers, but the person who decided to abuse Stockfish to make it do something it was never supposed to do.
+
+On the other hand, the GUI must carefully check fens and pgns. If you find a GUI through which you can crash Stockfish or any other engine, then by all means report it to that GUI's developers.
