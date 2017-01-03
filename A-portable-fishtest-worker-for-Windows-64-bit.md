@@ -1,9 +1,10 @@
 # Fishtest Worker Portable Install
 
 ### Features
-* Runs on any Windows 64-bit PC
-* The install script updates itself.
-* Easy: enter fishtest username and password only one time.
+* Runs on any Windows 64-bit computer.
+* Automatically detects CPU number and type, number of cores, hyperthreading.
+* Install script updates itself so you never have to re-download the portable worker.
+* You enter fishtest username and password only one time and never again.
 * Fishtest worker can be scheduled to run automatically at logon.
 * Coexists with any other Python and C++ installs you have. No need to remove them.
 * No administrative privileges needed.
@@ -26,7 +27,7 @@ Launch the `ONE_CLICK_RUN.bat` file. That's it.
    The `RUN_FIRST_PROFILER.bat` file examines your CPU and sets optimal settings for running the fishtest worker.  Then it asks for your fishtest `username` and `password`, while pointing your browser to [http://tests.stockfishchess.org/signup](http://tests.stockfishchess.org/signup) so you can get a fishtest `username` and `password` if you don’t have them already.
 4. Enter your fishtest `username` and `password` in the profiler.  That's it!  
 
-On this initial run, the `PROFILER` will launch the worker without any more input from you.  It also creates a file `ONE_CLICK_RUN.bat` that can be used to launch the worker with a single click.
+   On this initial run, the `PROFILER` will launch the worker without any more input from you.  It also creates a file `ONE_CLICK_RUN.bat` that can be used to launch the worker with a single click.
 
    In case you need to edit any settings (e.g. you made a typo), after you enter username and password, press S before the 10 seconds are up and follow the prompts.
 
@@ -45,18 +46,18 @@ You should run the `PROFILER` again in the following cases:
 
 ### Q&A: How Can I Change the Concurrency While Worker Is Running?
 
+Often people are interested in running the worker with low concurrency when the computer is under use, and with max possible concurrency when their computer is idle.  Here is how to accomplish this for a sample scenario of a 4-core CPU.
+
 There is a convenient way to change the number of concurrences of the worker while it is running so no data is lost.  You need to do two things:
 
 1. Interrupt the current run by pressing `Ctrl+C` and
 2. Re-launch the worker via a different `ONE_CLICK_RUN.bat` file that sets the desired concurrency.
 
-Often people are interested in running the worker with low concurrency when the computer is under use, and with max possible concurrency when their computer is idle.  Here is how to accomplish this for a sample scenario of a 4-core CPU.
-
-Suppose you have run the profile and already a `ONE_CLICK_RUN.bat` file that launches the worker with concurrency of 2 (on a 4-core CPU that would be the default`ONE_CLICK_RUN.bat` file produced by the `PROFILER`).  
+Here is how: suppose you have run the profile and already a `ONE_CLICK_RUN.bat` file that launches the worker with concurrency of 2 (on a 4-core CPU that would be the default`ONE_CLICK_RUN.bat` file produced by the `PROFILER`).  
 
 Rename the `ONE_CLICK_RUN.bat` file to `ONE_CLICK_RUN-C2.bat`.  From then on, you can always use it to launch the worker with a concurrency of 2.
 
-Suppose sometimes your PC is idle and you want to run the worker with concurrency of 3 during these times.  Make a copy of the `ONE_CLICK_RUN-C2.bat` file and call it `ONE_CLICK_RUN-C3.bat`.  Then open that file in a plain text editor, e.g., Start->All Programs->Accessories->Notepad, and on the next to last line change the `2` in `--concurrency 2`, to a `3` so it reads `--concurrency 3`, and save that file (as `ONE_CLICK_RUN-C3.bat`).
+Suppose also that sometimes your PC is idle and you want to run the worker with concurrency of 3 during these times.  Make a copy of the `ONE_CLICK_RUN-C2.bat` file and call it `ONE_CLICK_RUN-C3.bat`.  Then open that file in a plain text editor, e.g., Start->All Programs->Accessories->Notepad, and on the next to last line change the `2` in `--concurrency 2`, to a `3` so it reads `--concurrency 3`, and save that file with a new name, e.g., `ONE_CLICK_RUN-C3.bat`.
 
 From that point on, you can launch the worker with a concurrency of 2 or 3 as you wish using the appropriate `.bat` file.  Remember to first interrupt the running worker by pressing Ctrl+C in the worker window.
 
@@ -73,7 +74,9 @@ The `PROFILER` also launches the open source program RBTray.  Right-clicking on 
 
 If you run the `PROFILER` and then try to move the portable install folder, make sure the worker is not running and that `RBTRay` is not running. You might need to use Task Manager to terminate the `RBTray.exe` process launched by `PROFILER` (or just restart your PC).
 
-If the `PROFILER` says that the worker is already running, but you think it is not, use Task Manager to see if any of the following processes are running: `stockfish.exe`, `g++.exe`, `cc1plus.exe`, `python.exe`. The `PROFILER` will not proceed to launch the worker if any such processes are already running.
+If the `PROFILER` says that the worker is already running, but you think it is not, use Task Manager to see if any of the following processes are running: `stockfish.exe`, `g++.exe`, `cc1plus.exe`, `python.exe`. The `PROFILER` will not proceed to launch the worker if any such processes are already running.  It will kill these processes first.
+
+If you do not want the profiler to run the `RBTray.exe` program, just make an empty file called `norbtray.txt` in the root folder of the portable worker.  If a file with this name exists, `RBTray.exe` will not be launched by the `PROFILER`.
 
 ***
 
