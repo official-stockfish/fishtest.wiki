@@ -78,9 +78,12 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
         #!/bin/bash
         partitionid=0
         # partition the available cores in independent fishtest workers
-        # the sum of the partitions should be 17 = the number of physical cores -1
-        # the choice 3 14 is optimized for allowing both 7 threads and 1 thread runs
-        for partition in 3 14
+        # the sum of the partitions should be 17 = the number of physical cores - 1
+        # the choice 14 3 is optimized for allowing both 7 threads and 1 thread runs
+        # start the workers in descending order wrt the number of cores
+        # to minimize the time control error for the first batch of games
+        # (the time control is adjusted according to the CPU load)
+        for partition in 14 3
         do
           partitionid=\$((partitionid+1))
           mkdir part_\$partitionid
