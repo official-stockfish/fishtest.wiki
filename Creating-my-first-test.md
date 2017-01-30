@@ -182,7 +182,7 @@ Definitions:
 * *LTC* = Long time control (60+0.6)
 * *SPRT(x,y)* = SPRT test with elo0 = x and elo1 = y
 
-The following recommendations to choose the right parameters can be best understood with the graphical SPRT calculator at http://chess-sprt-calc.azurewebsites.net , which draws nice curves displaying pass-rate and average length of runs for various values of (x,y). When in doubt, stick with the standard tests parameters.
+The following recommendations to choose the right parameters can be best understood with the graphical SPRT calculator at http://chess-sprt-calc.azurewebsites.net , which draws nice curves displaying pass-rate and average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard tests parameters.
 
 ### Standard tests
 
