@@ -77,7 +77,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 ## MinGW-w64 & MSYS2
 
-[MSYS2](http://sourceforge.net/p/msys2/wiki/Home/) is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
+MSYS2 is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
 Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
 1. download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages.
