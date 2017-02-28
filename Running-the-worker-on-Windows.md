@@ -127,13 +127,13 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
   * 64 bit Windows:
   ````
   @echo off
-  PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
+  SET PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
   cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ````
   * 32 bit Windows:
   ````
   @echo off
-  PATH=C:\msys32\mingw32\bin;C:\msys32\usr\bin;%PATH%
+  SET PATH=C:\msys32\mingw32\bin;C:\msys32\usr\bin;%PATH%
   cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ````
 
