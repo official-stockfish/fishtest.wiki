@@ -219,6 +219,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   C:/msys32/mingw32/qt5-static/bin/qmake.exe -config release
   make
   strip projects/cli/cutechess-cli.exe
+  strip projects/gui/cutechess.exe
   ```
 
 64 bit version
@@ -233,4 +234,5 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   C:/msys64/mingw64/qt5-static/bin/qmake.exe -config release
   make
   strip projects/cli/cutechess-cli.exe
+  strip projects/gui/cutechess.exe
   ```
