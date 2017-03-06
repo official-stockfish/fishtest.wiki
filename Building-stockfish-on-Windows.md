@@ -80,7 +80,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 MSYS2 is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
 Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
 
-1. download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages.
+1. download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instructions to update the MSYS2 packages.
 
 2. install *make* and *MinGW* packages (64 bit or 32 bit according your operating system):
   * 64 bit Windows: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
@@ -203,5 +203,34 @@ It is possible to build windows stockfish from Ubuntu 14.04 and 15.04 (at the mo
   make clean
  ````
 
+### Building a static version of cutechess-cli.exe and cutechess.exe
 
+Download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instructions to update the MSYS2 packages.
 
+32 bit version
+
+1. start a MSYS2 MinGW 32 bit console
+2. start these commands (it takes several minutes)
+
+  ```
+  pacman -S git make mingw-w64-i686-gcc mingw-w64-i686-jasper mingw-w64-i686-qt5-static
+  git clone https://github.com/cutechess/cutechess.git
+  cd cutechess
+  C:/msys32/mingw32/qt5-static/bin/qmake.exe -config release
+  make
+  strip projects/cli/cutechess-cli.exe
+  ```
+
+64 bit version
+
+1. start a MSYS2 MinGW 64 bit console
+2. start these commands (it takes several minutes)
+
+  ```
+  pacman -S git make mingw-w64-x86_64-gcc mingw-w64-x86_64-jasper mingw-w64-x86_64-qt5-static
+  git clone https://github.com/cutechess/cutechess.git
+  cd cutechess
+  C:/msys64/mingw64/qt5-static/bin/qmake.exe -config release
+  make
+  strip projects/cli/cutechess-cli.exe
+  ```
