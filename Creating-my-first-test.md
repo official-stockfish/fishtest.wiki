@@ -5,6 +5,20 @@
 1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
 1. Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will likely get valuable feedback.
 
+## Pull requests
+
+* Are up-to-date with current master.
+* Ideally consist of a single commit, consider rebasing your branch if it has a long history.
+* Employ a coding style that is similar to surrounding code, including white space.
+* Pass [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search.
+* The git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change.' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* All patches that require testing (see below), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC. e.g.
+````
+STC:
+LLR: 2.95 (-2.94,2.94) [-3.00,1.00]
+Total: 90631 W: 16325 L: 16323 D: 57983
+````
+
 ## Initial setup
 
 Create a fork of the official Stockfish repository at https://github.com/official-stockfish/Stockfish and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
