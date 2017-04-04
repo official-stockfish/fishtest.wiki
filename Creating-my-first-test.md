@@ -130,6 +130,7 @@ echo "Done."
  TUNE(myKing, myBonus, myValue, my_post_update);
  ```
  You can add multiple functions and they will be called in the order you add them.
+
 8. By default, a variable `v` is tuned in the range `0` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
  
  ```c++
@@ -149,6 +150,7 @@ echo "Done."
  so that the range for `myQueen` is default.
 
  Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
+
 9. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
 10. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
 11. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature. 
