@@ -132,7 +132,7 @@ To measure the speedup of several builds of stockfish use one of these applicati
 * [Buildtester](http://software.farseer.org/): download the latest release [Buildtester 1.4.7.0](http://software.farseer.org/Software/BuildTester.7z)
 * [pyshbench](https://github.com/hazzl/pyshbench): download the latest release [pyshbench](https://github.com/hazzl/pyshbench/archive/master.zip)
 
-NB:
+Note:
 * Don't run other applications when measuring the speedup of stockfish (i.e. stop fishtest)
 * Run at least 50 benches for each build of stockfish to have accurate measures
 * PGO builds (Profile Guided Optimization, i.e. ``make profile-build ...``) from the same source code have different binaries and different speeds (the speed difference is negligible after switching to fixed depth bench during PGO) 
