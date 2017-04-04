@@ -134,9 +134,8 @@ To measure the speedup of several builds of stockfish use one of these applicati
 
 Note:
 * Don't run other applications when measuring the speedup of stockfish (i.e. stop fishtest)
-* Run at least 50 benches for each build of stockfish to have accurate measures
-* PGO builds (Profile Guided Optimization, i.e. ``make profile-build ...``) from the same source code have different binaries and different speeds (the speed difference is negligible after switching to fixed depth bench during PGO) 
-* A speedup of 0.3% could be meaningless (i.e. within the measurement noise, due to different PGO etc.)
+* Run at least 20 benches for each build of stockfish to have accurate measures
+* A speedup of 0.3% could be meaningless (i.e. within the measurement noise)
  
 ### Building stockfish with Link Time Optimization (LTO)
 It is possible to build stockfish with Link Time Optimization: on Haswell and newer cpu this gave a speedup of 2%, on Ivy Bridge and older cpu at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell cpu and newer:
