@@ -96,6 +96,7 @@ echo "Done."
     ```
 
  Change `my_tuning_branch` to whatever you want to name your branch.
+
 4. Switch to your newly created branch
 
     ```
