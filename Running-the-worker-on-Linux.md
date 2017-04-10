@@ -1,9 +1,9 @@
 ### Requirements
 
-To use fishtest on a minimal Debian/Ubuntu Server ensure that your system meets the requirements:
+To use fishtest on a minimal Debian/Ubuntu (suggested Ubuntu 16.10 or later, the Stockfish tuning branch triggers a gcc bug in Ubuntu 16.04) ensure that your system meets the requirements:
 ```
-sudo apt-get update
-sudo apt-get install python git build-essential libqtcore4 libnuma-dev
+sudo apt update -y
+sudo apt install -y python git build-essential libqtcore4 libnuma-dev
 ```
 
 ### Setup fishtest
@@ -77,13 +77,13 @@ SyntaxError: Missing parentheses in call to 'print'
 ```
 You are probably running ```python3```. As a workaround, simply replace ```python``` by ```python2``` above.
 
-### Running the worker on RHEL6/Centos6
-Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC.  It installs side-by-side seamlessly: https://access.redhat.com/documentation/en-US/Red_Hat_Developer_Toolset/2/html/User_Guide/sect-Red_Hat_Developer_Toolset-Install.html
+### Running the worker on RHEL/CentOS
+Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC.  It installs side-by-side seamlessly: https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
 
 Then, create a file called launch_worker.sh, with these commands:
 ```
 #!/bin/bash
-source /opt/rh/devtoolset-2/enable
+source scl_source enable devtoolset-6
 sudo -i -u fishtest nohup python fishtest-master/worker/worker.py &
 ```
 And use that to launch the worker.
