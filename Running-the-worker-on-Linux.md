@@ -1,9 +1,9 @@
 ### Requirements
 
-To use fishtest on a minimal Debian/Ubuntu (suggested Ubuntu 16.10 or later, the Stockfish tuning branch triggers a gcc bug in Ubuntu 16.04) ensure that your system meets the requirements:
+To use fishtest on a minimal Debian/Ubuntu (Ubuntu 16.04 not suggested, the Stockfish tuning branch triggers a gcc bug) ensure that your system meets the requirements:
 ```
 sudo apt update -y
-sudo apt install -y python git build-essential libqtcore4 libnuma-dev
+sudo apt install -y python git unzip build-essential libqtcore4 libnuma-dev
 ```
 
 ### Setup fishtest
