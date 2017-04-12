@@ -3,7 +3,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
 1. Make a clean install of Ubuntu in a virtual machine or start an EC2 instance of AWS (e.g. t2.micro)
 2. Login to Ubuntu and create this script "setup-fishtest.sh"
 
-  ````
+  ```bash
   #!/bin/bash
   # to setup fishtest on Ubuntu, simply run: 
   # sudo bash setup-fishtest.sh
@@ -103,13 +103,13 @@ Instructions to install a development fishtest server, tested working with Ubunt
   
   # start fishtest server
   sudo -i -u fishtest /home/fishtest/fishtest/fishtest/start.sh
-  ````
+  ```
 
 3. Run the setup script using sudo
 
-  ````
+  ```
   sudo bash setup-fishtest.sh
-  ````
+  ```
 
 4. Open a web browser using the ip_address of the fishtest server and the port 6543 (http://ip_address:6543/login) and create some tests with these users:
   1. user00 (with password user00), to approve test
@@ -117,7 +117,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
 
 5. Connect a worker using the ip_address of the fishtest server and the port 6543. To have multiple workers make some copies of "worker" folder. To automate the connection write a fishtest.cfg in each folder, here an example for user00
 
-  ````
+  ```
   [login]
   username = user00
   password = user00
@@ -126,15 +126,15 @@ Instructions to install a development fishtest server, tested working with Ubunt
   host = <ip_address>
   port = 6543
   concurrency = 1
-  ````
+  ```
 
 6. To debug the server, login on Ubuntu, run "start_dev.sh" using the commands below, and open a browser using the port 6542 (http://ip_address:6542)
 
-  ````
+  ```
   sudo su - fishtest
   cd fishtest/fishtest
   start_dev.sh
-  ````
+  ```
 
 7. Some notes:
   1. the setup script installs only the strictly necessary packages using, when possible, the standard Ubuntu packages.
