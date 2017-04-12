@@ -81,10 +81,21 @@ You are probably running ```python3```. As a workaround, simply replace ```pytho
 Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC.  It installs side-by-side seamlessly: https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
 
 Then, create a file called launch_worker.sh, with these commands:
-```
+```bash
 #!/bin/bash
+# usage: launch_worker.sh  [<n_cores> <username> <password>]
+# <n_cores>: number of cores to be used in fishtest. Suggested max value = n. physical cores-1
+# <username>: username on fishtest
+# <password>: password on fishtest
+# The three parameters are mandatory only for the first execution
+
 source scl_source enable devtoolset-6
-sudo -i -u fishtest nohup python fishtest-master/worker/worker.py &
+
+if [ $# -gt 0 ]; then
+  sudo -i -u fishtest python fishtest-master/worker/worker.py --concurrency $1 $2 $3
+else
+  sudo -i -u fishtest python fishtest-master/worker/worker.py
+fi
 ```
 And use that to launch the worker.
 
