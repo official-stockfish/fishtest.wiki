@@ -16,7 +16,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
     1. download [MinGW-w64 (64-bit) GCC 6.3.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/6.3.0/threads-posix/seh/x86_64-6.3.0-release-posix-seh-rt_v5-rev2.7z) and extract the mingw64 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
 
     2. in *C:\MinGW* directory, create a text file named *makefish64.bat* and copy in it the text below (keep only the section that fits your CPU architecture, delete the others sections):
-    ````
+    ```bat
     @echo off
     set PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
     cd "C:\MinGW\Stockfish-master\src"
@@ -43,12 +43,12 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
     
     make clean
 
-    ````
+    ```
   * 32 bit Windows:
     1. download [MinGW-w64 (32-bit) GCC 6.3.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/6.3.0/threads-posix/dwarf/i686-6.3.0-release-posix-dwarf-rt_v5-rev2.7z) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
 
     2.  in *C:\MinGW* directory, write a file *makefish32.bat* with:
-    ````
+    ```bat
     @echo off
     set PATH=C:\MinGW\mingw32\bin;C:\MinGW\msys\1.0\bin;%PATH%
     cd "C:\MinGW\Stockfish-master\src"
@@ -58,7 +58,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
     strip stockfish.exe
     move stockfish.exe stockfish_32bit.exe
     make clean
-    ````
+    ```
 
 3. download the latest [Stockfish source code](https://github.com/official-stockfish/Stockfish/archive/master.zip) from GitHub and extract the content in *C:\MinGW*, check to have the directory *C:\MinGW\Stockfish-master\src*
 
@@ -68,12 +68,12 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 * to build stockfish manually, write a file *mingw-shell.bat* to start a cmd prompt with the PATH variable set in order:
 
-  ````
+  ```bat
   @echo off
   set PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
   cd "C:\MinGW"
   "cmd.exe"
-  ````
+  ```
 
 ## MinGW-w64 & MSYS2
 
@@ -183,7 +183,7 @@ It is possible to lower the compile time on cpu multi core using make with the f
 ### Cross compilation from Ubuntu
 It is possible to build windows stockfish from Ubuntu 14.04 and 15.04 (at the moment Ubuntu 16.04 has problems with PGO build). Simply copy this text in a crossfish.sh file (change the make directive according your CPU architecture) and run `bash crossfish.sh`
 
-  ````
+  ```bash
   #!/bin/bash
   sudo dpkg --add-architecture i386 && sudo apt update -y && sudo apt install -y \
     make \
@@ -200,7 +200,7 @@ It is possible to build windows stockfish from Ubuntu 14.04 and 15.04 (at the mo
   wine ./stockfish bench
   mv stockfish ../../stockfish-cross.exe
   make clean
- ````
+ ```
 
 ### Building a static version of cutechess-cli.exe and cutechess.exe
 
