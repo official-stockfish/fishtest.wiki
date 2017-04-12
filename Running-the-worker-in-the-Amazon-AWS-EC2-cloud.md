@@ -38,7 +38,7 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
      4. Subnet: select the zone you prefer from a cost point of view, leave at default if no preference.
      5. A crucial step, open the 'advanced details' section (scroll to the bottom of the page, at the left) and fill out the 'User data' section with the following script (just copy and paste), where you replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
         
-        ````
+        ```bash
         #!/bin/bash
         # replace USERNAME and PASSWORD with your fishtest username and password
         # the double quotes deal with symbols in username or password: don't delete them
@@ -109,7 +109,7 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
         
         # if we come here, terminate
         poweroff
-        ````
+        ```
   4. Click Review and Launch, ignore the warnings.
   5. Click Launch
   6. You will not need to use the key pair, since you don't need to login. Select: Proceed without a key pair. Click: I acknowledge that I will not be able to connect.. Click: Request Spot Instances.
