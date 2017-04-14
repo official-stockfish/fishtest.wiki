@@ -1,5 +1,14 @@
 The following instructions are for fishtest installation on a Windows machine that will run test matches (a worker). Other sources of information on the same subject include [windows-step-by-step-installation.txt](https://github.com/glinscott/fishtest/blob/master/windows-step-by-step-installation.txt) and the video https://www.youtube.com/watch?v=jePuj9-T4oU .
 
+### Windows Subsystem for Linux
+If you are an experienced Linux user and you have a supported Windows platform, you can run the worker:
+* enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide), and
+* simply following the [[Running the worker on Linux]].
+
+Astonishingly Stockfish got a little speedup (3-4%) when running as Linux application in WSL respect to when running as Windows application.
+
+If you are not a Linux user, please don't try this at home, and use the following instructions.
+
 ### Setup Python on Windows
 
 On Windows you will need to install Python 2.7.x (not 3.x series), choose 32 or 64 bit according your Windows version:
