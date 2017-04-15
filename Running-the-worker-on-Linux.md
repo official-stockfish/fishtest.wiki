@@ -78,7 +78,9 @@ SyntaxError: Missing parentheses in call to 'print'
 You are probably running ```python3```. As a workaround, simply replace ```python``` by ```python2``` above.
 
 ### Running the worker on RHEL/CentOS
-Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC.  It installs side-by-side seamlessly: https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
+Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC.  It installs side-by-side seamlessly, simply follow the instruction for your OS:
+
+https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
 
 Then, create a file called launch_worker.sh, with these commands:
 ```bash
