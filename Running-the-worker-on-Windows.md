@@ -7,7 +7,7 @@ If you are an experienced Linux user and you have a supported Windows platform, 
 
 Astonishingly Stockfish got a little speedup (3-4%) when running as Linux application in WSL respect to when running as Windows application.
 
-If you are not a Linux user, please don't try this at home, and use [[A portable fishtest worker for Windows 64 bit]] or the following instructions to do a manual installation.
+If you are not a Linux user, better to use [[A portable fishtest worker for Windows 64 bit]] or the following instructions to do a manual installation.
 
 ### Setup Python on Windows
 
