@@ -1,14 +1,14 @@
-Instructions to install a development fishtest server, tested working with Ubuntu 16.04 LTS, Ubuntu 15.10 and Ubuntu 14.04 LTS:
+Instructions to install a development fishtest server, tested working with Ubuntu from 14.04 to 17.04.
 
-1. Make a clean install of Ubuntu in a virtual machine or start an EC2 instance of AWS (e.g. t2.micro)
-2. Login to Ubuntu and create this script "setup-fishtest.sh"
+1. Make a clean install of Ubuntu (virtual machine, cloud instance etc.)
+2. Login to Ubuntu and create this script *setup-fishtest.sh*
 
   ```bash
   #!/bin/bash
   # to setup fishtest on Ubuntu, simply run: 
   # sudo bash setup-fishtest.sh
   #
-  # to use fishtest connect to:
+  # to use fishtest opena a browser and connect to:
   # http://<ip-address>:6543
   
   # install required packages
@@ -61,7 +61,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # write and apply a patch to make Mako template working.
   # as of Pyramid 1.5, Mako templates are no longer configured by default.
   # see http://docs.pylonsproject.org/projects/pyramid/en/1.5-branch/whatsnew-1.5.html
-  # this serves until pull #43 will be merged
+  # this patch serves until pull #43 will be merged
   # https://github.com/glinscott/fishtest/pull/43
   
   cat << EOF > mako.patch
@@ -89,12 +89,29 @@ Instructions to install a development fishtest server, tested working with Ubunt
   +    'pyramid_mako',
        'waitress',
        'psutil',
-       'pymongo',
-  
+       'pymongo',  
   EOF
   sudo -i -u fishtest patch -p0 < mako.patch
+ 
+  # write and apply a patch to make pserve working.
+  # with Pyramid 1.8.x the pserve options --monitor-restart was dropped.
+  # see http://docs.pylonsproject.org/projects/pyramid/en/latest/pscripts/pserve.html
+  # this patch serves until pull #106 will be merged
+  # https://github.com/glinscott/fishtest/pull/106
   
+  cat << EOF > pserve.patch
+  diff -Naur fishtest-master/fishtest/start.sh fishtest/fishtest/start.sh
+  --- fishtest-master/fishtest/start.sh   2017-02-16 17:24:54.000000000 -0800
+  +++ fishtest/fishtest/start.sh  2017-04-16 06:58:11.841925890 -0700
+  @@ -4,4 +4,4 @@
+   pkill -f pserve
   
+   cd /home/fishtest/fishtest/fishtest
+  -nohup pserve --monitor-restart production.ini >nohup.out &
+  +nohup pserve production.ini >nohup.out &
+  EOF
+  sudo -i -u fishtest patch -p0 < pserve.patch
+   
   # setup fishtest
   cd /home/fishtest/fishtest/fishtest
   python setup.py develop
@@ -112,23 +129,15 @@ Instructions to install a development fishtest server, tested working with Ubunt
   ```
 
 4. Open a web browser using the ip_address of the fishtest server and the port 6543 (http://ip_address:6543/login) and create some tests with these users:
-  1. user00 (with password user00), to approve test
-  2. user01 (with password user01), to create test
+  * user00 (with password user00), to approve test
+  * user01 (with password user01), to create test
 
-5. Connect a worker using the ip_address of the fishtest server and the port 6543. To have multiple workers make some copies of "worker" folder. To automate the connection write a fishtest.cfg in each folder, here an example for user00
-
+5. Connect a worker using the ip_address of the fishtest server and the port 6543, to have multiple workers make some copies of *worker* folder.
   ```
-  [login]
-  username = user00
-  password = user00
-  
-  [parameters]
-  host = <ip_address>
-  port = 6543
-  concurrency = 1
+  python worker.py --host <ip_address> --port 6543 --concurrency <n_cores> <username> <password>
   ```
 
-6. To debug the server, login on Ubuntu, run "start_dev.sh" using the commands below, and open a browser using the port 6542 (http://ip_address:6542)
+6. To debug the server, login on Ubuntu, run *start_dev.sh* using the commands below, and open a browser using the port 6542 (http://ip_address:6542)
 
   ```
   sudo su - fishtest
@@ -137,5 +146,5 @@ Instructions to install a development fishtest server, tested working with Ubunt
   ```
 
 7. Some notes:
-  1. the setup script installs only the strictly necessary packages using, when possible, the standard Ubuntu packages.
-  2. the server is not able to make builds for windows workers. Install MinGW on windows in order to have the worker making native builds.
+  * the setup script installs only the strictly necessary packages using, when possible, the standard Ubuntu packages.
+  * the server is not able to make builds for Windows workers. Follow [[Running the worker on Windows]] to install MinGW-w64 in order to have the worker making native Windows builds.
