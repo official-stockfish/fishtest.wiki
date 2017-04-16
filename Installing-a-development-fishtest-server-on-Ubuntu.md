@@ -1,7 +1,7 @@
 Instructions to install a development fishtest server, tested working with Ubuntu from 14.04 to 17.04.
 
 1. Make a clean install of Ubuntu (virtual machine, cloud instance etc.)
-2. Login to Ubuntu and create this script *setup-fishtest.sh*
+2. Login to Ubuntu and write this script *setup-fishtest.sh*
 
   ```bash
   #!/bin/bash
