@@ -5,10 +5,10 @@ Instructions to install a development fishtest server, tested working with Ubunt
 
   ```bash
   #!/bin/bash
-  # to setup fishtest on Ubuntu, simply run: 
+  # to setup a fishtest server on Ubuntu, simply run: 
   # sudo bash setup-fishtest.sh
   #
-  # to use fishtest opena a browser and connect to:
+  # to use fishtest open a browser and connect to:
   # http://<ip-address>:6543
   
   # install required packages
@@ -39,7 +39,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   diff -Naur fishtest-master/fishtest/fishtest/__init__.py fishtest/fishtest/fishtest/__init__.py
   --- fishtest-master/fishtest/fishtest/__init__.py	2016-01-03 18:42:35.000000000 +0100
   +++ fishtest/fishtest/fishtest/__init__.py	2016-01-06 22:12:12.404453300 +0100
-  @@ -66,4 +66,14 @@
+  @@ -67,4 +67,14 @@
      config.add_route('api_request_spsa', '/api/request_spsa')
    
      config.scan()
