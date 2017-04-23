@@ -118,8 +118,46 @@ Instructions to install a development fishtest server, tested working with Ubunt
   cat /dev/null > /home/fishtest/fishtest.secret
   chown fishtest:fishtest /home/fishtest/fishtest.secret
   
+  # install fishtest as systemd service
+  cat << EOF > /etc/systemd/system/fishtest.service
+  [Unit]
+  Description=Fishtest Server: connect to port 6543
+  
+  [Service]
+  Type=forking
+  ExecStart=/home/fishtest/fishtest/fishtest/start.sh
+  Restart=on-failure
+  RestartSec=3
+  User=fishtest
+  WorkingDirectory=/home/fishtest/fishtest/fishtest
+  
+  [Install]
+  WantedBy=multi-user.target
+  EOF
+
+  # install also fishtest debug as systemd service
+  cat << EOF > /etc/systemd/system/fishtest_dbg.service
+  [Unit]
+  Description=Fishtest Server Debug: connect on port 6542
+  
+  [Service]
+  Type=simple
+  ExecStart=/home/fishtest/fishtest/fishtest/start_dev.sh
+  User=fishtest
+  WorkingDirectory=/home/fishtest/fishtest/fishtest
+  
+  [Install]
+  WantedBy=multi-user.target
+  EOF
+
+  # enable the autostart for fishtest.service
+  systemctl daemon-reload
+  systemctl enable fishtest.service
+
   # start fishtest server
-  sudo -i -u fishtest /home/fishtest/fishtest/fishtest/start.sh
+  systemctl start fishtest.service
+  
+
   ```
 
 3. Run the setup script using sudo
@@ -137,12 +175,14 @@ Instructions to install a development fishtest server, tested working with Ubunt
   python worker.py --host <ip_address> --port 6543 --concurrency <n_cores> <username> <password>
   ```
 
-6. To debug the server, login on Ubuntu, run *start_dev.sh* using the commands below, and open a browser using the port 6542 (http://ip_address:6542)
+6. To debug the server with the Pyramid Debug Toolbar, login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
 
   ```
-  sudo su - fishtest
-  cd fishtest/fishtest
-  start_dev.sh
+  # start the debug session
+  sudo systemctl start fishtest_dbg.service
+  
+  # stop the debug session
+  sudo systemctl stop fishtest_dbg.service
   ```
 
 7. Some notes:
