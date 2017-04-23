@@ -138,7 +138,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # install also fishtest debug as systemd service
   cat << EOF > /etc/systemd/system/fishtest_dbg.service
   [Unit]
-  Description=Fishtest Server Debug: connect on port 6542
+  Description=Fishtest Server Debug: connect to port 6542
   
   [Service]
   Type=simple
