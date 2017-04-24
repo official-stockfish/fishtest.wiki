@@ -278,7 +278,7 @@ Then send us a pull request. We will verify the speed up, for 3 reasons:
 
 If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under a special fishtest SPRT[0, 5] test at STC. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Because speed optimization is a non functional change, STC is enough, no need to further run the LTC.
 
-## Pull requests
+## I'm ready for my pull request!
 
 Once you are ready, once your idea passed the tests and/or you have enough speed data to support your improvements, congratulations :-) You can now open a pull request against the master branch of official-stockfish.
 
