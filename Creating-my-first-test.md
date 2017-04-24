@@ -5,20 +5,6 @@
 1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
 1. Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will likely get valuable feedback.
 
-## Pull requests
-
-* Are up-to-date with current master.
-* Ideally consist of a single commit, consider rebasing your branch if it has a long history.
-* Employ a coding style that is similar to surrounding code, including white space.
-* Pass [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search.
-* The git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change.' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
-* All patches that require testing (see below), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC. e.g.
-````
-STC:
-LLR: 2.95 (-2.94,2.94) [-3.00,1.00]
-Total: 90631 W: 16325 L: 16323 D: 57983
-````
-
 ## Initial setup
 
 Create a fork of the official Stockfish repository at https://github.com/official-stockfish/Stockfish and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
@@ -291,3 +277,22 @@ Then send us a pull request. We will verify the speed up, for 3 reasons:
 1. The speedup needs to be put in perspective with the code changes. If the code changes are invasive and/or ugly, only to achieve a small speedup, we will probably not accept the patch. This is subject to our appreciation.
 
 If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under a special fishtest SPRT[0, 5] test at STC. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Because speed optimization is a non functional change, STC is enough, no need to further run the LTC.
+
+## Pull requests
+
+Once you are ready, once your idea passed the tests and/or you have enough speed data to support your improvements, congratulations :-) You can now open a pull request against the master branch of official-stockfish.
+
+Please follow these guidelines for your pull requests:
+
+* they are up-to-date with current master.
+* they consist of a single commit; consider rebasing your branch if it has a long history.
+* they employ a coding style that is similar to surrounding Stockfish code, including white space.
+* they pass [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search.
+* there is a high-level description of the patch in the git comment log message and in the pull request comment.
+* the git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change.' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* all patches that require testing (see above), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC. e.g.
+````
+STC:
+LLR: 2.95 (-2.94,2.94) [-3.00,1.00]
+Total: 90631 W: 16325 L: 16323 D: 57983
+````
