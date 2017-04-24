@@ -122,6 +122,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   cat << EOF > /etc/systemd/system/fishtest.service
   [Unit]
   Description=Fishtest Server: connect to port 6543
+  After=multi-user.target
   
   [Service]
   Type=forking
@@ -132,13 +133,14 @@ Instructions to install a development fishtest server, tested working with Ubunt
   WorkingDirectory=/home/fishtest/fishtest/fishtest
   
   [Install]
-  WantedBy=multi-user.target
+  WantedBy=graphical.target
   EOF
 
   # install also fishtest debug as systemd service
   cat << EOF > /etc/systemd/system/fishtest_dbg.service
   [Unit]
   Description=Fishtest Server Debug: connect to port 6542
+  After=multi-user.target
   
   [Service]
   Type=simple
@@ -147,7 +149,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   WorkingDirectory=/home/fishtest/fishtest/fishtest
   
   [Install]
-  WantedBy=multi-user.target
+  WantedBy=graphical.target
   EOF
 
   # enable the autostart for fishtest.service
