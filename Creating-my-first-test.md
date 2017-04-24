@@ -280,7 +280,7 @@ If the above steps are not enough to clarify the opportunity to commit the patch
 
 ## I'm ready for my pull request!
 
-Once you are ready, once your idea passed the tests and/or you have enough speed data to support your improvements, congratulations :-) You can now open a pull request against the master branch of official-stockfish.
+Once you are ready, once your tests with your nice idea passed and/or you have enough speed data to support your improvements, congratulations: you can now open a pull request against the master branch of official-stockfish :-)
 
 Please follow these guidelines for your pull requests:
 
