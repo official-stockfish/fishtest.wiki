@@ -289,7 +289,7 @@ Please follow these guidelines for your pull requests:
 * they employ a coding style that is similar to surrounding Stockfish code, including white space.
 * they pass [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search.
 * there is a high-level description of the patch in the git comment log message and in the pull request comment.
-* the git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change.' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* the git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
 * all patches that require testing (see above), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC. e.g.
 ````
 STC: 
