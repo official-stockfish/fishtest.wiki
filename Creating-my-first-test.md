@@ -292,7 +292,11 @@ Please follow these guidelines for your pull requests:
 * the git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change.' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
 * all patches that require testing (see above), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC. e.g.
 ````
-STC:
-LLR: 2.95 (-2.94,2.94) [-3.00,1.00]
-Total: 90631 W: 16325 L: 16323 D: 57983
+STC: 
+LLR: 2.96 (-2.94,2.94) [0.00,5.00] 
+Total: 38906 W: 7125 L: 6835 D: 24946 
+
+LTC: 
+LLR: 2.95 (-2.94,2.94) [0.00,5.00] 
+Total: 28600 W: 3752 L: 3543 D: 21305 
 ````
