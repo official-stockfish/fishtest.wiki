@@ -164,7 +164,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
 3. Run the setup script using sudo
 
   ```
-  sudo bash setup-fishtest.sh
+  sudo -H bash setup-fishtest.sh
   ```
 
 4. Open a web browser using the ip_address of the fishtest server and the port 6543 (http://ip_address:6543/login) and create some tests with these users:
