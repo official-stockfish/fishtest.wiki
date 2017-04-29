@@ -31,11 +31,11 @@ Instructions to install a development fishtest server, tested working with Ubunt
   sudo -i -u fishtest mv fishtest-master fishtest
   
   
-  # write and apply a patch to add some default users:
+  # apply a patch to add some default users:
   # "user00" (with password "user00"), as approver
   # "user01" (with password "user01"), as normal user
   
-  cat << EOF > users.patch
+  sudo -i -u fishtest patch -p0 << EOF
   diff -Naur fishtest-master/fishtest/fishtest/__init__.py fishtest/fishtest/fishtest/__init__.py
   --- fishtest-master/fishtest/fishtest/__init__.py	2016-01-03 18:42:35.000000000 +0100
   +++ fishtest/fishtest/fishtest/__init__.py	2016-01-06 22:12:12.404453300 +0100
@@ -55,16 +55,15 @@ Instructions to install a development fishtest server, tested working with Ubunt
   +  
      return config.make_wsgi_app()
   EOF
-  sudo -i -u fishtest patch -p0 < users.patch 
   
   
-  # write and apply a patch to make Mako template working.
+  # apply a patch to make Mako template working.
   # as of Pyramid 1.5, Mako templates are no longer configured by default.
   # see http://docs.pylonsproject.org/projects/pyramid/en/1.5-branch/whatsnew-1.5.html
   # this patch serves until pull #43 will be merged
   # https://github.com/glinscott/fishtest/pull/43
   
-  cat << EOF > mako.patch
+  sudo -i -u fishtest patch -p0 << EOF
   diff -Naur fishtest-master/fishtest/fishtest/__init__.py fishtest/fishtest/fishtest/__init__.py
   --- fishtest-master/fishtest/fishtest/__init__.py	2016-01-03 18:42:35.000000000 +0100
   +++ fishtest/fishtest/fishtest/__init__.py	2016-01-06 22:04:07.467940700 +0100
@@ -91,15 +90,15 @@ Instructions to install a development fishtest server, tested working with Ubunt
        'psutil',
        'pymongo',  
   EOF
-  sudo -i -u fishtest patch -p0 < mako.patch
  
-  # write and apply a patch to make pserve working.
+ 
+  # apply a patch to make pserve working.
   # with Pyramid 1.8.x the pserve options --monitor-restart was dropped.
   # see http://docs.pylonsproject.org/projects/pyramid/en/latest/pscripts/pserve.html
   # this patch serves until pull #106 will be merged
   # https://github.com/glinscott/fishtest/pull/106
   
-  cat << EOF > pserve.patch
+  sudo -i -u fishtest patch -p0 << EOF
   diff -Naur fishtest-master/fishtest/start.sh fishtest/fishtest/start.sh
   --- fishtest-master/fishtest/start.sh   2017-02-16 17:24:54.000000000 -0800
   +++ fishtest/fishtest/start.sh  2017-04-16 06:58:11.841925890 -0700
@@ -110,7 +109,7 @@ Instructions to install a development fishtest server, tested working with Ubunt
   -nohup pserve --monitor-restart production.ini >nohup.out &
   +nohup pserve production.ini >nohup.out &
   EOF
-  sudo -i -u fishtest patch -p0 < pserve.patch
+ 
    
   # setup fishtest
   cd /home/fishtest/fishtest/fishtest
