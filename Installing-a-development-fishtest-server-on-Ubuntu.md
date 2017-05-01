@@ -1,4 +1,4 @@
-Instructions to install a development fishtest server, tested working with Ubuntu from 14.04 to 17.04.
+Instructions to install a development fishtest server, tested working with Ubuntu from 15.10 to 17.04.
 
 1. Make a clean install of Ubuntu (virtual machine, cloud instance etc.)
 2. Login to Ubuntu and write this script *setup-fishtest.sh*
@@ -25,11 +25,13 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # create user fishtest
   useradd -m fishtest
   
-  # download fishtest
-  sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zip
-  sudo -i -u fishtest unzip master.zip
-  sudo -i -u fishtest mv fishtest-master fishtest
-  
+  # download and prepare fishtest
+  sudo -i -u fishtest << EOF
+  wget https://github.com/glinscott/fishtest/archive/master.zip
+  unzip master.zip
+  mv fishtest-master fishtest
+  touch fishtest.secret
+  EOF
   
   # apply a patch to add some default users:
   # "user00" (with password "user00"), as approver
@@ -114,8 +116,6 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # setup fishtest
   cd /home/fishtest/fishtest/fishtest
   python setup.py develop
-  cat /dev/null > /home/fishtest/fishtest.secret
-  chown fishtest:fishtest /home/fishtest/fishtest.secret
   
   # install fishtest as systemd service
   cat << EOF > /etc/systemd/system/fishtest.service
@@ -186,6 +186,3 @@ Instructions to install a development fishtest server, tested working with Ubunt
   sudo systemctl stop fishtest_dbg.service
   ```
 
-7. Some notes:
-  * the setup script installs only the strictly necessary packages using, when possible, the standard Ubuntu packages.
-  * the server is not able to make builds for Windows workers. Follow [[Running the worker on Windows]] to install MinGW-w64 in order to have the worker making native Windows builds.
