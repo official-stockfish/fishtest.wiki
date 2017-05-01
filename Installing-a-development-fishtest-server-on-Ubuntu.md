@@ -14,9 +14,10 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # install required packages
   apt update
   apt install -y unzip zsh
-  apt install -y python python-dev python-pip python-numpy python-scipy python-zmq
   apt install -y mongodb-server
+  apt install -y python python-dev python-pip python-numpy python-scipy python-zmq
   
+  pip install --upgrade pip
   pip install pyramid
   pip install waitress
   pip install boto
