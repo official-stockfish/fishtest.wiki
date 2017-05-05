@@ -1,14 +1,41 @@
-Fishtest is a distributed task queue for testing chess engines. The main instance
-for testing the chess engine [Stockfish](https://github.com/official-stockfish/Stockfish) is http://tests.stockfishchess.org
+Fishtest is a distributed task queue for testing chess engines through self playing. The main instance
+for testing the chess engine [Stockfish](https://github.com/official-stockfish/Stockfish) is:
 
-Developers submit patches with new ideas according to the guidelines [[Creating my first test]]. CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing ideas and improvements.
+http://tests.stockfishchess.org
+
+## How Fishtest works
+
+Developers submit patches with new ideas and improvements, CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing the patches.
+
+The fishtest worker:
+- automatically connects to the server to download: a chess opening book, the [cutechess-cli](http://cutechess.com) chess game manager and the chess engine sources (for the actual master and for the patch with the new idea) that will be compiled according to the type of worker platform.
+- starts a batch of games using cutechess-cli.
+- uploads the games results on the server.
+
+The fishtest server:
+- provides several test templates to generate tests for the patches.
+- manages the queue of the tests according customizable priorities.
+- computes several probabilistic values from the game results sent by the workers.
+- updates and publishes the results of ongoing tests.
+- stops tests according some bounds and publishes the final tests results.
+
+## How to contribute to Stockfish/Fishtest
+
+If you are a developer, fork [Stockfish](https://github.com/official-stockfish/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
+You can also contribute to improve [Fishtest](https://github.com/glinscott/fishtest): to test a patch locally on your computer simply follow [[Installing a development fishtest server on Ubuntu]].
 
 * [[Creating my first test]]
 * [[Fishtest FAQ]]
+* [[Building stockfish on Windows]]
+* [[Installing a development fishtest server on Ubuntu]]
+
+
+Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Fishtest following these instructions:
+
 * [[A portable fishtest worker for Windows 64 bit]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
-* [[Installing a development fishtest server on Ubuntu]]
-* [[Building stockfish on Windows]]
+
+
