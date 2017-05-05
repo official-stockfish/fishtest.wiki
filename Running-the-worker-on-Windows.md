@@ -27,9 +27,9 @@ or, in case you have a git installation, you can clone it.
 git clone https://github.com/glinscott/fishtest.git
 ```
 
-### Get username/password for fishnet
+### Get username/password for fishtest
 
-In case you have not done so already, get a new account/password on fishnet:
+In case you have not done so already, get a new account/password:
 
 http://tests.stockfishchess.org/signup
 
