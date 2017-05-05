@@ -1,3 +1,13 @@
+## Get username/password for fishtest
+
+In case you have not done so already, get a new account/password:
+
+http://tests.stockfishchess.org/signup
+
+Please mind that after the registration you will be automatically redirected to the [login page](http://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
+
+## Install the worker
+
 In case you have not installed the worker on your computer yet,
 follow the installation instructions on these pages :
 
