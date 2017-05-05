@@ -28,9 +28,9 @@ sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zi
 sudo -i -u fishtest unzip master.zip
 ```
 
-### Get username/password for fishnet
+### Get username/password for fishtest
 
-In case you have not done so already, get a new account/password on fishnet:
+In case you have not done so already, get a new account/password:
 
 http://tests.stockfishchess.org/signup
 
