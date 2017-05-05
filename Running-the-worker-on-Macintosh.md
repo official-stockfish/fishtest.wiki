@@ -32,9 +32,9 @@ curl http://cassio.free.fr/stockfish/macintosh-INSTALL -o macintosh-INSTALL
 sh  macintosh-INSTALL
 ```
 
-### Get username/password for fishnet
+### Get username/password for fishtest
 
-In case you have not done so already, get a new account/password on fishnet:
+In case you have not done so already, get a new account/password:
 
 http://tests.stockfishchess.org/signup
 
