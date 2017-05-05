@@ -38,6 +38,8 @@ In case you have not done so already, get a new account/password:
 
 http://tests.stockfishchess.org/signup
 
+Please mind that after the registration you will be automatically redirected to the [login page](http://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
+
 ## Launching the worker
 
 To launch the worker open a Terminal window in *fishtest-master/worker* directory and run
