@@ -22,16 +22,17 @@ The fishtest server:
 ## How to contribute to Stockfish/Fishtest
 
 If you are a developer, fork [Stockfish](https://github.com/official-stockfish/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
-You can also contribute to improve [Fishtest](https://github.com/glinscott/fishtest): to test a patch locally on your computer simply follow [[Installing a development fishtest server on Ubuntu]].
+You can also contribute to improve [Fishtest](https://github.com/glinscott/fishtest): to test a patch locally on your computer simply follow [[Installing a development fishtest server on Ubuntu]]. Read these pages:
 
-* [[Creating my first test]]
 * [[Fishtest FAQ]]
+* [[Creating my first test]]
 * [[Building stockfish on Windows]]
 * [[Installing a development fishtest server on Ubuntu]]
 
 
-Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the Fishtest following these instructions:
+Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by installing the Fishtest worker on your PC. Simply follow these instructions:
 
+* [[Fishtest FAQ]]
 * [[A portable fishtest worker for Windows 64 bit]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
