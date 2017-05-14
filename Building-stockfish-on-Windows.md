@@ -5,11 +5,11 @@ Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) usin
 MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW-w64 and the deficiencies of the cmd windows shell.
 
 1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings. When the installation is completed select *Continue* to start the *MinGW Installation Manager*:
- 1. in the packages section, right click on the package *msys-base* (the last package in the list) and select *Mark for Installation*. Do not install others packages because are all obsolete, you will install the up to date MinGW-w64 later
- 2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
- 3. select *Apply* in the following window
- 4. when the installation is fished, close the *MinGW Installation Manager*
- 5. check to have the directory *C:\MinGW\msys\1.0\bin*
+   1. in the packages section, right click on the package *msys-base* (the last package in the list) and select *Mark for Installation*. Do not install others packages because are all obsolete, you will install the up to date MinGW-w64 later
+   2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
+   3. select *Apply* in the following window
+   4. when the installation is fished, close the *MinGW Installation Manager*
+   5. check to have the directory *C:\MinGW\msys\1.0\bin*
 
 2. install MinGW-w64 according your OS:
   * 64 bit Windows:
@@ -77,53 +77,77 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 ## MinGW-w64 & MSYS2
 
-MSYS2 is an independent rewrite of MSYS, based on modern Cygwin (POSIX compatibility layer) and MinGW-w64.
-Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
+MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer) that uses *pacman* (from [Arch Linux](https://wiki.archlinux.org/index.php/pacman)) as packages manager to install and to update packages. MinGW-w64 is a project created to support the GCC compiler on Windows systems.
 
-1. download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instructions to update the MSYS2 packages.
+MSYS2 provides 3 different shells:
+* *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
+* *MSYS2 MinGW 32-bit*, used to build 32 bit applications. Use this if you have a 32 bit Windows
+* *MSYS2 MSYS*, used to build MSYS2 core packages. Don't use this shell
 
-2. install *make* and *MinGW* packages (64 bit or 32 bit according your operating system):
-  * 64 bit Windows: at prompt run `pacman -S make mingw-w64-x86_64-gcc`
-  * 32 bit Windows: at prompt run `pacman -S make mingw-w64-i686-gcc`
+The default setting installs MSYS2 in to *C:\msys64* folder, the user home is the folder *C:\msys64\home\<your_username>* 
+ (*C:\msys32* for 32 bit Windows)
 
-3. download the [Stockfish source code](https://github.com/official-stockfish/Stockfish/archive/master.zip) from GitHub and extract the content in:
-  * 64 bit Windows: *C:\msys64\home\YOUR_USERNAME*, check to have the directory *C:\msys64\home\YOUR_USERNAME\Stockfish-master\src*
-  * 32 bit Windows: *C:\msys32\home\YOUR_USERNAME*, check to have the directory *C:\msys32\home\YOUR_USERNAME\Stockfish-master\src*
+1. download and install [MSYS2](http://msys2.github.io/), use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages (simply: a. update the core packages executing `pacman -Syuu`, when requested close the windows pushing the top right X button b. open a *MSYS2 MinGW 64-bit* shell and update the others packages executing `pacman -Syuu`)
 
-4. start a *MingGW Shell* then change the working directory with the command `cd Stockfish-master/src`
-  * 64 bit Windows: run *mingw64.exe* (file *C:\msys64\mingw64.exe*) 
-  * 32 bit Windows: run *mingw32.exe* (file *C:\msys32\mingw32.exe*) 
+2. build stockfish writing and executing this bash script
 
-5. compile the source code according the architecture of your CPU:
- * for 32 bit Windows (you must have installed *mingw-w64-i686-gcc*):
-
-   ``
-    make profile-build ARCH=x86-32 COMP=mingw
-   ``
-
- * old CPU:
-
-   ``
+  * 64 bit Windows: use a *MSYS2 MinGW 64-bit* shell
+    ```bash
+    #!/bin/bash
+    # makefish.sh
+ 
+    # update and install packages: after the first run you can comment this instruction
+    pacman -S --noconfirm unzip make mingw-w64-x86_64-gcc
+   
+    # download the Stockfish source code
+    wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+    unzip master.zip
+    cd Stockfish-master/src
+    
+    # build the executable
+    # keep only the section that fits your CPU architecture, delete the others sections 
+   
+    # use this section with CPU older than Sandy Bridge:
     make profile-build ARCH=x86-64 COMP=mingw
-   ``
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x64.exe
 
- * Sandy Bridge and Ivy Bridge CPU:
-
-   ``
+    # use this section with Sandy Bridge and Ivy Bridge CPU:
     make profile-build ARCH=x86-64-modern COMP=mingw
-   ``
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x64_modern.exe
 
- * Haswell and later CPU:
-
-   ``
+    # use this section with Haswell and newer CPU:
     make profile-build ARCH=x86-64-bmi2 COMP=mingw
-   ``
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x64_bmi2.exe
 
-6. reduce the size of the binary file with the command `strip stockfish.exe`
 
-7. rename *stockfish.exe* to a sensible name e.g. *stockfish_x64_modern_160501.exe* (the following command deletes the file *stockfish.exe*)
+    make clean
+    cd
+    ```
 
-8. delete the temporary files used to build *stockfish.exe* with the command `make clean`
+  * 32 bit Windows: use a *MSYS2 MinGW 32-bit* shell
+    ```bash
+    #!/bin/bash
+    # makefish.sh
+
+    # update and install packages: after the first run you can comment this instruction
+    pacman -S --noconfirm unzip make mingw-w64-i686-gcc
+
+    # download the Stockfish source code
+    wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+    unzip master.zip
+    cd Stockfish-master/src
+
+    # build the executable   
+    make profile-build ARCH=x86-32 COMP=mingw
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x86.exe
+
+    make clean
+    cd
+    ```
 
 ## Advanced topics
 ### How to measure the speedup of stockfish
