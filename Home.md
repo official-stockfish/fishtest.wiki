@@ -1,9 +1,9 @@
+## Welcome to Fishtest
+
 Fishtest is a distributed task queue for testing chess engines through self playing. The main instance
-for testing the chess engine [Stockfish](https://github.com/official-stockfish/Stockfish) is:
+for testing the chess engine [Stockfish](https://github.com/official-stockfish/Stockfish) is at this web page: http://tests.stockfishchess.org
 
-http://tests.stockfishchess.org
-
-## How Fishtest works
+#### How does Fishtest work ? ####
 
 Developers submit patches with new ideas and improvements, CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing the patches.
 
@@ -19,10 +19,10 @@ The fishtest server:
 - updates and publishes the results of ongoing tests.
 - stops tests according some bounds and publishes the final tests results.
 
-## How to contribute to Stockfish/Fishtest
+#### How to contribute to Stockfish/Fishtest ? ####
 
-If you are a developer, fork [Stockfish](https://github.com/official-stockfish/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
-You can also contribute to improve [Fishtest](https://github.com/glinscott/fishtest): to test a patch locally on your computer simply follow [[Installing a development fishtest server on Ubuntu]]. Read these pages:
+If you are a developer interested in chess, fork [Stockfish](https://github.com/official-stockfish/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
+Or you could contribute to improve the server itsef ([Fishtest](https://github.com/glinscott/fishtest)) -- to test a patch locally on your computer simply follow [[Installing a development fishtest server on Ubuntu]]. Read these pages:
 
 * [[Fishtest FAQ]]
 * [[Creating my first test]]
@@ -38,5 +38,4 @@ Even if you don't know programming yet, you can help the Stockfish developers to
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
-
 
