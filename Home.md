@@ -13,7 +13,7 @@ The fishtest worker:
 - uploads the games results on the server.
 
 The fishtest server:
-- manages the queue of the tests according customizable priorities.
+- manages the queue of the tests with customizable priorities.
 - computes several probabilistic values from the game results sent by the workers.
 - updates and publishes the results of ongoing tests.
 - knows how to stop tests when they are statistically significant and publishes the final tests results.
