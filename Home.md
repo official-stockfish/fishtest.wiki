@@ -13,16 +13,15 @@ The fishtest worker:
 - uploads the games results on the server.
 
 The fishtest server:
-- provides several test templates to generate tests for the patches.
 - manages the queue of the tests according customizable priorities.
 - computes several probabilistic values from the game results sent by the workers.
 - updates and publishes the results of ongoing tests.
-- stops tests according some bounds and publishes the final tests results.
+- knows how to stop tests when they are statistically significant and publishes the final tests results.
 
 #### How to contribute to Stockfish/Fishtest ? ####
 
-If you are a developer interested in chess, fork [Stockfish](https://github.com/official-stockfish/Stockfish) and contribute some patches, following the instructions in [[Creating my first test]] to submit tests.
-Or you could contribute to improve the server itsef ([Fishtest](https://github.com/glinscott/fishtest)) -- to test a patch locally on your computer simply follow [[Installing a development fishtest server on Ubuntu]]. Read these pages:
+If you are a developer interested in chess, fork [Stockfish](https://github.com/official-stockfish/Stockfish) and write some patches, following the instructions in [[Creating my first test]] to submit tests.
+Or you could contribute to improve the server itsef ([Fishtest](https://github.com/glinscott/fishtest)) -- to test a patch locally on your computer simply follow [[Installing a development fishtest server on Ubuntu]]. Developers should these pages:
 
 * [[Fishtest FAQ]]
 * [[Creating my first test]]
@@ -30,7 +29,7 @@ Or you could contribute to improve the server itsef ([Fishtest](https://github.c
 * [[Installing a development fishtest server on Ubuntu]]
 
 
-Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by installing the Fishtest worker on your PC. Simply follow these instructions:
+Even if you do not know programming yet, you can help the Stockfish developers to improve the chess engine by installing the Fishtest worker and let it play some games on your PC. Simply follow these instructions:
 
 * [[Fishtest FAQ]]
 * [[A portable fishtest worker for Windows 64 bit]]
@@ -38,4 +37,3 @@ Even if you don't know programming yet, you can help the Stockfish developers to
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
-
