@@ -69,28 +69,10 @@ echo "Done."
 ### Tuning with SPSA
 
 1. In terminal, browse to the Stockfish folder
-2. Add the official repo as remote with 
-
-    ```
-    git remote add official-stockfish https://github.com/official-stockfish/Stockfish
-    ```
-
-3. Create your branch using this command 
-
-    ```
-    git fetch official-stockfish tune:my_tuning_branch
-    ```
-
- Change `my_tuning_branch` to whatever you want to name your branch.
-
-4. Switch to your newly created branch
-
-    ```
-    git checkout my_tuning_branch
-    ```
-
-5. Remove `const` qualifiers from the variables in the source code that you want to tune.
-6. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
+2. Create a branch for your work `git checkout -b my_tuning_branch`
+3. Merge the tuning branch from the official master `git merge official/tune` 
+4. Remove `const` qualifiers from the variables in the source code that you want to tune.
+5. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
 
  ```c++
  int myKing = 10, myQueen = 20; 
@@ -111,14 +93,14 @@ echo "Done."
  TUNE(myQueen, myValue); 
  ```
 
-7. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
+6. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
  
  ```c++
  TUNE(myKing, myBonus, myValue, my_post_update);
  ```
  You can add multiple functions and they will be called in the order you add them.
 
-8. By default, a variable `v` is tuned in the range `0` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
+7. By default, a variable `v` is tuned in the range `0` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
  
  ```c++
  TUNE(SetRange(-100, 100), myKing, myQueen); 
@@ -138,11 +120,11 @@ echo "Done."
 
  Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
 
-9. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
-10. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
-11. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature. 
-12. Commit your changes locally by running the command `git commit -am "My commit message"`
-13. Push your changes to Github with `git push origin my_tuning_branch`
+8. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
+9. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
+10. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature. 
+11. Commit your changes locally by running the command `git commit -am "My commit message"`
+12. Push your changes to Github with `git push origin my_tuning_branch`
 
 ## Run your test
 
