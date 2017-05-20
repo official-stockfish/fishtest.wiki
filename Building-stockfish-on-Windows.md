@@ -2,10 +2,10 @@ Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) usin
 
 ## MinGW-w64 & MSYS
 
-MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW-w64 and the deficiencies of the cmd windows shell.
+MSYS is a collection of GNU utilities such as `bash`, `make`, `gawk` and `grep` to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW-w64 and the deficiencies of the cmd windows shell.
 
 1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings. When the installation is completed select *Continue* to start the *MinGW Installation Manager*:
-   1. in the packages section, right click on the package *msys-base* (the last package in the list) and select *Mark for Installation*. Do not install others packages because are all obsolete, you will install the up to date MinGW-w64 later
+   1. in the *packages* section, right click on the package *msys-base* (the last package in the list) and select *Mark for Installation*. Do not install others packages because are all obsoletes, you will install the up to date MinGW-w64 later
    2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
    3. select *Apply* in the following window
    4. when the installation is finished, close the *MinGW Installation Manager*
@@ -15,13 +15,14 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   * 64 bit Windows:
     1. download [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev0.7z) and extract the mingw64 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
 
-    2. in *C:\MinGW* directory, create a text file named *makefish64.bat* and copy in it the text below (keep only the section that fits your CPU architecture, delete the others sections):
+    2. in *C:\MinGW* directory, create a text file named `makefish64.bat` and copy in it the text below (keep only the section that fits your CPU architecture, delete the other sections):
     ```bat
     @echo off
+    REM makefish64.bat
     set PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
     cd "C:\MinGW\Stockfish-master\src"
 
-    REM keep only the section that fits your CPU architecture, delete the others sections 
+    REM keep only the section that fits your CPU architecture, delete the other sections 
    
     REM use this section with CPU older than Sandy Bridge:
     make clean
@@ -47,8 +48,9 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   * 32 bit Windows:
     1. download [MinGW-w64 (32-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/7.1.0/threads-posix/dwarf/i686-7.1.0-release-posix-dwarf-rt_v5-rev0.7z) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
 
-    2.  in *C:\MinGW* directory, write a file *makefish32.bat* with:
+    2.  in *C:\MinGW* directory, write a file `makefish32.bat` with:
     ```bat
+    REM makefish32.bat
     @echo off
     set PATH=C:\MinGW\mingw32\bin;C:\MinGW\msys\1.0\bin;%PATH%
     cd "C:\MinGW\Stockfish-master\src"
@@ -63,13 +65,14 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 3. download the latest [Stockfish source code](https://github.com/official-stockfish/Stockfish/archive/master.zip) from GitHub and extract the content in *C:\MinGW*, check to have the directory *C:\MinGW\Stockfish-master\src*
 
 4. build stockfish compiling the source code:
-  * 64 bit Windows: double click on *makefish64.bat*
-  * 32 bit Windows: double click on *makefish32.bat*
+  * 64 bit Windows: double click on `makefish64.bat`
+  * 32 bit Windows: double click on `makefish32.bat`
 
-* to build stockfish manually, write a file *mingw-shell.bat* to start a cmd prompt with the PATH variable set in order:
+* to build stockfish manually, write a file `mingw-shell.bat` to start a cmd prompt with the PATH variable set in order, then execute the commands from the previous bat files:
 
   ```bat
   @echo off
+  REM mingw-shell.bat
   set PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
   cd "C:\MinGW"
   "cmd.exe"
@@ -77,7 +80,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
 
 ## MinGW-w64 & MSYS2
 
-MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer) that uses *pacman* (from [Arch Linux](https://wiki.archlinux.org/index.php/pacman)) as packages manager to install and to update packages. MinGW-w64 is a project created to support the GCC compiler on Windows systems.
+MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer) that uses `pacman` (from [Arch Linux](https://wiki.archlinux.org/index.php/pacman)) as packages manager to install and to update packages. MinGW-w64 is a project created to support the GCC compiler on Windows systems.
 
 MSYS2 provides 3 different shells:
 * *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
@@ -162,13 +165,13 @@ Note:
 * A speedup of 0.3% could be meaningless (i.e. within the measurement noise)
  
 ### Building stockfish with Link Time Optimization (LTO)
-It is possible to build stockfish with Link Time Optimization: on Haswell and newer cpu this gave a speedup of 2%, on Ivy Bridge and older cpu at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell cpu and newer:
+It is possible to build stockfish with Link Time Optimization: on Haswell and newer CPU this gave a speedup of 2%, on Ivy Bridge and older CPU at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell CPU and newer:
 
  ``
   make profile-build ARCH=x86-64-bmi2 COMP=gcc
  ``
 
-Due to a bug in MinGW for Windows, it not possible to have at the moment a static LTO build, so it needs to copy, along stockfish.exe, these three dll:
+Due to a bug in MinGW for Windows, it not possible to have at the moment a static LTO build, so copy, along stockfish.exe, these three dll:
   * *libgcc_s_seh-1.dll*
   * *libstdc++-6.dll*
   * *libwinpthread-1.dll*
@@ -179,7 +182,7 @@ You find them in:
 
 ### Building stockfish optimized for your cpu with *-march=native*
 It is possible to build stockfish with compiler flags optimized for your cpu in order to get a further speedup (1% on Ivy Bridge).
-Open Makefile, in *Section 3. Low-level configuration*, search the first occurrence of the *CXXFLAGS +=* variable, and just after it just add this line:
+Open stockfish [Makefile](https://github.com/official-stockfish/Stockfish/blob/master/src/Makefile), in *Section 3. Low-level configuration*, search the first occurrence of the *CXXFLAGS +=* variable, and just after it just add this line:
 
 ``
 CXXFLAGS += -march=native
