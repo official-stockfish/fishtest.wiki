@@ -8,7 +8,7 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
    1. in the packages section, right click on the package *msys-base* (the last package in the list) and select *Mark for Installation*. Do not install others packages because are all obsolete, you will install the up to date MinGW-w64 later
    2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
    3. select *Apply* in the following window
-   4. when the installation is fished, close the *MinGW Installation Manager*
+   4. when the installation is finished, close the *MinGW Installation Manager*
    5. check to have the directory *C:\MinGW\msys\1.0\bin*
 
 2. install MinGW-w64 according your OS:
