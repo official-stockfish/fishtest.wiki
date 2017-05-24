@@ -70,7 +70,8 @@ echo "Done."
 
 1. In terminal, browse to the Stockfish folder
 2. Create a branch for your work `git checkout -b my_tuning_branch`
-3. Merge the tuning branch from the official master `git merge official/tune -m "merge official/tune"` 
+3. Merge the tuning branch from the official master 
+````git merge official/tune -m "merge official/tune"````
 4. Remove `const` qualifiers from the variables in the source code that you want to tune.
 5. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
 
