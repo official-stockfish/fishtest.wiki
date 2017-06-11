@@ -120,27 +120,28 @@ containing a single line command that fishtest will run to compile the sources.
 
 ### Install other GCC versions on Ubuntu
 
-Launch the following script to have several versions of GCC on Ubuntu: install the other using the [Ubuntu Toolchain Uploads repository](https://launchpad.net/~ubuntu-toolchain-r/+archive/ubuntu/test?field.series_filter=xenial) and manage the different versions of GCC using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
+Launch the following script to have several versions of GCC on Ubuntu: install the other GCC using the [Ubuntu Toolchain Uploads repository](https://launchpad.net/~ubuntu-toolchain-r/+archive/ubuntu/test?field.series_filter=xenial) and manage the different GCC using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
 This works also for Windows Subsystem for Linux.
 
 ```bash
 #!/bin/bash
 # launch this script using "sudo"
 
+# install the default building tools
+apt update -y && \
+apt install -y build-essential software-properties-common
+
 # add the repository ubuntu-toolchain-r/test
 apt update -y && \
 add-apt-repository -y ppa:ubuntu-toolchain-r/test && \
 apt update -y
-
-# install the default building tools
-apt install -y build-essential software-properties-common
 
 # install other GCC versions
 apt install -y gcc-5 g++-5
 apt install -y gcc-6 g++-6
 apt install -y gcc-7 g++-7
 
-# configure the alternatives to gcc and g++, setting a higher priority to a newer version (ymmv)
+# configure the alternatives for gcc and g++, setting a higher priority to a newer version (ymmv)
 update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50 --slave /usr/bin/g++ g++ /usr/bin/g++-5
 update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 60 --slave /usr/bin/g++ g++ /usr/bin/g++-6
 update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 70 --slave /usr/bin/g++ g++ /usr/bin/g++-7
