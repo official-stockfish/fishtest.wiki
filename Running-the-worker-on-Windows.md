@@ -4,7 +4,7 @@ The following instructions are for fishtest installation on a Windows machine th
 If you are an experienced Linux user and you have a supported Windows platform, you can run the worker:
 * enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide), and
 * simply following the [[Running the worker on Linux]]
-* in case of a GCC 5 linker bug (with Creator Update), simply install a newer GCC using [this instructions](running-the-worker-on-linux#install-other-gcc-versions-on-ubuntu)
+* in case of a GCC 5 linker bug (with Creator Update), simply install a newer GCC using [this instructions](running-the-worker-on-linux#install-several-gcc-versions-on-ubuntu)
 
 Astonishingly Stockfish got a little speedup (3-4%) when running as Linux application in WSL respect to when running as Windows application.
 
