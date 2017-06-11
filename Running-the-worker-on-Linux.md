@@ -6,7 +6,7 @@ sudo apt update -y
 sudo apt install -y python git unzip build-essential libqtcore4 libnuma-dev
 ```
 
-Note: the Stockfish tuning branch triggers a GCC 5 bug (the default in Ubuntu 16.04). Follow the [instructions](#install-other-gcc-versions-on-ubuntu) below to install a different GCC alongside the default one.
+Note: the Stockfish tuning branch triggers a GCC 5 bug (the default in Ubuntu 16.04). Follow the [instructions](#install-several-gcc-versions-on-ubuntu) below to install a different GCC alongside the default one.
 
 ### Setup fishtest
 
@@ -118,7 +118,7 @@ for you, for instance if you need to use some other compiler than gcc/mingw,
 then you can create a `custom_make.txt` file in *fishtest-master/worker* directory,
 containing a single line command that fishtest will run to compile the sources.
 
-### Install other GCC versions on Ubuntu
+### Install several GCC versions on Ubuntu
 
 Launch the following script to have several versions of GCC on Ubuntu: install the other GCC using the [Ubuntu Toolchain Uploads repository](https://launchpad.net/~ubuntu-toolchain-r/+archive/ubuntu/test?field.series_filter=xenial) and manage the different GCC using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
 This works also for Windows Subsystem for Linux.
