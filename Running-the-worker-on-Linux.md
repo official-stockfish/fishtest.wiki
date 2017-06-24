@@ -89,19 +89,19 @@ https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
 Then, create a file called launch_worker.sh, with these commands:
 ```bash
 #!/bin/bash
-# usage: mvfishtest.sh  [<n_cores> <username> <password>]
+# usage: fishtest.sh  [<n_cores> <username> <password>]
 # <n_cores>: number of cores to be used in fishtest. Suggested max value = n. physical cores-1
 # <username>: username on fishtest (to be enclosed in quote if contains special character)
 # <password>: password on fishtest (to be enclosed in quote if contains special character)
 # The three parameters are mandatory only for the first execution
 
 if [ $# -gt 0 ]; then
-  sudo -i -u mvfishtest << EOF
+  sudo -i -u fishtest << EOF
 source scl_source enable devtoolset-6
 python fishtest-master/worker/worker.py --concurrency $1 "$2" "$3"
 EOF
 else
-  sudo -i -u mvfishtest << EOF
+  sudo -i -u fishtest << EOF
 source scl_source enable devtoolset-6
 python fishtest-master/worker/worker.py
 EOF
