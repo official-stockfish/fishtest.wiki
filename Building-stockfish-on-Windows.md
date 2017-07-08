@@ -108,7 +108,7 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
     cd Stockfish-master/src
     
     # build the executable
-    # keep only the section that fits your CPU architecture, delete the others sections 
+    # keep only the section that fits your CPU architecture, delete the other sections 
    
     # use this section with CPU older than Sandy Bridge:
     make profile-build ARCH=x86-64 COMP=mingw
