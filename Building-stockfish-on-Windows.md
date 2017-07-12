@@ -1,5 +1,16 @@
 Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) using MinGW-w64, a project created to support the GCC compiler on Windows systems, along or MSYS (default in Fishtest/Stockfish for historical reason) or the more actively developed MSYS2.
 
+To build a faster stockfish.exe (3-6% speedup) you need to modify the Makefile reverting the patch "[Remove questionable gcc flags from profile-build](https://github.com/official-stockfish/Stockfish/commit/0371a8f8c4a043cb3e7d08b5b8e7d08d49f28324)". It is very easy: open stockfish's [Makefile](https://github.com/official-stockfish/Stockfish/blob/master/src/Makefile), near the end of the file find the `gcc-profile-use:` section, and modify the `EXTRACXXFLAGS` variable in this way:
+
+```
+	gcc-profile-use:
+	$(MAKE) ARCH=$(ARCH) COMP=$(COMP) \
+	EXTRACXXFLAGS='-fprofile-use -fno-peel-loops -fno-tracer' \
+	EXTRALDFLAGS='-lgcov' \
+	all
+```
+
+
 ## MinGW-w64 & MSYS
 
 MSYS is a collection of GNU utilities such as `bash`, `make`, `gawk` and `grep` to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW-w64 and the deficiencies of the cmd windows shell.
@@ -167,9 +178,9 @@ Note:
 ### Building stockfish with Link Time Optimization (LTO)
 It is possible to build stockfish with Link Time Optimization: on Haswell and newer CPU this gave a speedup of 2%, on Ivy Bridge and older CPU at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell CPU and newer:
 
- ``
+ ```
   make profile-build ARCH=x86-64-bmi2 COMP=gcc
- ``
+ ```
 
 Due to a bug in MinGW for Windows, it not possible to have at the moment a static LTO build, so copy, along stockfish.exe, these three dll:
   * *libgcc_s_seh-1.dll*
@@ -180,19 +191,20 @@ You find them in:
   * for MSYS: *C:\MinGW\mingw64\x86_64-w64-mingw32\lib*
   * for MSYS2: *C:\msys64\mingw64\bin*
 
+
 ### Building stockfish optimized for your cpu with *-march=native*
 It is possible to build stockfish with compiler flags optimized for your cpu in order to get a further speedup (1% on Ivy Bridge).
 Open stockfish [Makefile](https://github.com/official-stockfish/Stockfish/blob/master/src/Makefile), in *Section 3. Low-level configuration*, search the first occurrence of the *CXXFLAGS +=* variable, and just after it just add this line:
 
-``
+```
 CXXFLAGS += -march=native
-``
+```
 
 To view the compiler flags added for your cpu, use this command: 
 
-``
+```
 gcc -Q -march=native --help=target |egrep "(march|mtune|enabled)" 
-``
+```
 
 *-march=native* implies *-mtune=native*, below a high level explanation of the compiler flags *-march* and *-mtune*, view the [gcc manual](https://gcc.gnu.org/onlinedocs/gcc-5.3.0/gcc/x86-Options.html#x86-Options) for more technically sound details:
 
@@ -203,9 +215,9 @@ gcc -Q -march=native --help=target |egrep "(march|mtune|enabled)"
 ### Lower the compile time using make with the flag *-j \<n_jobs\>*
 It is possible to lower the compile time on cpu multi core using make with the flag *-j \<n_jobs\>*, where \<n_jobs\> is the number of jobs (commands) to run simultaneously.
 
-   ``
+   ```
     make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
-   ``
+   ```
 
 ### Cross compilation from Ubuntu
 It is possible to build windows stockfish from Ubuntu 14.04 and 15.04 (at the moment Ubuntu 16.04 has problems with PGO build). Simply copy this text in a crossfish.sh file (change the make directive according your CPU architecture) and run `bash crossfish.sh`
