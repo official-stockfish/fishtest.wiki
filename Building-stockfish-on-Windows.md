@@ -1,16 +1,5 @@
 Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) using MinGW-w64, a project created to support the GCC compiler on Windows systems, along or MSYS (default in Fishtest/Stockfish for historical reason) or the more actively developed MSYS2.
 
-To build a faster stockfish.exe (3-6% speedup) you need to modify the Makefile reverting the patch "[Remove questionable gcc flags from profile-build](https://github.com/official-stockfish/Stockfish/commit/0371a8f8c4a043cb3e7d08b5b8e7d08d49f28324)". It is very easy: open stockfish's [Makefile](https://github.com/official-stockfish/Stockfish/blob/master/src/Makefile), near the end of the file find the `gcc-profile-use:` section, and modify the `EXTRACXXFLAGS` variable in this way:
-
-```
-	gcc-profile-use:
-	$(MAKE) ARCH=$(ARCH) COMP=$(COMP) \
-	EXTRACXXFLAGS='-fprofile-use -fno-peel-loops -fno-tracer' \
-	EXTRALDFLAGS='-lgcov' \
-	all
-```
-
-
 ## MinGW-w64 & MSYS
 
 MSYS is a collection of GNU utilities such as `bash`, `make`, `gawk` and `grep` to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW-w64 and the deficiencies of the cmd windows shell.
