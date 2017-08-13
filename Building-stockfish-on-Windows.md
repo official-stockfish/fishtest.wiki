@@ -72,6 +72,53 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
     make clean
     cd
     ```
+### Using other MinGW-w64 with MSYS2
+To use other versions of MinGW-w64 with MSYS2 for compilation task, follow these instruction (Windows 64 bit):
+1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev1.7z), extract the *mingw64* folder renaming it to *mingw64-710*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-710\bin*
+2. write the script `use_gcc710.sh` in the home folder
+   ```bash
+   # set PATH so to use GCC 7.1.0
+   # use this command: source use_gcc710.sh
+   if [ -d "C:\msys64\mingw64-710\bin" ] ; then
+     PATH="C:\msys64\mingw64-710\bin:${PATH}"
+   else
+     echo "folder error"
+   fi
+   ```
+3. open a *MSYS2 MSYS* shell and execute the command `source use_gcc710.sh`
+4. verify with the command `gcc -v` that you are using the intended MinGW-w64
+5. build stockfish writing and executing this bash script
+
+    ```bash
+    #!/bin/bash
+    # makefish.sh
+   
+    # download the Stockfish source code
+    wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+    unzip master.zip
+    cd Stockfish-master/src
+    
+    # build the executable
+    # keep only the section that fits your CPU architecture, delete the other sections 
+   
+    # use this section with CPU older than Sandy Bridge:
+    make profile-build ARCH=x86-64 COMP=mingw
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x64.exe
+
+    # use this section with Sandy Bridge and Ivy Bridge CPU:
+    make profile-build ARCH=x86-64-modern COMP=mingw
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x64_modern.exe
+
+    # use this section with Haswell and newer CPU:
+    make profile-build ARCH=x86-64-bmi2 COMP=mingw
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x64_bmi2.exe
+
+    make clean
+    cd
+    ```
 
 ## Advanced topics
 ### How to measure the speedup of stockfish
