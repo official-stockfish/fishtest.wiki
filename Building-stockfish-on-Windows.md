@@ -1,86 +1,8 @@
-Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) using MinGW-w64, a project created to support the GCC compiler on Windows systems, along or MSYS (default in Fishtest/Stockfish for historical reason) or the more actively developed MSYS2.
-
-## MinGW-w64 & MSYS
-
-MSYS is a collection of GNU utilities such as `bash`, `make`, `gawk` and `grep` to allow building of applications and programs which depend on traditionally UNIX tools to be present. It is intended to supplement MinGW-w64 and the deficiencies of the cmd windows shell.
-
-1. download and install [MinGW (32-bit)](http://sourceforge.net/projects/mingw/files/latest/download), use the default settings. When the installation is completed select *Continue* to start the *MinGW Installation Manager*:
-   1. in the *packages* section, right click on the package *msys-base* (the last package in the list) and select *Mark for Installation*. Do not install others packages because are all obsoletes, you will install the up to date MinGW-w64 later
-   2. in the menu *Installation* (upper left corner) select the voice *Apply changes*
-   3. select *Apply* in the following window
-   4. when the installation is finished, close the *MinGW Installation Manager*
-   5. check to have the directory *C:\MinGW\msys\1.0\bin*
-
-2. install MinGW-w64 according your OS:
-  * 64 bit Windows:
-    1. download [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev1.7z) and extract the mingw64 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw64\bin*
-
-    2. in *C:\MinGW* directory, create a text file named `makefish64.bat` and copy in it the text below (keep only the section that fits your CPU architecture, delete the other sections):
-    ```bat
-    @echo off
-    REM makefish64.bat
-    set PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
-    cd "C:\MinGW\Stockfish-master\src"
-
-    REM keep only the section that fits your CPU architecture, delete the other sections 
-   
-    REM use this section with CPU older than Sandy Bridge:
-    make clean
-    make profile-build ARCH=x86-64 COMP=mingw
-    strip stockfish.exe
-    move stockfish.exe stockfish_x64.exe
-
-    REM use this section with Sandy Bridge and Ivy Bridge CPU:
-    make clean
-    make profile-build ARCH=x86-64-modern COMP=mingw
-    strip stockfish.exe
-    move stockfish.exe stockfish_x64_modern.exe
-
-    REM use this section with Haswell and newer CPU:
-    make clean
-    make profile-build ARCH=x86-64-bmi2 COMP=mingw
-    strip stockfish.exe
-    move stockfish.exe stockfish_x64_bmi2.exe
-    
-    make clean
-
-    ```
-  * 32 bit Windows:
-    1. download [MinGW-w64 (32-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/7.1.0/threads-posix/dwarf/i686-7.1.0-release-posix-dwarf-rt_v5-rev1.7z) and extract the mingw32 folder to *C:\MinGW*, check to have the directory *C:\MinGW\mingw32\bin*
-
-    2.  in *C:\MinGW* directory, write a file `makefish32.bat` with:
-    ```bat
-    REM makefish32.bat
-    @echo off
-    set PATH=C:\MinGW\mingw32\bin;C:\MinGW\msys\1.0\bin;%PATH%
-    cd "C:\MinGW\Stockfish-master\src"
-
-    make clean
-    make profile-build ARCH=x86-32 COMP=mingw
-    strip stockfish.exe
-    move stockfish.exe stockfish_32bit.exe
-    make clean
-    ```
-
-3. download the latest [Stockfish source code](https://github.com/official-stockfish/Stockfish/archive/master.zip) from GitHub and extract the content in *C:\MinGW*, check to have the directory *C:\MinGW\Stockfish-master\src*
-
-4. build stockfish compiling the source code:
-  * 64 bit Windows: double click on `makefish64.bat`
-  * 32 bit Windows: double click on `makefish32.bat`
-
-* to build stockfish manually, write a file `mingw-shell.bat` to start a cmd prompt with the PATH variable set in order, then execute the commands from the previous bat files:
-
-  ```bat
-  @echo off
-  REM mingw-shell.bat
-  set PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
-  cd "C:\MinGW"
-  "cmd.exe"
-  ```
+Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) using MinGW-w64, a project created to support the GCC compiler on Windows systems, along MSYS2.
 
 ## MinGW-w64 & MSYS2
 
-MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer) that uses `pacman` (from [Arch Linux](https://wiki.archlinux.org/index.php/pacman)) as packages manager to install and to update packages. MinGW-w64 is a project created to support the GCC compiler on Windows systems.
+MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer), that uses `pacman` (from [Arch Linux](https://wiki.archlinux.org/index.php/pacman)) as packages manager to install and to update packages. MinGW-w64 is a project created to support the GCC compiler on Windows systems.
 
 MSYS2 provides 3 different shells:
 * *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
@@ -124,7 +46,6 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
     make profile-build ARCH=x86-64-bmi2 COMP=mingw
     strip stockfish.exe
     mv stockfish.exe ../../stockfish_x64_bmi2.exe
-
 
     make clean
     cd
