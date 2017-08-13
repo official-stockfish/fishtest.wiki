@@ -1,0 +1,86 @@
+Fishtest uses [cutechess-cli](https://github.com/cutechess/cutechess), a command-line chess game manager. To maximize the compatibility with the workers running fishtest, use these instructions to build `cutechess-cli.exe` static on Windows and `cutechess-cli` with Qt 5 static on Linux. The building process requires some time.
+
+## Windows
+
+Download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instructions to update the MSYS2 packages (here below the shortest way):
+1. `pacman -Syuu` to update the core packages, at request close the console pushing the top-right X button
+2. `pacman -Syuu` to update the other packages
+
+### 32 bit version (suggested for fishtest, works on Windows 32/64 bit)
+
+1. start a *MSYS2 MinGW 32-bit* console
+2. write and start this script:
+
+  ```bash
+  #!/bin/bash
+  # http://stackoverflow.com/a/34001073/1583123
+
+  # update and install packages
+  pacman -S --noconfirm git make mingw-w64-i686-gcc mingw-w64-i686-jasper mingw-w64-i686-qt5-static
+
+  # build cutechess-cli and cutechess
+  git clone https://github.com/cutechess/cutechess.git
+  cd cutechess
+  C:/msys32/mingw32/qt5-static/bin/qmake.exe -config release
+  make -j 4
+  strip projects/cli/cutechess-cli.exe
+  strip projects/gui/cutechess.exe
+  ```
+
+### 64 bit version
+
+1. start a *MSYS2 MinGW 64-bit* console
+2. write and start this script:
+
+  ```bash
+  #!/bin/bash
+  # http://stackoverflow.com/a/34001073/1583123
+
+  # update and install packages
+  pacman -S --noconfirm git make mingw-w64-x86_64-gcc mingw-w64-x86_64-jasper mingw-w64-x86_64-qt5-static
+
+  #  build cutechess-cli and cutechess
+  git clone https://github.com/cutechess/cutechess.git
+  cd cutechess
+  C:/msys64/mingw64/qt5-static/bin/qmake.exe -config release
+  make -j 4
+  strip projects/cli/cutechess-cli.exe
+  strip projects/gui/cutechess.exe
+  ```
+
+## Linux
+To build cutechess-cli for fishtest, use Ubuntu 14.04 to link to older version of shared libraries.
+cutechess-cli tested working with several Linux distro (Ubuntu, CentOS, Arch, Clear Linux) and Windows Subsystem for Linux.
+
+Write and start this script:
+
+  ```bash
+  #!/bin/bash
+  # https://wiki.qt.io/Building_Qt_5_from_Git
+  # http://doc.qt.io/qt-5/linux-deployment.html
+  
+  # update and install packages
+  sudo apt -y update && sudo apt -y full-upgrade
+  sudo apt-get -y build-dep qt5-default
+  sudo apt -y install libxcb-xinerama0-dev
+  sudo apt -y install build-essential perl python git
+  
+  # build Qt5 static
+  git clone git://code.qt.io/qt/qt5.git
+  cd qt5
+  git checkout 5.7
+  perl init-repository
+  sudo mkdir /opt/qt5-static
+  ./configure -static -release -opensource -confirm-license -nomake examples -nomake tests -prefix /opt/qt5-static -no-icu
+  make -j 4
+  sudo make install
+
+  # build cutechess-cli adn cutechess
+  cd
+  git clone https://github.com/cutechess/cutechess.git
+  cd cutechess
+  /opt/qt5-static/bin/qmake
+  make -j 4
+  strip projects/cli/cutechess-cli
+  strip projects/cli/cutechess
+  ```
