@@ -27,7 +27,7 @@ Or you could contribute to improve the server itself ([Fishtest](https://github.
 * [[Creating my first test]]
 * [[Building stockfish on Windows]]
 * [[Installing a development fishtest server on Ubuntu]]
-
+* [[Build cutechess with Qt5 static]]
 
 Even if you do not know programming yet, you can help the Stockfish developers to improve the chess engine by installing the Fishtest worker and let it play some games on your PC. Simply follow these instructions:
 
