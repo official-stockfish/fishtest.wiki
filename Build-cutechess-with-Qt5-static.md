@@ -68,7 +68,7 @@ Write and start this script:
   # build Qt5 static
   git clone git://code.qt.io/qt/qt5.git
   cd qt5
-  git checkout 5.7
+  git checkout 5.8
   perl init-repository
   sudo mkdir /opt/qt5-static
   ./configure -static -release -opensource -confirm-license -nomake examples -nomake tests -prefix /opt/qt5-static -no-icu
@@ -79,7 +79,7 @@ Write and start this script:
   cd
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
-  /opt/qt5-static/bin/qmake
+  /opt/qt5-static/bin/qmake -config release
   make -j 4
   strip projects/cli/cutechess-cli
   strip projects/gui/cutechess
