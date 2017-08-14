@@ -63,7 +63,7 @@ Write and start this script:
   sudo apt -y update && sudo apt -y full-upgrade
   sudo apt-get -y build-dep qt5-default
   sudo apt -y install libxcb-xinerama0-dev
-  sudo apt -y install build-essential perl python git
+  sudo apt -y install build-essential perl python git zip
   
   # build Qt5 static
   git clone git://code.qt.io/qt/qt5.git
@@ -83,4 +83,5 @@ Write and start this script:
   make -j 4
   strip projects/cli/cutechess-cli
   strip projects/gui/cutechess
+  zip -j9 cutechess-cli-linux-XXbit.zip projects/cli/cutechess-cli
   ```
