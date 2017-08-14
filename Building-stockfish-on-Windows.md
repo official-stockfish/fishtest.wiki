@@ -1,13 +1,11 @@
-Here the instructions to build stockfish.exe on Windows (32 bit and 64 bit) using MinGW-w64, a project created to support the GCC compiler on Windows systems, along MSYS2.
+## MSYS2 & MinGW-w64
 
-## MinGW-w64 & MSYS2
-
-MSYS2 is a collection of GNU utilities, based on modern Cygwin (POSIX compatibility layer), that uses `pacman` (from [Arch Linux](https://wiki.archlinux.org/index.php/pacman)) as packages manager to install and to update packages. MinGW-w64 is a project created to support the GCC compiler on Windows systems.
+MSYS2 is software distribution and a building platform for Windows. It provides a Unix-like environment, a command-line interface and a software repository making it easier to install software on Windows, or build software on Windows using MinGW-w64, the GCC compiler on Windows systems.
 
 MSYS2 provides 3 different shells:
-* *MSYS2 MinGW 64-bit*, used to build 64 bit applications. Use this if you have a 64 bit Windows
-* *MSYS2 MinGW 32-bit*, used to build 32 bit applications. Use this if you have a 32 bit Windows
-* *MSYS2 MSYS*, used to build MSYS2 core packages. Don't use this shell
+* *MSYS2 MinGW 64-bit*, used to build 64 bit applications.
+* *MSYS2 MinGW 32-bit*, used to build 32 bit applications.
+* *MSYS2 MSYS*, used to build MSYS2 core packages.
 
 The default setting installs MSYS2 in to *C:\msys64* folder, the user home is the folder *C:\msys64\home\<your_username>* 
  (*C:\msys32* for 32 bit Windows)
@@ -73,9 +71,9 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
     cd
     ```
 ### Using other MinGW-w64 with MSYS2
-To use other versions of MinGW-w64 with MSYS2 for compilation task, follow these instruction (Windows 64 bit):
+To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instruction (Windows 64 bit):
 1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev1.7z), extract the *mingw64* folder renaming it to *mingw64-710*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-710\bin*
-2. write the script `use_gcc710.sh` in the home folder
+2. write the script `use_gcc710.sh` in the user home folder
    ```bash
    # set PATH so to use GCC 7.1.0
    # use this command: source use_gcc710.sh
