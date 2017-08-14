@@ -82,5 +82,5 @@ Write and start this script:
   /opt/qt5-static/bin/qmake
   make -j 4
   strip projects/cli/cutechess-cli
-  strip projects/cli/cutechess
+  strip projects/gui/cutechess
   ```
