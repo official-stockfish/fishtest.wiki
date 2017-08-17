@@ -50,7 +50,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   ```
 
 ## Linux
-To build cutechess-cli for fishtest, use Ubuntu 14.04 to link to older version of shared libraries.
+To build cutechess-cli for fishtest, use Ubuntu 14.04 to link to older version of shared libraries. Use Ubuntu 32 bit to build the 32 bit release, and Ubuntu 64 bit to build the 64 bit release.
 cutechess-cli tested working with several Linux distro (Ubuntu, CentOS, Arch, Clear Linux) and Windows Subsystem for Linux.
 
 Write and start this script:
