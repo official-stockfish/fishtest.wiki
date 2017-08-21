@@ -72,13 +72,13 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
     ```
 ### Using other MinGW-w64 with MSYS2
 To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instruction (Windows 64 bit):
-1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev1.7z), extract the *mingw64* folder renaming it to *mingw64-710*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-710\bin*
-2. write the script `use_gcc710.sh` in the user home folder
+1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 7.2.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.2.0/threads-posix/seh/x86_64-7.2.0-release-posix-seh-rt_v6-rev0.7z), extract the *mingw64* folder renaming it to *mingw64-720*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-720\bin*
+2. write the script `use_gcc720.sh` in the user home folder
    ```bash
-   # set PATH so to use GCC 7.1.0
-   # use this command: source use_gcc710.sh
-   if [ -d "C:\msys64\mingw64-710\bin" ] ; then
-     PATH="C:\msys64\mingw64-710\bin:${PATH}"
+   # set PATH so to use GCC 7.2.0
+   # use this command: source use_gcc720.sh
+   if [ -d "C:\msys64\mingw64-720\bin" ] ; then
+     PATH="C:\msys64\mingw64-720\bin:${PATH}"
    else
      echo "folder error"
    fi
