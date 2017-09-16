@@ -77,8 +77,8 @@ To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instr
    ```bash
    # set PATH so to use GCC 7.1.0
    # use this command: source use_gcc710.sh
-   if [ -d "C:\msys64\mingw64-710\bin" ] ; then
-     PATH="C:\msys64\mingw64-710\bin:${PATH}"
+   if [ -d "/mingw64-710/bin" ] ; then
+     PATH="/mingw64-710/bin:${PATH}"
    else
      echo "folder error"
    fi
