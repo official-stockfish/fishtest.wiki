@@ -1,6 +1,6 @@
 ### Install the developper tools from Apple
 
-The command line developer tools include a C++ compiler (Clang) which is needed to compile Stockfish. They are automatically installed if you download Xcode from Apple, however Xcode takes up quite a bit of disk space (over 4 GB, quite a long time to download), so it is kind of pointless to install Xcode if you're only going to use the command line developer tools. The following page gives nice instructions if you want the command line developer tools without XCode:
+The command line developer tools include a C++ compiler (Clang) which is needed to compile Stockfish. They are automatically installed if you download Xcode from Apple, however Xcode takes up quite a bit of disk space (over 4 GB, quite a long time to download), so it is kind of pointless to install Xcode if you're only going to use the command line. The following page gives nice instructions if you want the command line developer tools without XCode:
 
 https://mac-how-to.gadgethacks.com/how-to/install-command-line-developer-tools-without-xcode-0168115/
 
