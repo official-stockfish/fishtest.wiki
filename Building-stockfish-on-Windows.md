@@ -15,37 +15,46 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
 2. build stockfish writing and executing this bash script
 
   * 64 bit Windows: use a *MSYS2 MinGW 64-bit* shell
+
     ```bash
     #!/bin/bash
     # makefish.sh
- 
-    # update and install packages: after the first run you can comment this instruction
-    pacman -S --noconfirm unzip make mingw-w64-x86_64-gcc
-   
+    
+    # install packages if not already installed
+    unzip -v &> /dev/null || pacman -S --noconfirm unzip
+    make -v &> /dev/null || pacman -S --noconfirm make
+    g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-x86_64-gcc
+    
     # download the Stockfish source code
     wget https://github.com/official-stockfish/Stockfish/archive/master.zip
     unzip master.zip
     cd Stockfish-master/src
     
-    # build the executable
-    # keep only the section that fits your CPU architecture, delete the other sections 
-   
-    # use this section with CPU older than Sandy Bridge:
+    # build the stockfish executable
+    # to speedup the building process you can keep only the section that fits your CPU architecture
+    
+    # build the binary for CPUs without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
     make profile-build ARCH=x86-64 COMP=mingw
     strip stockfish.exe
     mv stockfish.exe ../../stockfish_x64.exe
-
-    # use this section with Sandy Bridge and Ivy Bridge CPU:
-    make profile-build ARCH=x86-64-modern COMP=mingw
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x64_modern.exe
-
-    # use this section with Haswell and newer CPU:
-    make profile-build ARCH=x86-64-bmi2 COMP=mingw
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x64_bmi2.exe
-
     make clean
+    
+    # build the binary for CPU with popcnt instruction (e.g. Intel Sandy Bridge)
+    if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+      make profile-build ARCH=x86-64-modern COMP=mingw
+      strip stockfish.exe
+      mv stockfish.exe ../../stockfish_x64_modern.exe
+      make clean
+    fi
+    
+    # build the binary for CPU with bmi2 instruction (e.g. Intel Haswell or newer)
+    if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+      make profile-build ARCH=x86-64-bmi2 COMP=mingw
+      strip stockfish.exe
+      mv stockfish.exe ../../stockfish_x64_bmi2.exe
+      make clean
+    fi
+    
     cd
     ```
 
@@ -54,8 +63,10 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
     #!/bin/bash
     # makefish.sh
 
-    # update and install packages: after the first run you can comment this instruction
-    pacman -S --noconfirm unzip make mingw-w64-i686-gcc
+    # install packages if not already installed
+    unzip -v &> /dev/null || pacman -S --noconfirm unzip
+    make -v &> /dev/null || pacman -S --noconfirm make
+    g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-i686-gcc
 
     # download the Stockfish source code
     wget https://github.com/official-stockfish/Stockfish/archive/master.zip
