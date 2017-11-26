@@ -25,7 +25,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   make -j 4
   strip projects/cli/cutechess-cli.exe
   strip projects/gui/cutechess.exe
-  zip -j9 ../cutechess-cli-win.zip projects/cli/cutechess-cli.exe
+  zip -j9 ../cutechess-cli-win.zip COPYING projects/cli/cutechess-cli.exe
   ```
 
 ### 64 bit version
@@ -84,5 +84,5 @@ Write and start this script:
   make -j 4
   strip projects/cli/cutechess-cli
   strip projects/gui/cutechess
-  zip -j9 ../cutechess-cli-linux-XXbit.zip projects/cli/cutechess-cli
+  zip -j9 ../cutechess-cli-linux-XXbit.zip COPYING projects/cli/cutechess-cli
   ```
