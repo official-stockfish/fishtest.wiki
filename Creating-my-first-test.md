@@ -250,7 +250,7 @@ Send a pull request directly, explaining the rationale of your changes in the pu
 
 #### Speed optimization
 
-Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant. For linux/windows you can use [psybench](https://github.com/hazzl/pyshbench), for windows you can use [FishBench](https://github.com/zardav/FishBench/releases/latest). 
+Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant. For linux/windows you can use [psybench](https://github.com/hazzl/pyshbench), for windows you can use the specialized tools [FishBench](https://github.com/zardav/FishBench/releases/latest) or [BuildTester](http://software.farseer.org/), both excellent. 
 
 Then send us a pull request. We will verify the speed up, for 3 reasons:
 
