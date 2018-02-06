@@ -267,9 +267,9 @@ Once you are ready, once the tests with your nice idea have passed and/or you ha
 Guidelines for a great pull request:
 
 * **Is my pull request up-to-date with current master?** The first thing to do before opening a pull request is to synchronize your master branch to the official master branch (we provide a script at the top of this page to do that).
-* **Does my pull request consists of a single commit?** Consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
+* **Does my pull request consist of a single commit?** Consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
 * **Is my code really really clean?** Employ a coding style that is similar to surrounding Stockfish code, remove all spaces on empty lines and trailing spaces everywhere, etc.
-* **Can I improve the quality of my commit message?** Very important for the community: your pull request should have a high-level description of the patch in the git comment message of the commit, explaining the reasoning behind the patch and why it improves on the current code (please provide data if relevant). Use the same comment as the pull request comment.
+* **Can I improve the quality of my commit message?** Very important for the community: your _git commit message_ should have a high-level description of the patch, explaining the reasoning behind the patch and why it improves on the current code (please provide data if relevant). Use the same comment for the _pull request comment_, by copy-pasting the commit message to the pull request message on GitHub.
 * **Do I provide easy ways to check my data?** All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
 ````
 STC: 
