@@ -264,14 +264,13 @@ If the above steps are not enough to clarify the opportunity to commit the patch
 
 Once you are ready, once the tests with your nice idea have passed and/or you have enough speed data to support your improvements, congratulations: you can now open a pull request against the master branch of official-stockfish :-)
 
-Please follow these guidelines for your pull requests:
+Guidelines for a great pull request:
 
-* your pull request is up-to-date with current master: the first thing to do before opening a pull request is to synchronize your master branch to the official master branch (we provide a script at the top of this page to do that).
-* your pull request consists of a single commit; consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
-* employ a coding style that is similar to surrounding Stockfish code, including white space.
-* we have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search using various compilers.
-* very important for the community: your pull request should have a high-level description of the patch in the git comment message of the commit, explaining the reasoning behind the patch and why it improves on the current code (please provide data if relevant). Use the same comment as the pull request comment.
-* all patches that require testing (see above), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
+* **Is my pull request up-to-date with current master?** The first thing to do before opening a pull request is to synchronize your master branch to the official master branch (we provide a script at the top of this page to do that).
+* **Does my pull request consists of a single commit?** Consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
+* **Is my code really really clean?** Employ a coding style that is similar to surrounding Stockfish code, remove all spaces on empty lines and trailing spaces everywhere, etc.
+* **Can I improve the quality of my commit message?** Very important for the community: your pull request should have a high-level description of the patch in the git comment message of the commit, explaining the reasoning behind the patch and why it improves on the current code (please provide data if relevant). Use the same comment as the pull request comment.
+* **Do I provide easy ways to check my data?** All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
 ````
 STC: 
 LLR: 2.96 (-2.94,2.94) [0.00,5.00]
@@ -283,4 +282,5 @@ LLR: 2.95 (-2.94,2.94) [0.00,5.00]
 Total: 28600 W: 3752 L: 3543 D: 21305 
 http://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
 ````
-* the git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* **What will be the next signature of Stockfish if my patch is accepted?** The git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* **Is my patch portable?** We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which will check for standard conformance and reproducibility of search using various compilers.
