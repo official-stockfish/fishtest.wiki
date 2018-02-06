@@ -270,7 +270,7 @@ Please follow these guidelines for your pull requests:
 * your pull request consists of a single commit; consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
 * employ a coding style that is similar to surrounding Stockfish code, including white space.
 * we have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search using various compilers.
-* very important for the community: your pull request should is a high-level description of the patch in the git comment log message and in the pull request comment, explaining the reasoning behind the patch and why it improves on the current code.
+* very important for the community: your pull request should have a high-level description of the patch in the git comment message of the commit, explaining the reasoning behind the patch and why it improves on the current code. Use the same comment as the pull request comment.
 * all patches that require testing (see above), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
 ````
 STC: 
