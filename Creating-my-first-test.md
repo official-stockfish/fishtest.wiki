@@ -267,7 +267,7 @@ Once you are ready, once the tests with your nice idea have passed and/or you ha
 Please follow these guidelines for your pull requests:
 
 * your pull request is up-to-date with current master: the first thing to do before opening a pull request is to synchronize your master branch to the official master branch (we provide a script at the top of this page to do that).
-* your pull request consists of a single commit; consider creating a new branch where you squash your changes together if your development branch has a long history, and open the pull request from this new branch.
+* your pull request consists of a single commit; consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
 * employ a coding style that is similar to surrounding Stockfish code, including white space.
 * we have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search using various compilers.
 * very important for the community: your pull request should is a high-level description of the patch in the git comment log message and in the pull request comment, explaining the reasoning behind the patch and why it improves on the current code.
