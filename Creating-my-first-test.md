@@ -266,19 +266,21 @@ Once you are ready, once the tests with your nice idea have passed and/or you ha
 
 Please follow these guidelines for your pull requests:
 
-* they are up-to-date with current master.
-* they consist of a single commit; consider rebasing your branch if it has a long history.
-* they employ a coding style that is similar to surrounding Stockfish code, including white space.
-* they pass [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search.
-* there is a high-level description of the patch in the git comment log message and in the pull request comment.
-* the git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change' or changes the search. The latter is indicated by a 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
-* all patches that require testing (see above), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC. e.g.
+* your pull request is up-to-date with current master: the first thing to do before opening a pull request is to synchronize your master branch to the official master branch (we provide a script at the top of this page to do that).
+* your pull request consists of a single commit; consider creating a new branch where you squash your changes together if your development branch has a long history, and open the pull request from this new branch.
+* employ a coding style that is similar to surrounding Stockfish code, including white space.
+* we have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which checks for standard conformance and reproducibility of search using various compilers.
+* very important for the community: your pull request should is a high-level description of the patch in the git comment log message and in the pull request comment, explaining the reasoning behind the patch and why it improves on the current code.
+* all patches that require testing (see above), also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
 ````
 STC: 
-LLR: 2.96 (-2.94,2.94) [0.00,5.00] 
-Total: 38906 W: 7125 L: 6835 D: 24946 
+LLR: 2.96 (-2.94,2.94) [0.00,5.00]
+Total: 8449 W: 2018 L: 1842 D: 4589
+http://tests.stockfishchess.org/tests/view/5a6fc09c0ebc590297c36c47
 
 LTC: 
 LLR: 2.95 (-2.94,2.94) [0.00,5.00] 
 Total: 28600 W: 3752 L: 3543 D: 21305 
+http://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
 ````
+* the git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
