@@ -284,3 +284,5 @@ http://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
 ````
 * **What will be the next signature of Stockfish if my patch is accepted?** The git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
 * **Is my patch portable?** We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which will check for standard conformance and reproducibility of search using various compilers.
+
+Thanks for reading, have fun :-)
