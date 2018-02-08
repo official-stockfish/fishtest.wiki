@@ -269,7 +269,7 @@ Guidelines for a great pull request:
 * **Is my pull request up-to-date with current master?** The first thing to do before opening a pull request is to synchronize your master branch to the official master branch (see the script at the top of this page to do that).
 * **Does my pull request consist of a single commit?** Consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
 * **Is my code really really clean?** Employ a coding style that is similar to surrounding Stockfish code, remove all spaces on empty lines and trailing spaces everywhere, etc.
-* **Can I improve the quality of my commit message?** Very important for the community: your _git commit message_ should have a high-level description of the patch, explaining the reasoning behind the patch and why it improves on the current code (please provide chess data or computer data if relevant). Use the same comment for the _pull request comment_, by copy-pasting the commit message to the pull request message on GitHub.
+* **Can I improve the quality of my commit message?** Very important for the community: your _git commit message_ should have a high-level description of the patch, explaining the reasoning behind the patch and why it improves on the current code (please provide chess data or computer data if relevant). Note that it is often informative if a discussion of the potential weaknesses is also included. Use the same comment for the _pull request comment_, by copy-pasting the commit message to the pull request message on GitHub.
 * **Do I provide easy ways to check my data?** All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
 ````
 STC: 
@@ -282,6 +282,7 @@ LLR: 2.95 (-2.94,2.94) [0.00,5.00]
 Total: 28600 W: 3752 L: 3543 D: 21305 
 http://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
 ````
+* **How could we continue with the patch?** Write a few words to offer perspectives for future work. This is often a nice way to get momentum for continuing research on this subject in Stockfish. 
 * **What will be the next signature of Stockfish if my patch is accepted?** The git commit log message, and not only the pull request comment, mentions if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
 * **Is my patch portable?** We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which will check for standard conformance and reproducibility of search using various compilers.
 
