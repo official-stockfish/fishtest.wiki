@@ -287,3 +287,8 @@ http://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
 * **Is my patch portable?** We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which will check for standard conformance and reproducibility of search using various compilers.
 
 Thanks for reading, have fun :-)
+
+### Advanced options
+
+The section advanced options in the test creation page contain options which should toggled on/off only by advanced users. Currently, the only advanced option is: 
+* Auto-purge: toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manner. 
