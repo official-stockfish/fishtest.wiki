@@ -1,4 +1,4 @@
-Experimental trials/page
+Experimental page per stockfish forum. 
 
 * increase the malus for pawns and bishops when the position has an exchange imbalance
 
