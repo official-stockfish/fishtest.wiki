@@ -160,7 +160,7 @@ echo "Done."
 Definitions:
 
 * *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same complexity (aiming at same number of processor instructions).
-* *simplification* = the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down.
+* *simplification* = a way to make the code and the algorithms clearer. Most of the time, a necessary condition is that the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down -- but this is by no means a suffisant condition, because it is of course possible to lower the number of lines in the code while obfuscating it.
 * *bug* = a bug which has been discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
 * *hippopotamus* = a patch which adds at least 10 lines of code.
 * *STC* = Short time control (10+0.1)
