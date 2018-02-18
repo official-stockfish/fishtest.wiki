@@ -1,6 +1,7 @@
 Experimental page per stockfish forum. 
 
 * increase the malus for pawns and bishops when the position has an exchange imbalance
+See - https://groups.google.com/forum/?fromgroups=#!topic/fishcooking/TuRJ7y46X-o
 
 If bishop for the side up the exchange is blocked or hindered by own pawns. Furthermore it can be wise to place pawns and minor pieces on the opposite color to the opposing bishop. Essentially rendering the bishop passive with no targets.
 
@@ -8,4 +9,3 @@ If bishop for the side up the exchange is blocked or hindered by own pawns. Furt
 
 ![](https://cdn.pbrd.co/images/H8gfOce.png)
 
-See -> https://groups.google.com/forum/?fromgroups=#!topic/fishcooking/TuRJ7y46X-o
