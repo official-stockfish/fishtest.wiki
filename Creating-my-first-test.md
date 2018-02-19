@@ -219,9 +219,9 @@ BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
 6|3.7|3.0|99.4%|66.5
 7|4.3|3.4|99.9%|53.6  
 
-### No-regression tests
+### No-regression functional changing tests
 
-These must be used for all simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
+These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
 
 1. STC: SPRT(-3, 1)
 1. LTC: SPRT(-3, 1)
