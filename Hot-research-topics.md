@@ -1,4 +1,6 @@
-Experimental page per stockfish forum. 
+_Experimental page per stockfish forum._ 
+
+This page is a directory of ideas for the evaluation improvement of Stockfish, as they emerge from the discussion on the Fishcooking forum. Each entry will have a **one-line description of the idea**, maybe a diagram or two and a link to the complete thread in the forum. The aim is to provide developers a sort of catalog of hot research topics, where they can find concrete ideas for coding eval improvement in Stockfish.
 
 * increase the malus for pawns and bishops when the position has an exchange imbalance https://groups.google.com/forum/?fromgroups=#!topic/fishcooking/TuRJ7y46X-o
 
