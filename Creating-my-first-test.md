@@ -246,7 +246,15 @@ If your patch is a non functional change, you usually do not need to run it thro
 
 #### Code refactoring
 
-Send a pull request directly, explaining the rationale of your changes in the pull request.
+Code re-factoring and non-functional change simplifications are a very wide family of patches and, by their nature, more subjective than other kind of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience and sensibility.
+
+Send a pull request directly, explaining the rationale of your changes in the pull request. Then the maintainer, according to his judgement, will either:
+
+* Reject because the patch is worse than the original
+* Apply with no further activity
+* Ask for a regression test at STC that can be SPRT[-3, 1] or SPRT[-4, 0] according to maintainer judgement.
+
+These kind of patches, although very important for long term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgement by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these ones, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo winning idea.
 
 #### Speed optimization
 
