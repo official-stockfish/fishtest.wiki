@@ -246,7 +246,7 @@ If your patch is a non functional change, you usually do not need to run it thro
 
 #### Code refactoring
 
-Code re-factoring and non-functional change simplifications are a very wide family of patches and, by their nature, more subjective than other kind of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience and sensibility.
+Code refactoring and non-functional change simplifications are a very wide family of patches and, by their nature, more subjective than other kind of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience and sensibility.
 
 Send a pull request directly, explaining the rationale of your changes in the pull request. Then the maintainer, according to his judgement, will either:
 
