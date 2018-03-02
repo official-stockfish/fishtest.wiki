@@ -258,7 +258,24 @@ These kind of patches, although very important for long term code quality, are a
 
 #### Speed optimization
 
-Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant. For Linux/Windows you can use [psybench](https://github.com/hazzl/pyshbench), for Windows you can use the specialized tools [FishBench](https://github.com/zardav/FishBench/releases/latest) and [BuildTester](http://software.farseer.org/), both excellent. 
+Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant. For Linux/Windows you can use [psybench](https://github.com/hazzl/pyshbench), for Windows you can use the specialized tools [FishBench](https://github.com/zardav/FishBench/releases/latest) and [BuildTester](http://software.farseer.org/), both excellent.
+
+In case you have access to Linux, the most reliable way is to use the amazing [perf](https://perf.wiki.kernel.org/index.php/Tutorial#Options_controlling_event_selection) tool:
+
+`$ sudo perf stat -r 5 -a -B -e cycles:u,instructions:u ./stockfish bench > /dev/null `
+
+This command will run bench 5 times, counting instructions and cycles and averaging. At the end a report will be print:
+
+```
+ Performance counter stats for 'system wide' (5 runs):
+
+    22.747.981.856      cycles:u                                     ( +-  0,05% )
+    28.409.592.052      instructions:u     #    1,25  insn per cycle ( +-  0,06% )
+
+      4,331400608 seconds time elapsed                               ( +-  0,11% )
+```
+
+Note the very small error, in case you get a sensibly bigger one, please run the test twice. If you run Linux behind a VM, like VMWare, you have to enable performance counters in virtual machine settings.
 
 Then send us a pull request. We will verify the speed up, for 3 reasons:
 
