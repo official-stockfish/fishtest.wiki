@@ -74,6 +74,8 @@ echo "Done."
 4. Remove `const` qualifiers from the variables in the source code that you want to tune.
 5. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
 
+If possible, use single letters variable names for the parameters to tune, as this decreases network load, see https://github.com/official-stockfish/Stockfish/issues/1460.
+
  ```c++
  int myKing = 10, myQueen = 20; 
  Score myBonus = S(5, 15); 
