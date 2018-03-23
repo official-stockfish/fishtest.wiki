@@ -12,12 +12,6 @@
   # create user fishtest
   useradd -m fishtest
   usermod -aG wheel fishtest
-  sudo -i -u fishtest << EOF
-  mkdir .ssh
-  chmod 700 .ssh
-  touch .ssh/authorized_keys
-  chmod 600 .ssh/authorized_keys
-  EOF
   
   # install epel repo
   yum install -y epel-release
