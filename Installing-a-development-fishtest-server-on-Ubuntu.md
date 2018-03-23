@@ -14,12 +14,6 @@ Instructions to install a development fishtest server, tested working with Ubunt
   # create user fishtest
   useradd -m fishtest
   usermod -aG sudo fishtest
-  sudo -i -u fishtest << EOF
-  mkdir .ssh
-  chmod 700 .ssh
-  touch .ssh/authorized_keys
-  chmod 600 .ssh/authorized_keys
-  EOF
   
   # install required packages
   apt update
