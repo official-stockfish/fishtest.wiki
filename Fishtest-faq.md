@@ -57,12 +57,12 @@ A union is the bundling of patches that failed SPRT but with positive or near po
 
 Note for patch authors: it is necessary, when testing patches with more than more than 7 threads, to disable "thread binding" in thread.cpp. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores, due to the parallelization of our tests scripts for fishtest.
 
-The lines to comment in thread.cpp are the following:
+The lines to comment out in thread.cpp are the following:
 ```C++
   if (Options["Threads"] >= 8)
       WinProcGroup::bindThisThread(idx);
 ```
-See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff9211544195f7621091ffbcbb459.
+See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff9211544195f7621091ffbcbb459
 
 #### Why SF crashes on incorrect fen? ####
 
