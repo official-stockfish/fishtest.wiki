@@ -55,7 +55,7 @@ A union is the bundling of patches that failed SPRT but with positive or near po
 
 #### How to disable the NUMA 
 
-Note for patch authors: it is necessary, when testing patches with more than 7 threads, to disable "thread binding" in thread.cpp. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores and bias the statistical value of the test, due to the parallelization of our tests scripts for fishtest.
+Note for patch authors: it is necessary, when testing patches with more than 7 threads, to disable "thread binding" in thread.cpp. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores, due to the parallelization of our tests scripts for fishtest. This would bias the statistical value of the test.
 
 The lines to comment out in thread.cpp are the following:
 ```C++
