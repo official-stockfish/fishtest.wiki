@@ -55,7 +55,7 @@ A union is the bundling of patches that failed SPRT but with positive or near po
 
 #### How can I test commits N-1, N-2, ... of a branch? ####
 
-If your branch name is `my_branch`, you can enter `my_branch^`, `my_branch^^`, ... in the branch field of the test submission page at http://tests.stockfishchess.org/tests/run .
+If your branch name is `passed_pawns`, you can enter `passed_pawns^`, `passed_pawns^^`, ... in the branch field of the test submission page at http://tests.stockfishchess.org/tests/run .
 
 #### How to disable NUMA? ####
 
