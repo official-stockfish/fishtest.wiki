@@ -53,7 +53,11 @@ A union is the bundling of patches that failed SPRT but with positive or near po
   1. Maximum 2 patches per union
   2. Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
 
-#### How to disable the NUMA 
+#### How can I test commits N-1, N-2, ... of a branch? ####
+
+If your branch name is `my_branch`, you can enter `my_branch^`, `my_branch^^`, ... in the branch field of the test submission page at http://tests.stockfishchess.org/tests/run .
+
+#### How to disable NUMA? ####
 
 Note for patch authors: it is necessary, when testing patches with more than 7 threads, to disable "thread binding" in thread.cpp. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores, due to the parallelization of our tests scripts for fishtest. This would bias the statistical value of the test.
 
