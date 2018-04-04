@@ -355,7 +355,7 @@
 
 #### How to react if there is a bad worker? ####
 
-Sometime a badly configured worker client is posting lots of losses on time during tests or causing some tests to stop, the best policy to be followed in these cases is the following:
+Sometime a badly configured worker client is posting lots of losses on time during tests or causing some tests to stop. The best policy to follow in these cases would be:
 
 1. open a thread in fishcooking where reporting the worker anomalous behavior.
 2. write an email to the user asking to control the worker and to write some info in the fishcooking thread.
