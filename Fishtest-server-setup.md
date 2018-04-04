@@ -349,3 +349,15 @@
   sudo systemctl stop fishtest_dbg.service
   ```
 
+----------------------------
+
+## FAQ (server maintenance, etc.) ##
+
+#### How to react if there is a bad worker? ####
+
+Sometime a client is posting lots of loss on time during tests or worse, the current policy to be followed in this case:
+
+1. open a thread in fishcooking where reporting the worker anomalous behavior.
+2. write an email to the user asking to control the worker and to write some info in the fishcooking thread.
+3. in case of failure of previous steps: block the user.
+
