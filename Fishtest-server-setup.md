@@ -357,7 +357,7 @@
 
 Sometime a badly configured worker client is posting lots of losses on time during tests, or causing some tests to stop. The best policy to follow in these cases would be:
 
-1. open a thread in fishcooking reporting about the worker anomalous behavior.
+1. open a thread in the fishcooking forum, reporting about the worker anomalous behavior.
 2. write an email to the user asking to control the worker and to write some info in the fishcooking thread.
 3. in case of failure of previous steps: block the user.
 
