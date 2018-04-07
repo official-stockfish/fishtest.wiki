@@ -1,4 +1,4 @@
-All the graphs below are results of tests in the fishtest framework, mainly from 40.000 games tests at long time control (60sec + 0.6).
+All the graphs below are results of tests in the fishtest framework, mainly from 40.000 games tests at long time control (60sec + 0.6). Graphs courtesy of Leonardo Ljubičić. 
 
 * Progress rate for the current development version (SF10 dev):
 
@@ -31,4 +31,3 @@ There are several pages on the Web run by chess engine fans, collecting progress
 [SF versions CCRL 40/40](http://www.computerchess.org.uk/ccrl/4040/cgi/compare_engines.cgi?family=Stockfish&print=Rating+list&print=Results+table&print=LOS+table&print=Ponder+hit+table&print=Eval+difference+table&print=Comopp+gamenum+table&print=Overlap+table&print=Score+with+common+opponents)
 
 [SPCC Stockfish testing](http://www.sp-cc.de/index.htm)
-
