@@ -1,4 +1,26 @@
-There are several web pages collecting progress of SF over versions or dev builds. Here a collection of some useful links in this regard.
+Progress rate SF10dev
+
+![Progress rate SF10dev](https://imgur.com/p3GIn9x.png)
+
+Progress rate compared to previous 2 runs (SF8 and SF9)
+
+![Progress rate compared to previous 2 runs (SF8 and SF9)](https://i.imgur.com/uaSI304.png)
+
+Continued progress since SF7
+
+![Continued progress since SF7](https://i.imgur.com/c4eJvz1.png)
+
+Monthly progress rate compared
+
+![Monthly progress rate compared](https://i.imgur.com/3GZCszS.png)
+
+Draw rate vs elo delta compared
+
+![Draw rate vs elo delta compared](https://i.imgur.com/X4wc09t.png)
+
+----------------------------
+
+There are several web pages collecting progress of Stockfish over stable versions or development builds. Here a collection of some useful links in this regard.
 
 [Nextchessmove](https://nextchessmove.com/dev-builds)
 
@@ -7,6 +29,4 @@ There are several web pages collecting progress of SF over versions or dev build
 [SF versions CCRL 40/40](http://www.computerchess.org.uk/ccrl/4040/cgi/compare_engines.cgi?family=Stockfish&print=Rating+list&print=Results+table&print=LOS+table&print=Ponder+hit+table&print=Eval+difference+table&print=Comopp+gamenum+table&print=Overlap+table&print=Score+with+common+opponents)
 
 [SPCC Stockfish testing](http://www.sp-cc.de/index.htm)
-
-[LTC progression test @fishtest](https://github.com/glinscott/fishtest/wiki/LTC-progression-tests-@fishtest)
 
