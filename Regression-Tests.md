@@ -8,3 +8,5 @@ There are several web pages collecting progress of SF over versions or dev build
 
 [SPCC Stockfish testing](http://www.sp-cc.de/index.htm)
 
+[LTC progression test @fishtest](https://groups.google.com/forum/#!topic/fishcooking/lu5KDsrnxUI)
+
