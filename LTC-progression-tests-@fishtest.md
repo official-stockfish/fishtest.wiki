@@ -1,1 +1,0 @@
-![Progress rate SF10dev](https://imgur.com/a/B7tyb)
