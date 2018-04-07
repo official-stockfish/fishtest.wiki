@@ -22,6 +22,8 @@ All the graphs below are results of tests in the fishtest framework, mainly from
 
 ----------------------------
 
+#### External links ####
+
 There are several pages on the Web run by chess engine fans, collecting progress of Stockfish over stable versions or development builds. Here a collection of some useful links in this regard.
 
 [Nextchessmove](https://nextchessmove.com/dev-builds)
