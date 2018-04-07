@@ -60,8 +60,10 @@
   EOF
   
   # setup fishtest
+  sudo -i -u fishtest << EOF
   cd /home/fishtest/fishtest/fishtest
-  python setup.py develop
+  python setup.py develop --user
+  EOF
   
   # install fishtest as systemd service
   cat << EOF > /etc/systemd/system/fishtest.service
@@ -218,8 +220,10 @@
   EOF
   
   # setup fishtest
+  sudo -i -u fishtest << EOF
   cd /home/fishtest/fishtest/fishtest
-  python setup.py develop
+  python setup.py develop --user
+  EOF
   
   # install fishtest as systemd service
   cat << EOF > /etc/systemd/system/fishtest.service
