@@ -2,7 +2,7 @@
 2. Write the script *setup-fishtest.sh*, use the script below for your Linux distribution
 3. Run the setup script using sudo
   ```
-  sudo -H bash setup-fishtest.sh | tee setup-fishtest.sh.log
+  sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
   ```
 4. Open a web browser using the ip_address of the fishtest server (http://ip_address/login) and create some tests with these users:
   * user00 (with password user00), to approve test
@@ -24,7 +24,7 @@
 ```bash
 #!/bin/bash
 # to setup a fishtest server on CentOS, simply run: 
-# sudo -H bash setup-fishtest.sh | tee setup-fishtest.sh.log
+# sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
 #
 # to use fishtest open a browser and connect to:
 # http://<ip-address>
@@ -193,7 +193,7 @@ EOF
 ```bash
 #!/bin/bash
 # to setup a fishtest server on Ubuntu, simply run: 
-# sudo -H bash setup-fishtest.sh | tee setup-fishtest.sh.log
+# sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
 #
 # to use fishtest open a browser and connect to:
 # http://<ip-address>
@@ -353,7 +353,7 @@ Use this script to update the fishtest server to test a PR/branch
 ```bash
 #!/bin/bash
 # to update a fishtest server simply run:
-# sudo -H bash update-fishtest.sh | tee update-fishtest.sh.log
+# sudo -H bash update-fishtest.sh 2>&1 | tee update-fishtest.sh.log
 #
 # to use fishtest open a browser and connect to:
 # http://<ip-address>
