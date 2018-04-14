@@ -20,7 +20,7 @@
   sudo systemctl stop fishtest_dbg.service
   ```
 
-### CentOS 7.x setup script
+#### CentOS 7.x setup script
 ```bash
 #!/bin/bash
 # to setup a fishtest server on CentOS, simply run: 
@@ -189,7 +189,7 @@ EOF0
 EOF
 ```
 
-### Ubuntu 16.40-17.10 setup script
+#### Ubuntu 16.40-17.10 setup script
 ```bash
 #!/bin/bash
 # to setup a fishtest server on Ubuntu, simply run: 
@@ -347,6 +347,57 @@ EOF0
 EOF
 ```
 
+## Update the fishtest server to test a PR/branch
+Use this script to update the fishtest server to test a PR/branch
+
+```bash
+#!/bin/bash
+# to update a fishtest server simply run:
+# sudo -H bash update-fishtest.sh | tee update-fishtest.sh.log
+#
+# to use fishtest open a browser and connect to:
+# http://<ip-address>
+
+STAMP=$(date +%Y%m%d%H%M%S --utc -d '1 hour')
+
+systemctl stop fishtest
+
+# download and prepare fishtest
+sudo -i -u fishtest << EOF
+tar -czvf fishtest.$STAMP.tgz fishtest
+rm -rf fishtest
+git clone https://github.com/glinscott/fishtest.git
+
+cd fishtest
+git config --global user.email "you@example.com"
+git config --global user.name "Your Name"
+
+# add here the upstream branch to be tested
+#git remote add <your_upstream> https://github.com/<your_username>/fishtest
+#git pull --no-edit <your_upstream> <your_branch>
+# add here the PR to be tested
+#git pull --no-edit origin pull/<PR_number>/head
+
+# pull some mandatory PRs for an up to date installation
+# delete a pull if the PR will be committed upstream
+# https://github.com/glinscott/fishtest/pull/43
+# https://github.com/glinscott/fishtest/pull/106
+git pull --no-edit origin pull/43/head
+git pull --no-edit origin pull/106/head
+
+# setup fishtest
+cd /home/fishtest/fishtest/fishtest
+python setup.py develop --user
+EOF
+
+echo "repo sync finished, start the server with:"
+echo "sudo systemctl start fishtest"
+```
+
+## Backup and restore fishtest mongodb
+Use the mongodb tools in a temporary folder, e.g.
+* backup: `mongodump && tar -czvf dump.tgz dump && rm -rf dump`
+* restore: `tar -xzvf dump.tgz && mongorestore --drop && rm -rf dump`
 
 ----------------------------
 
