@@ -65,6 +65,7 @@ pip install requests
 sudo -i -u fishtest << EOF
 git clone https://github.com/glinscott/fishtest.git
 touch fishtest.secret
+touch fishtest.captcha.secret
 EOF
 
 # pull some PRs: mandatory for an up to date installation
@@ -231,6 +232,7 @@ pip install requests
 sudo -i -u fishtest << EOF
 git clone https://github.com/glinscott/fishtest.git
 touch fishtest.secret
+touch fishtest.captcha.secret
 EOF
 
 # pull some PRs: mandatory for an up to date installation
