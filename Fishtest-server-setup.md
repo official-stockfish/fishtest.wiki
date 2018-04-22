@@ -138,7 +138,13 @@ from rundb import RunDb
 rdb = RunDb()
 rdb.userdb.create_user('user00', 'user00', 'user00@user00.user00')
 rdb.userdb.add_user_group('user00', 'group:approvers')
+user = rdb.userdb.get_user('user00')
+user['blocked'] = False
+rdb.userdb.users.save(user)
 rdb.userdb.create_user('user01', 'user01','user01@user01.user01')
+user = rdb.userdb.get_user('user01')
+user['blocked'] = False
+rdb.userdb.users.save(user)
 EOF
 
 # configure firewalld redirecting the port 80 to the port 6543
@@ -298,7 +304,13 @@ from rundb import RunDb
 rdb = RunDb()
 rdb.userdb.create_user('user00', 'user00', 'user00@user00.user00')
 rdb.userdb.add_user_group('user00', 'group:approvers')
+user = rdb.userdb.get_user('user00')
+user['blocked'] = False
+rdb.userdb.users.save(user)
 rdb.userdb.create_user('user01', 'user01','user01@user01.user01')
+user = rdb.userdb.get_user('user01')
+user['blocked'] = False
+rdb.userdb.users.save(user)
 EOF
 
 # install e configure firewalld redirecting the port 80 to the port 6543
