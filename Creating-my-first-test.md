@@ -144,8 +144,8 @@ If possible, use single letters variable names for the parameters to tune, as th
 ### Standard tests
 
 1. Go to http://tests.stockfishchess.org/tests/run
-1. Fill the "test branch" field with the name of the branch `passed_pawns`, and the "test signature" field with the bench output of your patch `4190940`.
-1. Do the same for "base branch" and "base signature": in base branch usually `master`, and in base signature the bench output for master branch.
+1. Fill the "test branch" field with the name of the branch `passed_pawns`, and the "test signature" field with the bench output of your patch `4190940`. If you added a line containing "Bench: [the bench of the patch]" to the commit message, you don't need to insert this information.
+1. Do the same for "base branch" and "base signature": in base branch usually `master`, and in base signature the bench output for master branch. This field defaults to the bench of the latest master on the official repository.
 1. Make sure your test repo is correct (has no trailing slash, eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
