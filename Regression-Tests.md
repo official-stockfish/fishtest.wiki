@@ -10,7 +10,7 @@ All the graphs below are results of tests in the fishtest framework, mainly from
 
 * Continued progress since SF7
 
-![Continued progress since SF7](https://imgur.com/BoTktYL.png)
+![Continued progress since SF7](https://imgur.com/WOKazgT.png)
 
 * Monthly progress rate compared
 
