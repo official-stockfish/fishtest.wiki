@@ -6,7 +6,7 @@ All the graphs below are results of tests in the fishtest framework, mainly from
 
 * Progress rate compared to previous 2 development periods (SF8 and SF9)
 
-![Progress rate compared to previous 2 runs (SF8 and SF9)](https://imgur.com/a/ojDrtL2.png)
+![Progress rate compared to previous 2 runs (SF8 and SF9)](https://imgur.com/ojDrtL2.png)
 
 * Continued progress since SF7
 
