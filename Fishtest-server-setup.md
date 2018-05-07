@@ -38,7 +38,7 @@ yum install -y epel-release
 yum update -y
 
 # install required packages
-yum install -y zsh git gcc
+yum install -y git gcc
 
 # install mongodb community edition
 cat << EOF > /etc/yum.repos.d/mongodb-org-3.6.repo
@@ -211,7 +211,7 @@ usermod -aG sudo fishtest
 
 # install required packages
 apt update
-apt install -y zsh git
+apt install -y git
 
 # install mongodb community edition
 apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2930ADAE8CAF5059EE73BB4B58712A2291FA4AD5
