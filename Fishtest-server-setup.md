@@ -220,7 +220,8 @@ sudo apt install -y mongodb-org
 # install python
 apt install -y python python-dev python-pip python-numpy python-scipy python-zmq
 
-pip install --upgrade pip setuptools wheel
+# pip 10.0.1 seems broken, don't upgrade
+#pip install --upgrade pip setuptools wheel
 pip install pyramid
 pip install waitress
 pip install boto
@@ -257,7 +258,7 @@ After=network.target mongodb.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/pserve production.ini
+ExecStart=/usr/local/bin/pserve production.ini
 Restart=on-failure
 RestartSec=3
 User=fishtest
@@ -275,7 +276,7 @@ After=network.target mongodb.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/pserve development.ini --reload
+ExecStart=/usr/local/bin/pserve development.ini --reload
 User=fishtest
 WorkingDirectory=/home/fishtest/fishtest/fishtest
 
