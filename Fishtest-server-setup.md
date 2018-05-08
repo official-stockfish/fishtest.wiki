@@ -391,9 +391,7 @@ git config --global user.name "Your Name"
 # pull some mandatory PRs for an up to date installation
 # delete a pull if the PR will be committed upstream
 # https://github.com/glinscott/fishtest/pull/43
-# https://github.com/glinscott/fishtest/pull/106
 git pull --no-edit origin pull/43/head
-git pull --no-edit origin pull/106/head
 
 # setup fishtest
 cd /home/fishtest/fishtest/fishtest
