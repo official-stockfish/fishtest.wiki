@@ -77,7 +77,6 @@ cd fishtest
 git config --global user.email "you@example.com"
 git config --global user.name "Your Name"
 git pull --no-edit origin pull/43/head
-git pull --no-edit origin pull/106/head
 EOF
 
 # setup fishtest
@@ -93,8 +92,8 @@ Description=Fishtest Server: connect to port 6543
 After=network.target mongod.service
 
 [Service]
-Type=forking
-ExecStart=/home/fishtest/fishtest/fishtest/start.sh
+Type=simple
+ExecStart=/usr/bin/pserve production.ini
 Restart=on-failure
 RestartSec=3
 User=fishtest
@@ -112,7 +111,7 @@ After=network.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=/home/fishtest/fishtest/fishtest/start_dev.sh
+ExecStart=/usr/bin/pserve development.ini --reload
 User=fishtest
 WorkingDirectory=/home/fishtest/fishtest/fishtest
 
@@ -244,7 +243,6 @@ cd fishtest
 git config --global user.email "you@example.com"
 git config --global user.name "Your Name"
 git pull --no-edit origin pull/43/head
-git pull --no-edit origin pull/106/head
 EOF
 
 # setup fishtest
@@ -260,8 +258,8 @@ Description=Fishtest Server: connect to port 6543
 After=network.target mongodb.service
 
 [Service]
-Type=forking
-ExecStart=/home/fishtest/fishtest/fishtest/start.sh
+Type=simple
+ExecStart=/usr/bin/pserve production.ini
 Restart=on-failure
 RestartSec=3
 User=fishtest
@@ -279,7 +277,7 @@ After=network.target mongodb.service
 
 [Service]
 Type=simple
-ExecStart=/home/fishtest/fishtest/fishtest/start_dev.sh
+ExecStart=/usr/bin/pserve development.ini --reload
 User=fishtest
 WorkingDirectory=/home/fishtest/fishtest/fishtest
 
