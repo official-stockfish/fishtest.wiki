@@ -71,7 +71,6 @@ EOF
 # pull some PRs: mandatory for an up to date installation
 # comment out if a PR will be committed upstream
 # https://github.com/glinscott/fishtest/pull/43
-# https://github.com/glinscott/fishtest/pull/106
 sudo -i -u fishtest << EOF
 cd fishtest
 git config --global user.email "you@example.com"
@@ -237,7 +236,6 @@ EOF
 # pull some PRs: mandatory for an up to date installation
 # comment out if a PR will be committed upstream
 # https://github.com/glinscott/fishtest/pull/43
-# https://github.com/glinscott/fishtest/pull/106
 sudo -i -u fishtest << EOF
 cd fishtest
 git config --global user.email "you@example.com"
