@@ -85,3 +85,30 @@ Output an error message? Please let us know which UCI diagnostic you are thinkin
 I guess SF could be made to exit(1) upon encountering illegal input. But there is no need for that and it would needlessly clutter the code.
 
 On the other hand, the GUI must carefully check fens and pgns. If you find a GUI through which you can crash Stockfish or any other engine, then by all means report it to that GUI's developers.
+
+#### Is there a cluster version of Stockfish? ####
+
+Yes, there is an experimental branch developped by Omri Mor with a MPI/Cluster implementation of Stockfish. See https://github.com/official-stockfish/Stockfish/pull/1571 for some discussion of the initial implementation.
+
+Feedback on this branch is welcome! Here are some git commands for people interested to test this MPI/Cluster idea:
+
+1. If you dont have the cluster branch yet on your local git repository, you can download the latest state of the `official-stockfish/cluster` branch, then switch to it with the following commands:
+
+````
+   git fetch official cluster:cluster
+   git checkout -f cluster
+````
+
+2. If you already have a previous state of the cluster branch in you local git repository, you can switch to it, then update it with the latest commits of the `official-stockfish/cluster` branch with the following commands:
+
+````
+    git fetch official
+    git checkout cluster
+    git reset --hard official/cluster
+````
+
+3. If, having done (1) or (2), you also want to update the cluster branch on your online GitHub directory, you can use the following:
+
+````
+    git push origin cluster --force
+````
