@@ -9,5 +9,4 @@ If bishop for the side up the exchange is blocked or hindered by own pawns. Furt
 
 ![](https://cdn.pbrd.co/images/H8niGQi.png)
 
-_I think that the diagrams are too big, three diagrams per line would fit better. And maybe trying the blue diagrams of https://hxim.github.io/Stockfish-Evaluation-Guide/ too for a comparison? (SN)_
 
