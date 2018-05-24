@@ -1,4 +1,4 @@
-All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6). Graphs courtesy of Leonardo Ljubičić. 
+All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6). Results have thus a confidence interval of +- 2 Elo. Graphs courtesy of Leonardo Ljubičić. 
 
 * Progress rate for the current development version (SF10 dev):
 
