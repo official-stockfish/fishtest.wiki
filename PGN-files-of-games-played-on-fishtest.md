@@ -2,6 +2,8 @@ Since 26-05-2018 the fishtest server stores the PGN files of played games for a 
 
 PGN files which contain in most cases 250 games can be downloaded from each individual test page.
 
+Note that tuning games are NOT stored and that PGN files are not available until the 250 game task is completed. If you try to download a non existing file you will get an error.
+
 All LTC games are archived in a compressed format (.bz2) on a Google drive:
 
 https://drive.google.com/open?id=1fR2gmzKpxjomb4GhyOLcNDFCodzSXq-O
