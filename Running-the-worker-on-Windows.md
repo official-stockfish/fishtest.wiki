@@ -18,7 +18,7 @@ Please mind that after the registration you will be automatically redirected to 
 
 ### Setup Python on Windows
 
-Install Python 2.7.x (not 3.x series) using the default setting, choose 32 or 64 bit according your Windows version:
+Install Python 2.7.x (or a Python 3 version if you prefer that) using the default setting, choose 32 or 64 bit according your Windows version:
 * [Python 2.7.14 64-bit](https://www.python.org/ftp/python/2.7.14/python-2.7.14.amd64.msi)
 * [Python 2.7.14 32-bit](https://www.python.org/ftp/python/2.7.14/python-2.7.14.msi)
 
