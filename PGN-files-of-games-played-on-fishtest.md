@@ -1,4 +1,4 @@
-Since 26-05-2018 the fishtest server stores the PGN files of played games for a limited time (days for STC tests and weeks for LTC tests).
+Since 26-05-2018 the fishtest server stores the PGN files of played games, but only for a limited time; a few days for STC tests and a few weeks for LTC tests.
 
 PGN files which contain in most cases 250 games can be downloaded from each individual test page.
 
