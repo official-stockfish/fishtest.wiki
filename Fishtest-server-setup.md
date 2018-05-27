@@ -177,6 +177,9 @@ sudo -i -u fishtest << EOF
 # Update the users table
 */29 * * * * ~/fishtest/fishtest/utils/update_users.py
 
+# Purge old pgn files
+36 4 * * *  ~/fishtest/fishtest/utils/purge_pgn.py
+
 EOF0
 ) | crontab -
 EOF
@@ -343,6 +346,9 @@ sudo -i -u fishtest << EOF
 
 # Update the users table
 */29 * * * * ~/fishtest/fishtest/utils/update_users.py
+
+# Purge old pgn files
+36 4 * * *  ~/fishtest/fishtest/utils/purge_pgn.py
 
 EOF0
 ) | crontab -
