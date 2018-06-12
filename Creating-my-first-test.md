@@ -78,7 +78,7 @@ echo "Done."
 
 1. In terminal, browse to the Stockfish folder
 2. Create a branch for your work `git checkout -b my_tuning_branch`
-3. Merge the tuning branch from the official master `git merge official/tune -m "merge official/tune"`. 
+3. Merge the tuning branch from the official master `git merge official/tune -m "merge official/tune"`
 
 Remark: people unfamiliar with the Terminal or who don't manage to type commands for merging can try to do that in a graphical Git client. For instance, see the screenshots in this thread for instructions on how to do steps 1, 2, 3 when using GitHub Desktop: https://github.com/official-stockfish/Stockfish/pull/1525.
 
