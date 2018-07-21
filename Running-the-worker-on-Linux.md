@@ -84,7 +84,7 @@ You are probably running ```python3```. As a workaround, simply replace ```pytho
 ### Running the worker on RHEL/CentOS
 Since the default version of GCC doesn't support C++11, you can install the developer toolset, which adds a newer version of GCC.  It installs side-by-side seamlessly, simply follow the instruction for your OS:
 
-https://www.softwarecollections.org/en/scls/rhscl/devtoolset-6/
+https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/
 
 Then, create a file called launch_worker.sh, with these commands:
 ```bash
@@ -97,12 +97,12 @@ Then, create a file called launch_worker.sh, with these commands:
 
 if [ $# -gt 0 ]; then
   sudo -i -u fishtest << EOF
-source scl_source enable devtoolset-6
+source scl_source enable devtoolset-7
 python fishtest-master/worker/worker.py --concurrency $1 "$2" "$3"
 EOF
 else
   sudo -i -u fishtest << EOF
-source scl_source enable devtoolset-6
+source scl_source enable devtoolset-7
 python fishtest-master/worker/worker.py
 EOF
 fi
