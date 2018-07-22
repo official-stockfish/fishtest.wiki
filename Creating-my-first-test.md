@@ -321,7 +321,7 @@ Total: 28600 W: 3752 L: 3543 D: 21305
 http://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
 ````
 * **How could we continue after the patch?** Write a few words in the commit message to offer perspectives for future work. This is often a nice way to get momentum for continuing research on this subject in Stockfish, and maybe somebody else in the community will pick-up the challenge.
-* **What will be the next signature of Stockfish if my patch is accepted?** Bith the commit message and the pull request comment on GitHub must mention if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* **What will be the next signature of Stockfish if my patch is accepted?** Both the commit message and the pull request comment on GitHub must mention if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
 * **Is my patch portable?** We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which will check for standard conformance and reproducibility of search using various compilers.
 
 Thanks for reading, have fun :-)
