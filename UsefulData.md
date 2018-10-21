@@ -1,6 +1,7 @@
 # Collection of useful data concerning SF
 ## Contempt measurements
 Data that shows dependance of elo difference between SFdev of october 2018 and older versions of Stockfish depending on contempt value.
+Upper and lower bounds represent value with maximum error.
 ![](https://i.imgur.com/hnckGJO.png)
 ![](https://i.imgur.com/0zRWEEF.png)
 ![](https://i.imgur.com/O7krCsC.png)
