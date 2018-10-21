@@ -9,7 +9,9 @@ Upper and lower bounds represent value with maximum error.
 ![](https://i.imgur.com/IjAUWDc.png)
 ![](https://i.imgur.com/B1w9N05.png)
 ![](https://i.imgur.com/NP0HPuT.png)
+
 Hash = 4 - the same number used at STC
+
 ![](https://i.imgur.com/pdYUcP0.png)
 ## Depth vs. TC
 ![Depth_vs_TC](https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png)
