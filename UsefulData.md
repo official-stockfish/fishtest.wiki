@@ -1,6 +1,13 @@
 # Collection of useful data concerning SF
 ## Contempt measurements
-
+Data that shows dependance of elo difference between SFdev of october 2018 and older versions of Stockfish depending on contempt value.
+![](https://i.imgur.com/hnckGJO.png)
+![](https://i.imgur.com/0zRWEEF.png)
+![](https://i.imgur.com/O7krCsC.png)
+![](https://i.imgur.com/IjAUWDc.png)
+![](https://i.imgur.com/B1w9N05.png)
+![Hash = 4 - the same number used at STC](https://i.imgur.com/NP0HPuT.png)
+![](https://i.imgur.com/pdYUcP0.png)
 ## Depth vs. TC
 ![Depth_vs_TC](https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png)
 roughly speaking completedDepth is ~16 at STC, and ~21 at LTC around move 25.
