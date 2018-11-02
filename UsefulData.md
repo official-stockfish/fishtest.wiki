@@ -11,7 +11,8 @@ Upper and lower bounds represent value with maximum error.
 ![](https://i.imgur.com/NP0HPuT.png)
 
 Hash = 4 - the same number used at STC
-Full data with values [1](https://docs.google.com/spreadsheets/d/1R_eopD8_ujlBbt_Q0ygZMvuMsP1sc4UyO3Md4qL1z5M/edit#gid=1878521689)
+
+Full data with values https://docs.google.com/spreadsheets/d/1R_eopD8_ujlBbt_Q0ygZMvuMsP1sc4UyO3Md4qL1z5M/edit#gid=1878521689
 
 ![](https://i.imgur.com/pdYUcP0.png)
 ## Depth vs. TC
