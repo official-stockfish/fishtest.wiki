@@ -12,9 +12,11 @@ Upper and lower bounds represent value with maximum error.
 
 Hash = 4 - the same number used at STC
 
+![](https://i.imgur.com/pdYUcP0.png)
+
+
 Full data with values https://docs.google.com/spreadsheets/d/1R_eopD8_ujlBbt_Q0ygZMvuMsP1sc4UyO3Md4qL1z5M/edit#gid=1878521689
 
-![](https://i.imgur.com/pdYUcP0.png)
 ## Depth vs. TC
 ![Depth_vs_TC](https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png)
 roughly speaking completedDepth is ~16 at STC, and ~21 at LTC around move 25.
