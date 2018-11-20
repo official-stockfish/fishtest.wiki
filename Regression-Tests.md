@@ -18,7 +18,7 @@ All the graphs below are results of tests in the fishtest framework, exclusively
 
 * Draw rate vs elo delta compared
 
-![Draw rate vs elo delta compared](https://imgur.com/1vOt8GS.png)
+![Draw rate vs elo delta compared](https://imgur.com/TS3M7u5.png)
 
 ----------------------------
 
