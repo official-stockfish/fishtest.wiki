@@ -22,3 +22,8 @@ Full data with values https://docs.google.com/spreadsheets/d/1R_eopD8_ujlBbt_Q0y
 roughly speaking completedDepth is ~16 at STC, and ~21 at LTC around move 25.
 
 Obviously, this depends a bit on hardware, and the variance is pretty large (sigma=+-3)
+
+## Elo contributions from various evaluation terms
+See spreadsheet at: https://1drv.ms/x/s!AujF4uRoZmV9gRmnuTPagD4lzec_
+
+*The estimated elo worth for various features might be outdated, or might get outdated soon.
