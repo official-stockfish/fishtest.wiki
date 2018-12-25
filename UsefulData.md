@@ -23,6 +23,19 @@ roughly speaking completedDepth is ~16 at STC, and ~21 at LTC around move 25.
 
 Obviously, this depends a bit on hardware, and the variance is pretty large (sigma=+-3)
 
+## Elo change with respect to TC
+
+Here is the result of some scaling tests with the 2moves book. 40000 games each (STC=10+0.1, LTC=60+0.1)
+
+|	 | sf7->sf8      | sf8->s9 	 | sf9->sf10   |
+|--------|---------------|---------------|-------------|
+|elo STC |  95.91 +-2.3  | 58.28 +-2.3 	 | 71.03 +-2.4 |
+|elo LTC | 100.40 +-2.1  | 68.55 +-2.1 	 | 65.55 +-2.2 |
+
+So we see that the common wisdom that increased TC causes elo compression is not always true.
+
+see https://github.com/official-stockfish/Stockfish/issues/1859#issuecomment-449624976
+
 ## Elo contributions from various evaluation terms
 See spreadsheet at: https://1drv.ms/x/s!AujF4uRoZmV9gRmnuTPagD4lzec_
 
