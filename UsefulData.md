@@ -25,7 +25,7 @@ Obviously, this depends a bit on hardware, and the variance is pretty large (sig
 
 ## Elo change with respect to TC
 
-Here is the result of some scaling tests with the 2moves book. 40000 games each (STC=10+0.1, LTC=60+0.1)
+Here is the result of some scaling tests with the 2moves book. 40000 games each (STC=10+0.1, LTC=60+0.6)
 
 |	 | sf7->sf8      | sf8->s9 	 | sf9->sf10   |
 |--------|---------------|---------------|-------------|
