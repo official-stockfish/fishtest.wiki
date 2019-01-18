@@ -159,12 +159,14 @@ If possible, use single letters variable names for the parameters to tune, as th
 1. Change `Test options` to read `Hash=128 nodestime=600`
 1. Set the time control to `20+0.2`
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
+1. **A good tune run exhibits a significant change in the tuned values while minimizing random change.** As a general rule, tuning many values at once (like a PSQT table) generate random change; while values which are only rarely used to score a position can have a hard time moving at all. Tweaking the ck value often helps to get a better result, with a higher ck forcing value change and a lower one reducing random change.
 
  Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
 1. Leave "SPSA clipping" and "SPSA rounding" at their defaults ("old" and "deterministic") unless you have tried the defaults already and seen poor convergence.  These are experimental options which should be used with care; for more details please see https://groups.google.com/forum/#!topic/fishcooking/LT55ExR0m9U
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Click run test.
+1. If after a few thousands games the values are barely changing at all, the tuning run is useless and should be stopped. This usually happens when the ck value is too low for the parameters changes to influence the tuning games result more than random noise.
 
  Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm. 
 
