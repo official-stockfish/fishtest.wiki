@@ -1,24 +1,24 @@
-All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6). Results have thus a confidence interval of +- 2 Elo. Graphs courtesy of Leonardo Ljubičić. 
+All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6). Results have thus a confidence interval of +- 2 Elo. 
 
 * Progress rate for the current development version (SF11 dev):
 
-![Progress rate SF11dev](https://imgur.com/0suKcq4.png)
+![Progress rate SF11dev](https://imgur.com/PxQsRtS.png)
 
 * Progress rate compared to previous 3 development periods (SF8, SF9 and SF10)
 
-![Progress rate compared to previous 3 runs (SF8, SF9 and SF10)](https://imgur.com/X6PizTS.png)
+![Progress rate compared to previous 3 runs (SF8, SF9 and SF10)](https://imgur.com/wziekgj.png)
 
 * Continued progress since SF7
 
-![Continued progress since SF7](https://imgur.com/wQghde1.png)
+![Continued progress since SF7](https://imgur.com/2ZMXddR.png)
 
 * Monthly progress rate compared
 
-![Monthly progress rate compared](https://imgur.com/SsqFME5.png)
+![Monthly progress rate compared](https://imgur.com/1zPBbTS.png)
 
 * Draw rate vs elo delta compared
 
-![Draw rate vs elo delta compared](https://imgur.com/vBjXxap.png)
+![Draw rate vs elo delta compared](https://imgur.com/idk8zB1.png)
 
 ----------------------------
 
