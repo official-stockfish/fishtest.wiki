@@ -189,12 +189,12 @@ The following recommendations to choose the right parameters can be best underst
 We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity. Standard tests are also the fastest tests in the framework.
 
 1. STC: SPRT(0.5, 4.5)
-1. LTC: SPRT(  0, 3.5)
+1. LTC: SPRT(0, 3.5)
 
 **Pass-rate and Cost analysis:**
 
 Limits | [0.5, 4.5] + [0,3.5]
--- | -- | -- | -- | --
+-- | --
 0 ELO pass prob | 0.0012
 1 ELO pass prob | 0.1229
 +2 ELO rejectance ratio  | 0.2034
