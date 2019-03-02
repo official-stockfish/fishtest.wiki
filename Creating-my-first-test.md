@@ -188,23 +188,19 @@ The following recommendations to choose the right parameters can be best underst
 
 We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity. Standard tests are also the fastest tests in the framework.
 
-1. STC: SPRT(0, 5)
-1. LTC: SPRT(0, 5)
+1. STC: SPRT(0.5, 4.5)
+1. LTC: SPRT(  0, 3.5)
 
 **Pass-rate and Cost analysis:**
 
-BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
---------|-------|-------|-----|--------
--2|-1.2|-1.0|0.0%|6.0
--1|-0.6|-0.5|0.0%|8.2
-0|0.0|0.0|0.25%|12.9
-1|0.6|0.5|2.1%|25.5
-2|1.2|1.0|12.7%|53.5
-3|1.9|1.5|41.2%|84.2
-4|2.5|2.0|73.0%|88.7
-5|3.1|2.5|90.2%|74.0
-6|3.7|3.0|96.8%|58.6
-7|4.3|3.4|99.0%|47.1
+Limits | [0.5, 4.5] + [0,3.5]
+-- | -- | -- | -- | --
+0 ELO pass prob | 0.0012
+1 ELO pass prob | 0.1229
++2 ELO rejectance ratio  | 0.2034
+-0 ELO acceptance ratio | 0.0001
+Avg. STC cost | 32401
+Avg. STC + LTC Cost | 47505
 
 ### Parameter tweaks tests
 
