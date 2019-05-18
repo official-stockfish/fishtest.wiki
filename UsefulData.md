@@ -40,3 +40,14 @@ see https://github.com/official-stockfish/Stockfish/issues/1859#issuecomment-449
 See spreadsheet at: https://1drv.ms/x/s!AujF4uRoZmV9gRmnuTPagD4lzec_
 
 *The estimated elo worth for various features might be outdated, or might get outdated soon.
+
+## Elo gain using syzygy
+
+Tested at 10+0.1, with all syzygy WDL files on tmpfs (i.e. RAM), testing using none(0), 4, 5, and 6 man TB in a round-robin tournament (SF10dev).
+
+|Rank | Name          |                Elo   |  +/- |  Games |  Score |  Draws |
+|-----|---------------|----------------------|------|--------|--------|--------|
+|   1 | syzygy6       |                 13   |    2 |  82591 |  51.8% |  59.5% |
+|   2 | syzygy5       |                  2   |    2 |  82590 |  50.3% |  59.4% |
+|   3 | syzygy4       |                 -7   |    2 |  82591 |  49.0% |  59.3% |
+|   4 | syzygy0       |                 -7   |    2 |  82592 |  48.9% |  59.4% |
