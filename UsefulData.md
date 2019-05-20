@@ -51,3 +51,9 @@ Tested at 10+0.1, with all syzygy WDL files on tmpfs (i.e. RAM), testing using n
 |   2 | syzygy5       |                  2   |    2 |  82590 |  50.3% |  59.4% |
 |   3 | syzygy4       |                 -7   |    2 |  82591 |  49.0% |  59.3% |
 |   4 | syzygy0       |                 -7   |    2 |  82592 |  48.9% |  59.4% |
+
+Tested at 60+0.6, with all syzygy WDL files on tmpfs (i.e. RAM), testing using none(0) against 6 man TB:
+
+Score of syzygy6 vs syzygy0: 4084 - 3298 - 18510  [0.515] 25892
+Elo difference: 10.55 +/- 2.25
+
