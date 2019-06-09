@@ -1,8 +1,8 @@
-All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6 for single thread, 30sec + 0.3 for 8 threads tests). Results have thus a confidence interval of +- 2 Elo. 
+All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6 for single core, 30sec + 0.3 for 8 cores tests). Results have thus a confidence interval of +- 2 Elo. 
 
 * Progress rate for the current development version (SF11 dev):
 
-![Progress rate SF11dev](https://imgur.com/yHIthu0.png)
+![Progress rate SF11dev](https://imgur.com/PCzf8bp.png)
 
 * Progress rate compared to previous 3 development periods (SF8, SF9 and SF10)
 
