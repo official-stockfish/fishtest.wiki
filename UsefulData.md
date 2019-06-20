@@ -57,3 +57,20 @@ Tested at 60+0.6, with all syzygy WDL files on tmpfs (i.e. RAM), testing using n
 Score of syzygy6 vs syzygy0: 4084 - 3298 - 18510  [0.515] 25892
 Elo difference: 10.55 +/- 2.25
 
+## Elo from threading
+
+Playing 8 threads vs 1 thread at STC (10+0.1):
+
+``
+Score of threads vs serial: 1606 - 15 - 540  [0.868] 2161
+Elo difference: 327.36 +/- 14.59
+``
+
+Playing 8 threads @ 10+0.1 vs 1 thread @ 80+0.8:
+
+``
+Score of threads vs time: 348 - 995 - 2104  [0.406] 3447
+Elo difference: -66.00 +/- 7.15
+``
+
+So, 1 -> 8 threads has about 83% scaling efficiency (327 / (327 + 66)).
