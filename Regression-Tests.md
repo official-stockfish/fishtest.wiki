@@ -2,7 +2,7 @@ All the graphs below are results of tests in the fishtest framework, exclusively
 
 * Progress rate for the current development version (SF11 dev):
 
-![Progress rate SF11dev](https://imgur.com/7oEJnuH.png)
+![Progress rate SF11dev](https://imgur.com/1lvZqko.png)
 
 * Progress rate compared to previous 3 development periods (SF8, SF9 and SF10)
 
