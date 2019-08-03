@@ -32,40 +32,60 @@
 # create user fishtest
 useradd -m fishtest
 usermod -aG wheel fishtest
+sudo -i -u fishtest << EOF
+mkdir .ssh
+chmod 700 .ssh
+touch .ssh/authorized_keys
+chmod 600 .ssh/authorized_keys
+EOF
 
-# install epel repo
-yum install -y epel-release
+# add some bash variables
+sudo -i -u fishtest << EOF
+cat << EOF0 >> .bashrc
+export FISHTEST_IP=127.0.0.1
+export AWS_ACCESS_KEY_ID=
+export AWS_SECRET_ACCESS_KEY=
+export VENV=/home/fishtest/fishtest/fishtest/env
+source /etc/bash_completion.d/git
+EOF0
+EOF
+
+# update
 yum update -y
 
-# install required packages
-yum install -y git gcc
+# install git
+yum install -y git
+
+# install python
+yum install -y epel-release
+yum install -y python python-pip 
+pip install virtualenv
 
 # install mongodb community edition
-cat << EOF > /etc/yum.repos.d/mongodb-org-3.6.repo
-[mongodb-org-3.6]
+cat << EOF > /etc/yum.repos.d/mongodb-org-4.0.repo
+[mongodb-org-4.0]
 name=MongoDB Repository
-baseurl=https://repo.mongodb.org/yum/redhat/\$releasever/mongodb-org/3.6/x86_64/
+baseurl=https://repo.mongodb.org/yum/redhat/\$releasever/mongodb-org/4.0/x86_64/
 gpgcheck=1
 enabled=1
-gpgkey=https://www.mongodb.org/static/pgp/server-3.6.asc
+gpgkey=https://www.mongodb.org/static/pgp/server-4.0.asc
 EOF
 
 sudo yum install -y mongodb-org
 
-# install python
-yum install -y python python-devel python-pip python-zmq numpy scipy
-
-pip install --upgrade pip setuptools wheel
-pip install pyramid
-pip install waitress
-pip install boto
-pip install requests
-
 # download and prepare fishtest
 sudo -i -u fishtest << EOF
 git clone https://github.com/glinscott/fishtest.git
-touch fishtest.secret
-touch fishtest.captcha.secret
+echo '' > fishtest.secret
+echo '' > fishtest.captcha.secret
+
+cat << EOF0 > .netrc
+# GitHub Automatic Login
+machine github.com
+login
+password
+EOF0
+chmod 400 .netrc
 EOF
 
 # pull some PRs: mandatory for an up to date installation
@@ -78,21 +98,23 @@ git config --global user.name "Your Name"
 git pull --no-edit origin pull/43/head
 EOF
 
-# setup fishtest
+# setup fishtest in a virtual environment
 sudo -i -u fishtest << EOF
+virtualenv \$VENV
+\$VENV/bin/pip install --upgrade pip setuptools
 cd /home/fishtest/fishtest/fishtest
-python setup.py develop --user
+\$VENV/bin/pip install -e .
 EOF
 
 # install fishtest as systemd service
 cat << EOF > /etc/systemd/system/fishtest.service
 [Unit]
 Description=Fishtest Server: connect to port 6543
-After=network.target mongod.service
+After=multi-user.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/pserve production.ini
+ExecStart=/home/fishtest/fishtest/fishtest/env/bin/pserve production.ini
 Restart=on-failure
 RestartSec=3
 User=fishtest
@@ -106,11 +128,11 @@ EOF
 cat << EOF > /etc/systemd/system/fishtest_dbg.service
 [Unit]
 Description=Fishtest Server Debug: connect to port 6542
-After=network.target mongod.service
+After=multi-user.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/pserve development.ini --reload
+ExecStart=/home/fishtest/fishtest/fishtest/env/bin/pserve development.ini --reload
 User=fishtest
 WorkingDirectory=/home/fishtest/fishtest/fishtest
 
@@ -130,7 +152,7 @@ systemctl start fishtest.service
 # add some default users:
 # "user00" (with password "user00"), as approver
 # "user01" (with password "user01"), as normal user
-sudo -i -u fishtest python << EOF
+sudo -i -u fishtest /home/fishtest/fishtest/fishtest/env/bin/python << EOF
 import os, sys
 sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
 from rundb import RunDb
@@ -155,9 +177,7 @@ firewall-cmd --reload
 systemctl enable firewalld
 firewall-cmd --list-all
 
-
 # write cron jobs
-
 (crontab -l ; cat << EOF
 # Restart server every six hours
 20 */6 * * * systemctl restart fishtest.service
@@ -172,28 +192,16 @@ sudo -i -u fishtest << EOF
 # 2 * * * * ~/fishtest/fishtest/utils/backup.sh
 
 # Remove clients that are not updating any more
-*/5 * * * * ~/fishtest/fishtest/utils/scavenge.py
+*/5 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/scavenge.py
 
 # Update the users table
-*/29 * * * * ~/fishtest/fishtest/utils/update_users.py
+*/29 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/update_users.py
 
 # Purge old pgn files
-36 4 * * *  ~/fishtest/fishtest/utils/purge_pgn.py
+36 4 * * *  ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/purge_pgn.py
 
 EOF0
 ) | crontab -
-EOF
-
-# add some bash variables
-
-sudo -i -u fishtest << EOF
-cat << EOF0 >> .bashrc
-export FISHTEST_IP=127.0.0.1
-export AWS_ACCESS_KEY_ID=
-export AWS_SECRET_ACCESS_KEY=
-
-source /etc/bash_completion.d/git
-EOF0
 EOF
 ```
 
@@ -261,6 +269,7 @@ After=network.target mongodb.service
 
 [Service]
 Type=simple
+ExecStartPre=/bin/sleep 5
 ExecStart=/usr/local/bin/pserve production.ini
 Restart=on-failure
 RestartSec=3
@@ -279,6 +288,7 @@ After=network.target mongodb.service
 
 [Service]
 Type=simple
+ExecStartPre=/bin/sleep 5
 ExecStart=/usr/local/bin/pserve development.ini --reload
 User=fishtest
 WorkingDirectory=/home/fishtest/fishtest/fishtest
