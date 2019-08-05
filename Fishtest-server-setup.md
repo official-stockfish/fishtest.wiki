@@ -411,8 +411,10 @@ git config --global user.name "Your Name"
 git pull --no-edit origin pull/43/head
 
 # setup fishtest
+virtualenv \$VENV
+\$VENV/bin/pip install --upgrade pip setuptools
 cd /home/fishtest/fishtest/fishtest
-python setup.py develop --user
+\$VENV/bin/pip install -e .
 EOF
 
 echo "repo sync finished, start the server with:"
