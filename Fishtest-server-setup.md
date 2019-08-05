@@ -29,8 +29,12 @@
 # to use fishtest open a browser and connect to:
 # http://<ip-address>
 
+# set the password
+usrpwd='<your_password>'
+
 # create user fishtest
-useradd -m fishtest
+useradd -m -s /bin/bash fishtest
+echo fishtest:$usrpwd | chpasswd
 usermod -aG wheel fishtest
 sudo -i -u fishtest << EOF
 mkdir .ssh
@@ -47,6 +51,7 @@ export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export VENV=/home/fishtest/fishtest/fishtest/env
 source /etc/bash_completion.d/git
+source scl_source enable python27
 EOF0
 EOF
 
@@ -56,10 +61,9 @@ yum update -y
 # install git
 yum install -y git
 
-# install python
-yum install -y epel-release
-yum install -y python python-pip 
-pip install virtualenv
+# install software collections python
+yum install -y centos-release-scl
+yum install -y python27
 
 # install mongodb community edition
 cat << EOF > /etc/yum.repos.d/mongodb-org-4.0.repo
@@ -71,7 +75,7 @@ enabled=1
 gpgkey=https://www.mongodb.org/static/pgp/server-4.0.asc
 EOF
 
-sudo yum install -y mongodb-org
+yum install -y mongodb-org
 
 # download and prepare fishtest
 sudo -i -u fishtest << EOF
@@ -82,8 +86,8 @@ echo '' > fishtest.captcha.secret
 cat << EOF0 > .netrc
 # GitHub Automatic Login
 machine github.com
-login
-password
+login 
+password 
 EOF0
 chmod 400 .netrc
 EOF
@@ -101,7 +105,7 @@ EOF
 # setup fishtest in a virtual environment
 sudo -i -u fishtest << EOF
 virtualenv \$VENV
-\$VENV/bin/pip install --upgrade pip setuptools
+\$VENV/bin/pip install --upgrade pip setuptools wheel
 cd /home/fishtest/fishtest/fishtest
 \$VENV/bin/pip install -e .
 EOF
@@ -114,7 +118,7 @@ After=multi-user.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=/home/fishtest/fishtest/fishtest/env/bin/pserve production.ini
+ExecStart=/usr/bin/scl enable python27 -- /home/fishtest/fishtest/fishtest/env/bin/pserve production.ini
 Restart=on-failure
 RestartSec=3
 User=fishtest
@@ -132,7 +136,7 @@ After=multi-user.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=/home/fishtest/fishtest/fishtest/env/bin/pserve development.ini --reload
+ExecStart=/usr/bin/scl enable python27 -- /home/fishtest/fishtest/fishtest/env/bin/pserve development.ini --reload
 User=fishtest
 WorkingDirectory=/home/fishtest/fishtest/fishtest
 
@@ -152,7 +156,7 @@ systemctl start fishtest.service
 # add some default users:
 # "user00" (with password "user00"), as approver
 # "user01" (with password "user01"), as normal user
-sudo -i -u fishtest /home/fishtest/fishtest/fishtest/env/bin/python << EOF
+sudo -i -u fishtest \$VENV/bin/python << EOF
 import os, sys
 sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
 from rundb import RunDb
@@ -170,11 +174,12 @@ EOF
 
 # configure firewalld redirecting the port 80 to the port 6543
 systemctl start firewalld
+systemctl enable firewalld
 firewall-cmd --permanent --zone=public --add-service=http
+firewall-cmd --permanent --zone=public --add-service=https
 firewall-cmd --permanent --zone=public --add-port=6542/tcp
 firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=6543
 firewall-cmd --reload
-systemctl enable firewalld
 firewall-cmd --list-all
 
 # write cron jobs
@@ -192,13 +197,13 @@ sudo -i -u fishtest << EOF
 # 2 * * * * ~/fishtest/fishtest/utils/backup.sh
 
 # Remove clients that are not updating any more
-*/5 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/scavenge.py
+*/5 * * * * /usr/bin/scl enable python27 -- ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/scavenge.py
 
 # Update the users table
-*/29 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/update_users.py
+*/29 * * * * /usr/bin/scl enable python27 -- ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/update_users.py
 
 # Purge old pgn files
-36 4 * * *  ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/purge_pgn.py
+36 4 * * * /usr/bin/scl enable python27 -- ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/purge_pgn.py
 
 EOF0
 ) | crontab -
@@ -412,7 +417,7 @@ git pull --no-edit origin pull/43/head
 
 # setup fishtest
 virtualenv \$VENV
-\$VENV/bin/pip install --upgrade pip setuptools
+\$VENV/bin/pip install --upgrade pip setuptools wheel
 cd /home/fishtest/fishtest/fishtest
 \$VENV/bin/pip install -e .
 EOF
