@@ -325,9 +325,10 @@ WorkingDirectory=/home/fishtest/fishtest/fishtest
 WantedBy=multi-user.target
 EOF
 
-# enable the autostart for fishtest.service
+# enable the autostart for mongod.service and fishtest.service
 # check the log with: sudo journalctl -u fishtest.service
 systemctl daemon-reload
+systemctl enable mongod.service
 systemctl enable fishtest.service
 
 # start fishtest server
