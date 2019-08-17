@@ -21,6 +21,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   # build cutechess-cli and cutechess
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
+  git log --oneline -n 5 > ../cutechess.git.log
   /mingw32/qt5-static/bin/qmake.exe -config release
   make -j 4
   strip projects/cli/cutechess-cli.exe
@@ -38,20 +39,21 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   # http://stackoverflow.com/a/34001073/1583123
 
   # update and install packages
-  pacman -S --noconfirm git make mingw-w64-x86_64-gcc mingw-w64-x86_64-jasper mingw-w64-x86_64-qt5-static
+  pacman -S --noconfirm git make zip mingw-w64-x86_64-gcc mingw-w64-x86_64-jasper mingw-w64-x86_64-qt5-static
 
   #  build cutechess-cli and cutechess
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
+  git log --oneline -n 5 > ../cutechess.git.log
   /mingw64/qt5-static/bin/qmake.exe -config release
   make -j 4
   strip projects/cli/cutechess-cli.exe
   strip projects/gui/cutechess.exe
+  zip -j9 ../cutechess-cli-win-64bit.zip COPYING projects/cli/cutechess-cli.exe
   ```
 
 ## Linux
-To build cutechess-cli for fishtest, use Ubuntu 14.04 to link to older version of shared libraries. Use Ubuntu 32 bit to build the 32 bit release, and Ubuntu 64 bit to build the 64 bit release.
-cutechess-cli tested working with several Linux distro (Ubuntu, CentOS, Arch, Clear Linux) and Windows Subsystem for Linux.
+Use Ubuntu 14.04 (32 bit and 64 bit) to build cutechess-cli for fishtest, in order to link the older versions of shared libraries. cutechess-cli tested working with several Linux distro (Ubuntu, CentOS, Arch, Clear Linux) and Windows Subsystem for Linux.
 
 Write and start this script:
 
@@ -69,7 +71,7 @@ Write and start this script:
   # build Qt5 static
   git clone git://code.qt.io/qt/qt5.git
   cd qt5
-  git checkout 5.8
+  git checkout 5.10
   perl init-repository
   sudo mkdir /opt/qt5-static
   ./configure -static -release -opensource -confirm-license -nomake examples -nomake tests -prefix /opt/qt5-static -no-icu
@@ -80,6 +82,7 @@ Write and start this script:
   cd
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
+  git log --oneline -n 5 > ../cutechess.git.log
   /opt/qt5-static/bin/qmake -config release
   make -j 4
   strip projects/cli/cutechess-cli
