@@ -97,8 +97,8 @@ EOF
 # https://github.com/glinscott/fishtest/pull/43
 sudo -i -u fishtest << EOF
 cd fishtest
-git config --global user.email "you@example.com"
-git config --global user.name "Your Name"
+git config user.email "you@example.com"
+git config user.name "Your Name"
 git pull --no-edit origin pull/43/head
 EOF
 
@@ -278,8 +278,8 @@ EOF
 # https://github.com/glinscott/fishtest/pull/43
 sudo -i -u fishtest << EOF
 cd fishtest
-git config --global user.email "you@example.com"
-git config --global user.name "Your Name"
+git config user.email "you@example.com"
+git config user.name "Your Name"
 git pull --no-edit origin pull/43/head
 EOF
 
