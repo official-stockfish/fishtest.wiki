@@ -418,8 +418,8 @@ rm -rf fishtest
 git clone https://github.com/glinscott/fishtest.git
 
 cd fishtest
-git config --global user.email "you@example.com"
-git config --global user.name "Your Name"
+git config user.email "you@example.com"
+git config user.name "Your Name"
 
 # add here the upstream branch to be tested
 #git remote add <your_upstream> https://github.com/<your_username>/fishtest
