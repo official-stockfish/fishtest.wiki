@@ -79,12 +79,12 @@ yum install -y mongodb-org
 
 # download and prepare fishtest
 sudo -i -u fishtest << EOF
-git clone https://github.com/glinscott/fishtest.git
+git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
 
 cat << EOF0 > .netrc
-# GitHub Automatic Login
+# GitHub API login to raise the rate limit
 machine api.github.com
 login 
 password 
@@ -260,12 +260,12 @@ apt install -y mongodb-org
 
 # download and prepare fishtest
 sudo -i -u fishtest << EOF
-git clone https://github.com/glinscott/fishtest.git
+git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
 
 cat << EOF0 > .netrc
-# GitHub Automatic Login
+# GitHub API login to raise the rate limit
 machine api.github.com
 login 
 password 
@@ -415,7 +415,7 @@ systemctl stop fishtest
 sudo -i -u fishtest << EOF
 tar -czvf fishtest.$STAMP.tgz fishtest
 rm -rf fishtest
-git clone https://github.com/glinscott/fishtest.git
+git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 
 cd fishtest
 git config user.email "you@example.com"
