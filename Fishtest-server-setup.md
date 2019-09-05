@@ -84,7 +84,7 @@ echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
 
 cat << EOF0 > .netrc
-# GitHub API login to raise the rate limit
+# GitHub authentication to raise API rate limit
 machine api.github.com
 login 
 password 
@@ -265,7 +265,7 @@ echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
 
 cat << EOF0 > .netrc
-# GitHub API login to raise the rate limit
+# GitHub authentication to raise API rate limit
 machine api.github.com
 login 
 password 
