@@ -85,7 +85,7 @@ echo '' > fishtest.captcha.secret
 
 cat << EOF0 > .netrc
 # GitHub Automatic Login
-machine github.com
+machine api.github.com
 login 
 password 
 EOF0
@@ -266,7 +266,7 @@ echo '' > fishtest.captcha.secret
 
 cat << EOF0 > .netrc
 # GitHub Automatic Login
-machine github.com
+machine api.github.com
 login 
 password 
 EOF0
