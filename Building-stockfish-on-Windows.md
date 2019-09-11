@@ -1,6 +1,6 @@
 ## MSYS2 & MinGW-w64
 
-MSYS2 is software distribution and a building platform for Windows. It provides a Unix-like environment, a command-line interface and a software repository making it easier to install software on Windows, or build software on Windows using MinGW-w64, the GCC compiler on Windows systems.
+MSYS2 is software distribution and a building platform for Windows. It provides an Unix-like environment, a command-line interface and a software repository making it easy to install software on Windows, or build software on Windows using MinGW-w64, the GCC compiler for Windows.
 
 MSYS2 provides 3 different shells:
 * *MSYS2 MinGW 64-bit*, used to build 64 bit applications.
@@ -83,18 +83,18 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
     ```
 ### Using other MinGW-w64 with MSYS2
 To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instruction (Windows 64 bit):
-1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 7.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/7.1.0/threads-posix/seh/x86_64-7.1.0-release-posix-seh-rt_v5-rev1.7z), extract the *mingw64* folder renaming it to *mingw64-710*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-710\bin*
-2. write the script `use_gcc710.sh` in the user home folder
+1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 8.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z), extract the *mingw64* folder renaming it to *mingw64-810*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-810\bin*
+2. write the script `use_gcc810.sh` in the user home folder
    ```bash
-   # set PATH so to use GCC 7.1.0
-   # use this command: source use_gcc710.sh
-   if [ -d "/mingw64-710/bin" ] ; then
-     PATH="/mingw64-710/bin:${PATH}"
+   # set PATH to use GCC 8.1.0
+   # use this command: source use_gcc810.sh
+   if [ -d "/mingw64-810/bin" ] ; then
+     PATH="/mingw64-810/bin:${PATH}"
    else
      echo "folder error"
    fi
    ```
-3. open a *MSYS2 MSYS* shell and execute the command `source use_gcc710.sh`
+3. open a *MSYS2 MSYS* shell and execute the command `source use_gcc810.sh`
 4. verify with the command `gcc -v` that you are using the intended MinGW-w64
 5. build stockfish writing and executing this bash script
 
@@ -190,7 +190,7 @@ It is possible to build windows stockfish from Ubuntu 14.04 and 15.04 (at the mo
 
   ```bash
   #!/bin/bash
-  sudo dpkg --add-architecture i386 && sudo apt update -y && sudo apt install -y \
+  sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y \
     make \
     mingw-w64 \
     unzip \
