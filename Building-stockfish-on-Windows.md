@@ -190,6 +190,21 @@ Write and run this script.
 
   ```bash
   #!/bin/bash
+  # functions to build stockfish
+  _build_sf () {
+  make build ARCH=x86-64$1 COMP=mingw -j                                      
+  strip stockfish.exe                                                                                                     
+  mv stockfish.exe ../../stockfish-x64$1.exe                                                                                
+  make clean                                                                                                              
+  }
+
+  _build_sf_pgo () {
+  make profile-build ARCH=x86-64$1 COMP=mingw PGOBENCH="wine ./stockfish.exe bench" -j                                      
+  strip stockfish.exe                                                                                                     
+  mv stockfish.exe ../../stockfish-x64$1-pgo.exe                                                                                
+  make clean                                                                                                              
+  }
+
   # full-upgrade and install required packages
   sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean
   sudo apt install -y \
@@ -203,36 +218,24 @@ Write and run this script.
   git clone --single-branch --branch master https://github.com/official-stockfish/Stockfish.git
   cd Stockfish/src
 
-  # diff Makefile Makefile.bak
-  # < PGOBENCH = wine ./$(EXE) bench
-  # ---
-  # > PGOBENCH = ./$(EXE) bench
-  sed -i.bak 's/PGOBENCH =/& wine/' Makefile
-  diff Makefile Makefile.bak
-
   # build stockfish executables
   # to speedup the building process you can keep only the section fitting your CPU architecture
 
   # build the binary for CPUs without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
-  make profile-build ARCH=x86-64 COMP=mingw -j
-  strip stockfish.exe
-  mv stockfish.exe ../../stockfish_x64.exe
-  make clean
+  _build_sf_pgo
     
   # build the binary for CPU with popcnt instruction (e.g. Intel Sandy Bridge)
   if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-    make profile-build ARCH=x86-64-modern COMP=mingw -j
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x64_modern.exe
-    make clean
+      _build_sf_pgo -modern
+  else
+      _build_sf -modern
   fi
     
   # build the binary for CPU with bmi2 instruction (e.g. Intel Haswell or newer)
   if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-    make profile-build ARCH=x86-64-bmi2 COMP=mingw -j
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x64_bmi2.exe
-    make clean
+      _build_sf_pgo -bmi2
+  else
+      _build_sf -bmi2
   fi
 
  ```
