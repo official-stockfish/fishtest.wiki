@@ -185,24 +185,54 @@ It is possible to lower the compile time on cpu multi core using make with the f
     make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
    ```
 
-### Cross compilation from Ubuntu
-It is possible to build windows stockfish from Ubuntu 14.04 and 15.04 (at the moment Ubuntu 16.04 has problems with PGO build). Simply copy this text in a crossfish.sh file (change the make directive according your CPU architecture) and run `bash crossfish.sh`
+### Cross compilation with Ubuntu 18.04
+Write and run this script.
 
   ```bash
   #!/bin/bash
-  sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y \
+  # full-upgrade and install required packages
+  sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean
+  sudo apt install -y \
     make \
     mingw-w64 \
-    unzip \
-    wine
-  
-  wget https://github.com/official-stockfish/Stockfish/archive/master.zip
-  unzip master.zip
-  cd Stockfish-master/src
+    git \
+    wine64 \
+    binutils
+
+  # clone stockfish source code
+  git clone --single-branch --branch master https://github.com/official-stockfish/Stockfish.git
+  cd Stockfish/src
+
+  # diff Makefile Makefile.bak
+  # < PGOBENCH = wine ./$(EXE) bench
+  # ---
+  # > PGOBENCH = ./$(EXE) bench
+  sed -i.bak 's/PGOBENCH =/& wine/' Makefile
+  diff Makefile Makefile.bak
+
+  # build stockfish executables
+  # to speedup the building process you can keep only the section fitting your CPU architecture
+
+  # build the binary for CPUs without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
+  make profile-build ARCH=x86-64 COMP=mingw -j
+  strip stockfish.exe
+  mv stockfish.exe ../../stockfish_x64.exe
   make clean
-  make profile-build ARCH=x86-64-modern COMP=mingw -j 3
-  strip stockfish
-  wine ./stockfish bench
-  mv stockfish ../../stockfish-cross.exe
-  make clean
+    
+  # build the binary for CPU with popcnt instruction (e.g. Intel Sandy Bridge)
+  if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+    make profile-build ARCH=x86-64-modern COMP=mingw -j
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x64_modern.exe
+    make clean
+  fi
+    
+  # build the binary for CPU with bmi2 instruction (e.g. Intel Haswell or newer)
+  if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+    make profile-build ARCH=x86-64-bmi2 COMP=mingw -j
+    strip stockfish.exe
+    mv stockfish.exe ../../stockfish_x64_bmi2.exe
+    make clean
+  fi
+
  ```
