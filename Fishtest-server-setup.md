@@ -1,5 +1,5 @@
-1. Make a clean install of CentOS 7.x or Ubuntu 18.04 (virtual machine, cloud instance etc.)
-2. Write the script *setup-fishtest.sh*, use the script below for your Linux distribution
+1. Make a clean install Ubuntu 18.04 (virtual machine, cloud instance etc.)
+2. Write the script *setup-fishtest.sh*, set your password in `usrpwd`
 3. Run the setup script using sudo
   ```
   sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
@@ -20,207 +20,20 @@
   sudo systemctl stop fishtest_dbg.service
   ```
 
-#### CentOS 7.x setup script
-```bash
-#!/bin/bash
-# to setup a fishtest server on CentOS, simply run: 
-# sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
-#
-# to use fishtest open a browser and connect to:
-# http://<ip-address>
-
-# set the password
-usrpwd='<your_password>'
-
-# create user fishtest
-useradd -m -s /bin/bash fishtest
-echo fishtest:$usrpwd | chpasswd
-usermod -aG wheel fishtest
-sudo -i -u fishtest << EOF
-mkdir .ssh
-chmod 700 .ssh
-touch .ssh/authorized_keys
-chmod 600 .ssh/authorized_keys
-EOF
-
-# add some bash variables
-sudo -i -u fishtest << EOF
-cat << EOF0 >> .bashrc
-export FISHTEST_IP=127.0.0.1
-export AWS_ACCESS_KEY_ID=
-export AWS_SECRET_ACCESS_KEY=
-export VENV=/home/fishtest/fishtest/fishtest/env
-source /etc/bash_completion.d/git
-source scl_source enable python27
-EOF0
-EOF
-
-# update
-yum update -y
-
-# install git
-yum install -y git
-
-# install software collections python
-yum install -y centos-release-scl
-yum install -y python27
-
-# install mongodb community edition
-cat << EOF > /etc/yum.repos.d/mongodb-org-4.0.repo
-[mongodb-org-4.0]
-name=MongoDB Repository
-baseurl=https://repo.mongodb.org/yum/redhat/\$releasever/mongodb-org/4.0/x86_64/
-gpgcheck=1
-enabled=1
-gpgkey=https://www.mongodb.org/static/pgp/server-4.0.asc
-EOF
-
-yum install -y mongodb-org
-
-# download and prepare fishtest
-sudo -i -u fishtest << EOF
-git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
-echo '' > fishtest.secret
-echo '' > fishtest.captcha.secret
-
-cat << EOF0 > .netrc
-# GitHub authentication to raise API rate limit
-machine api.github.com
-login 
-password 
-EOF0
-chmod 400 .netrc
-EOF
-
-# pull some PRs: mandatory for an up to date installation
-# comment out if a PR will be committed upstream
-# https://github.com/glinscott/fishtest/pull/43
-sudo -i -u fishtest << EOF
-cd fishtest
-git config user.email "you@example.com"
-git config user.name "Your Name"
-git pull --no-edit origin pull/43/head
-EOF
-
-# setup fishtest in a virtual environment
-sudo -i -u fishtest << EOF
-virtualenv \$VENV
-\$VENV/bin/pip install --upgrade pip setuptools wheel
-cd /home/fishtest/fishtest/fishtest
-\$VENV/bin/pip install -e .
-EOF
-
-# install fishtest as systemd service
-cat << EOF > /etc/systemd/system/fishtest.service
-[Unit]
-Description=Fishtest Server: connect to port 6543
-After=multi-user.target mongod.service
-
-[Service]
-Type=simple
-ExecStart=/usr/bin/scl enable python27 -- /home/fishtest/fishtest/fishtest/env/bin/pserve production.ini
-Restart=on-failure
-RestartSec=3
-User=fishtest
-WorkingDirectory=/home/fishtest/fishtest/fishtest
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-# install also fishtest debug as systemd service
-cat << EOF > /etc/systemd/system/fishtest_dbg.service
-[Unit]
-Description=Fishtest Server Debug: connect to port 6542
-After=multi-user.target mongod.service
-
-[Service]
-Type=simple
-ExecStart=/usr/bin/scl enable python27 -- /home/fishtest/fishtest/fishtest/env/bin/pserve development.ini --reload
-User=fishtest
-WorkingDirectory=/home/fishtest/fishtest/fishtest
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-# enable the autostart for fishtest.service
-# check the log with: sudo journalctl -u fishtest.service
-systemctl daemon-reload
-systemctl enable fishtest.service
-
-# start fishtest server
-systemctl start mongod.service
-systemctl start fishtest.service
-
-# add some default users:
-# "user00" (with password "user00"), as approver
-# "user01" (with password "user01"), as normal user
-sudo -i -u fishtest \$VENV/bin/python << EOF
-import os, sys
-sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
-from rundb import RunDb
-rdb = RunDb()
-rdb.userdb.create_user('user00', 'user00', 'user00@user00.user00')
-rdb.userdb.add_user_group('user00', 'group:approvers')
-user = rdb.userdb.get_user('user00')
-user['blocked'] = False
-rdb.userdb.users.save(user)
-rdb.userdb.create_user('user01', 'user01','user01@user01.user01')
-user = rdb.userdb.get_user('user01')
-user['blocked'] = False
-rdb.userdb.users.save(user)
-EOF
-
-# configure firewalld redirecting the port 80 to the port 6543
-systemctl start firewalld
-systemctl enable firewalld
-firewall-cmd --permanent --zone=public --add-service=http
-firewall-cmd --permanent --zone=public --add-service=https
-firewall-cmd --permanent --zone=public --add-port=6542/tcp
-firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=6543
-firewall-cmd --reload
-firewall-cmd --list-all
-
-# write cron jobs
-(crontab -l ; cat << EOF
-# Restart server every six hours
-20 */6 * * * systemctl restart fishtest.service
-
-EOF
-) | crontab -
-
-sudo -i -u fishtest << EOF
-(crontab -l ; cat << EOF0
-# Backup mongodb database every hour and upload to s3
-# keep disabled on dev server
-# 2 * * * * ~/fishtest/fishtest/utils/backup.sh
-
-# Remove clients that are not updating any more
-*/5 * * * * /usr/bin/scl enable python27 -- ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/scavenge.py
-
-# Update the users table
-*/29 * * * * /usr/bin/scl enable python27 -- ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/update_users.py
-
-# Purge old pgn files
-36 4 * * * /usr/bin/scl enable python27 -- ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/purge_pgn.py
-
-EOF0
-) | crontab -
-EOF
-```
-
 #### Ubuntu 18.04 setup script
 ```bash
 #!/bin/bash
 # to setup a fishtest server on Ubuntu, simply run: 
 # sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
 #
-# to use fishtest open a browser and connect to:
-# http://<ip-address>
+# to use fishtest connect a browser to:
+# http://<ip-address> or http://<fully_qualified_domain_name>
 
-# set the password
 usrpwd='<your_password>'
+
+servername=$(hostname --all-ip-addresses)
+# use a fully qualified domain names (http/https)
+# servername='<fully_qualified_domain_name>'
 
 # create user fishtest
 useradd -m -s /bin/bash fishtest
@@ -237,16 +50,120 @@ EOF
 sudo -i -u fishtest << EOF
 cat << EOF0 >> .profile
 
-export FISHTEST_IP=127.0.0.1
+export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export VENV=/home/fishtest/fishtest/fishtest/env
 EOF0
 EOF
 
+# set secrets
+sudo -i -u fishtest << EOF
+echo '' > fishtest.secret
+echo '' > fishtest.captcha.secret
+
+cat << EOF0 > .netrc
+# GitHub authentication to raise API rate limit
+machine api.github.com
+login
+password
+EOF0
+chmod 400 .netrc
+EOF
+
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-apt install -y git
+apt install -y ufw git nginx
+
+# configure ufw
+ufw allow ssh
+ufw allow http
+ufw allow https
+ufw allow 6542
+ufw --force enable
+ufw status verbose
+
+# configure nginx
+cat << EOF > /etc/nginx/sites-available/fishtest.conf
+upstream backend_runs {
+    server 127.0.0.1:6543;
+}
+
+upstream backend_tests {
+    server 127.0.0.1:6544;
+}
+
+upstream backend_lb {
+    server 127.0.0.1:6545;
+    server 127.0.0.1:6546;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name  $servername;
+
+    location / {
+        proxy_pass http://backend_lb;
+
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Host \$host:\$server_port;
+        proxy_set_header X-Forwarded-Port \$server_port;
+
+        client_max_body_size    10m;
+        client_body_buffer_size 128k;
+        proxy_connect_timeout   60s;
+        proxy_send_timeout      90s;
+        proxy_read_timeout      90s;
+        proxy_buffering         off;
+        proxy_temp_file_write_size 64k;
+        proxy_redirect          off;
+
+        location /api/active_runs {
+            proxy_pass http://backend_lb;
+        }
+
+        location /api/download_pgn {
+            proxy_pass http://backend_lb;
+        }
+
+        location /api/download_pgn_100 {
+            proxy_pass http://backend_lb;
+        }
+
+        location /api/request_version {
+            proxy_pass http://backend_lb;
+        }
+
+        location /api/upload_pgn {
+            proxy_pass http://backend_lb;
+        }
+
+        location /api/ {
+            proxy_pass http://backend_runs;
+        }
+
+        location /tests/user/ {
+            proxy_pass http://backend_lb;
+        }
+
+        location /tests/ {
+            proxy_pass http://backend_runs;
+        }
+
+        location /tests {
+            proxy_pass http://backend_tests;
+        }
+    }
+}
+EOF
+
+unlink /etc/nginx/sites-enabled/default
+ln -sf /etc/nginx/sites-available/fishtest.conf /etc/nginx/sites-enabled/fishtest.conf
+systemctl enable nginx.service
+systemctl restart nginx.service
 
 # install python
 apt install -y python-minimal python-pip
@@ -258,29 +175,23 @@ echo "deb [ arch=amd64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/
 apt update
 apt install -y mongodb-org
 
-# download and prepare fishtest
+# download fishtest
 sudo -i -u fishtest << EOF
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
-echo '' > fishtest.secret
-echo '' > fishtest.captcha.secret
-
-cat << EOF0 > .netrc
-# GitHub authentication to raise API rate limit
-machine api.github.com
-login 
-password 
-EOF0
-chmod 400 .netrc
 EOF
 
 # pull some PRs: mandatory for an up to date installation
 # comment out if a PR will be committed upstream
 # https://github.com/glinscott/fishtest/pull/43
+# https://github.com/glinscott/fishtest/pull/383
+# https://github.com/glinscott/fishtest/pull/394
 sudo -i -u fishtest << EOF
 cd fishtest
 git config user.email "you@example.com"
 git config user.name "Your Name"
 git pull --no-edit origin pull/43/head
+git pull --no-edit origin pull/383/head
+git pull --no-edit origin pull/394/head
 EOF
 
 # setup fishtest
@@ -292,14 +203,14 @@ cd /home/fishtest/fishtest/fishtest
 EOF
 
 # install fishtest as systemd service
-cat << EOF > /etc/systemd/system/fishtest.service
+cat << EOF > /etc/systemd/system/fishtest@.service
 [Unit]
-Description=Fishtest Server: connect to port 6543
+Description=Fishtest Server port %i
 After=multi-user.target mongodb.service
 
 [Service]
 Type=simple
-ExecStart=/home/fishtest/fishtest/fishtest/env/bin/pserve production.ini
+ExecStart=/home/fishtest/fishtest/fishtest/env/bin/pserve production.ini http_port=%i
 Restart=on-failure
 RestartSec=3
 User=fishtest
@@ -312,7 +223,7 @@ EOF
 # install also fishtest debug as systemd service
 cat << EOF > /etc/systemd/system/fishtest_dbg.service
 [Unit]
-Description=Fishtest Server Debug: connect to port 6542
+Description=Fishtest Server Debug port 6542
 After=multi-user.target mongodb.service
 
 [Service]
@@ -325,15 +236,15 @@ WorkingDirectory=/home/fishtest/fishtest/fishtest
 WantedBy=multi-user.target
 EOF
 
-# enable the autostart for mongod.service and fishtest.service
-# check the log with: sudo journalctl -u fishtest.service
+# enable the autostart for mongod.service and fishtest@.service
+# check the log with: sudo journalctl -u fishtest@{6543..6546}.service
 systemctl daemon-reload
 systemctl enable mongod.service
-systemctl enable fishtest.service
+systemctl enable fishtest@{6543..6546}.service
 
 # start fishtest server
 systemctl start mongod.service
-systemctl start fishtest.service
+systemctl start fishtest@{6543..6546}.service
 
 # add some default users:
 # "user00" (with password "user00"), as approver
@@ -354,24 +265,10 @@ user['blocked'] = False
 rdb.userdb.users.save(user)
 EOF
 
-# install and configure firewalld redirecting the port 80 to the port 6543
-apt purge -y ufw
-apt install -y firewalld
-
-systemctl start firewalld
-systemctl enable firewalld
-firewall-cmd --permanent --zone=public --add-service=http
-firewall-cmd --permanent --zone=public --add-service=https
-firewall-cmd --permanent --zone=public --add-port=22222/tcp
-firewall-cmd --permanent --zone=public --add-port=6542/tcp
-firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=6543
-firewall-cmd --reload
-firewall-cmd --list-all
-
 # write cron jobs
 (crontab -l ; cat << EOF
 # Restart server every six hours
-20 */6 * * * systemctl restart fishtest.service
+20 */6 * * * systemctl restart fishtest@{6543..6546}.service
 
 EOF
 ) | crontab -
@@ -394,6 +291,27 @@ sudo -i -u fishtest << EOF
 EOF0
 ) | crontab -
 EOF
+
+echo "to use fishtest connect a browser to:"
+echo "http://$servername"
+
+```
+
+#### Ubuntu 18.04 Let's Encrypt
+```bash
+# sudo -H bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
+# install certbot to setup let's encrypt
+# https://certbot.eff.org/
+# requires a DNS and a fully qualified domain name as servername
+
+apt update && apt install -y software-properties-common
+add-apt-repository -y universe
+add-apt-repository -y ppa:certbot/certbot
+apt update && apt full-upgrade -y && apt autoremove -y && apt clean
+apt install -y certbot python-certbot-nginx
+apt update && apt full-upgrade -y && apt autoremove -y && apt clean
+echo "to configure let's encrypt run:"
+echo "sudo certbot --nginx"
 ```
 
 ## Update the fishtest server to test a PR/branch
@@ -407,13 +325,13 @@ Use this script to update the fishtest server to test a PR/branch
 # to use fishtest open a browser and connect to:
 # http://<ip-address>
 
-STAMP=$(date +%Y%m%d%H%M%S --utc -d '1 hour')
+time_stamp=$(date +%Y%m%d%H%M%S --utc -d '1 hour')
 
-systemctl stop fishtest
+systemctl stop fishtest@{6543..6546}
 
 # download and prepare fishtest
 sudo -i -u fishtest << EOF
-tar -czvf fishtest.$STAMP.tgz fishtest
+tar -czvf fishtest.$time_stamp.tgz fishtest
 rm -rf fishtest
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 
@@ -430,7 +348,11 @@ git config user.name "Your Name"
 # pull some mandatory PRs for an up to date installation
 # delete a pull if the PR will be committed upstream
 # https://github.com/glinscott/fishtest/pull/43
+# https://github.com/glinscott/fishtest/pull/383
+# https://github.com/glinscott/fishtest/pull/394
 git pull --no-edit origin pull/43/head
+git pull --no-edit origin pull/383/head
+git pull --no-edit origin pull/394/head
 
 # setup fishtest
 virtualenv \$VENV
