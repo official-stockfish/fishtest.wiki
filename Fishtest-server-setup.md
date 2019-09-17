@@ -1,17 +1,27 @@
-1. Make a clean install Ubuntu 18.04 (virtual machine, cloud instance etc.)
-2. Write the script *setup-fishtest.sh*, set your password in `usrpwd`
-3. Run the setup script using sudo
+1. Use a clean install Ubuntu 18.04 (virtual machine, cloud instance etc.)
+2. Copy the script *setup-fishtest.sh*:
+   1. writing your password in the variable `usrpwd`
+   2. (optional to use https) writing your fully qualified domain name in the variable `hostname` 
+3. Run the setup script with:
   ```
   sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
   ```
 4. Open a web browser using the ip_address of the fishtest server (http://ip_address/login) and create some tests with these users:
-  * user00 (with password user00), to approve test
-  * user01 (with password user01), to create test
+   * user00 (with password user00), to approve test
+   * user01 (with password user01), to create test
 5. Connect a worker using the ip_address of the fishtest server, to have multiple workers make some copies of *worker* folder.
   ```
   python worker.py --host <ip_address> --concurrency <n_cores> <username> <password>
   ```
-6. To debug the server with the Pyramid Debug Toolbar, login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
+6. Stop, start the fishtest services with:
+  ```
+  # start the services
+  sudo systemctl start fishtest@{6543..6546}.service
+  
+  # stop the services
+  sudo systemctl stop fishtest@{6543..6546}.service
+  ```
+7. To debug the server with the Pyramid Debug Toolbar, login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
   ```
   # start the debug session
   sudo systemctl start fishtest_dbg.service
@@ -20,10 +30,10 @@
   sudo systemctl stop fishtest_dbg.service
   ```
 
-#### Ubuntu 18.04 setup script
+#### setup script for Ubuntu 18.04
 ```bash
 #!/bin/bash
-# to setup a fishtest server on Ubuntu, simply run: 
+# to setup a fishtest server on Ubuntu 18.04, simply run: 
 # sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
 #
 # to use fishtest connect a browser to:
@@ -297,7 +307,7 @@ echo "http://$servername"
 
 ```
 
-#### Ubuntu 18.04 Let's Encrypt
+#### Let's Encrypt setup script for Ubuntu 18.04
 ```bash
 # sudo -H bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
 # install certbot to setup let's encrypt
@@ -314,12 +324,12 @@ echo "to configure let's encrypt run:"
 echo "sudo certbot --nginx"
 ```
 
-## Update the fishtest server to test a PR/branch
-Use this script to update the fishtest server to test a PR/branch
+#### fishtest server script to test a PR/branch
+Use this script to install the fishtest server to test a PR/branch
 
 ```bash
 #!/bin/bash
-# to update a fishtest server simply run:
+# to test a PR/branch for fishtest simply run:
 # sudo -H bash update-fishtest.sh 2>&1 | tee update-fishtest.sh.log
 #
 # to use fishtest open a browser and connect to:
@@ -342,7 +352,9 @@ git config user.name "Your Name"
 # add here the upstream branch to be tested
 #git remote add <your_upstream> https://github.com/<your_username>/fishtest
 #git pull --no-edit <your_upstream> <your_branch>
-# add here the PR to be tested
+
+# add here the PR/PRs to be tested
+#git pull --no-edit origin pull/<PR_number>/head
 #git pull --no-edit origin pull/<PR_number>/head
 
 # pull some mandatory PRs for an up to date installation
@@ -365,7 +377,32 @@ echo "repo sync finished, start the server with:"
 echo "sudo systemctl start fishtest"
 ```
 
-## Backup and restore fishtest mongodb
+#### fishtest worker script to test a PR/branch
+```
+#!/bin/bash
+foldername=__test_folder
+rm -rf $foldername
+mkdir $foldername
+cd $foldername
+git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+cd fishtest
+git config user.email "you@example.com"
+git config user.name "Your Name"
+
+# add here the upstream branch to be tested
+#git remote add <your_upstream> https://github.com/<your_username>/fishtest
+#git pull --no-edit <your_upstream> <your_branch>
+
+# add here the PR/PRs to be tested
+#git pull --no-edit origin pull/<PR_number>/head
+#git pull --no-edit origin pull/<PR_number>/head
+
+cd worker
+echo "make profile-build ARCH=x86-64-modern COMP=gcc -j" > custom_make.tx
+python3 worker.py --host <ip-address> --concurrency 3 user00 user00
+```
+
+#### fishtest mongodb: backup and restore
 Use the mongodb tools in a temporary folder, e.g.
 * backup: `mongodump && tar -czvf dump.tgz dump && rm -rf dump`
 * restore: `tar -xzvf dump.tgz && mongorestore --drop && rm -rf dump`
