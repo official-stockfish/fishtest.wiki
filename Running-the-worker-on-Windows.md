@@ -1,10 +1,10 @@
 ### Windows Subsystem for Linux
-If you are an experienced Linux user and you have a supported Windows platform, you can run the worker:
-* enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide), and
+If you are a Linux user and you have a supported Windows platform, you can run the worker:
+* enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) (suggested Ubuntu 18.04), and
 * simply following the [[Running the worker on Linux]]
 * in case of a GCC 5 linker bug (with Creator Update), simply install a newer GCC using [this instructions](running-the-worker-on-linux#install-several-gcc-versions-on-ubuntu)
 
-Astonishingly Stockfish got a little speedup (3-4%) when running as Linux application in WSL respect to when running as Windows application.
+Stockfish got a little speedup (2%) when running as Linux application in WSL with respect to when running as Windows application.
 
 If you are not a Linux user, better to use [[A portable fishtest worker for Windows 64 bit]] or the following instructions to do a manual installation.
 
@@ -19,8 +19,8 @@ Please mind that after the registration you will be automatically redirected to 
 ### Setup Python on Windows
 
 Install Python 2.7.x (or a Python 3 version if you prefer that) using the default setting, choose 32 or 64 bit according your Windows version:
-* [Python 2.7.14 64-bit](https://www.python.org/ftp/python/2.7.14/python-2.7.14.amd64.msi)
-* [Python 2.7.14 32-bit](https://www.python.org/ftp/python/2.7.14/python-2.7.14.msi)
+* [Python 2.7.16 64-bit](https://www.python.org/ftp/python/2.7.16/python-2.7.16.amd64.msi)
+* [Python 2.7.16 32-bit](https://www.python.org/ftp/python/2.7.16/python-2.7.16.msi)
 
 Be sure to have the file `C:\Python27\python.exe`
 
