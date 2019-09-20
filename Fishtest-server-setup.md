@@ -205,11 +205,11 @@ git pull --no-edit origin pull/394/head
 EOF
 
 # setup fishtest
-sudo -i -u fishtest << EOF
-virtualenv \$VENV
-\$VENV/bin/pip install --upgrade pip setuptools wheel
+sudo -i -u fishtest << 'EOF'
+virtualenv $VENV
+$VENV/bin/pip install --upgrade pip setuptools wheel
 cd /home/fishtest/fishtest/fishtest
-\$VENV/bin/pip install -e .
+$VENV/bin/pip install -e .
 EOF
 
 # install fishtest as systemd service
@@ -259,7 +259,8 @@ systemctl start fishtest@{6543..6546}.service
 # add some default users:
 # "user00" (with password "user00"), as approver
 # "user01" (with password "user01"), as normal user
-sudo -i -u fishtest \$VENV/bin/python << EOF
+sudo -i -u fishtest << 'EOF'
+$VENV/bin/python << EOF0
 import os, sys
 sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
 from rundb import RunDb
@@ -273,6 +274,7 @@ rdb.userdb.create_user('user01', 'user01','user01@user01.user01')
 user = rdb.userdb.get_user('user01')
 user['blocked'] = False
 rdb.userdb.users.save(user)
+EOF0
 EOF
 
 # write cron jobs
@@ -302,9 +304,10 @@ EOF0
 ) | crontab -
 EOF
 
-echo "to use fishtest connect a browser to:"
-echo "http://$servername"
-
+cat << EOF
+connect a browser to:
+http://$servername
+EOF
 ```
 
 #### Let's Encrypt setup script for Ubuntu 18.04
@@ -336,6 +339,7 @@ Use this script to install the fishtest server to test a PR/branch
 # http://<ip-address>
 
 time_stamp=$(date +%Y%m%d%H%M%S --utc -d '1 hour')
+servername=$(hostname --all-ip-addresses)
 
 systemctl stop fishtest@{6543..6546}
 
@@ -365,16 +369,23 @@ git config user.name "Your Name"
 git pull --no-edit origin pull/43/head
 git pull --no-edit origin pull/383/head
 git pull --no-edit origin pull/394/head
-
-# setup fishtest
-virtualenv \$VENV
-\$VENV/bin/pip install --upgrade pip setuptools wheel
-cd /home/fishtest/fishtest/fishtest
-\$VENV/bin/pip install -e .
 EOF
 
-echo "repo sync finished, start the server with:"
-echo "sudo systemctl start fishtest"
+# setup fishtest
+sudo -i -u fishtest << 'EOF'
+virtualenv $VENV
+$VENV/bin/pip install --upgrade pip setuptools wheel
+cd /home/fishtest/fishtest/fishtest
+$VENV/bin/pip install -e .
+EOF
+
+# start fishtest
+systemctl start fishtest@{6543..6546}
+
+cat << EOF
+connect a browser to:
+http://$servername
+EOF
 ```
 
 #### fishtest worker script to test a PR/branch
@@ -398,7 +409,13 @@ git config user.name "Your Name"
 #git pull --no-edit origin pull/<PR_number>/head
 
 cd worker
-echo "make profile-build ARCH=x86-64-modern COMP=gcc -j" > custom_make.tx
+arch_cpu=x86-64
+if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+arch_cpu=x86-64-modern
+elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+arch_cpu=x86-64-bmi2
+fi
+echo "make profile-build ARCH=$arch_cpu COMP=gcc -j" > custom_make.tx
 python3 worker.py --host <ip-address> --concurrency 3 user00 user00
 ```
 
