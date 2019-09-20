@@ -16,118 +16,114 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
 
   * 64 bit Windows: use a *MSYS2 MinGW 64-bit* shell
 
-    ```bash
-    #!/bin/bash
-    # makefish.sh
-    
-    # install packages if not already installed
-    unzip -v &> /dev/null || pacman -S --noconfirm unzip
-    make -v &> /dev/null || pacman -S --noconfirm make
-    g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-x86_64-gcc
-    
-    # download the Stockfish source code
-    wget https://github.com/official-stockfish/Stockfish/archive/master.zip
-    unzip master.zip
-    cd Stockfish-master/src
-    
-    # build the stockfish executable
-    # to speedup the building process you can keep only the section that fits your CPU architecture
-    
-    # build the binary for CPUs without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
-    make profile-build ARCH=x86-64 COMP=mingw
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x64.exe
-    make clean
-    
-    # build the binary for CPU with popcnt instruction (e.g. Intel Sandy Bridge)
-    if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-      make profile-build ARCH=x86-64-modern COMP=mingw
-      strip stockfish.exe
-      mv stockfish.exe ../../stockfish_x64_modern.exe
-      make clean
-    fi
-    
-    # build the binary for CPU with bmi2 instruction (e.g. Intel Haswell or newer)
-    if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-      make profile-build ARCH=x86-64-bmi2 COMP=mingw
-      strip stockfish.exe
-      mv stockfish.exe ../../stockfish_x64_bmi2.exe
-      make clean
-    fi
-    
-    cd
-    ```
+```bash
+#!/bin/bash
+# makefish.sh
+
+# install packages if not already installed
+unzip -v &> /dev/null || pacman -S --noconfirm unzip
+make -v &> /dev/null || pacman -S --noconfirm make
+g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-x86_64-gcc
+
+# download the Stockfish source code
+wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+unzip master.zip
+cd Stockfish-master/src
+
+# find the CPU architecture
+# CPU without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
+arch_cpu=x86-64
+# CPU with popcnt instruction (e.g. Intel Sandy Bridge)
+if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+arch_cpu=x86-64-modern
+# CPU with bmi2 instruction (e.g. Intel Haswell or newer)
+elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+arch_cpu=x86-64-bmi2
+fi
+
+# build the stockfish executable
+make profile-build ARCH=$arch_cpu COMP=mingw
+strip stockfish.exe
+mv stockfish.exe ../../stockfish_$arch_cpu.exe
+make clean 
+cd
+```
 
   * 32 bit Windows: use a *MSYS2 MinGW 32-bit* shell
-    ```bash
-    #!/bin/bash
-    # makefish.sh
+```bash
+#!/bin/bash
+# makefish.sh
 
-    # install packages if not already installed
-    unzip -v &> /dev/null || pacman -S --noconfirm unzip
-    make -v &> /dev/null || pacman -S --noconfirm make
-    g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-i686-gcc
+# install packages if not already installed
+unzip -v &> /dev/null || pacman -S --noconfirm unzip
+make -v &> /dev/null || pacman -S --noconfirm make
+g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-i686-gcc
 
-    # download the Stockfish source code
-    wget https://github.com/official-stockfish/Stockfish/archive/master.zip
-    unzip master.zip
-    cd Stockfish-master/src
+# download the Stockfish source code
+wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+unzip master.zip
+cd Stockfish-master/src
 
-    # build the executable   
-    make profile-build ARCH=x86-32 COMP=mingw
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x86.exe
+# build the executable   
+make profile-build ARCH=x86-32 COMP=mingw
+strip stockfish.exe
+mv stockfish.exe ../../stockfish_x86-32.exe
 
-    make clean
-    cd
-    ```
+make clean
+cd
+```
 ### Using other MinGW-w64 with MSYS2
 To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instruction (Windows 64 bit):
 1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 8.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z), extract the *mingw64* folder renaming it to *mingw64-810*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-810\bin*
-2. write the script `use_gcc810.sh` in the user home folder
-   ```bash
-   # set PATH to use GCC 8.1.0
-   # use this command: source use_gcc810.sh
-   if [ -d "/mingw64-810/bin" ] ; then
-     PATH="/mingw64-810/bin:${PATH}"
-   else
-     echo "folder error"
-   fi
-   ```
-3. open a *MSYS2 MSYS* shell and execute the command `source use_gcc810.sh`
-4. verify with the command `gcc -v` that you are using the intended MinGW-w64
-5. build stockfish writing and executing this bash script
 
-    ```bash
-    #!/bin/bash
-    # makefish.sh
-   
-    # download the Stockfish source code
-    wget https://github.com/official-stockfish/Stockfish/archive/master.zip
-    unzip master.zip
-    cd Stockfish-master/src
-    
-    # build the executable
-    # keep only the section that fits your CPU architecture, delete the other sections 
-   
-    # use this section with CPU older than Sandy Bridge:
-    make profile-build ARCH=x86-64 COMP=mingw
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x64.exe
+2. build stockfish writing and executing this bash script
 
-    # use this section with Sandy Bridge and Ivy Bridge CPU:
-    make profile-build ARCH=x86-64-modern COMP=mingw
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x64_modern.exe
+```bash
+#!/bin/bash
+# makefish.sh
 
-    # use this section with Haswell and newer CPU:
-    make profile-build ARCH=x86-64-bmi2 COMP=mingw
-    strip stockfish.exe
-    mv stockfish.exe ../../stockfish_x64_bmi2.exe
+# set PATH to use GCC 8.1.0
+# use this command: source use_gcc810.sh
+if [ -d "/mingw64-810/bin" ] ; then
+  PATH="/mingw64-810/bin:${PATH}"
+else
+  echo "folder error"
+  exit 1
+fi
 
-    make clean
-    cd
-    ```
+# download the Stockfish source code
+wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+unzip master.zip
+cd Stockfish-master/src
+
+# find the CPU architecture
+# CPU without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
+arch_cpu=x86-64
+# CPU with popcnt instruction (e.g. Intel Sandy Bridge)
+if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+arch_cpu=x86-64-modern
+# CPU with bmi2 instruction (e.g. Intel Haswell or newer)
+elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+arch_cpu=x86-64-bmi2
+fi
+
+# build the stockfish executable
+make profile-build ARCH=$arch_cpu COMP=mingw
+strip stockfish.exe
+mv stockfish.exe ../../stockfish_x64.exe
+make clean 
+cd
+```
+To use the compiler in the CLI write and run the script `use_gcc810.sh` in the user home folder
+```bash
+# set PATH to use GCC 8.1.0
+# use this command: source use_gcc810.sh
+if [ -d "/mingw64-810/bin" ] ; then
+  PATH="/mingw64-810/bin:${PATH}"
+else
+  echo "folder error"
+fi
+```
 
 ## Advanced topics
 ### How to measure the speedup of stockfish
@@ -209,9 +205,9 @@ rm -f base000.txt test000.txt tmp000.txt base001.txt test001.txt
 ### Building stockfish with Link Time Optimization (LTO)
 It is possible to build stockfish with Link Time Optimization: on Haswell and newer CPU this gave a speedup of 2%, on Ivy Bridge and older CPU at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell CPU and newer:
 
- ```
-  make profile-build ARCH=x86-64-bmi2 COMP=gcc
- ```
+```
+make profile-build ARCH=x86-64-bmi2 COMP=gcc
+```
 
 Due to a bug in MinGW for Windows, it not possible to have at the moment a static LTO build, so copy, along stockfish.exe, these three dll:
   * *libgcc_s_seh-1.dll*
@@ -246,61 +242,60 @@ gcc -Q -march=native --help=target |egrep "(march|mtune|enabled)"
 ### Lower the compile time using make with the flag *-j \<n_jobs\>*
 It is possible to lower the compile time on cpu multi core using make with the flag *-j \<n_jobs\>*, where \<n_jobs\> is the number of jobs (commands) to run simultaneously.
 
-   ```
-    make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
-   ```
+```
+make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
+```
 
 ### Cross compilation with Ubuntu 18.04
 Write and run this script.
 
-  ```bash
-  #!/bin/bash
-  # functions to build stockfish
-  _build_sf () {
-  make build ARCH=x86-64$1 COMP=mingw -j                                      
-  strip stockfish.exe                                                                                                     
-  mv stockfish.exe ../../stockfish-x64$1.exe                                                                                
-  make clean                                                                                                              
-  }
+```bash
+#!/bin/bash
+# functions to build stockfish
+_build_sf () {
+make build ARCH=x86-64$1 COMP=mingw -j                                      
+strip stockfish.exe                                                                                                     
+mv stockfish.exe ../../stockfish-x64$1.exe                                                                                
+make clean                                                                                                              
+}
 
-  _build_sf_pgo () {
-  make profile-build ARCH=x86-64$1 COMP=mingw PGOBENCH="wine ./stockfish.exe bench" -j                                      
-  strip stockfish.exe                                                                                                     
-  mv stockfish.exe ../../stockfish-x64$1-pgo.exe                                                                                
-  make clean                                                                                                              
-  }
+_build_sf_pgo () {
+make profile-build ARCH=x86-64$1 COMP=mingw PGOBENCH="wine ./stockfish.exe bench" -j                                      
+strip stockfish.exe                                                                                                     
+mv stockfish.exe ../../stockfish-x64$1-pgo.exe                                                                                
+make clean                                                                                                              
+}
 
-  # full-upgrade and install required packages
-  sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean
-  sudo apt install -y \
-    make \
-    mingw-w64 \
-    git \
-    wine64 \
-    binutils
+# full-upgrade and install required packages
+sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean
+sudo apt install -y \
+  make \
+  mingw-w64 \
+  git \
+  wine64 \
+  binutils
 
-  # clone stockfish source code
-  git clone --single-branch --branch master https://github.com/official-stockfish/Stockfish.git
-  cd Stockfish/src
+# clone stockfish source code
+git clone --single-branch --branch master https://github.com/official-stockfish/Stockfish.git
+cd Stockfish/src
 
-  # build stockfish executables
-  # to speedup the building process you can keep only the section fitting your CPU architecture
+# build stockfish executables
+# to speedup the building process you can keep only the section fitting your CPU architecture
 
-  # build the binary for CPUs without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
-  _build_sf_pgo
-    
-  # build the binary for CPU with popcnt instruction (e.g. Intel Sandy Bridge)
-  if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-      _build_sf_pgo -modern
-  else
-      _build_sf -modern
-  fi
-    
-  # build the binary for CPU with bmi2 instruction (e.g. Intel Haswell or newer)
-  if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-      _build_sf_pgo -bmi2
-  else
-      _build_sf -bmi2
-  fi
-
- ```
+# build the binary for CPUs without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
+_build_sf_pgo
+  
+# build the binary for CPU with popcnt instruction (e.g. Intel Sandy Bridge)
+if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+    _build_sf_pgo -modern
+else
+    _build_sf -modern
+fi
+  
+# build the binary for CPU with bmi2 instruction (e.g. Intel Haswell or newer)
+if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+    _build_sf_pgo -bmi2
+else
+    _build_sf -bmi2
+fi
+```
