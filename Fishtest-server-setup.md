@@ -323,8 +323,10 @@ add-apt-repository -y ppa:certbot/certbot
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
 apt install -y certbot python-certbot-nginx
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-echo "to configure let's encrypt run:"
-echo "sudo certbot --nginx"
+cat << EOF
+to configure let's encrypt run:
+sudo certbot --nginx
+EOF
 ```
 
 #### fishtest server script to test a PR/branch
