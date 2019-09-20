@@ -393,10 +393,11 @@ EOF
 #### fishtest worker script to test a PR/branch
 ```
 #!/bin/bash
-foldername=__test_folder
-rm -rf $foldername
-mkdir $foldername
-cd $foldername
+test_folder=/<full_path>/__test_folder
+virtual_env=$test_folder/env
+rm -rf $test_folder
+mkdir -p $virtual_env
+cd $test_folder
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 cd fishtest
 git config user.email "you@example.com"
@@ -419,7 +420,11 @@ arch_cpu=x86-64-bmi2
 fi
 echo "make profile-build ARCH=$arch_cpu COMP=gcc -j" > custom_make.txt
 
-python3 worker.py --host <ip-address> --concurrency 3 user00 user00
+python3 -m venv $virtual_env
+$virtual_env/bin/pip install --upgrade pip setuptools wheel
+$virtual_env/bin/pip install requests
+
+$virtual_env/bin/python3 worker.py --host <ip-address> --concurrency 3 user00 user00
 ```
 
 #### fishtest mongodb: backup and restore
