@@ -417,7 +417,8 @@ arch_cpu=x86-64-modern
 elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
 arch_cpu=x86-64-bmi2
 fi
-echo "make profile-build ARCH=$arch_cpu COMP=gcc -j" > custom_make.tx
+echo "make profile-build ARCH=$arch_cpu COMP=gcc -j" > custom_make.txt
+
 python3 worker.py --host <ip-address> --concurrency 3 user00 user00
 ```
 
