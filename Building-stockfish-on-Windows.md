@@ -141,17 +141,28 @@ You can use also this bash script `bench-parallel.sh`
 
 ```bash
 #!/bin/bash
-# bench-parallel.sh
+_bench () {
+$1 << EOF > /dev/null 2>> $2
+bench 16 1 $depth default depth
+quit
+EOF
+}
 
-if [[ $# -ne 3 ]]; then
-  echo "usage:" $0 "base test n_runs"
-  echo "example:" $0 "./stockfish_base ./stockfish_test 10"
-  exit 1
+if [[ $# -ne 4 ]]; then
+cat << EOF
+usage: $0 base test depth n_runs
+fast test:
+$0 ./stockfish_base ./stockfish_test 13 10
+slow test:
+$0 ./stockfish_base ./stockfish_test 20 10
+EOF
+exit 1
 fi
 
 base=$1
 test=$2
-n_runs=$3
+depth=$3
+n_runs=$4
 
 # temporary files initialization
 cat /dev/null > base000.txt
@@ -164,19 +175,17 @@ cat /dev/null > tmp000.txt
 wait
 
 # bench loop: SMP bench with background subshells
-for k in `seq 1 $n_runs`;
-  do
+for k in `seq 1 $n_runs`; do
     printf "run %3d /%3d\n" $k $n_runs
 
     # swap the execution order to avoid bias
-    if [ $((k%2)) -eq 0 ];
-      then
-        ($base bench >/dev/null 2>> base000.txt)&
-        ($test bench >/dev/null 2>> test000.txt)&
+    if [ $((k%2)) -eq 0 ]; then
+        (_bench $base base000.txt)&
+        (_bench $test test000.txt)&
         wait
-      else
-        ($test bench >/dev/null 2>> test000.txt)&
-        ($base bench >/dev/null 2>> base000.txt)&
+    else
+        (_bench $test test000.txt)&
+        (_bench $base base000.txt)&
         wait
     fi
   done
@@ -185,10 +194,9 @@ for k in `seq 1 $n_runs`;
 cat base000.txt | grep second | grep -Eo '[0-9]{1,}' > base001.txt
 cat test000.txt | grep second | grep -Eo '[0-9]{1,}' > test001.txt
 
-for k in `seq 1 $n_runs`;
-  do
+for k in `seq 1 $n_runs`; do
     echo $k >> tmp000.txt
-  done
+done
 
 printf "\nrun\tbase\ttest\tdiff\n"
 paste tmp000.txt base001.txt test001.txt | awk '{printf "%3d  %d  %d  %+d\n", $1, $2, $3, $3-$2}'
