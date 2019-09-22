@@ -164,15 +164,15 @@ test=$2
 depth=$3
 n_runs=$4
 
+# preload of CPU/cache/memory
+(_bench $base base000.txt)&
+(_bench $test test000.txt)&
+wait
+
 # temporary files initialization
 cat /dev/null > base000.txt
 cat /dev/null > test000.txt
 cat /dev/null > tmp000.txt
-
-# preload of CPU/cache/memory
-($base bench >/dev/null 2>&1)&
-($test bench >/dev/null 2>&1)&
-wait
 
 # bench loop: SMP bench with background subshells
 for k in `seq 1 $n_runs`; do
