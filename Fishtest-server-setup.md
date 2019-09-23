@@ -277,28 +277,20 @@ rdb.userdb.users.save(user)
 EOF0
 EOF
 
-# write cron jobs
-(crontab -l ; cat << EOF
-# Restart server every six hours
-20 */6 * * * systemctl restart fishtest@{6543..6546}.service
-
-EOF
-) | crontab -
-
 sudo -i -u fishtest << EOF
 (crontab -l ; cat << EOF0
 # Backup mongodb database every hour and upload to s3
 # keep disabled on dev server
-# 2 * * * * ~/fishtest/fishtest/utils/backup.sh
+# 3 * * * * ~/fishtest/fishtest/utils/backup.sh
 
 # Remove clients that are not updating any more
 */5 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/scavenge.py
 
 # Update the users table
-*/29 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/update_users.py
+1,16,31,46 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/delta_update_users.py
 
 # Purge old pgn files
-36 4 * * *  ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/purge_pgn.py
+33 4 * * *  ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/purge_pgn.py
 
 EOF0
 ) | crontab -
