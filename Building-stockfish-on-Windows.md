@@ -137,36 +137,38 @@ Note:
 * Run at least 20 benches for each build of stockfish to have accurate measures
 * A speedup of 0.3% could be meaningless (i.e. within the measurement noise)
 
-You can use also this bash script `bench-parallel.sh`
+You can use also this bash script `bench_parallel.sh`
 
 ```bash
 #!/bin/bash
 _bench () {
-$1 << EOF > /dev/null 2>> $2
-bench 16 1 $depth default depth
-quit
+${1} << EOF > /dev/null 2>> ${2}
+bench 16 1 ${depth} default depth
 EOF
 }
+# the _bench function customization example
+# setoption name SyzygyPath value C:\tablebases\wdl345;C:\tablebases\dtz345
+# bench 128 4 ${depth} default depth
 
-if [[ $# -ne 4 ]]; then
+if [[ ${#} -ne 4 ]]; then
 cat << EOF
-usage: $0 base test depth n_runs
+usage: ${0} base test depth n_runs
 fast test:
-$0 ./stockfish_base ./stockfish_test 13 10
+${0} ./stockfish_base ./stockfish_test 13 10
 slow test:
-$0 ./stockfish_base ./stockfish_test 20 10
+${0} ./stockfish_base ./stockfish_test 20 10
 EOF
 exit 1
 fi
 
-base=$1
-test=$2
-depth=$3
-n_runs=$4
+base=${1}
+test=${2}
+depth=${3}
+n_runs=${4}
 
 # preload of CPU/cache/memory
-(_bench $base base000.txt)&
-(_bench $test test000.txt)&
+(_bench ${base} base000.txt)&
+(_bench ${test} test000.txt)&
 wait
 
 # temporary files initialization
@@ -175,17 +177,17 @@ cat /dev/null > test000.txt
 cat /dev/null > tmp000.txt
 
 # bench loop: SMP bench with background subshells
-for k in `seq 1 $n_runs`; do
-    printf "run %3d /%3d\n" $k $n_runs
+for k in `seq 1 ${n_runs}`; do
+    printf "run %3d /%3d\n" ${k} ${n_runs}
 
     # swap the execution order to avoid bias
-    if [ $((k%2)) -eq 0 ]; then
-        (_bench $base base000.txt)&
-        (_bench $test test000.txt)&
+    if [ $((${k}%2)) -eq 0 ]; then
+        (_bench ${base} base000.txt)&
+        (_bench ${test} test000.txt)&
         wait
     else
-        (_bench $test test000.txt)&
-        (_bench $base base000.txt)&
+        (_bench ${test} test000.txt)&
+        (_bench ${base} base000.txt)&
         wait
     fi
   done
@@ -194,8 +196,8 @@ for k in `seq 1 $n_runs`; do
 cat base000.txt | grep second | grep -Eo '[0-9]{1,}' > base001.txt
 cat test000.txt | grep second | grep -Eo '[0-9]{1,}' > test001.txt
 
-for k in `seq 1 $n_runs`; do
-    echo $k >> tmp000.txt
+for k in `seq 1 ${n_runs}`; do
+    echo ${k} >> tmp000.txt
 done
 
 printf "\nrun\tbase\ttest\tdiff\n"
