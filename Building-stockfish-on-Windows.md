@@ -42,9 +42,9 @@ arch_cpu=x86-64-bmi2
 fi
 
 # build the stockfish executable
-make profile-build ARCH=$arch_cpu COMP=mingw
+make profile-build ARCH=${arch_cpu} COMP=mingw
 strip stockfish.exe
-mv stockfish.exe ../../stockfish_$arch_cpu.exe
+mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean 
 cd
 ```
@@ -108,9 +108,9 @@ arch_cpu=x86-64-bmi2
 fi
 
 # build the stockfish executable
-make profile-build ARCH=$arch_cpu COMP=mingw
+make profile-build ARCH=${arch_cpu} COMP=mingw
 strip stockfish.exe
-mv stockfish.exe ../../stockfish_x64.exe
+mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean 
 cd
 ```
