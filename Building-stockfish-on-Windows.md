@@ -311,7 +311,7 @@ fi
 ```
 
 
-### Can I use Microsoft Visual Studio to build an optimized version of Stockfish?
+### Can I use Microsoft Visual Studio to build an optimized version of Stockfish? ###
 
 If you want to use MSVC to get a "optimized" build, you can change this settings in the IDE:
 
