@@ -310,9 +310,10 @@ else
 fi
 ```
 
-### Using Microsoft Visual Studio to build an optimized version of Stockfish
 
-If you want to use MSVC to get a "optimized" build, you can change this settings:
+### Can I use Microsoft Visual Studio to build an optimized version of Stockfish?
+
+If you want to use MSVC to get a "optimized" build, you can change this settings in the IDE:
 
 1. Add "NDEBUG;USE_POPCNT;USE_PEXT" to preprocessor definitions.
 2. Optimization flags: /O2, /Oi, /Ot, /Oy, /GL
