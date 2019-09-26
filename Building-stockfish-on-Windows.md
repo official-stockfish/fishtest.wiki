@@ -335,4 +335,4 @@ If you want to use MSVC to get a "optimized" build, you can change these setting
 1>14499840744 of 14499840744 instructions (100.0%) were optimized using profile data
 ```
 
-11. Enjoy, local tests shows comparable speed to GCC builds.
+11. Enjoy, local tests show comparable speed to GCC builds.
