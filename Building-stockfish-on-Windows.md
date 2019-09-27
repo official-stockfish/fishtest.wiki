@@ -265,14 +265,14 @@ Write and run this script.
 _build_sf () {
 make build ARCH=x86-64$1 COMP=mingw -j                                      
 strip stockfish.exe                                                                                                     
-mv stockfish.exe ../../stockfish-x64$1.exe                                                                                
+mv stockfish.exe ../../stockfish-x64${1}.exe                                                                                
 make clean                                                                                                              
 }
 
 _build_sf_pgo () {
 make profile-build ARCH=x86-64$1 COMP=mingw PGOBENCH="wine ./stockfish.exe bench" -j                                      
 strip stockfish.exe                                                                                                     
-mv stockfish.exe ../../stockfish-x64$1-pgo.exe                                                                                
+mv stockfish.exe ../../stockfish-x64${1}-pgo.exe                                                                                
 make clean                                                                                                              
 }
 
