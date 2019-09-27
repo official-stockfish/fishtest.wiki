@@ -35,10 +35,10 @@ cd Stockfish-master/src
 arch_cpu=x86-64
 # CPU with popcnt instruction (e.g. Intel Sandy Bridge)
 if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-arch_cpu=x86-64-modern
+  arch_cpu=x86-64-modern
 # CPU with bmi2 instruction (e.g. Intel Haswell or newer)
 elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-arch_cpu=x86-64-bmi2
+  arch_cpu=x86-64-bmi2
 fi
 
 # build the stockfish executable
@@ -101,10 +101,10 @@ cd Stockfish-master/src
 arch_cpu=x86-64
 # CPU with popcnt instruction (e.g. Intel Sandy Bridge)
 if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-arch_cpu=x86-64-modern
+  arch_cpu=x86-64-modern
 # CPU with bmi2 instruction (e.g. Intel Haswell or newer)
 elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-arch_cpu=x86-64-bmi2
+  arch_cpu=x86-64-bmi2
 fi
 
 # build the stockfish executable
@@ -297,16 +297,16 @@ _build_sf_pgo
   
 # build the binary for CPU with popcnt instruction (e.g. Intel Sandy Bridge)
 if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-    _build_sf_pgo -modern
+  _build_sf_pgo -modern
 else
-    _build_sf -modern
+  _build_sf -modern
 fi
   
 # build the binary for CPU with bmi2 instruction (e.g. Intel Haswell or newer)
 if [ "$(x86_64-w64-mingw32-c++-posix -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-    _build_sf_pgo -bmi2
+  _build_sf_pgo -bmi2
 else
-    _build_sf -bmi2
+  _build_sf -bmi2
 fi
 ```
 
