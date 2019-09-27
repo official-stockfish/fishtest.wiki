@@ -33,21 +33,20 @@
 #### setup script for Ubuntu 18.04
 ```bash
 #!/bin/bash
-# to setup a fishtest server on Ubuntu 18.04, simply run: 
-# sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
+# to setup a fishtest server on Ubuntu, simply run: 
+# sudo -H bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
 # to use fishtest connect a browser to:
-# http://<ip-address> or http://<fully_qualified_domain_name>
+# http://<ip_address> or http://<fully_qualified_domain_name>
 
 usrpwd='<your_password>'
-
 servername=$(hostname --all-ip-addresses)
 # use a fully qualified domain names (http/https)
 # servername='<fully_qualified_domain_name>'
 
 # create user fishtest
 useradd -m -s /bin/bash fishtest
-echo fishtest:$usrpwd | chpasswd
+echo fishtest:${usrpwd} | chpasswd
 usermod -aG sudo fishtest
 sudo -i -u fishtest << EOF
 mkdir .ssh
@@ -112,7 +111,7 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name  $servername;
+    server_name ${servername};
 
     location / {
         proxy_pass http://backend_lb;
@@ -176,8 +175,7 @@ systemctl enable nginx.service
 systemctl restart nginx.service
 
 # install python
-apt install -y python-minimal python-pip
-pip install virtualenv
+apt install -y python-minimal python-pip python-virtualenv
 
 # install mongodb community edition
 wget -qO - https://www.mongodb.org/static/pgp/server-4.0.asc | sudo apt-key add -
@@ -206,10 +204,10 @@ EOF
 
 # setup fishtest
 sudo -i -u fishtest << 'EOF'
-virtualenv $VENV
-$VENV/bin/pip install --upgrade pip setuptools wheel
+virtualenv ${VENV}
+${VENV}/bin/pip install --upgrade pip setuptools wheel
 cd /home/fishtest/fishtest/fishtest
-$VENV/bin/pip install -e .
+${VENV}/bin/pip install -e .
 EOF
 
 # install fishtest as systemd service
@@ -260,7 +258,7 @@ systemctl start fishtest@{6543..6546}.service
 # "user00" (with password "user00"), as approver
 # "user01" (with password "user01"), as normal user
 sudo -i -u fishtest << 'EOF'
-$VENV/bin/python << EOF0
+${VENV}/bin/python << EOF0
 import os, sys
 sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
 from rundb import RunDb
@@ -277,20 +275,23 @@ rdb.userdb.users.save(user)
 EOF0
 EOF
 
-sudo -i -u fishtest << EOF
-(crontab -l ; cat << EOF0
+sudo -i -u fishtest << 'EOF'
+(crontab -l ; cat << 'EOF0'
+VENV=/home/fishtest/fishtest/fishtest/env
+UPATH=/home/fishtest/fishtest/fishtest/utils
+
 # Backup mongodb database every hour and upload to s3
 # keep disabled on dev server
-# 3 * * * * ~/fishtest/fishtest/utils/backup.sh
+# 3 * * * * sh ${UPATH}/backup.sh
 
 # Remove clients that are not updating any more
-*/5 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/scavenge.py
+*/5 * * * * ${VENV}/bin/python ${UPATH}/scavenge.py
 
 # Update the users table
-1,16,31,46 * * * * ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/delta_update_users.py
+1,16,31,46 * * * * ${VENV}/bin/python ${UPATH}/delta_update_users.py
 
 # Purge old pgn files
-33 4 * * *  ~/fishtest/fishtest/env/bin/python ~/fishtest/fishtest/utils/purge_pgn.py
+33 4 * * *  ${VENV}/bin/python ${UPATH}/purge_pgn.py
 
 EOF0
 ) | crontab -
@@ -298,7 +299,7 @@ EOF
 
 cat << EOF
 connect a browser to:
-http://$servername
+http://${servername}
 EOF
 ```
 
@@ -339,7 +340,7 @@ systemctl stop fishtest@{6543..6546}
 
 # download and prepare fishtest
 sudo -i -u fishtest << EOF
-tar -czvf fishtest.$time_stamp.tgz fishtest
+tar -czvf fishtest.${time_stamp}.tgz fishtest
 rm -rf fishtest
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 
@@ -367,10 +368,10 @@ EOF
 
 # setup fishtest
 sudo -i -u fishtest << 'EOF'
-virtualenv $VENV
-$VENV/bin/pip install --upgrade pip setuptools wheel
+virtualenv ${VENV}
+${VENV}/bin/pip install --upgrade pip setuptools wheel
 cd /home/fishtest/fishtest/fishtest
-$VENV/bin/pip install -e .
+${VENV}/bin/pip install -e .
 EOF
 
 # start fishtest
@@ -378,7 +379,7 @@ systemctl start fishtest@{6543..6546}
 
 cat << EOF
 connect a browser to:
-http://$servername
+http://${servername}
 EOF
 ```
 
@@ -386,10 +387,10 @@ EOF
 ```
 #!/bin/bash
 test_folder=/<full_path>/__test_folder
-virtual_env=$test_folder/env
-rm -rf $test_folder
-mkdir -p $virtual_env
-cd $test_folder
+virtual_env=${test_folder}/env
+rm -rf ${test_folder}
+mkdir -p ${virtual_env}
+cd ${test_folder}
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 cd fishtest
 git config user.email "you@example.com"
@@ -410,13 +411,13 @@ arch_cpu=x86-64-modern
 elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
 arch_cpu=x86-64-bmi2
 fi
-echo "make profile-build ARCH=$arch_cpu COMP=gcc -j" > custom_make.txt
+echo "make profile-build ARCH=${arch_cpu} COMP=gcc -j" > custom_make.txt
 
-python3 -m venv $virtual_env
-$virtual_env/bin/pip install --upgrade pip setuptools wheel
-$virtual_env/bin/pip install requests
+python3 -m venv ${virtual_env}
+${virtual_env}/bin/pip install --upgrade pip setuptools wheel
+${virtual_env}/bin/pip install requests
 
-$virtual_env/bin/python3 worker.py --host <ip-address> --concurrency 3 user00 user00
+${virtual_env}/bin/python3 worker.py --host <ip-address> --concurrency 3 user00 user00
 ```
 
 #### fishtest mongodb: backup and restore
