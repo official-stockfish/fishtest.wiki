@@ -177,11 +177,11 @@ cat /dev/null > test000.txt
 cat /dev/null > tmp000.txt
 
 # bench loop: SMP bench with background subshells
-for k in `seq 1 ${n_runs}`; do
+for ((k=1; k<=${n_runs}; k++)); do
     printf "run %3d /%3d\n" ${k} ${n_runs}
 
     # swap the execution order to avoid bias
-    if [ $((${k}%2)) -eq 0 ]; then
+    if [ $((k%2)) -eq 0 ]; then
         (_bench ${base} base000.txt)&
         (_bench ${test} test000.txt)&
         wait
@@ -196,7 +196,7 @@ for k in `seq 1 ${n_runs}`; do
 cat base000.txt | grep second | grep -Eo '[0-9]{1,}' > base001.txt
 cat test000.txt | grep second | grep -Eo '[0-9]{1,}' > test001.txt
 
-for k in `seq 1 ${n_runs}`; do
+for ((k=1; k<=${n_runs}; k++)); do
     echo ${k} >> tmp000.txt
 done
 
