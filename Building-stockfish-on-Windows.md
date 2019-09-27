@@ -178,26 +178,26 @@ cat /dev/null > tmp000.txt
 
 # bench loop: SMP bench with background subshells
 for ((k=1; k<=${n_runs}; k++)); do
-    printf "run %3d /%3d\n" ${k} ${n_runs}
+  printf "run %3d /%3d\n" ${k} ${n_runs}
 
-    # swap the execution order to avoid bias
-    if [ $((k%2)) -eq 0 ]; then
-        (_bench ${base} base000.txt)&
-        (_bench ${test} test000.txt)&
-        wait
-    else
-        (_bench ${test} test000.txt)&
-        (_bench ${base} base000.txt)&
-        wait
-    fi
-  done
+  # swap the execution order to avoid bias
+  if [ $((k%2)) -eq 0 ]; then
+    (_bench ${base} base000.txt)&
+    (_bench ${test} test000.txt)&
+    wait
+  else
+    (_bench ${test} test000.txt)&
+    (_bench ${base} base000.txt)&
+    wait
+  fi
+done
 
 # text processing to extract nps values
 cat base000.txt | grep second | grep -Eo '[0-9]{1,}' > base001.txt
 cat test000.txt | grep second | grep -Eo '[0-9]{1,}' > test001.txt
 
 for ((k=1; k<=${n_runs}; k++)); do
-    echo ${k} >> tmp000.txt
+  echo ${k} >> tmp000.txt
 done
 
 printf "\nrun\tbase\ttest\tdiff\n"
