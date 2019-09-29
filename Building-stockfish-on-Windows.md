@@ -83,7 +83,6 @@ To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instr
 # makefish.sh
 
 # set PATH to use GCC 8.1.0
-# use this command: source use_gcc810.sh
 if [ -d "/mingw64-810/bin" ] ; then
   PATH="/mingw64-810/bin:${PATH}"
 else
