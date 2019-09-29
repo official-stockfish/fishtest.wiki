@@ -39,16 +39,17 @@
 # to use fishtest connect a browser to:
 # http://<ip_address> or http://<fully_qualified_domain_name>
 
-usrpwd='<your_password>'
-servername=$(hostname --all-ip-addresses)
+user_name='fishtest'
+user_pwd='<your_password>'
+server_name=$(hostname --all-ip-addresses)
 # use a fully qualified domain names (http/https)
-# servername='<fully_qualified_domain_name>'
+# server_name='<fully_qualified_domain_name>'
 
 # create user fishtest
-useradd -m -s /bin/bash fishtest
-echo fishtest:${usrpwd} | chpasswd
-usermod -aG sudo fishtest
-sudo -i -u fishtest << EOF
+useradd -m -s /bin/bash ${user_name}
+echo ${user_name}:${user_pwd} | chpasswd
+usermod -aG sudo ${user_name}
+sudo -i -u ${user_name} << EOF
 mkdir .ssh
 chmod 700 .ssh
 touch .ssh/authorized_keys
@@ -56,18 +57,18 @@ chmod 600 .ssh/authorized_keys
 EOF
 
 # add some bash variables
-sudo -i -u fishtest << EOF
-cat << EOF0 >> .profile
+sudo -i -u ${user_name} << 'EOF'
+cat << 'EOF0' >> .profile
 
 export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
-export VENV=/home/fishtest/fishtest/fishtest/env
+export VENV=${HOME}/fishtest/fishtest/env
 EOF0
 EOF
 
 # set secrets
-sudo -i -u fishtest << EOF
+sudo -i -u ${user_name} << EOF
 echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
 
@@ -111,7 +112,7 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name ${servername};
+    server_name ${server_name};
 
     location / {
         proxy_pass http://backend_lb;
@@ -184,7 +185,7 @@ apt update
 apt install -y mongodb-org
 
 # download fishtest
-sudo -i -u fishtest << EOF
+sudo -i -u ${user_name} << EOF
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 EOF
 
@@ -193,7 +194,7 @@ EOF
 # https://github.com/glinscott/fishtest/pull/43
 # https://github.com/glinscott/fishtest/pull/383
 # https://github.com/glinscott/fishtest/pull/394
-sudo -i -u fishtest << EOF
+sudo -i -u ${user_name} << EOF
 cd fishtest
 git config user.email "you@example.com"
 git config user.name "Your Name"
@@ -203,10 +204,10 @@ git pull --no-edit origin pull/394/head
 EOF
 
 # setup fishtest
-sudo -i -u fishtest << 'EOF'
+sudo -i -u ${user_name} << 'EOF'
 virtualenv ${VENV}
 ${VENV}/bin/pip install --upgrade pip setuptools wheel
-cd /home/fishtest/fishtest/fishtest
+cd ${HOME}/fishtest/fishtest
 ${VENV}/bin/pip install -e .
 EOF
 
@@ -218,11 +219,11 @@ After=multi-user.target mongodb.service
 
 [Service]
 Type=simple
-ExecStart=/home/fishtest/fishtest/fishtest/env/bin/pserve production.ini http_port=%i
+ExecStart=/home/${user_name}/fishtest/fishtest/env/bin/pserve production.ini http_port=%i
 Restart=on-failure
 RestartSec=3
-User=fishtest
-WorkingDirectory=/home/fishtest/fishtest/fishtest
+User=${user_name}
+WorkingDirectory=/home/${user_name}/fishtest/fishtest
 
 [Install]
 WantedBy=multi-user.target
@@ -236,9 +237,9 @@ After=multi-user.target mongodb.service
 
 [Service]
 Type=simple
-ExecStart=/home/fishtest/fishtest/fishtest/env/bin/pserve development.ini --reload
-User=fishtest
-WorkingDirectory=/home/fishtest/fishtest/fishtest
+ExecStart=/home/${user_name}/fishtest/fishtest/env/bin/pserve development.ini --reload
+User=${user_name}
+WorkingDirectory=/home/${user_name}/fishtest/fishtest
 
 [Install]
 WantedBy=multi-user.target
@@ -257,7 +258,7 @@ systemctl start fishtest@{6543..6546}.service
 # add some default users:
 # "user00" (with password "user00"), as approver
 # "user01" (with password "user01"), as normal user
-sudo -i -u fishtest << 'EOF'
+sudo -i -u ${user_name} << 'EOF'
 ${VENV}/bin/python << EOF0
 import os, sys
 sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
@@ -275,23 +276,23 @@ rdb.userdb.users.save(user)
 EOF0
 EOF
 
-sudo -i -u fishtest << 'EOF'
-(crontab -l ; cat << 'EOF0'
-VENV=/home/fishtest/fishtest/fishtest/env
-UPATH=/home/fishtest/fishtest/fishtest/utils
+sudo -i -u ${user_name} << EOF
+(crontab -l ; cat << EOF0
+VENV=/home/${user_name}/fishtest/fishtest/env
+UPATH=/home/${user_name}/fishtest/fishtest/utils
 
 # Backup mongodb database every hour and upload to s3
 # keep disabled on dev server
-# 3 * * * * sh ${UPATH}/backup.sh
+# 3 * * * * sh \${UPATH}/backup.sh
 
 # Remove clients that are not updating any more
-*/5 * * * * ${VENV}/bin/python ${UPATH}/scavenge.py
+*/5 * * * * \${VENV}/bin/python \${UPATH}/scavenge.py
 
 # Update the users table
-1,16,31,46 * * * * ${VENV}/bin/python ${UPATH}/delta_update_users.py
+1,16,31,46 * * * * \${VENV}/bin/python \${UPATH}/delta_update_users.py
 
 # Purge old pgn files
-33 4 * * *  ${VENV}/bin/python ${UPATH}/purge_pgn.py
+33 4 * * *  \${VENV}/bin/python \${UPATH}/purge_pgn.py
 
 EOF0
 ) | crontab -
@@ -299,7 +300,7 @@ EOF
 
 cat << EOF
 connect a browser to:
-http://${servername}
+http://${server_name}
 EOF
 ```
 
@@ -327,26 +328,25 @@ Use this script to install the fishtest server to test a PR/branch
 
 ```bash
 #!/bin/bash
-# to test a PR/branch for fishtest simply run:
-# sudo -H bash update-fishtest.sh 2>&1 | tee update-fishtest.sh.log
+# to update a fishtest server simply run:
+# sudo -H bash update_fishtest.sh 2>&1 | tee update_fishtest.sh.log
 #
-# to use fishtest open a browser and connect to:
-# http://<ip-address>
+# to use fishtest connect a browser to:
+# http://<ip_address>
 
-time_stamp=$(date +%Y%m%d%H%M%S --utc -d '1 hour')
-servername=$(hostname --all-ip-addresses)
+user_name='fishtest'
 
 systemctl stop fishtest@{6543..6546}
 
 # download and prepare fishtest
-sudo -i -u fishtest << EOF
-tar -czvf fishtest.${time_stamp}.tgz fishtest
+sudo -i -u ${user_name} << EOF
+tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
 rm -rf fishtest
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 
 cd fishtest
-git config user.email "you@example.com"
-git config user.name "Your Name"
+git config user.email 'you@example.com'
+git config user.name 'your name'
 
 # add here the upstream branch to be tested
 #git remote add <your_upstream> https://github.com/<your_username>/fishtest
@@ -356,8 +356,8 @@ git config user.name "Your Name"
 #git pull --no-edit origin pull/<PR_number>/head
 #git pull --no-edit origin pull/<PR_number>/head
 
-# pull some mandatory PRs for an up to date installation
-# delete a pull if the PR will be committed upstream
+# pull some PRs: mandatory for an up to date installation
+# comment out if a PR will be committed upstream
 # https://github.com/glinscott/fishtest/pull/43
 # https://github.com/glinscott/fishtest/pull/383
 # https://github.com/glinscott/fishtest/pull/394
@@ -367,10 +367,10 @@ git pull --no-edit origin pull/394/head
 EOF
 
 # setup fishtest
-sudo -i -u fishtest << 'EOF'
+sudo -i -u ${user_name} << 'EOF'
 virtualenv ${VENV}
 ${VENV}/bin/pip install --upgrade pip setuptools wheel
-cd /home/fishtest/fishtest/fishtest
+cd ${HOME}/fishtest/fishtest
 ${VENV}/bin/pip install -e .
 EOF
 
@@ -379,7 +379,7 @@ systemctl start fishtest@{6543..6546}
 
 cat << EOF
 connect a browser to:
-http://${servername}
+http://$(hostname --all-ip-addresses)
 EOF
 ```
 
@@ -394,7 +394,7 @@ cd ${test_folder}
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 cd fishtest
 git config user.email "you@example.com"
-git config user.name "Your Name"
+git config user.name "your name"
 
 # add here the upstream branch to be tested
 #git remote add <your_upstream> https://github.com/<your_username>/fishtest
