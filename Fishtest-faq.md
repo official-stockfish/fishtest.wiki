@@ -88,7 +88,7 @@ On the other hand, the GUI must carefully check fens and pgns. If you find a GUI
 
 #### Is there a cluster version of Stockfish? ####
 
-Yes, there is an experimental branch developped by Omri Mor with a MPI/Cluster implementation of Stockfish. See https://github.com/official-stockfish/Stockfish/pull/1571 for some discussion of the initial implementation.
+Yes, there is a branch developed with a MPI cluster implementation of Stockfish, allowing stockfish to run on clusters of compute nodes connected with a high speed network. See https://github.com/official-stockfish/Stockfish/pull/1571 for some discussion of the initial implementation, and https://github.com/official-stockfish/Stockfish/pull/1931 for some early performance results.
 
 Feedback on this branch is welcome! Here are some git commands for people interested to test this MPI/Cluster idea:
 
@@ -99,16 +99,10 @@ Feedback on this branch is welcome! Here are some git commands for people intere
    git checkout -f cluster
 ````
 
-2. If you already have a previous state of the cluster branch in you local git repository, you can switch to it, then update it with the latest commits of the `official-stockfish/cluster` branch with the following commands:
+2. After switching to the cluster branch as above, see the README.md for detailed instructions on how to compile and run the branch. TLDR:
 
 ````
-    git fetch official
-    git checkout cluster
-    git reset --hard official/cluster
-````
-
-3. If, having done (1) or (2), you also want to update the cluster branch on your online GitHub directory, you can use the following:
-
-````
-    git push origin cluster --force
+make clean
+make -j ARCH=x86-64-modern COMPILER=mpic++ build
+mpirun -np 4 ./stockfish bench
 ````
