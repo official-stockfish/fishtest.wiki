@@ -145,7 +145,7 @@ ${1} << EOF > /dev/null 2>> ${2}
 bench 16 1 ${depth} default depth
 EOF
 }
-# the _bench function customization example
+# _bench function customization example
 # setoption name SyzygyPath value C:\tablebases\wdl345;C:\tablebases\dtz345
 # bench 128 4 ${depth} default depth
 
