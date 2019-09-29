@@ -92,7 +92,7 @@ Yes, there is a branch developed with a MPI cluster implementation of Stockfish,
 
 Feedback on this branch is welcome! Here are some git commands for people interested to test this MPI/Cluster idea:
 
-1. If you dont have the cluster branch yet on your local git repository, you can download the latest state of the `official-stockfish/cluster` branch, then switch to it with the following commands:
+1. If you dont have the cluster branch yet on your local git repository, you can download the latest state of the `official-stockfish/cluster` branch (See also https://github.com/official-stockfish/Stockfish/tree/cluster), then switch to it with the following commands:
 
 ````
    git fetch official cluster:cluster
