@@ -324,7 +324,7 @@ EOF
 ```
 
 #### fishtest server script to test a PR/branch
-Use this script to install the fishtest server to test a PR/branch
+Use this script to re install the fishtest server to test a PR/branch
 
 ```bash
 #!/bin/bash
