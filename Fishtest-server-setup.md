@@ -212,6 +212,12 @@ ${VENV}/bin/pip install -e .
 EOF
 
 # install fishtest as systemd service
+# get the user $HOME
+user_home=$(sudo -i -u ${user_name} << 'EOF'
+echo ${HOME}
+EOF
+)
+
 cat << EOF > /etc/systemd/system/fishtest@.service
 [Unit]
 Description=Fishtest Server port %i
@@ -219,11 +225,11 @@ After=multi-user.target mongodb.service
 
 [Service]
 Type=simple
-ExecStart=/home/${user_name}/fishtest/fishtest/env/bin/pserve production.ini http_port=%i
+ExecStart=${user_home}/fishtest/fishtest/env/bin/pserve production.ini http_port=%i
 Restart=on-failure
 RestartSec=3
 User=${user_name}
-WorkingDirectory=/home/${user_name}/fishtest/fishtest
+WorkingDirectory=${user_home}/fishtest/fishtest
 
 [Install]
 WantedBy=multi-user.target
@@ -237,9 +243,9 @@ After=multi-user.target mongodb.service
 
 [Service]
 Type=simple
-ExecStart=/home/${user_name}/fishtest/fishtest/env/bin/pserve development.ini --reload
+ExecStart=${user_home}/fishtest/fishtest/env/bin/pserve development.ini --reload
 User=${user_name}
-WorkingDirectory=/home/${user_name}/fishtest/fishtest
+WorkingDirectory=${user_home}/fishtest/fishtest
 
 [Install]
 WantedBy=multi-user.target
