@@ -276,10 +276,10 @@ rdb.userdb.users.save(user)
 EOF0
 EOF
 
-sudo -i -u ${user_name} << EOF
-(crontab -l ; cat << 'EOF0'
-VENV=/home/${user_name}/fishtest/fishtest/env
-UPATH=/home/${user_name}/fishtest/fishtest/utils
+sudo -i -u ${user_name} << 'EOF'
+(crontab -l ; cat << EOF0
+VENV=${HOME}/fishtest/fishtest/env
+UPATH=${HOME}/fishtest/fishtest/utils
 
 # Backup mongodb database every hour and upload to s3
 # keep disabled on dev server
