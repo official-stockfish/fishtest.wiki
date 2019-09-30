@@ -283,7 +283,7 @@ EOF0
 EOF
 
 sudo -i -u ${user_name} << 'EOF'
-(crontab -l ; cat << EOF0
+(crontab -l; cat << EOF0
 VENV=${HOME}/fishtest/fishtest/env
 UPATH=${HOME}/fishtest/fishtest/utils
 
