@@ -227,13 +227,18 @@ You find them in:
   * for MSYS: *C:\MinGW\mingw64\x86_64-w64-mingw32\lib*
   * for MSYS2: *C:\msys64\mingw64\bin*
 
-
-### Building stockfish optimized for your cpu with *-march=native*
-It is possible to build stockfish with compiler flags optimized for your cpu in order to get a further speedup (1% on Ivy Bridge).
-Open stockfish [Makefile](https://github.com/official-stockfish/Stockfish/blob/master/src/Makefile), in *Section 3. Low-level configuration*, search the first occurrence of the *CXXFLAGS +=* variable, and just after it just add this line:
+### Lower the compile time using make with the flag *-j \<n_jobs\>*
+It is possible to lower the compile time on cpu multi core using make with the flag *-j \<n_jobs\>*, where \<n_jobs\> is the number of jobs (commands) to run simultaneously. The flag *-j* enables one job for each logical CPU core. 
 
 ```
-CXXFLAGS += -march=native
+make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
+```
+
+### Building stockfish optimized for your cpu with *-march=native*
+To get the max speedup for your CPU (1.5% on Ivy Bridge) simply add the `COMPCXX='g++ -march=native'` flag to the `make` command. At example for a CPU Sandy/Ivy Bridge use this command:
+
+```
+make profile-build ARCH=x86-64-modern COMP=mingw COMPCXX='g++ -march=native' -j
 ```
 
 To view the compiler flags added for your cpu, use this command: 
@@ -244,16 +249,9 @@ gcc -Q -march=native --help=target | grep -v "\[disabled\]"
 
 *-march=native* implies *-mtune=native*, below a high level explanation of the compiler flags *-march* and *-mtune*, view the [gcc manual](https://gcc.gnu.org/onlinedocs/gcc-5.3.0/gcc/x86-Options.html#x86-Options) for more technically sound details:
 
-  * *-march*: determines what instruction sets are used in the binary. An instruction set is the list of commands implemented by the cpu. The generate code may not run at all on processors other than the one indicated.
+  * *-march*: determines what instruction sets are used in the binary. An instruction set is the list of commands implemented by the cpu. **The generate code may not run at all on processors other than the one indicated.**
 
   * *-mtune*: determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
-
-### Lower the compile time using make with the flag *-j \<n_jobs\>*
-It is possible to lower the compile time on cpu multi core using make with the flag *-j \<n_jobs\>*, where \<n_jobs\> is the number of jobs (commands) to run simultaneously.
-
-```
-make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
-```
 
 ### Cross compilation with Ubuntu 18.04
 Write and run this script.
