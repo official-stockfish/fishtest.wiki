@@ -231,14 +231,14 @@ You find them in:
 It is possible to lower the compile time on cpu multi core using make with the flag *-j \<n_jobs\>*, where \<n_jobs\> is the number of jobs (commands) to run simultaneously. The flag *-j* enables one job for each logical CPU core. 
 
 ```
-make profile-build ARCH=x86-64-modern COMP=mingw -j <n_jobs>
+make -j <n_jobs> profile-build ARCH=x86-64-modern COMP=mingw
 ```
 
 ### Building stockfish optimized for your cpu with *-march=native*
-To get the max speedup for your CPU (1.5% on Ivy Bridge) simply add the `COMPCXX='g++ -march=native'` flag to the `make` command. At example for a CPU Sandy/Ivy Bridge use this command:
+To get the max speedup for your CPU (1.5% on Ivy Bridge) simply prepend the shell variable `CXXFLAGS='-march=native'` to the `make` command. At example for a CPU Sandy/Ivy Bridge use this command:
 
 ```
-make profile-build ARCH=x86-64-modern COMP=mingw COMPCXX='g++ -march=native' -j
+CXXFLAGS='-march=native' make -j profile-build ARCH=x86-64-modern COMP=mingw
 ```
 
 To view the compiler flags added for your cpu, use this command: 
