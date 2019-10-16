@@ -156,8 +156,8 @@ If possible, use single letters variable names for the parameters to tune, as th
 ### SPSA tests
 1. Go to http://tests.stockfishchess.org/tests/run
 1. Set the test branch and base branch both to the tuning branch and fill in the branch signatures.
-1. Change `Test options` to read `Hash=128 nodestime=600`
-1. Set the time control to `20+0.2`
+1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. For search parameters, normal TC tuning is usually preferred.
+1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using nodestimes, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The nodestime games will usually finish long before the time is up.
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
 1. **A good tune run exhibits a significant change in the tuned values while minimizing random change.** As a general rule, tuning many values at once (like a PSQT table) generate random change; while values which are only rarely used to score a position can have a hard time moving at all. Tweaking the ck value often helps to get a better result, with a higher ck forcing value change and a lower one reducing random change.
 
