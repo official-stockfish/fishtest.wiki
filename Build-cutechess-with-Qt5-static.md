@@ -16,7 +16,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   # http://stackoverflow.com/a/34001073/1583123
 
   # update and install packages
-  pacman -S --noconfirm git make zip mingw-w64-i686-gcc mingw-w64-i686-jasper mingw-w64-i686-qt5-static
+  pacman -S --noconfirm git make zip mingw-w64-i686-gcc mingw-w64-i686-jasper mingw-w64-i686-zstd mingw-w64-i686-qt5-static
 
   # build cutechess-cli and cutechess
   git clone https://github.com/cutechess/cutechess.git
@@ -39,7 +39,7 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   # http://stackoverflow.com/a/34001073/1583123
 
   # update and install packages
-  pacman -S --noconfirm git make zip mingw-w64-x86_64-gcc mingw-w64-x86_64-jasper mingw-w64-x86_64-qt5-static
+  pacman -S --noconfirm git make zip mingw-w64-x86_64-gcc mingw-w64-x86_64-jasper mingw-w64-x86_64-zstd mingw-w64-x86_64-qt5-static
 
   #  build cutechess-cli and cutechess
   git clone https://github.com/cutechess/cutechess.git
