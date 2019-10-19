@@ -87,5 +87,5 @@ Write and start this script:
   make -j 4
   strip projects/cli/cutechess-cli
   strip projects/gui/cutechess
-  zip -j9 ../cutechess-cli-linux-XXbit.zip COPYING projects/cli/cutechess-cli
+  zip -j9 ../cutechess-cli-linux-$(getconf LONG_BIT)bit.zip COPYING projects/cli/cutechess-cli
   ```
