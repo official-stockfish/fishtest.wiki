@@ -2,23 +2,23 @@ All the graphs below are results of tests in the fishtest framework, exclusively
 
 * Progress rate for the current development version (SF11 dev):
 
-![Progress rate SF11dev](https://imgur.com/mB0182O.png)
+![Progress rate SF11dev](https://imgur.com/UBYpQwa.png)
 
 * Progress rate compared to previous 3 development periods (SF8, SF9 and SF10)
 
-![Progress rate compared to previous 3 runs (SF8, SF9 and SF10)](https://imgur.com/qwXiSU8.png)
+![Progress rate compared to previous 3 runs (SF8, SF9 and SF10)](https://imgur.com/6vbz8eO.png)
 
 * Continued progress since SF7
 
-![Continued progress since SF7](https://imgur.com/bAeoLfp.png)
+![Continued progress since SF7](https://imgur.com/z0A40sy.png)
 
 * Monthly progress rate compared
 
-![Monthly progress rate compared](https://imgur.com/8wFMVHa.png)
+![Monthly progress rate compared](https://imgur.com/tUNwsr3.png)
 
 * Draw rate vs elo delta compared
 
-![Draw rate vs elo delta compared](https://imgur.com/Vbe6yjj.png)
+![Draw rate vs elo delta compared](https://imgur.com/WcDt8Hs.png)
 
 ----------------------------
 
