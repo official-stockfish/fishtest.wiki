@@ -37,7 +37,7 @@ So we see that the common wisdom that increased TC causes elo compression is not
 see https://github.com/official-stockfish/Stockfish/issues/1859#issuecomment-449624976
 
 ## Elo contributions from various evaluation terms
-See spreadsheet at: https://1drv.ms/x/s!AujF4uRoZmV9gRmnuTPagD4lzec_
+See spreadsheet at: https://github.com/official-stockfish/Stockfish/files/3828738/Stockfish.Feature.s.Estimated.Elo.worth.1.xlsx
 
 *The estimated elo worth for various features might be outdated, or might get outdated soon.
 
