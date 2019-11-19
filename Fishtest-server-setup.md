@@ -187,20 +187,9 @@ apt install -y mongodb-org
 # download fishtest
 sudo -i -u ${user_name} << EOF
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
-EOF
-
-# pull some PRs: mandatory for an up to date installation
-# comment out if a PR will be committed upstream
-# https://github.com/glinscott/fishtest/pull/43
-# https://github.com/glinscott/fishtest/pull/383
-# https://github.com/glinscott/fishtest/pull/394
-sudo -i -u ${user_name} << EOF
 cd fishtest
 git config user.email "you@example.com"
-git config user.name "Your Name"
-git pull --no-edit origin pull/43/head
-git pull --no-edit origin pull/383/head
-git pull --no-edit origin pull/394/head
+git config user.name "your_name"
 EOF
 
 # setup fishtest
@@ -252,7 +241,7 @@ WantedBy=multi-user.target
 EOF
 
 # enable the autostart for mongod.service and fishtest@.service
-# check the log with: sudo journalctl -u fishtest@{6543..6546}.service
+# check the log with: sudo journalctl -u fishtest@<port_number>.service
 systemctl daemon-reload
 systemctl enable mongod.service
 systemctl enable fishtest@{6543..6546}.service
@@ -349,10 +338,9 @@ sudo -i -u ${user_name} << EOF
 tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
 rm -rf fishtest
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
-
 cd fishtest
 git config user.email 'you@example.com'
-git config user.name 'your name'
+git config user.name 'your_name'
 
 # add here the upstream branch to be tested
 #git remote add <your_upstream> https://github.com/<your_username>/fishtest
@@ -361,16 +349,6 @@ git config user.name 'your name'
 # add here the PR/PRs to be tested
 #git pull --no-edit origin pull/<PR_number>/head
 #git pull --no-edit origin pull/<PR_number>/head
-
-# pull some PRs: mandatory for an up to date installation
-# comment out if a PR will be committed upstream
-# https://github.com/glinscott/fishtest/pull/43
-# https://github.com/glinscott/fishtest/pull/383
-# https://github.com/glinscott/fishtest/pull/394
-git pull --no-edit origin pull/43/head
-git pull --no-edit origin pull/383/head
-git pull --no-edit origin pull/394/head
-EOF
 
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
@@ -394,13 +372,14 @@ EOF
 #!/bin/bash
 test_folder=/<full_path>/__test_folder
 virtual_env=${test_folder}/env
+
 rm -rf ${test_folder}
 mkdir -p ${virtual_env}
 cd ${test_folder}
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 cd fishtest
 git config user.email "you@example.com"
-git config user.name "your name"
+git config user.name "your_name"
 
 # add here the upstream branch to be tested
 #git remote add <your_upstream> https://github.com/<your_username>/fishtest
@@ -417,7 +396,7 @@ arch_cpu=x86-64-modern
 elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
 arch_cpu=x86-64-bmi2
 fi
-echo "make profile-build ARCH=${arch_cpu} COMP=gcc -j" > custom_make.txt
+echo "CXXFLAGS='-march=native' make -j profile-build ARCH=${arch_cpu} COMP=gcc" > custom_make.txt
 
 python3 -m venv ${virtual_env}
 ${virtual_env}/bin/pip install --upgrade pip setuptools wheel
