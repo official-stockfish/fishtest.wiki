@@ -16,10 +16,10 @@
 6. Stop, start the fishtest services with:
   ```
   # start the services
-  sudo systemctl start fishtest@{6543..6546}.service
+  sudo systemctl start fishtest@{6543..6544}.service
   
   # stop the services
-  sudo systemctl stop fishtest@{6543..6546}.service
+  sudo systemctl stop fishtest@{6543..6544}.service
   ```
 7. To debug the server with the Pyramid Debug Toolbar, login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
   ```
@@ -45,7 +45,7 @@ server_name=$(hostname --all-ip-addresses)
 # use a fully qualified domain names (http/https)
 # server_name='<fully_qualified_domain_name>'
 
-# create user fishtest
+# create user for fishtest
 useradd -m -s /bin/bash ${user_name}
 echo ${user_name}:${user_pwd} | chpasswd
 usermod -aG sudo ${user_name}
@@ -83,7 +83,8 @@ EOF
 
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-apt install -y ufw git nginx
+apt purge -y apache2 apache2-data apache2-doc apache2-utils apache2-bin
+apt install -y ufw git nginx mutt
 
 # configure ufw
 ufw allow ssh
@@ -95,17 +96,13 @@ ufw status verbose
 
 # configure nginx
 cat << EOF > /etc/nginx/sites-available/fishtest.conf
-upstream backend_runs {
+
+upstream backend_tests {
     server 127.0.0.1:6543;
 }
 
-upstream backend_tests {
+upstream backend_all {
     server 127.0.0.1:6544;
-}
-
-upstream backend_lb {
-    server 127.0.0.1:6545;
-    server 127.0.0.1:6546;
 }
 
 server {
@@ -115,7 +112,7 @@ server {
     server_name ${server_name};
 
     location / {
-        proxy_pass http://backend_lb;
+        proxy_pass http://backend_all;
 
         proxy_set_header X-Forwarded-Proto \$scheme;
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
@@ -132,35 +129,31 @@ server {
         proxy_redirect          off;
 
         location /api/active_runs {
-            proxy_pass http://backend_lb;
+            proxy_pass http://backend_all;
         }
 
         location /api/download_pgn {
-            proxy_pass http://backend_lb;
+            proxy_pass http://backend_all;
         }
 
         location /api/download_pgn_100 {
-            proxy_pass http://backend_lb;
+            proxy_pass http://backend_all;
         }
 
         location /api/request_version {
-            proxy_pass http://backend_lb;
+            proxy_pass http://backend_all;
         }
 
         location /api/upload_pgn {
-            proxy_pass http://backend_lb;
+            proxy_pass http://backend_all;
         }
 
         location /api/ {
-            proxy_pass http://backend_runs;
+            proxy_pass http://backend_tests;
         }
 
         location /tests/user/ {
-            proxy_pass http://backend_lb;
-        }
-
-        location /tests/ {
-            proxy_pass http://backend_runs;
+            proxy_pass http://backend_all;
         }
 
         location /tests {
@@ -179,10 +172,17 @@ systemctl restart nginx.service
 apt install -y python-minimal python-pip python-virtualenv
 
 # install mongodb community edition
-wget -qO - https://www.mongodb.org/static/pgp/server-4.0.asc | sudo apt-key add -
-echo "deb [ arch=amd64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.0.list
+wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add -
+echo "deb [ arch=amd64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.2.list
 apt update
 apt install -y mongodb-org
+
+# set the cache size in /etc/mongod.conf
+#  wiredTiger:
+#    engineConfig:
+#      cacheSizeGB: 1.25
+cp /etc/mongod.conf mongod.conf.bkp
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.25/' /etc/mongod.conf
 
 # download fishtest
 sudo -i -u ${user_name} << EOF
@@ -241,14 +241,14 @@ WantedBy=multi-user.target
 EOF
 
 # enable the autostart for mongod.service and fishtest@.service
-# check the log with: sudo journalctl -u fishtest@<port_number>.service
+# check the log with: sudo journalctl -u fishtest@6543.service
 systemctl daemon-reload
 systemctl enable mongod.service
-systemctl enable fishtest@{6543..6546}.service
+systemctl enable fishtest@{6543..6544}.service
 
 # start fishtest server
 systemctl start mongod.service
-systemctl start fishtest@{6543..6546}.service
+systemctl start fishtest@{6543..6544}.service
 
 # add some default users:
 # "user00" (with password "user00"), as approver
@@ -331,7 +331,7 @@ Use this script to re install the fishtest server to test a PR/branch
 
 user_name='fishtest'
 
-systemctl stop fishtest@{6543..6546}
+systemctl stop fishtest@{6543..6544}
 
 # download and prepare fishtest
 sudo -i -u ${user_name} << EOF
@@ -359,7 +359,7 @@ ${VENV}/bin/pip install -e .
 EOF
 
 # start fishtest
-systemctl start fishtest@{6543..6546}
+systemctl start fishtest@{6543..6544}
 
 cat << EOF
 connect a browser to:
@@ -407,8 +407,8 @@ ${virtual_env}/bin/python3 worker.py --host <ip-address> --concurrency 3 user00 
 
 #### fishtest mongodb: backup and restore
 Use the mongodb tools in a temporary folder, e.g.
-* backup: `mongodump && tar -czvf dump.tgz dump && rm -rf dump`
-* restore: `tar -xzvf dump.tgz && mongorestore --drop && rm -rf dump`
+* backup: `mongodump --gzip && tar -cv dump | gzip -1 > dump.tar.gz && rm -rf dump`
+* restore: `tar -xzvf dump.tgz && mongorestore --gzip --drop && rm -rf dump`
 
 ----------------------------
 
