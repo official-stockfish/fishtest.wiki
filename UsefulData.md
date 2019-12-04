@@ -36,6 +36,12 @@ So we see that the common wisdom that increased TC causes elo compression is not
 
 see https://github.com/official-stockfish/Stockfish/issues/1859#issuecomment-449624976
 
+## TC dependence of certain terms in search
+
+discussed here https://github.com/official-stockfish/Stockfish/pull/2401#issuecomment-552768526
+
+![TC dependence of futility pruning and singular extension](https://user-images.githubusercontent.com/4202567/68650355-17d53900-0525-11ea-9d5d-b2482e7e73cf.png)
+
 ## Elo contributions from various evaluation terms
 See spreadsheet at: https://github.com/official-stockfish/Stockfish/files/3828738/Stockfish.Feature.s.Estimated.Elo.worth.1.xlsx
 
