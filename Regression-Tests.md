@@ -1,5 +1,5 @@
 All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6 for single core, 30sec + 0.3 for 8 cores tests). Results have thus a confidence interval of +- 2 Elo.
-Note: since 21.11.2019 single core test are played over 60,000 games. 
+Note: since 21.11.2019 single core tests are played over 60,000 games. 
 
 * Progress rate for the current development version (SF11 dev):
 
