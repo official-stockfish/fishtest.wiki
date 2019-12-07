@@ -171,9 +171,9 @@ n_runs=${4}
 wait
 
 # temporary files initialization
-cat /dev/null > base000.txt
-cat /dev/null > test000.txt
-cat /dev/null > tmp000.txt
+: /dev/null > base000.txt
+: /dev/null > test000.txt
+: /dev/null > tmp000.txt
 
 # bench loop: SMP bench with background subshells
 for ((k=1; k<=${n_runs}; k++)); do
