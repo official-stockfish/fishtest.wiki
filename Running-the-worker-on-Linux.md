@@ -3,7 +3,7 @@
 To use fishtest on a minimal Debian/Ubuntu ensure that your system meets the requirements:
 ```
 sudo apt update -y
-sudo apt install -y python python-requests git unzip build-essential libqtcore4 libnuma-dev
+sudo apt install -y python3 python3-requests git unzip build-essential libqtcore4 libnuma-dev
 ```
 
 Note: the Stockfish tuning branch triggers a GCC 5 bug (the default GCC in Ubuntu 16.04). Read the following paragraph [Install several GCC versions on Ubuntu](#install-several-gcc-versions-on-ubuntu) to install a different GCC alongside the default one.
@@ -72,15 +72,6 @@ You can also lower the priority of the process using the `nice` command, e.g.
 sudo -i -u fishtest nohup nice -n5 python fishtest-master/worker/worker.py &
 ```
 
-If you get an error message like this:
-```
-File "fishtest-master/worker/worker.py", line 60
-    print 'Incorrect username/password'
-                                      ^
-SyntaxError: Missing parentheses in call to 'print'
-```
-You are probably running ```python3```. As a workaround, simply replace ```python``` by ```python2``` above.
-
 ### Running the worker on RHEL/CentOS
 If the default version of GCC should not support C++11, you can install the developer toolset, which adds a newer version of GCC. It installs side-by-side seamlessly, simply follow the instruction for your OS:
 
@@ -98,12 +89,12 @@ Then, create a file called launch_worker.sh, with these commands:
 if [ $# -gt 0 ]; then
   sudo -i -u fishtest << EOF
 source scl_source enable devtoolset-7
-python fishtest-master/worker/worker.py --concurrency $1 "$2" "$3"
+python3 fishtest-master/worker/worker.py --concurrency $1 "$2" "$3"
 EOF
 else
   sudo -i -u fishtest << EOF
 source scl_source enable devtoolset-7
-python fishtest-master/worker/worker.py
+python3 fishtest-master/worker/worker.py
 EOF
 fi
 ```
