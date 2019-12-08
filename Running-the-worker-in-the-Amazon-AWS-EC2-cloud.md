@@ -38,9 +38,8 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
         password="PASSWORD"
         
         # update software
-        apt update -y
-        apt full-upgrade -y
-        apt install -y python build-essential libqtcore4 unzip
+        apt update && apt full-upgrade -y && apt autoremove -y && apt clean        
+        apt install -y python3 python3-requests build-essential libqtcore4 unzip
         useradd -m fishtest
         sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zip
         
@@ -81,13 +80,13 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
           mkdir part_\$partitionid
           cd part_\$partitionid
           unzip ../master.zip
-          echo "make profile-build ARCH=x86-64-bmi2 COMP=gcc -j \$partition" > fishtest-master/worker/custom_make.txt
+          echo "CXXFLAGS='-march=native' make -j \$partition profile-build ARCH=x86-64-bmi2 COMP=gcc" > fishtest-master/worker/custom_make.txt
           (
           # put fishtest in a loop restarting every 4h to deal with eventual hangs or crashes
           while [ true ]; do
             # some random delay to avoid starting too many fishtest workers at the same time
             sleep "\$((RANDOM%20)).\$((RANDOM%100))"
-            timeout 4h python fishtest-master/worker/worker.py --concurrency \$partition "$username" "$password" >& out
+            timeout 4h python3 fishtest-master/worker/worker.py --concurrency \$partition "$username" "$password" >& out
           done
           ) &
           cd ..
