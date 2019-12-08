@@ -18,11 +18,18 @@ Please mind that after the registration you will be automatically redirected to 
 
 ### Setup Python on Windows
 
-Install Python 2.7.x (or a Python 3 version if you prefer that) using the default setting, choose 32 or 64 bit according your Windows version:
-* [Python 2.7.16 64-bit](https://www.python.org/ftp/python/2.7.16/python-2.7.16.amd64.msi)
-* [Python 2.7.16 32-bit](https://www.python.org/ftp/python/2.7.16/python-2.7.16.msi)
+Download Python 3.8.x, choose 32 or 64 bit according your Windows version:
+* [Python 3.8.0 64-bit](https://www.python.org/ftp/python/3.8.0/python-3.8.0-amd64.exe)
+* [Python 3.8.0 32-bit](https://www.python.org/ftp/python/3.8.0/python-3.8.0.exe)
 
-Be sure to have the file `C:\Python27\python.exe`
+Python suggested installation:
+1. at first screen (*Install Python 3.8.0*) chose *Customize installation* and push *Next*
+2. at second screen (*Optional Features*) keep the defaults and push *Next*
+3. at third screen (*Advanced Options*):
+  * select *Install for all users*
+  * write *C:\Python38* in *Customize install location*
+  * and push *Install*
+Be sure to have the file `C:\Python38\python.exe`
 
 ### Setup fishtest
 
@@ -58,14 +65,14 @@ Warning: MSYS2 might not work with Windows XP and Windows Server 2003.
   @echo off
   SET PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
   set CXXFLAGS=-march=native
-  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  cmd /k C:\Python38\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ```
   * 32 bit Windows:
   ```bat
   @echo off
   SET PATH=C:\msys32\mingw32\bin;C:\msys32\usr\bin;%PATH%
   set CXXFLAGS=-march=native
-  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  cmd /k C:\Python38\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ```
 
 4. write a `custom_make.txt` file in *C:\fishtest-master\worker* directory, according the architecture of your CPU (you can also add the flag `-j <n_jobs>` to lower the compile time, replace <n_jobs> with the number of cores to be used during the compile to speedup the building process):
@@ -115,13 +122,13 @@ MSYS is a collection of GNU utilities such as bash, make, gawk and grep to allow
   ```bat
   @echo off
   SET PATH=C:\MinGW\mingw64\bin;C:\MinGW\msys\1.0\bin;%PATH%
-  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  cmd /k C:\Python38\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ```
  * 32 bit Windows:
   ```bat
   @echo off
   SET PATH=C:\MinGW\mingw32\bin;C:\MinGW\msys\1.0\bin;%PATH%
-  cmd /k C:\Python27\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
+  cmd /k C:\Python38\python.exe -i C:\fishtest-master\worker\worker.py --concurrency <n_cores> <username> <password>
   ```
 
 4. start the worker executing *fishtest.bat* (e.g. double click on *fishtest.bat*)
