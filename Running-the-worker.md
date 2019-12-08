@@ -24,11 +24,11 @@ the following command (after changing *concurrency* to the correct value for
 your system, see below), providing username and password you've been given.
 
 ```
-python worker.py --concurrency 3 username password
+python3 worker.py --concurrency 3 username password
 ```
 or, after the first access, a simple
 ```
-python worker.py
+python3 worker.py
 ```
 
 Option *concurrency* refers to the number of available cores in your system (not
@@ -39,7 +39,7 @@ On Linux and Macintosh, you can use the `nohup` command to run the worker as a
 background task.
 
 ```
-nohup python worker.py &
+nohup python3 worker.py &
 ```
 
 ### Override default make command
