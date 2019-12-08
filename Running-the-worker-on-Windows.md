@@ -29,6 +29,7 @@ Python suggested installation:
   * select *Install for all users*
   * write *C:\Python38* in *Customize install location*
   * and push *Install*
+
 Be sure to have the file `C:\Python38\python.exe`
 
 ### Setup fishtest
