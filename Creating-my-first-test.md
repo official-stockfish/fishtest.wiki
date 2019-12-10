@@ -188,47 +188,16 @@ The following recommendations to choose the right parameters can be best underst
 
 We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity. Standard tests are also the fastest tests in the framework.
 
-1. STC: SPRT(0.5, 4.5)
+1. STC: SPRT(-1.5, 4.5)
 1. LTC: SPRT(0, 3.5)
 
-**Pass-rate and Cost analysis:**
-
-Limits | [0.5, 4.5] + [0,3.5]
--- | --
-0 ELO pass prob | 0.0012
-1 ELO pass prob | 0.1229
-+2 ELO rejectance ratio  | 0.2034
--0 ELO acceptance ratio | 0.0001
-Avg. STC cost | 32401
-Avg. STC + LTC Cost | 47505
-
 ### Parameter tweaks tests
-
-For parameters tweaks only, i.e. patches where the only change is in the value of one or more parameters, you can use the following (more sensitive) SPRT parameters. The rationale is that parameter tweaks do not introduces new code and usually a successful parameter tweak falls in the +1-3 ELO ball park.
 
 Among parameter tweaks a special sub-case is the so called **union patch** or **combo patch**, that is a bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
 
    - Maximum 2 patches per union
    - Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
 
-
-1. STC: SPRT(0, 4)
-1. LTC: SPRT(0, 4)
-
-**Expected pass-rate and cost**
-
-BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
---------|-------|-------|-----|--------
--2|-1.2|-1.0|0.0%|8.4
--1|-0.6|-0.5|0.0%|11.6
-0|0.0|0.0|0.25%|20.2
-1|0.6|0.5|3.5%|48.2
-2|1.2|1.0|25.0%|110.7
-3|1.9|1.5|66.1%|140.3
-4|2.5|2.0|90.2%|115.6
-5|3.1|2.5|97.5%|86.4
-6|3.7|3.0|99.4%|66.5
-7|4.3|3.4|99.9%|53.6  
 
 ### No-regression functional changing tests
 
