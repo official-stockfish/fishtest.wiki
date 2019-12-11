@@ -43,11 +43,11 @@ Please mind that after the registration you will be automatically redirected to 
 To launch the worker open a console window and run the following command (after changing *CONCURRENCY* to the correct value for your system, see below), providing username and password you've been given.
 
 ```
-sudo -i -u fishtest python fishtest-master/worker/worker.py --concurrency CONCURRENCY USERNAME PASSWORD
+sudo -i -u fishtest python3 fishtest-master/worker/worker.py --concurrency CONCURRENCY USERNAME PASSWORD
 ```
 or, after the first access, a simple
 ```
-sudo -i -u fishtest python fishtest-master/worker/worker.py
+sudo -i -u fishtest python3 fishtest-master/worker/worker.py
 ```
 
 Option *concurrency* refers to the number of available cores in your system (not
@@ -64,12 +64,12 @@ getconf _NPROCESSORS_ONLN
 
 On Linux, you can use the `nohup` command to run the worker as a background task.
 ```
-sudo -i -u fishtest nohup python fishtest-master/worker/worker.py &
+sudo -i -u fishtest nohup python3 fishtest-master/worker/worker.py &
 ```
 
 You can also lower the priority of the process using the `nice` command, e.g.
 ```
-sudo -i -u fishtest nohup nice -n5 python fishtest-master/worker/worker.py &
+sudo -i -u fishtest nohup nice -n5 python3 fishtest-master/worker/worker.py &
 ```
 
 ### Running the worker on RHEL/CentOS
