@@ -44,7 +44,9 @@ In case you have not done so already, get a new account/password:
 
 http://tests.stockfishchess.org/signup
 
-Please mind that after the registration you will be automatically redirected to the [login page](http://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
+Please mind that after the registration you will be automatically redirected to the [login page](http://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests 
+requires you to be logged in. If you don't have an account, please Register." is an information, not
+an error message.
 
 ## Launching the worker
 
@@ -53,16 +55,16 @@ the following command (after changing *concurrency* to the correct value for
 your system, see below), providing username and password you've chosen on fishnet.
 
 ```
-python worker.py --concurrency 3 username password
+python3 worker.py --concurrency 3 username password
 ```
 or, after the first access, a simple
 ```
-python worker.py
+python3 worker.py
 ```
 
 Option *concurrency* refers to the number of available cores in your system (not
 including Hyperthreaded cores!), leaving one core for the OS.  For example,
-on my 4 core machine, I use `--concurrency 3`.
+on my 4 cores machine, I use `--concurrency 3`.
 
 
 ### Override default make command
