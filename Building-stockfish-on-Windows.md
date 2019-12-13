@@ -1,20 +1,30 @@
 ## MSYS2 & MinGW-w64
 
-MSYS2 is software distribution and a building platform for Windows. It provides an Unix-like environment, a command-line interface and a software repository making it easy to install software on Windows, or build software on Windows using MinGW-w64, the GCC compiler for Windows.
+MSYS2 is software distribution and a building platform for Windows. It provides an Unix-like environment, a command-line interface and a software repository making it easy to install software on Windows or build software on Windows with the GCC compiler. Read on the MSYS2 wiki the [installation instruction](https://github.com/msys2/msys2/wiki/MSYS2-installation) and the short [introduction](https://github.com/msys2/msys2/wiki/MSYS2-introduction) to understand MSYS2 subsystems and shelles.
 
-MSYS2 provides 3 different shells:
-* *MSYS2 MinGW 64-bit*, used to build 64 bit applications.
-* *MSYS2 MinGW 32-bit*, used to build 32 bit applications.
-* *MSYS2 MSYS*, used to build MSYS2 core packages.
+### TL;DR: subsystems, shelles, installation
+
+MSYS2 consists of three subsystems and their corresponding package repositories, `msys2`, `mingw32`, and `mingw64`:
+* the `mingw` subsystems provide native Windows programs that use Win32 API.
+* the `msys2` subsystem provides an emulated mostly-POSIX-compliant environment based on Cygwin.
+
+Every subsystem has an associated "shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly:
+* *MSYS2 MinGW 64-bit*, used to build Windows native 64 bit applications.
+* *MSYS2 MinGW 32-bit*, used to build Windows native 32 bit applications.
+* *MSYS2 MSYS*, used to build POSIX application.
+
+Download and install [MSYS2](http://msys2.github.io/), use the 64 bit or 32 bit installer according your operating system, and update the MSYS2 packages:
+1. update the core packages executing `pacman -Syuu`, when requested close the windows pushing the top right X button
+2. open a *MSYS2 MSYS* shell and update the others packages executing `pacman -Syuu`
 
 The default setting installs MSYS2 in to *C:\msys64* folder, the user home is the folder *C:\msys64\home\<your_username>* 
- (*C:\msys32* for 32 bit Windows)
+ (*C:\msys32* for 32 bit Windows).
 
-1. download and install [MSYS2](http://msys2.github.io/), use the 64 bit or 32 bit installer according your operating system and follow the official instruction to update the MSYS2 packages (simply: a. update the core packages executing `pacman -Syuu`, when requested close the windows pushing the top right X button b. open a *MSYS2 MinGW 64-bit* shell and update the others packages executing `pacman -Syuu`)
+### Build Stockfish
 
-2. build stockfish writing and executing this bash script
+Write with a text editor this bash script.
 
-  * 64 bit Windows: use a *MSYS2 MinGW 64-bit* shell
+* 64 bit Windows: open a *MSYS2 MinGW 64-bit* shell and start `bash makefish.sh`
 
 ```bash
 #!/bin/bash
@@ -41,15 +51,17 @@ elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; t
   arch_cpu=x86-64-bmi2
 fi
 
-# build the stockfish executable
-make profile-build ARCH=${arch_cpu} COMP=mingw
+# build the fastest stockfish executable
+# delete CXXFLAGS='-march=native' if you want distribute the executable
+CXXFLAGS='-march=native' make -j profile-build ARCH=${arch_cpu} COMP=mingw
 strip stockfish.exe
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean 
 cd
 ```
 
-  * 32 bit Windows: use a *MSYS2 MinGW 32-bit* shell
+* 32 bit Windows: open a *MSYS2 MinGW 32-bit* shell and start `bash makefish.sh`
+
 ```bash
 #!/bin/bash
 # makefish.sh
@@ -64,14 +76,15 @@ wget https://github.com/official-stockfish/Stockfish/archive/master.zip
 unzip master.zip
 cd Stockfish-master/src
 
-# build the executable   
-make profile-build ARCH=x86-32 COMP=mingw
+# build the fastest stockfish executable
+# delete CXXFLAGS='-march=native' if you want distribute the executable
+CXXFLAGS='-march=native' make -j profile-build ARCH=x86-32 COMP=mingw
 strip stockfish.exe
 mv stockfish.exe ../../stockfish_x86-32.exe
-
 make clean
 cd
 ```
+
 ### Using other MinGW-w64 with MSYS2
 To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instruction (Windows 64 bit):
 1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 8.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z), extract the *mingw64* folder renaming it to *mingw64-810*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-810\bin*
