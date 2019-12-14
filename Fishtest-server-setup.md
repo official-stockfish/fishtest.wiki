@@ -280,16 +280,19 @@ UPATH=${HOME}/fishtest/fishtest/utils
 
 # Backup mongodb database every hour and upload to s3
 # keep disabled on dev server
-# 3 * * * * sh \${UPATH}/backup.sh
+# 3 * * * * sh ${UPATH}/backup.sh
 
 # Remove clients that are not updating any more
-*/5 * * * * \${VENV}/bin/python \${UPATH}/scavenge.py
+*/5 * * * * cd ${UPATH}/..; ${VENV}/bin/python ${UPATH}/scavenge.py
 
 # Update the users table
-1,16,31,46 * * * * \${VENV}/bin/python \${UPATH}/delta_update_users.py
+1,16,31,46 * * * * cd ${UPATH}/..; ${VENV}/bin/python ${UPATH}/delta_update_users.py
 
 # Purge old pgn files
-33 4 * * *  \${VENV}/bin/python \${UPATH}/purge_pgn.py
+33 3 * * *  ${VENV}/bin/python ${UPATH}/purge_pgn.py
+
+# Move old runs
+33 4 * * * ${VENV}/bin/python ${UPATH}/move2old_runs.py
 
 EOF0
 ) | crontab -
