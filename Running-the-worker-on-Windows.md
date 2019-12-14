@@ -2,7 +2,6 @@
 If you are a Linux user and you have a supported Windows platform, you can run the worker:
 * enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) (suggested Ubuntu 18.04), and
 * simply following the [[Running the worker on Linux]]
-* in case of a GCC 5 linker bug (with Creator Update), simply install a newer GCC using [this instructions](running-the-worker-on-linux#install-several-gcc-versions-on-ubuntu)
 
 Stockfish got a little speedup (2%) when running as Linux application in WSL with respect to when running as Windows application.
 
