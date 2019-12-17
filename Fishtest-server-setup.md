@@ -254,6 +254,7 @@ systemctl start fishtest@{6543..6544}.service
 # "user00" (with password "user00"), as approver
 # "user01" (with password "user01"), as normal user
 sudo -i -u ${user_name} << 'EOF'
+cd ${HOME}/fishtest/fishtest
 ${VENV}/bin/python << EOF0
 import os, sys
 sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
