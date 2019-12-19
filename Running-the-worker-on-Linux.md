@@ -1,36 +1,4 @@
-### Requirements
-
-To use fishtest on a minimal Debian/Ubuntu ensure that your system meets the requirements:
-```
-sudo apt update -y
-sudo apt install -y python3 python3-requests git unzip build-essential libqtcore4 libnuma-dev
-```
-
-Note: the Stockfish tuning branch triggers a GCC 5 bug (the default GCC in Ubuntu 16.04). Read the following paragraph [Install several GCC versions on Ubuntu](#install-several-gcc-versions-on-ubuntu) to install a different GCC alongside the default one.
-
-### Setup fishtest
-
-You can download fishtest directly from Github:
-
-https://github.com/glinscott/fishtest/archive/master.zip
-
-or, in case you have a git installation, you can clone it.
-
-```
-git clone https://github.com/glinscott/fishtest.git
-```
-
-It is recommended for security reasons to create a separate user for the fishtest worker since you're essentially running arbitrary code/instructions. This way testing stockfish can have no impact on your primary accounts and configuration.
-```
-sudo useradd -m fishtest
-```
-Download fishtest:
-```
-sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zip
-sudo -i -u fishtest unzip master.zip
-```
-
-### Get username/password for fishtest
+## Get username/password for fishtest
 
 In case you have not done so already, get a new account/password:
 
@@ -38,38 +6,181 @@ http://tests.stockfishchess.org/signup
 
 Please mind that after the registration you will be automatically redirected to the [login page](http://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
 
-## Launching the worker
+## Minimal worker setup
 
-To launch the worker open a console window and run the following command (after changing *CONCURRENCY* to the correct value for your system, see below), providing username and password you've been given.
+To run the worker on Ubuntu install the required packages and clone fishtest with git:
+```
+sudo apt update
+sudo apt install -y python3 python3-requests git build-essential libnuma-dev
+git clone https://github.com/glinscott/fishtest.git
+```
+Run the worker with:
+```
+python3 fishtest-master/worker/worker.py --concurrency NUMBER_OF_CORES YOUR_USERNAME YOUR_PASSWORD
+```
+
+## Worker setup script for Ubuntu
+
+Use this script:
+* to create a separate user to run the worker for security reasons
+* to setup a python virtual environment
+* to clone fishtest with git
+* to write a bash script to start the worker in the cli
+* (optional) to configure a systemd unit to run the worker as a service; write a bash script to configure the worker concurrency; to enable the auto startup
+
+Write your fishtest credentials and the number of cores to be dedicated to fishtest at the start of the script, and run the script with:
+```bash
+sudo -H bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
+```
+```bash
+#!/bin/bash
+# setup_worker.sh
+# to setup a fishtest worker on Ubuntu, simply run: 
+# sudo -H bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
+
+# replace YOUR_USERNAME and YOUR_PASSWORD with your fishtest username and password
+# and NUMBER_OF_CORES with the number of cores to be contributed
+# the double quotes deal with symbols in username or password: don't delete them
+usr_name="YOUR_USERNAME"
+usr_pwd="YOUR_PASSWORD"
+n_cores="NUMBER_OF_CORES"
+
+
+# install required packages
+apt update && apt full-upgrade -y && apt autoremove -y && apt clean
+apt install -y python3 python3-pip python3-venv git build-essential libnuma-dev 
+
+# new linux account used to run the worker
+worker_user='fishtest'
+# create user for fishtest
+useradd -m -s /bin/bash ${worker_user}
+
+# add the bash variable for the python virtual env
+sudo -i -u ${worker_user} << 'EOF'
+echo export VENV=${HOME}/fishtest/worker/env >> .profile
+EOF
+
+# download fishtest
+sudo -i -u ${worker_user} << EOF
+git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+cd fishtest
+git config user.email "you@example.com"
+git config user.name "your_name"
+EOF
+
+# fishtest worker setup and firts start to write the "fishtest.cfg" configuration file
+# this uses the fish.exit file to stop the worker after writing the configuration file 
+sudo -i -u ${worker_user} << EOF
+python3 -m venv \${VENV}
+\${VENV}/bin/pip install --upgrade pip setuptools wheel
+
+arch_cpu=x86-64
+if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+arch_cpu=x86-64-modern
+elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+arch_cpu=x86-64-bmi2
+fi
+echo "CXXFLAGS='-march=native' make profile-build -j ARCH=\${arch_cpu} COMP=gcc" > \${HOME}/fishtest/worker/custom_make.txt
+
+touch \${HOME}/fishtest/worker/fish.exit
+\${VENV}/bin/python3 \${HOME}/fishtest/worker/worker.py --concurrency ${n_cores} ${usr_name} ${usr_pwd}
+rm -f \${HOME}/fishtest/worker/fish.exit
+EOF
+
+# write a script to start the worker form a cli with the option to change the number of cores
+cat << EOF0 > worker_start.sh
+#!/bin/bash
+if [ \${#} -gt 1 ]; then
+  echo "usage: bash \${0} [<n_cores>]"
+  echo "       <n_cores>: new number of cores (optional)"
+  exit 1
+elif [ \${#} -eq 1 ]; then
+  new_param = "--concurrency \${1}"
+fi
+
+sudo -i -u ${worker_user} << EOF
+\\\${VENV}/bin/python3 \\\${HOME}/fishtest/worker/worker.py \${new_param}
+EOF
+EOF0
+chown ${SUDO_USER}:${SUDO_USER} worker_start.sh
+
+echo
+echo "setup fishtest-worker as a service"
+echo "stop here with windows subsystem for linux"
+read -p "press <Enter> to continue or <CTRL+C> to exit ..."
+
+# install fishtest-worker as systemd service
+# start/stop the worker with:
+# sudo systemctl start fishtest-worker
+# sudo systemctl stop fishtest-worker
+# check the log with:
+# sudo journalctl -u fishtest-worker.service
+# the service uses the worker configuration file "fishtest.cfg"
+
+# get the worker_user $HOME
+worker_user_home=$(sudo -i -u ${worker_user} << 'EOF'
+echo ${HOME}
+EOF
+)
+
+cat << EOF > /etc/systemd/system/fishtest-worker.service
+[Unit]
+Description=Fishtest worker
+After=multi-user.target
+
+[Service]
+Type=simple
+StandardOutput=file:${worker_user_home}/fishtest/worker/worker.log
+StandardError=inherit
+ExecStart=${worker_user_home}/fishtest/worker/env/bin/python3 ${worker_user_home}/fishtest/worker/worker.py
+User=${worker_user}
+WorkingDirectory=${worker_user_home}/fishtest/worker
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+
+# write a script to change the default number of cores
+# useful for the fishtest-worker service
+cat << EOF0 > worker_config.sh
+#!/bin/bash
+if [ \${#} -ne 1 ]; then
+  echo "usage: \${0} <n_cores>"
+  echo "       <n_cores>: new number of cores (mandatory)"
+  exit 1
+fi
+
+sudo -i -u ${worker_user} << EOF
+touch \\\${HOME}/fishtest/worker/fish.exit
+\\\${VENV}/bin/python3 \\\${HOME}/fishtest/worker/worker.py --concurrency \${1}
+rm -f \\\${HOME}/fishtest/worker/fish.exit
+EOF
+EOF0
+chown ${SUDO_USER}:${SUDO_USER} worker_config.sh
+
+echo
+echo "start fishtest-worker service"
+read -p "press <Enter> to continue or <CTRL+C> to exit ..."
+systemctl start fishtest-worker.service
+
+echo
+echo "enable fishtest-worker service auto start"
+read -p "press <Enter> to continue or <CTRL+C> to exit ..."
+systemctl enable fishtest-worker.service
 
 ```
-sudo -i -u fishtest python3 fishtest-master/worker/worker.py --concurrency CONCURRENCY USERNAME PASSWORD
-```
-or, after the first access, a simple
-```
-sudo -i -u fishtest python3 fishtest-master/worker/worker.py
-```
 
-Option *concurrency* refers to the number of available cores in your system (not
-including Hyperthreaded cores!), leaving one core for the OS.  For example,
-on my 4 core machine, I use `--concurrency 3`. If you do not know the number of physical cores on your system, execute
-```
+## How to chose the number of cores
+
+Option *--concurrency* refers to the number of cores dedicated to the worker, the safest max setting is to use the number of physical cores leaving one core for the OS. If you do not know the number of physical cores on your system, execute:
+```bash
 lscpu | awk '/^Core\(s\) per socket:/ {cores=$NF}; /^Socket\(s\):/ {sockets=$NF}; END{print cores*sockets}'
 ```
 if lscpu is not installed a portable way to report the total (physical + hyperthreaded) core is
-```
+```bash
 getconf _NPROCESSORS_ONLN
-```
-
-
-On Linux, you can use the `nohup` command to run the worker as a background task.
-```
-sudo -i -u fishtest nohup python3 fishtest-master/worker/worker.py &
-```
-
-You can also lower the priority of the process using the `nice` command, e.g.
-```
-sudo -i -u fishtest nohup nice -n5 python3 fishtest-master/worker/worker.py &
 ```
 
 ### Running the worker on RHEL/CentOS
@@ -119,13 +230,13 @@ This works also for Windows Subsystem for Linux.
 # launch this script using "sudo"
 
 # install the default building tools
-apt update -y && \
+apt update
 apt install -y build-essential software-properties-common
 
 # add the repository "ubuntu-toolchain-r/test"
-apt update -y && \
-add-apt-repository -y ppa:ubuntu-toolchain-r/test && \
-apt update -y
+apt update
+add-apt-repository -y ppa:ubuntu-toolchain-r/test
+apt update
 
 # install other GCC versions
 apt install -y gcc-5 g++-5
