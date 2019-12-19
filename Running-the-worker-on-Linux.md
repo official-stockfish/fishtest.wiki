@@ -172,7 +172,7 @@ systemctl enable fishtest-worker.service
 
 ```
 
-## How to chose the number of cores
+## How to choose the number of cores
 
 Option *--concurrency* refers to the number of cores dedicated to the worker, the safest max setting is to use the number of physical cores leaving one core for the OS. If you do not know the number of physical cores on your system, execute:
 ```bash
