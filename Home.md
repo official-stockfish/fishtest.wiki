@@ -32,6 +32,7 @@ Or you could contribute to improve the server itself ([Fishtest](https://github.
 Even if you do not know programming yet, you can help the Stockfish developers to improve the chess engine by installing the Fishtest worker and let it play some games on your PC. Simply follow these instructions:
 
 * [[Fishtest FAQ]]
+* [[Running the worker]]
 * [[A portable fishtest worker for Windows 64 bit]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
