@@ -18,19 +18,24 @@ In case you have not installed the worker on your computer yet, follow the insta
 
 ## Launch the worker
 
-To launch the worker open a console window in *worker* directory and run the following command (after changing *concurrency* to the correct value for your system, see below), providing your username and password:
+To launch the worker using the default parameters (e.g. using 3 CPU cores) simply open a console window in *worker* directory and run the following command providing your fishtest username and password:
 
 ```
-python3 worker.py --concurrency 3 username password
+python3 worker.py username password
 ```
-After any execution the workers writes the parameters into the configuration file *fishtest.cfg*, so nest time you can start the worker with the simple:
+
+Add the option *concurrency* to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS. On a PC dedicated only to fishtest it's possible to set *concurrency* to the number of *virtual cores* leaving one core for the OS, but with the number of worker contributed today to the framework this is not necessary.
+
+```
+python3 worker.py username password --concurrency 7
+```
+
+At the start the workers writes the parameters into the configuration file *fishtest.cfg*, so next time you can start the worker with the simple:
 ```
 python3 worker.py
 ```
 
-Option *concurrency* refers to the number of cores dedicated to the worker, the safest max setting suggested is to use the number of physical cores leaving one core for the OS. On a PC It's possible to set *concurrency* 
-
-On Linux and Macintosh, you can use the `nohup` command to run the worker as a background task:
+On Linux and Macintosh, you can use the `nohup` command to run the worker as a background task.
 
 ```
 nohup python3 worker.py &
@@ -40,8 +45,8 @@ nohup python3 worker.py &
 ```
 python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-t <test min thread number>]
 
-argument_1: your username on fishtest
-argument_2: your password on fishtest
+<username> : your username on fishtest, first argument
+<password> : your password on fishtest, second argument
 -P / --protocol : protocol of the fishtest server URL (default: https)
 -n / --host : address of fishtest server URL (default: tests.stockfishchess.org)
 -p / --port : port of fishtest server URL (default: 443)
@@ -81,6 +86,6 @@ icc              > Intel compiler
 
 ## Stop the worker
 
-You can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command windows, using the `kill` command on linux etc.
+To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
 
-Write a *fish.exit* file near the *worker.py* script to gracefully stop the worker after finishing the batch of games. On linux simply do `touch fish.exit`
+By the way you can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command window, using the `kill` command on linux etc. The games played by your worker will be not lost but the total batch game will be credited to the user that will finish the whole batch.
