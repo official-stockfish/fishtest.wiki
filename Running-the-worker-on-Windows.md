@@ -42,9 +42,9 @@ The default setting installs MSYS2 in to *C:\msys64* folder, the user home is th
 
 # installation device (e.g. C), fishtest credentials, cores to be contributed
 fish_device=C
-usr_name=<your_username>
-usr_pwd=<your_password>
-n_cores=<number_of_cores>
+usr_name="YOUR_USERNAME"
+usr_pwd="YOUR_PASSWORD"
+n_cores="NUMBER_OF_CORES"
 
 # install packages if not already installed
 unzip -v &> /dev/null || pacman -S --noconfirm unzip
