@@ -1,15 +1,14 @@
 ## Get username/password for fishtest
 
-In case you have not done so already, get a new account/password:
+In case you have not done so already, get a new account/password registering on fishtest:
 
-http://tests.stockfishchess.org/signup
+https://tests.stockfishchess.org/signup
 
-Please mind that after the registration you will be automatically redirected to the [login page](http://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
+Please mind that after the registration you will be automatically redirected to the [login page](https://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
 
 ## Install the worker
 
-In case you have not installed the worker on your computer yet,
-follow the installation instructions on these pages :
+In case you have not installed the worker on your computer yet, follow the installation instructions on these pages :
 
 * [[A portable fishtest worker for Windows 64 bit]]
 * [[Running the worker on Windows]]
@@ -17,22 +16,21 @@ follow the installation instructions on these pages :
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
 
-## Launching the worker
+## Launch the worker
 
-To launch the worker open a console window in *worker* directory and run the following command (after changing *concurrency* to the correct value for your system, see below), providing your username and password.
+To launch the worker open a console window in *worker* directory and run the following command (after changing *concurrency* to the correct value for your system, see below), providing your username and password:
 
 ```
 python3 worker.py --concurrency 3 username password
 ```
-After any execution the workers writes the parameters into the configuration file *fishtest.cfg*, so you can start the worker with the simple
+After any execution the workers writes the parameters into the configuration file *fishtest.cfg*, so nest time you can start the worker with the simple:
 ```
 python3 worker.py
 ```
 
-Option *concurrency* refers to the number of cores dedicated to the worker, the safest max setting suggested is to use the number of physical cores leaving one core for the OS.
+Option *concurrency* refers to the number of cores dedicated to the worker, the safest max setting suggested is to use the number of physical cores leaving one core for the OS. On a PC It's possible to set *concurrency* 
 
-On Linux and Macintosh, you can use the `nohup` command to run the worker as a 
-background task.
+On Linux and Macintosh, you can use the `nohup` command to run the worker as a background task:
 
 ```
 nohup python3 worker.py &
@@ -51,7 +49,6 @@ argument_2: your password on fishtest
 -m / --max_memory : memory used by the worker (default: system memory/2 expressed in MB)
 -t / --min_threads : minimum number of thread that a test must have to be assigned to the worker (default: 1) 
 ```
-
 
 ### Override default make command
 
@@ -77,7 +74,13 @@ mingw            > Gnu compiler with MinGW under Windows
 clang            > LLVM Clang compiler
 icc              > Intel compiler
 
--j [<n_cores>] : speedup compiling using all the CPU cores or the number of CPU cores if indicated
+[-j [<n_cores>]] : speedup compiling using all the CPU cores or the number of CPU cores if indicated
 
-[CXXFLAGS=compiler_flags] : on linux pass optional compiler flags to the make command, e.g. CXXFLAGS='-march=native'
+[CXXFLAGS=compiler_flags] : on linux passes optional compiler flags to the make command, e.g. CXXFLAGS='-march=native'
 ```
+
+## Stop the worker
+
+You can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command windows, using the `kill` command on linux etc.
+
+Write a *fish.exit* file near the *worker.py* script to gracefully stop the worker after finishing the batch of games. On linux simply do `touch fish.exit`
