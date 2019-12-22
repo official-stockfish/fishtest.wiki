@@ -10,7 +10,7 @@ If you are a Linux user and you have a supported Windows platform, you can run t
 
 Stockfish got a little speedup (2%) when running as Linux application in WSL with respect to when running as Windows application.
 
-If you are not a Linux user, better to use [[A portable fishtest worker for Windows 64 bit]] or the following instructions to do a manual installation.
+If you are not a Linux user, better to use the following instructions to do a manual installation or use [[A portable fishtest worker for Windows 64 bit]].
 
 ## MSYS2 & MinGW-w64
 
