@@ -39,7 +39,7 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
         
         # update software
         apt update && apt full-upgrade -y && apt autoremove -y && apt clean        
-        apt install -y python3 python3-requests build-essential libqtcore4 unzip
+        apt install -y python3 build-essential unzip
         useradd -m fishtest
         sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zip
         
