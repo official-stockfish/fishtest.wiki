@@ -7,12 +7,12 @@ Read [[Running the worker: overview]] before installing the worker.
 To run the worker on Ubuntu install the required packages and clone fishtest with git:
 ```
 sudo apt update
-sudo apt install -y python3 git build-essential libnuma-dev
+sudo apt install -y python3 python3-requests git build-essential libnuma-dev
 git clone https://github.com/glinscott/fishtest.git
 ```
 Run the worker with:
 ```
-python3 fishtest-master/worker/worker.py --concurrency NUMBER_OF_CORES YOUR_USERNAME YOUR_PASSWORD
+python3 fishtest/worker/worker.py YOUR_USERNAME YOUR_PASSWORD --concurrency NUMBER_OF_CORES
 ```
 
 ## Worker setup script for Ubuntu
@@ -68,7 +68,8 @@ EOF
 # this uses the fish.exit file to stop the worker after writing the configuration file 
 sudo -i -u ${worker_user} << EOF
 python3 -m venv \${VENV}
-\${VENV}/bin/pip install --upgrade pip setuptools wheel
+\${VENV}/bin/pip install --upgrade pip setuptools wheel requests
+\${VENV}/bin/pip install requests
 
 arch_cpu=x86-64
 if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
