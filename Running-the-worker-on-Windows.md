@@ -1,4 +1,9 @@
+## Propedeutical steps
+
+Read [[Running the worker]] before installing the worker.
+
 ## Windows Subsystem for Linux
+
 If you are a Linux user and you have a supported Windows platform, you can run the worker:
 * enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) (suggested Ubuntu 18.04), and
 * simply following the [[Running the worker on Linux]]
@@ -6,14 +11,6 @@ If you are a Linux user and you have a supported Windows platform, you can run t
 Stockfish got a little speedup (2%) when running as Linux application in WSL with respect to when running as Windows application.
 
 If you are not a Linux user, better to use [[A portable fishtest worker for Windows 64 bit]] or the following instructions to do a manual installation.
-
-## Get username/password for fishtest
-
-In case you have not done so already, get a new account/password:
-
-http://tests.stockfishchess.org/signup
-
-Please mind that after the registration you will be automatically redirected to the [login page](http://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
 
 ## MSYS2 & MinGW-w64
 
@@ -155,27 +152,4 @@ https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32
   * `mingw32-make`does not work with Windows XP and Windows Server 2003, you need to use `make`
   * `ARCH=x86-64-modern` does not work with CPU older than Sandy Bridge or with 32 bit Windows
 
-  In these cases you MUST override the default settings writing a `custom_make.txt` file in *C:\fishtest-master\worker* directory, according the architecture of your CPU and/or your OS (you can also add the flag `-j <n_jobs>` to lower the compile time):
- * 32 bit Windows:
-
-   ``
-    make profile-build ARCH=x86-32 COMP=mingw
-   ``
-
- * old CPU:
-
-   ``
-    make profile-build ARCH=x86-64 COMP=mingw
-   ``
-
- * Sandy Bridge and Ivy Bridge CPU:
-
-   ``
-     make profile-build ARCH=x86-64-modern COMP=mingw
-   ``
-
- * Haswell and later CPU:
-
-   ``
-    make profile-build ARCH=x86-64-bmi2 COMP=mingw  
-   ``
+  In these cases you MUST override the default settings writing a `custom_make.txt` file in *C:\fishtest-master\worker* directory, according the architecture of your CPU and/or your OS.
