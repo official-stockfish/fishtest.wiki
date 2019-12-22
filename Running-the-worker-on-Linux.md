@@ -7,7 +7,7 @@ Read [[Running the worker]] before installing the worker.
 To run the worker on Ubuntu install the required packages and clone fishtest with git:
 ```
 sudo apt update
-sudo apt install -y python3 python3-requests git build-essential libnuma-dev
+sudo apt install -y python3 git build-essential libnuma-dev
 git clone https://github.com/glinscott/fishtest.git
 ```
 Run the worker with:
