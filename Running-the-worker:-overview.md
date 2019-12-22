@@ -45,13 +45,13 @@ nohup python3 worker.py &
 ```
 python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-t <test min thread number>]
 
-<username> : your username on fishtest, first argument
-<password> : your password on fishtest, second argument
--P / --protocol : protocol of the fishtest server URL (default: https)
--n / --host : address of fishtest server URL (default: tests.stockfishchess.org)
--p / --port : port of fishtest server URL (default: 443)
+<username>         : your username on fishtest, first argument
+<password>         : your password on fishtest, second argument
+-P / --protocol    : protocol of the fishtest server URL (default: https)
+-n / --host        : address of fishtest server URL (default: tests.stockfishchess.org)
+-p / --port        : port of fishtest server URL (default: 443)
 -c / --concurrency : the number of core allocated to the worker (default: 3)
--m / --max_memory : memory used by the worker (default: system memory/2 expressed in MB)
+-m / --max_memory  : memory used by the worker (default: system memory/2 expressed in MB)
 -t / --min_threads : minimum number of thread that a test must have to be assigned to the worker (default: 1) 
 ```
 
@@ -64,22 +64,22 @@ for you, for instance if you need to use some other compiler than gcc/mingw, the
 [CXXFLAGS=compiler_flags] make [-j [<n_cores>]] target ARCH=arch COMP=compiler
 
 target:
-build            > normal build
-profile-build    > build with Profile Guided Optimization (PGO)
+build              > normal build
+profile-build      > build with Profile Guided Optimization (PGO)
 
 arch:
-x86-64-bmi2      > x86 64-bit with pext support (also enables SSE4)
-x86-64-modern    > x86 64-bit with popcnt support (also enables SSE3)
-x86-64           > x86 64-bit generic
-x86-32           > x86 32-bit (also enables SSE)
+x86-64-bmi2        > x86 64-bit with pext support (also enables SSE4)
+x86-64-modern      > x86 64-bit with popcnt support (also enables SSE3)
+x86-64             > x86 64-bit generic
+x86-32             > x86 32-bit (also enables SSE)
 
 compiler:         
-gcc              > Gnu compiler (default)
-mingw            > Gnu compiler with MinGW under Windows
-clang            > LLVM Clang compiler
-icc              > Intel compiler
+gcc                > Gnu compiler (default)
+mingw              > Gnu compiler with MinGW under Windows
+clang              > LLVM Clang compiler
+icc                > Intel compiler
 
-[-j [<n_cores>]] : speedup compiling using all the CPU cores or the number of CPU cores if indicated
+[-j [<n_cores>]]          : speedup compiling using all the CPU cores or the number of CPU cores if indicated
 
 [CXXFLAGS=compiler_flags] : on linux passes optional compiler flags to the make command, e.g. CXXFLAGS='-march=native'
 ```
