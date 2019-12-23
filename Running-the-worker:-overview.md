@@ -10,11 +10,11 @@ Please mind that after the registration you will be automatically redirected to 
 
 In case you have not installed the worker on your computer yet, follow the installation instructions on these pages :
 
-* [[A portable fishtest worker for Windows 64 bit]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
+* [[A portable fishtest worker for Windows 64 bit]]
 
 ## Launch the worker
 
