@@ -1,1 +1,0 @@
-http://hardy.uhasselt.be/Toga/MLE_for_multinomial.pdf
