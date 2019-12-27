@@ -7,4 +7,4 @@ Fishtest calculates some interesting meta information about tests.
 *  The difference between the pentanomial and the trinomial model yields an estimate for the Root Mean Square value of the biases in the opening book by the [accounting identity](http://hardy.uhasselt.be/Fishtest/accounting_identity.pdf).
 * Fishtest also calculates the "sensitivity" of a test. It is shown in Section 5 of this [document](http://hardy.uhasselt.be/Fishtest/normalized_elo.pdf) that the amount of resources required by tests with the same power to separate engines is inversely quadratic in the sensitivity. Sensitivity is mainly determined by the opening book. 
 
-Most formulas used in Fishtest were validated by [simulation](https://github.com/vdbergh/pentanomial). 
+Many formulas used in Fishtest were validated by [simulation](https://github.com/vdbergh/pentanomial). 
