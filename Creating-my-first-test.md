@@ -215,7 +215,7 @@ These must be used for all **functional changing** simplifications, even one-lin
 Bounds: [-1.00,3.00]; draw ratio: 0.56; bias: 0.00; duration: 60 moves.
 
 |Elo|%Pass|Kgames|CPUdays|
-|---|---|---|---|
+|---:|---:|---:|---:|
 |-4.0|0.06%|7.8|2.9|
 |-3.0|0.28%|9.7|3.6|
 |-2.0|1.19%|12.7|4.7|
@@ -235,7 +235,7 @@ Bounds: [-1.00,3.00]; draw ratio: 0.56; bias: 0.00; duration: 60 moves.
 Bounds: [0.00,2.00]; draw ratio: 0.68; bias: 0.00; duration: 60 moves.
 
 |Elo|%Pass|Kgames|CPUdays|
-|---|---|---|---|
+|---:|---:|---:|---:|
 |-4.0|0.00%|11.4|17.4|
 |-3.0|0.00%|14.2|21.7|
 |-2.0|0.01%|19.0|29.0|
