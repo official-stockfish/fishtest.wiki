@@ -188,8 +188,8 @@ The following recommendations to choose the right parameters can be best underst
 
 We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity. Standard tests are also the fastest tests in the framework.
 
-1. STC: SPRT(-1.5, 4.5)
-1. LTC: SPRT(0, 3.5)
+1. STC: SPRT(-1, 3)
+1. LTC: SPRT(0, 2)
 
 ### Parameter tweaks tests
 
@@ -203,10 +203,13 @@ Among parameter tweaks a special sub-case is the so called **union patch** or **
 
 These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
 
-1. STC: SPRT(-3, 1)
-1. LTC: SPRT(-3, 1)
+1. STC: SPRT(-1.5, 0.5)
+1. LTC: SPRT(-1.5, 0.5)
 
 **Expected pass-rate and cost**
+
+Note: Fishtest no longer uses BayesElo so this table is obsolete.
+It will be updated.
 
 BayesElo|Elo@STC|Elo@LTC|%Pass|CPU days
 --------|-------|-------|-----|--------
@@ -232,7 +235,7 @@ Send a pull request directly, explaining the rationale of your changes in the pu
 
 * Reject because the patch is worse than the original
 * Apply with no further activity
-* Ask for a regression test at STC that can be SPRT[-3, 1] or SPRT[-4, 0] according to maintainer judgement.
+* Ask for a regression test at STC that can be SPRT[-1.5, 0.5] or SPRT[-2, 0] according to maintainer judgement.
 
 These kind of patches, although very important for long term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgement by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these ones, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo winning idea.
 
@@ -263,7 +266,7 @@ Then send us a pull request. We will verify the speed up, for 3 reasons:
 1. The speedup needs to be confirmed on different machines. Sometimes a speedup on one machine is a slowdown on another.
 1. The speedup needs to be put in perspective with the code changes. If the code changes are invasive and/or ugly, only to achieve a small speedup, we will probably not accept the patch. This is subject to our appreciation.
 
-If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under a special fishtest SPRT[0, 5] test at STC. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Because speed optimization is a non functional change, STC is enough, no need to further run the LTC.
+If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under a special fishtest SPRT[0, 3.2] test at STC. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Because speed optimization is a non functional change, STC is enough, no need to further run the LTC.
 
 ## I'm ready for my pull request!
 
