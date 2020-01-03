@@ -240,7 +240,7 @@ Bounds: [0.00,2.00]; draw ratio: 0.68; bias: 0.00; TC: 60+0.6; duration: 40 move
 
 **Table**
 
-http://www.hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=0&elo-1=2&draw-ratio=0.68&rms-bias=0
+http://hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=0&elo-1=2&draw-ratio=0.68&rms-bias=0
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
