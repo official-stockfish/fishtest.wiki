@@ -214,6 +214,10 @@ These must be used for all **functional changing** simplifications, even one-lin
 
 Bounds: [-1.00,3.00]; draw ratio: 0.56; bias: 0.00; TC: 10+0.1; duration: 40 moves; time consumed: 0.90.
 
+**Table**
+
+http://www.hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.56&rms-bias=0
+
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
 |-4.0|0.1%|7.8|2.3|
@@ -233,6 +237,10 @@ Bounds: [-1.00,3.00]; draw ratio: 0.56; bias: 0.00; TC: 10+0.1; duration: 40 mov
 **Assumptions**
 
 Bounds: [0.00,2.00]; draw ratio: 0.68; bias: 0.00; TC: 60+0.6; duration: 40 moves; time consumed: 0.90.
+
+**Table**
+
+http://www.hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=0&elo-1=2&draw-ratio=0.68&rms-bias=0
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
