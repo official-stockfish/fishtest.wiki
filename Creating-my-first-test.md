@@ -208,9 +208,7 @@ These must be used for all **functional changing** simplifications, even one-lin
 
 **Expected pass-rate and cost**
 
-**STC**
-
-**Assumptions**
+**STC assumptions**
 
 Bounds: [-1.00,3.00]; draw ratio: 0.56; bias: 0.00; TC: 10+0.1; duration: 40 moves; time consumed: 0.90.
 
@@ -232,9 +230,7 @@ http://hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.
 |3.0|95.0%|17.6|5.1|
 |4.0|98.8%|12.7|3.7|
 
-**LTC**
-
-**Assumptions**
+**LTC Assumptions**
 
 Bounds: [0.00,2.00]; draw ratio: 0.68; bias: 0.00; TC: 60+0.6; duration: 40 moves; time consumed: 0.90.
 
