@@ -106,6 +106,12 @@ If possible, use single letters variable names for the parameters to tune, as th
  TUNE(myQueen, myValue); 
  ```
 
+ Even more flexibility can be obtained with a custom range function. For example, use a range that is +- 20 for each variable, except those that are zero.
+ ```c++
+ auto myfunc = [](int m){return m == 0 ? std::pair<int, int>(0, 0) : std::pair<int, int>(m - 20, m + 20);};
+ TUNE(SetRange(myfunc), QuadraticOurs);
+ ```
+
 6. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
  
  ```c++
