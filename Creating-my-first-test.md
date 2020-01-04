@@ -210,47 +210,47 @@ These must be used for all **functional changing** simplifications, even one-lin
 
 **STC assumptions**
 
-Bounds: [-1.00,3.00]; draw ratio: 0.56; bias: 0.00; TC: 10+0.1; duration: 40 moves; time consumed: 0.90.
+Bounds: [-1.00,3.00]; draw ratio: 0.61; bias: 0.00; TC: 10+0.1; duration: 40 moves; time consumed: 0.90.
 
 **Table**
 
-http://hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.56&rms-bias=0
+http://hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.61&rms-bias=0
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
-|-4.0|0.1%|7.8|2.3|
-|-3.0|0.3%|9.7|2.8|
-|-2.0|1.2%|12.7|3.7|
-|-1.0|5.0%|17.6|5.1|
-|0.0|18.7%|24.5|7.1|
-|0.5|32.4%|27.5|8.0|
-|1.0|50.0%|28.8|8.4|
-|1.5|67.6%|27.5|8.0|
-|2.0|81.3%|24.5|7.1|
-|3.0|95.0%|17.6|5.1|
-|4.0|98.8%|12.7|3.7|
+|-4.0|0.1%|6.9|2.0|
+|-3.0|0.3%|8.6|2.5|
+|-2.0|1.2%|11.3|3.3|
+|-1.0|5.0%|15.6|4.5|
+|0.0|18.7%|21.7|6.3|
+|0.5|32.4%|24.4|7.1|
+|1.0|50.0%|25.5|7.4|
+|1.5|67.6%|24.4|7.1|
+|2.0|81.3%|21.7|6.3|
+|3.0|95.0%|15.6|4.5|
+|4.0|98.8%|11.3|3.3|
 
-**LTC Assumptions**
+**LTC assumptions**
 
-Bounds: [0.00,2.00]; draw ratio: 0.68; bias: 0.00; TC: 60+0.6; duration: 40 moves; time consumed: 0.90.
+Bounds: [0.00,2.00]; draw ratio: 0.74; bias: 0.00; TC: 60+0.6; duration: 40 moves; time consumed: 0.90.
 
 **Table**
 
-http://hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=0&elo-1=2&draw-ratio=0.68&rms-bias=0
+http://hardy.uhasselt.be/Toga/SPRTcalculator.html?elo-0=0&elo-1=2&draw-ratio=0.74&rms-bias=0
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
-|-4.0|0.0%|11.4|19.9|
-|-3.0|0.0%|14.2|24.9|
-|-2.0|0.0%|19.0|33.2|
-|-1.0|0.3%|28.3|49.5|
-|0.0|5.0%|51.2|89.6|
-|0.5|18.7%|71.3|124.8|
-|1.0|50.0%|83.7|146.5|
-|1.5|81.3%|71.3|124.8|
-|2.0|95.0%|51.2|89.6|
-|3.0|99.7%|28.3|49.5|
-|4.0|100.0%|19.0|33.2|
+|-4.0|0.0%|9.2|16.2|
+|-3.0|0.0%|11.6|20.2|
+|-2.0|0.0%|15.4|26.9|
+|-1.0|0.3%|23.0|40.2|
+|0.0|5.0%|41.6|72.8|
+|0.5|18.7%|57.9|101.4|
+|1.0|50.0%|68.0|119.0|
+|1.5|81.3%|57.9|101.4|
+|2.0|95.0%|41.6|72.8|
+|3.0|99.7%|23.0|40.2|
+|4.0|100.0%|15.4|26.9|
 
 ### Non-functional changes
 
