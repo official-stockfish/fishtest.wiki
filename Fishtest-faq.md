@@ -3,6 +3,7 @@
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the fishnet. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
 
 Instructions on how to connect you computer on the fishtest network are given there:
+* [[Running the worker: overview]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
@@ -55,7 +56,7 @@ A union is the bundling of patches that failed SPRT but with positive or near po
 
 #### How can I test commits N-1, N-2, ... of a branch? ####
 
-If your branch name is `passed_pawn`, you can enter `passed_pawn^`, `passed_pawn^^`, ... in the branch field of the test submission page at http://tests.stockfishchess.org/tests/run .
+If your branch name is `passed_pawn`, you can enter `passed_pawn^`, `passed_pawn^^`, ... in the branch field of the test submission page at https://tests.stockfishchess.org/tests/run .
 
 #### How to disable NUMA? ####
 
@@ -63,8 +64,8 @@ Note for patch authors: it is necessary, when testing patches with more than 8 t
 
 The lines to comment out in thread.cpp are the following:
 ```C++
-  if (Options["Threads"] > 8)
-      WinProcGroup::bindThisThread(idx);
+if (Options["Threads"] > 8)
+    WinProcGroup::bindThisThread(idx);
 ```
 See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff9211544195f7621091ffbcbb459
 
@@ -94,15 +95,15 @@ Feedback on this branch is welcome! Here are some git commands for people intere
 
 1. If you dont have the cluster branch yet on your local git repository, you can download the latest state of the `official-stockfish/cluster` branch (See also https://github.com/official-stockfish/Stockfish/tree/cluster), then switch to it with the following commands:
 
-````
-   git fetch official cluster:cluster
-   git checkout -f cluster
-````
+```bash
+git fetch official cluster:cluster
+git checkout -f cluster
+```
 
-2. After switching to the cluster branch as above, see the README.md for detailed instructions on how to compile and run the branch. TLDR:
+2. After switching to the cluster branch as above, see the README.md for detailed instructions on how to compile and run the branch. TL;DR:
 
-````
+```bash
 make clean
 make -j ARCH=x86-64-modern COMPILER=mpic++ build
 mpirun -np 4 ./stockfish bench
-````
+```
