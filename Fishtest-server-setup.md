@@ -305,6 +305,82 @@ http://${server_name}
 EOF
 ```
 
+#### Let's Encrypt setup script for Ubuntu 18.04
+```bash
+# sudo -H bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
+# install certbot to setup let's encrypt
+# https://certbot.eff.org/
+# requires a DNS and a fully qualified domain name as servername
+
+apt update && apt install -y software-properties-common
+add-apt-repository -y universe
+add-apt-repository -y ppa:certbot/certbot
+apt update && apt full-upgrade -y && apt autoremove -y && apt clean
+apt install -y certbot python-certbot-nginx
+apt update && apt full-upgrade -y && apt autoremove -y && apt clean
+cat << EOF
+to configure let's encrypt run:
+sudo certbot --nginx
+EOF
+```
+
+#### fishtest server script to test a PR/branch
+Use this script to re install the fishtest server to test a PR/branch
+
+```bash
+#!/bin/bash
+# to update a fishtest server simply run:
+# sudo -H bash update_fishtest.sh 2>&1 | tee update_fishtest.sh.log
+#
+# to use fishtest connect a browser to:
+# http://<ip_address>
+
+user_name='fishtest'
+
+# backup
+sudo -i -u ${user_name} << EOF
+tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
+EOF
+
+systemctl stop fishtest@{6543..6544}
+sleep 5
+
+# download and prepare fishtest
+sudo -i -u ${user_name} << EOF
+rm -rf fishtest
+git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+cd fishtest
+git config user.email 'you@example.com'
+git config user.name 'your_name'
+
+# mandatory PR: to be delete when merged upstrean
+git pull --no-edit origin pull/276/head
+
+# add here the upstream branch to be tested
+#git remote add <your_upstream> https://github.com/<your_username>/fishtest
+#git pull --no-edit <your_upstream> <your_branch>
+
+# add here the PR/PRs to be tested
+#git pull --no-edit origin pull/<PR_number>/head
+#git pull --no-edit origin pull/<PR_number>/head
+
+# setup fishtest
+sudo -i -u ${user_name} << 'EOF'
+python3 -m venv ${VENV}
+${VENV}/bin/pip install --upgrade pip setuptools wheel
+cd ${HOME}/fishtest/fishtest
+${VENV}/bin/pip install -e .
+EOF
+
+# start fishtest
+systemctl start fishtest@{6543..6544}
+
+cat << EOF
+connect a browser to:
+http://$(hostname --all-ip-addresses)
+EOF
+```
+
 #### fishtest worker script to test a PR/branch
 ```
 #!/bin/bash
