@@ -11,7 +11,7 @@
    * user01 (with password user01), to create test
 5. Connect a worker using the ip_address of the fishtest server, to have multiple workers make some copies of *worker* folder.
   ```
-  python worker.py --host <ip_address> --concurrency <n_cores> <username> <password>
+  python3 worker.py <username> <password> --protocol <http/https> --host <ip_address> --port <80/443/custom> --concurrency <n_cores> 
   ```
 6. Stop, start the fishtest services with:
   ```
@@ -169,7 +169,7 @@ systemctl enable nginx.service
 systemctl restart nginx.service
 
 # install python
-apt install -y python-minimal python-pip python-virtualenv
+apt install -y python3 python3-pip python3-venv
 
 # install mongodb community edition
 wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add -
@@ -184,17 +184,18 @@ apt install -y mongodb-org
 cp /etc/mongod.conf mongod.conf.bkp
 sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.25/' /etc/mongod.conf
 
-# download fishtest
+# download fishtest and pull the PR for puthon3 (TODO: remove when the PR wiil be merged upstream)
 sudo -i -u ${user_name} << EOF
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 cd fishtest
 git config user.email "you@example.com"
 git config user.name "your_name"
+git pull --no-edit origin pull/276/head
 EOF
 
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
-virtualenv ${VENV}
+python3 -m venv ${VENV}
 ${VENV}/bin/pip install --upgrade pip setuptools wheel
 cd ${HOME}/fishtest/fishtest
 ${VENV}/bin/pip install -e .
@@ -254,11 +255,10 @@ systemctl start fishtest@{6543..6544}.service
 # "user00" (with password "user00"), as approver
 # "user01" (with password "user01"), as normal user
 sudo -i -u ${user_name} << 'EOF'
-cd ${HOME}/fishtest/fishtest
 ${VENV}/bin/python << EOF0
 import os, sys
 sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
-from rundb import RunDb
+from fishtest.rundb import RunDb
 rdb = RunDb()
 rdb.userdb.create_user('user00', 'user00', 'user00@user00.user00')
 rdb.userdb.add_user_group('user00', 'group:approvers')
@@ -305,82 +305,17 @@ http://${server_name}
 EOF
 ```
 
-#### Let's Encrypt setup script for Ubuntu 18.04
-```bash
-# sudo -H bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
-# install certbot to setup let's encrypt
-# https://certbot.eff.org/
-# requires a DNS and a fully qualified domain name as servername
-
-apt update && apt install -y software-properties-common
-add-apt-repository -y universe
-add-apt-repository -y ppa:certbot/certbot
-apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-apt install -y certbot python-certbot-nginx
-apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-cat << EOF
-to configure let's encrypt run:
-sudo certbot --nginx
-EOF
-```
-
-#### fishtest server script to test a PR/branch
-Use this script to re install the fishtest server to test a PR/branch
-
-```bash
-#!/bin/bash
-# to update a fishtest server simply run:
-# sudo -H bash update_fishtest.sh 2>&1 | tee update_fishtest.sh.log
-#
-# to use fishtest connect a browser to:
-# http://<ip_address>
-
-user_name='fishtest'
-
-systemctl stop fishtest@{6543..6544}
-
-# download and prepare fishtest
-sudo -i -u ${user_name} << EOF
-tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
-rm -rf fishtest
-git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
-cd fishtest
-git config user.email 'you@example.com'
-git config user.name 'your_name'
-
-# add here the upstream branch to be tested
-#git remote add <your_upstream> https://github.com/<your_username>/fishtest
-#git pull --no-edit <your_upstream> <your_branch>
-
-# add here the PR/PRs to be tested
-#git pull --no-edit origin pull/<PR_number>/head
-#git pull --no-edit origin pull/<PR_number>/head
-
-# setup fishtest
-sudo -i -u ${user_name} << 'EOF'
-virtualenv ${VENV}
-${VENV}/bin/pip install --upgrade pip setuptools wheel
-cd ${HOME}/fishtest/fishtest
-${VENV}/bin/pip install -e .
-EOF
-
-# start fishtest
-systemctl start fishtest@{6543..6544}
-
-cat << EOF
-connect a browser to:
-http://$(hostname --all-ip-addresses)
-EOF
-```
-
 #### fishtest worker script to test a PR/branch
 ```
 #!/bin/bash
+# requirements:
+# sudo apt update && sudo apt install -y python3 python3-pip python3-venv git build-essential libnuma-dev
+
 test_folder=/<full_path>/__test_folder
 virtual_env=${test_folder}/env
 
 rm -rf ${test_folder}
-mkdir -p ${virtual_env}
+mkdir -p ${test_folder}
 cd ${test_folder}
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 cd fishtest
@@ -408,7 +343,7 @@ python3 -m venv ${virtual_env}
 ${virtual_env}/bin/pip install --upgrade pip setuptools wheel
 ${virtual_env}/bin/pip install requests
 
-${virtual_env}/bin/python3 worker.py --host <ip-address> --concurrency 3 user00 user00
+${virtual_env}/bin/python3 worker.py user00 user00 --protocol http --host <ip-address> --port 80 --concurrency 3 
 ```
 
 #### fishtest mongodb: backup and restore
