@@ -184,12 +184,14 @@ apt install -y mongodb-org
 cp /etc/mongod.conf mongod.conf.bkp
 sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.25/' /etc/mongod.conf
 
-# download fishtest and pull the PR for puthon3 (TODO: remove when the PR wiil be merged upstream)
+# download fishtest
 sudo -i -u ${user_name} << EOF
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 cd fishtest
 git config user.email "you@example.com"
 git config user.name "your_name"
+
+# mandatory PR for python3: to be delete when merged upstream
 git pull --no-edit origin pull/276/head
 EOF
 
@@ -353,7 +355,7 @@ cd fishtest
 git config user.email 'you@example.com'
 git config user.name 'your_name'
 
-# mandatory PR: to be delete when merged upstrean
+# mandatory PR for python3: to be delete when merged upstream
 git pull --no-edit origin pull/276/head
 
 # add here the upstream branch to be tested
