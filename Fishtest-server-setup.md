@@ -384,7 +384,7 @@ EOF
 ```
 
 #### fishtest worker script to test a PR/branch
-```
+```bash
 #!/bin/bash
 # requirements:
 # sudo apt update && sudo apt install -y python3 python3-pip python3-venv git build-essential libnuma-dev
