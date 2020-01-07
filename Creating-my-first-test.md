@@ -1,6 +1,6 @@
 ## Contributor Guidelines
 
-1. Keep your final change as small and neat as possible: http://tirania.org/blog/archive/2010/Dec-31.html
+1. Keep your final change as small and neat as possible: https://tirania.org/blog/archive/2010/Dec-31.html
 1. Even if a change passes the fishtest tests, it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a big benefit to be considered.
 1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
 1. Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will likely get valuable feedback.
@@ -149,7 +149,7 @@ If possible, use single letters variable names for the parameters to tune, as th
 
 ### Standard tests
 
-1. Go to http://tests.stockfishchess.org/tests/run
+1. Go to https://tests.stockfishchess.org/tests/run
 1. Fill the "test branch" field with the name of the branch `passed_pawns`, and the "test signature" field with the bench output of your patch `4190940`. If you added a line containing "Bench: [the bench of the patch]" to the commit message, you don't need to insert this information.
 1. Do the same for "base branch" and "base signature": in base branch usually `master`, and in base signature the bench output for master branch. This field defaults to the bench of the latest master on the official repository.
 1. Make sure your test repo is correct (has no trailing slash, eg. https://github.com/yourname/Stockfish)
@@ -160,7 +160,7 @@ If possible, use single letters variable names for the parameters to tune, as th
 1. If your LTC test passes, congratulations!  Now, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
 
 ### SPSA tests
-1. Go to http://tests.stockfishchess.org/tests/run
+1. Go to https://tests.stockfishchess.org/tests/run
 1. Set the test branch and base branch both to the tuning branch and fill in the branch signatures.
 1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. For search parameters, normal TC tuning is usually preferred.
 1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using nodestimes, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The nodestime games will usually finish long before the time is up.
@@ -188,7 +188,7 @@ Definitions:
 * *LTC* = Long time control (60+0.6)
 * *SPRT(x,y)* = SPRT test with elo0 = x and elo1 = y
 
-The following recommendations to choose the right parameters can be best understood with the [graphical SPRT calculator](http://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.61&rms-bias=0), which draws nice curves displaying pass-rate and average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard tests parameters.
+The following recommendations to choose the right parameters can be best understood with the [graphical SPRT calculator](https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.61&rms-bias=0), which draws nice curves displaying pass-rate and average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard tests parameters.
 
 ### Standard tests
 
@@ -220,7 +220,7 @@ Bounds: [-1.00,3.00]; draw ratio: 0.61; bias: 30.00; TC: 10+0.1; duration: 40 mo
 
 **Table**
 
-http://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.61&rms-bias=30
+https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.61&rms-bias=30
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
@@ -242,7 +242,7 @@ Bounds: [0.00,2.00]; draw ratio: 0.74; bias: 30.00; TC: 60+0.6; duration: 40 mov
 
 **Table**
 
-http://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0&elo-1=2&draw-ratio=0.74&rms-bias=30
+https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0&elo-1=2&draw-ratio=0.74&rms-bias=30
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
@@ -313,17 +313,17 @@ Guidelines for a great pull request:
 * **Does my pull request consist of a single commit?** Consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
 * **Is my code really really clean?** Employ a coding style that is similar to surrounding Stockfish code, remove all spaces on empty lines and trailing spaces everywhere, etc.
 * **Can I improve the quality of my commit message?** Very important for the community: your _git commit message_ should have a high-level description of the patch, explaining the reasoning behind the patch and why it improves on the current code — please describe your algorithm on an example, provide chess data or console output if relevant, etc. Note that it is often informative if a discussion of the potential weaknesses is also included. Use the same comment for the _pull request comment_, by copy-pasting the commit message to the pull request message on GitHub.
-* **Do I provide easy ways to check my data?** All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](http://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
+* **Do I provide easy ways to check my data?** All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](https://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
 ````
 STC: 
 LLR: 2.96 (-2.94,2.94) [0.00,5.00]
 Total: 8449 W: 2018 L: 1842 D: 4589
-http://tests.stockfishchess.org/tests/view/5a6fc09c0ebc590297c36c47
+https://tests.stockfishchess.org/tests/view/5a6fc09c0ebc590297c36c47
 
 LTC: 
 LLR: 2.95 (-2.94,2.94) [0.00,5.00] 
 Total: 28600 W: 3752 L: 3543 D: 21305 
-http://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
+https://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
 ````
 * **How could we continue after the patch?** Write a few words in the commit message to offer perspectives for future work. This is often a nice way to get momentum for continuing research on this subject in Stockfish, and maybe somebody else in the community will pick-up the challenge.
 * **What will be the next signature of Stockfish if my patch is accepted?** Both the commit message and the pull request comment on GitHub must mention if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
