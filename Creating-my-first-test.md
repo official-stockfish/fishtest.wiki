@@ -301,7 +301,7 @@ Then send us a pull request. We will verify the speed up, for 3 reasons:
 1. The speedup needs to be confirmed on different machines. Sometimes a speedup on one machine is a slowdown on another.
 1. The speedup needs to be put in perspective with the code changes. If the code changes are invasive and/or ugly, only to achieve a small speedup, we will probably not accept the patch. This is subject to our appreciation.
 
-If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under a special fishtest SPRT[0, 3.2] test at STC. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Because speed optimization is a non functional change, STC is enough, no need to further run the LTC.
+If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under  normal STC+LTC fishtest tests. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions.
 
 ## I'm ready for my pull request!
 
