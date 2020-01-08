@@ -212,7 +212,7 @@ These must be used for all **functional changing** simplifications, even one-lin
 1. STC: SPRT(-1.5, 0.5)
 1. LTC: SPRT(-1.5, 0.5)
 
-**Expected pass-rate and cost**
+**Pass-rate and expected cost**
 
 **STC assumptions**
 
