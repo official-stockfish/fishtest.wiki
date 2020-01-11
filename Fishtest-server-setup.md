@@ -191,8 +191,6 @@ cd fishtest
 git config user.email "you@example.com"
 git config user.name "your_name"
 
-# mandatory PR for python3: to be delete when merged upstream
-git pull --no-edit origin pull/276/head
 EOF
 
 # setup fishtest
@@ -354,9 +352,6 @@ git clone --single-branch --branch master https://github.com/glinscott/fishtest.
 cd fishtest
 git config user.email 'you@example.com'
 git config user.name 'your_name'
-
-# mandatory PR for python3: to be delete when merged upstream
-git pull --no-edit origin pull/276/head
 
 # add here the upstream branch to be tested
 #git remote add <your_upstream> https://github.com/<your_username>/fishtest
