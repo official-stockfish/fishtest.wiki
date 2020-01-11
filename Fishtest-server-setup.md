@@ -323,7 +323,7 @@ EOF
 ```
 
 #### fishtest server script to test a PR/branch
-Use this script to re install the fishtest server to test a PR/branch
+Use this script to test a PR/branch
 
 ```bash
 #!/bin/bash
@@ -340,6 +340,7 @@ sudo -i -u ${user_name} << EOF
 tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
 EOF
 
+systemctl stop cron
 systemctl stop fishtest@{6543..6544}
 sleep 5
 
@@ -368,6 +369,7 @@ ${VENV}/bin/pip install -e .
 EOF
 
 # start fishtest
+systemctl start cron
 systemctl start fishtest@{6543..6544}
 
 cat << EOF
@@ -422,6 +424,11 @@ Use the mongodb tools in a temporary folder, e.g.
 * backup: `mongodump --gzip && tar -cv dump | gzip -1 > dump.tar.gz && rm -rf dump`
 * restore: `tar -xzvf dump.tgz && mongorestore --gzip --drop && rm -rf dump`
 
+Stop fishtest and cron services before a mongodb restore:
+```
+sudo systemctl stop fishtest@{6543..6544}
+sudo systemctl stop cron
+```
 ----------------------------
 
 ## FAQ (server maintenance, etc.) ##
