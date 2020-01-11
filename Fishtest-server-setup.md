@@ -258,7 +258,7 @@ sudo -i -u ${user_name} << 'EOF'
 ${VENV}/bin/python << EOF0
 import os, sys
 sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
-from fishtest.rundb import RunDb
+from rundb import RunDb
 rdb = RunDb()
 rdb.userdb.create_user('user00', 'user00', 'user00@user00.user00')
 rdb.userdb.add_user_group('user00', 'group:approvers')
