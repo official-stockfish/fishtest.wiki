@@ -315,9 +315,7 @@ EOF
 apt update && apt install -y software-properties-common
 add-apt-repository -y universe
 add-apt-repository -y ppa:certbot/certbot
-apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-apt install -y certbot python-certbot-nginx
-apt update && apt full-upgrade -y && apt autoremove -y && apt clean
+apt update && apt install -y certbot python-certbot-nginx
 cat << EOF
 to configure let's encrypt run:
 sudo certbot --nginx
