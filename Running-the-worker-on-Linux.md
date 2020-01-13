@@ -64,7 +64,7 @@ git config user.email "you@example.com"
 git config user.name "your_name"
 EOF
 
-# fishtest worker setup and firts start to write the "fishtest.cfg" configuration file
+# fishtest worker setup and first start to write the "fishtest.cfg" configuration file
 # this uses the fish.exit file to stop the worker after writing the configuration file 
 sudo -i -u ${worker_user} << EOF
 python3 -m venv \${VENV}
