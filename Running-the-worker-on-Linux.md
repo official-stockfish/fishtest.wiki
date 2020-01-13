@@ -84,7 +84,7 @@ touch \${HOME}/fishtest/worker/fish.exit
 rm -f \${HOME}/fishtest/worker/fish.exit
 EOF
 
-# write a script to start the worker form a cli with the option to change the number of cores
+# write a script to start the worker from a cli with the option to change the number of cores
 cat << EOF0 > worker_start.sh
 #!/bin/bash
 if [ \${#} -gt 1 ]; then
