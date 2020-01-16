@@ -180,13 +180,13 @@ n_runs=${4}
 
 # preload of CPU/cache/memory
 (_bench ${sf_base} sf_base0.txt)&
-(_bench ${sf_test} sf_test0.txt)&
+(_bench ${sf_test} sf_test0.txt)& 
 wait
 
 # temporary files initialization
-: /dev/null > sf_base0.txt
-: /dev/null > sf_test0.txt
-: /dev/null > sf_temp0.txt
+: > sf_base0.txt
+: > sf_test0.txt
+: > sf_temp0.txt
 
 # bench loop: SMP bench with background subshells
 for ((k=1; k<=${n_runs}; k++)); do
