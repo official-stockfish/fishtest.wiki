@@ -67,22 +67,23 @@ Elo difference: 10.55 +/- 2.25
 
 Playing 8 threads vs 1 thread at STC (10+0.1):
 
-``
+```
 Score of threads vs serial: 1606 - 15 - 540  [0.868] 2161
 Elo difference: 327.36 +/- 14.59
-``
+```
 
-Playing 8 threads vs 1 thread at LTC (60+0.6, 8moves_v3.pgn)
-``
+Playing 8 threads vs 1 thread at LTC (60+0.6, 8moves_v3.pgn):
+
+```
 Score of t8 vs seq: 476 - 3 - 521  [0.737] 1000
 Elo difference: 178.6 +/- 14.0, LOS: 100.0 %, DrawRatio: 52.1 %
-``
+```
 
 Playing 8 threads @ 10+0.1 vs 1 thread @ 80+0.8:
 
-``
+```
 Score of threads vs time: 348 - 995 - 2104  [0.406] 3447
 Elo difference: -66.00 +/- 7.15
-``
+```
 
 So, 1 -> 8 threads has about 83% scaling efficiency (327 / (327 + 66)).
