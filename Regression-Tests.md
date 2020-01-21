@@ -23,6 +23,22 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 ----------------------------
 
+#### Fishtest links ####
+a couple of key regression tests are:
+
+| Elo | version | link |
+|-----|-----|-----|
+| +31 Elo | SF3 vs SF2.3.1 | http://tests.stockfishchess.org/tests/view/517f5f538f0c3e0fd9df8d35 |
+| +57 Elo | SF4 vs SF3     | http://tests.stockfishchess.org/tests/view/521077fb0ebc593f4bb9a39d |
+| +67 Elo | SFDD vs SF4    | http://tests.stockfishchess.org/tests/view/529939330ebc5903719161c0 |
+| +55 Elo | SF5 vs SFDD    | http://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28 |
+| +52 Elo | SF6 vs SF5     | http://tests.stockfishchess.org/tests/view/54bbf1c10ebc59238ddbd4d0 | 
+| +62 Elo | SF7 vs SF6     | http://tests.stockfishchess.org/tests/view/562df8850ebc5964d34460a6 | 
+| +77 Elo | SF8 vs SF7     | http://tests.stockfishchess.org/tests/view/57ff482c0ebc5910626b9414 |
+| +57 Elo | SF9 vs SF8     | http://tests.stockfishchess.org/tests/view/5a673c8a0ebc590d945d5815 |
+| +54 Elo | SF10 vs SF9    | http://tests.stockfishchess.org/tests/view/5bfcfa2b0ebc5902bced8acf | 
+| +53 Elo | SF11 vs SF10   | http://tests.stockfishchess.org/tests/view/5e2258dd346e35ac603b7d8c | 
+
 #### External links ####
 
 There are several pages on the Web run by chess engine fans, collecting progress of Stockfish over its previous stable versions or development builds, or comparing it to other chess engines. Here a collection of some useful links in this regard.
