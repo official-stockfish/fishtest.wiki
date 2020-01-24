@@ -190,7 +190,6 @@ git clone --single-branch --branch master https://github.com/glinscott/fishtest.
 cd fishtest
 git config user.email "you@example.com"
 git config user.name "your_name"
-
 EOF
 
 # setup fishtest
@@ -256,9 +255,7 @@ systemctl start fishtest@{6543..6544}.service
 # "user01" (with password "user01"), as normal user
 sudo -i -u ${user_name} << 'EOF'
 ${VENV}/bin/python << EOF0
-import os, sys
-sys.path.append(os.path.expanduser('~/fishtest/fishtest/fishtest'))
-from rundb import RunDb
+from fishtest.rundb import RunDb
 rdb = RunDb()
 rdb.userdb.create_user('user00', 'user00', 'user00@user00.user00')
 rdb.userdb.add_user_group('user00', 'group:approvers')
