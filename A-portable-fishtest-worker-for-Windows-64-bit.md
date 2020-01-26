@@ -23,6 +23,7 @@ Launch the `ONE_CLICK_RUN.bat` file. That's it.
 ### Setting Up the Very First Time: Using the `PROFILER`
 1. Download the [`Fishtest-Worker-Portable.exe`](https://s3-us-west-2.amazonaws.com/stockfish-fishtest/w64-portable/Fishtest-Worker-Portable.exe).
 2. Extract the `Fishtest-Worker-Portable.exe` file to the folder where your fishtest worker will be.
+Delete Fishtest-Worker-Portable\fishtest\worker\testing\ to force update of updated cutechess-cli.exe . More info at  https://groups.google.com/forum/#!msg/fishcooking/lgWFM7YWC5Y/y2LQlH7TCAAJ
 3. Launch the `RUN_FIRST_PROFILER.bat` file.
    The `RUN_FIRST_PROFILER.bat` file examines your CPU and sets optimal settings for running the fishtest worker.  Then it asks for your fishtest `username` and `password`, while pointing your browser to [http://tests.stockfishchess.org/signup](http://tests.stockfishchess.org/signup) so you can get a fishtest `username` and `password` if you don’t have them already.
 4. Enter your fishtest `username` and `password` in the profiler.  That's it!  
