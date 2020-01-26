@@ -44,7 +44,7 @@ n_cores="NUMBER_OF_CORES"
 
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-apt install -y python3 python3-pip python3-venv git build-essential libnuma-dev 
+apt install -y python3 python3-pip python3-venv git build-essential 
 
 # new linux account used to run the worker
 worker_user='fishtest'
@@ -68,7 +68,7 @@ EOF
 # this uses the fish.exit file to stop the worker after writing the configuration file 
 sudo -i -u ${worker_user} << EOF
 python3 -m venv \${VENV}
-\${VENV}/bin/pip install --upgrade pip setuptools wheel requests
+\${VENV}/bin/pip install --upgrade pip setuptools wheel
 \${VENV}/bin/pip install requests
 
 arch_cpu=x86-64
