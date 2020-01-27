@@ -92,7 +92,7 @@ if [ \${#} -gt 1 ]; then
   echo "       <n_cores>: new number of cores (optional)"
   exit 1
 elif [ \${#} -eq 1 ]; then
-  new_param = "--concurrency \${1}"
+  new_param="--concurrency \${1}"
 fi
 
 sudo -i -u ${worker_user} << EOF
