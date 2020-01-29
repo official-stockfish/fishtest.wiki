@@ -21,6 +21,12 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   # build cutechess-cli and cutechess
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
+  # pull a mandatory PR, delete when merged upstream
+  # https://github.com/cutechess/cutechess/pull/551
+  git config user.email 'you@example.com'
+  git config user.name 'your_name'
+  git pull --no-edit origin pull/551/head
+
   git log --oneline -n 5 > ../cutechess.git.log
   /mingw32/qt5-static/bin/qmake.exe -config release
   make -j 4
@@ -44,6 +50,12 @@ Download and install [MSYS2](http://msys2.github.io/) using the default settings
   #  build cutechess-cli and cutechess
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
+  # pull a mandatory PR, delete when merged upstream
+  # https://github.com/cutechess/cutechess/pull/551
+  git config user.email 'you@example.com'
+  git config user.name 'your_name'
+  git pull --no-edit origin pull/551/head
+
   git log --oneline -n 5 > ../cutechess.git.log
   /mingw64/qt5-static/bin/qmake.exe -config release
   make -j 4
@@ -82,6 +94,12 @@ Write and start this script:
   cd
   git clone https://github.com/cutechess/cutechess.git
   cd cutechess
+  # pull a mandatory PR, delete when merged upstream
+  # https://github.com/cutechess/cutechess/pull/551
+  git config user.email 'you@example.com'
+  git config user.name 'your_name'
+  git pull --no-edit origin pull/551/head
+
   git log --oneline -n 5 > ../cutechess.git.log
   /opt/qt5-static/bin/qmake -config release
   make -j 4
