@@ -15,7 +15,7 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 * Monthly progress rate compared
 
-![Monthly progress rate compared](https://imgur.com/qNSwtyB.png)
+![Monthly progress rate compared](https://imgur.com/p3oqpRy.png)
 
 * Draw rate vs elo delta compared
 
