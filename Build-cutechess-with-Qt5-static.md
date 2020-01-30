@@ -112,7 +112,7 @@ Use this script to test the linux `cutechess-cli` binaries with some major linux
 ```
 #!/bin/bash
 # use lxc/lxd on Ubuntu 18.04 or later
-# sudo snap install lxd -y
+# sudo snap install lxd
 # sudo lxd init
 # accept all the defaults
 # copy cutechess-cli binaries in "32" and "64" folders
