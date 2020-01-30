@@ -108,7 +108,7 @@ Write and start this script:
   zip -j9 ../cutechess-cli-linux-$(getconf LONG_BIT)bit.zip COPYING projects/cli/cutechess-cli
   ```
 
-Use this script to test the linux `cutechess-cli` binaries with some major distributions:
+Use this script to test the linux `cutechess-cli` binaries with some major linux distributions:
 ```
 #!/bin/bash
 # use lxc/lxd on Ubuntu 18.04 or later
@@ -141,8 +141,8 @@ _test_cute images:archlinux 64
 _test_cute images:opensuse/15.0 64
 _test_cute images:opensuse/15.1 64
 
-cmd_str="apt install -y libglib2.0-dev"
 # debian 8 could require a test by hand after login in the container
+cmd_str="apt install -y libglib2.0-dev"
 _test_cute images:debian/8 64 "${cmd_str}"
 _test_cute images:debian/9 64 "${cmd_str}"
 _test_cute images:debian/10 64 "${cmd_str}"
