@@ -56,6 +56,12 @@ touch .ssh/authorized_keys
 chmod 600 .ssh/authorized_keys
 EOF
 
+# get the user $HOME
+user_home=$(sudo -i -u ${user_name} << 'EOF'
+echo ${HOME}
+EOF
+)
+
 # add some bash variables
 sudo -i -u ${user_name} << 'EOF'
 cat << 'EOF0' >> .profile
@@ -111,40 +117,31 @@ server {
 
     server_name ${server_name};
 
+    location ~ ^/(css|html|img|js|favicon.ico|robots.txt) {
+        root        ${user_home}/fishtest/fishtest/fishtest/static;
+        expires     30d;
+        add_header  Cache-Control public;
+        access_log  off;
+    }
+
     location / {
         proxy_pass http://backend_all;
 
-        proxy_set_header X-Forwarded-Proto \$scheme;
-        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host \$host:\$server_port;
-        proxy_set_header X-Forwarded-Port \$server_port;
+        proxy_set_header X-Forwarded-Proto  \$scheme;
+        proxy_set_header X-Forwarded-For    \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Host   \$host:\$server_port;
+        proxy_set_header X-Forwarded-Port   \$server_port;
 
-        client_max_body_size    10m;
-        client_body_buffer_size 128k;
-        proxy_connect_timeout   60s;
-        proxy_send_timeout      90s;
-        proxy_read_timeout      90s;
-        proxy_buffering         off;
-        proxy_temp_file_write_size 64k;
-        proxy_redirect          off;
+        client_max_body_size        10m;
+        client_body_buffer_size     128k;
+        proxy_connect_timeout       60s;
+        proxy_send_timeout          90s;
+        proxy_read_timeout          90s;
+        proxy_buffering             off;
+        proxy_temp_file_write_size  64k;
+        proxy_redirect              off;
 
-        location /api/active_runs {
-            proxy_pass http://backend_all;
-        }
-
-        location /api/download_pgn {
-            proxy_pass http://backend_all;
-        }
-
-        location /api/download_pgn_100 {
-            proxy_pass http://backend_all;
-        }
-
-        location /api/request_version {
-            proxy_pass http://backend_all;
-        }
-
-        location /api/upload_pgn {
+        location ~ ^/api/(active_runs|download_pgn|download_pgn_100|request_version|upload_pgn) {
             proxy_pass http://backend_all;
         }
 
@@ -201,12 +198,6 @@ ${VENV}/bin/pip install -e .
 EOF
 
 # install fishtest as systemd service
-# get the user $HOME
-user_home=$(sudo -i -u ${user_name} << 'EOF'
-echo ${HOME}
-EOF
-)
-
 cat << EOF > /etc/systemd/system/fishtest@.service
 [Unit]
 Description=Fishtest Server port %i
