@@ -194,8 +194,8 @@ The following recommendations to choose the right parameters can be best underst
 
 We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity. Standard tests are also the fastest tests in the framework.
 
-1. STC: SPRT(-1, 3)
-1. LTC: SPRT(0, 2)
+1. STC: SPRT(-0.5, 1.5)
+1. LTC: SPRT(0.25, 1.75)
 
 ### Parameter tweaks tests
 
@@ -216,47 +216,40 @@ These must be used for all **functional changing** simplifications, even one-lin
 
 **STC assumptions**
 
-Bounds: [-1.00,3.00]; draw ratio: 0.61; bias: 30.00; TC: 10+0.1; duration: 40 moves; time consumed: 0.90.
+Bounds: [-0.5,1.5]; draw ratio: 0.61; bias: 30.00; TC: 10+0.1; duration: 40 moves; time consumed: 0.90.
 
 **Table**
 
-https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.61&rms-bias=30
+https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-0.5&elo-1=1.5&draw-ratio=0.61&rms-bias=30
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
-|-4.0|0.1%|6.8|2.0|
-|-3.0|0.3%|8.5|2.5|
-|-2.0|1.2%|11.1|3.2|
-|-1.0|5.0%|15.3|4.5|
-|0.0|18.7%|21.3|6.2|
-|0.5|32.4%|24.0|7.0|
-|1.0|50.0%|25.0|7.3|
-|1.5|67.6%|24.0|7.0|
-|2.0|81.3%|21.3|6.2|
-|3.0|95.0%|15.3|4.5|
-|4.0|98.8%|11.1|3.2|
+|-2.0|0.1%|27.2|7.9|
+|-1.0|1.2%|44.2|12.9|
+|0.0|18.7%|85.2|24.8|
+|0.5|50.0%|100.1|29.2|
+|1.0|81.3%|85.2|24.85|
+|1.5|95.0%|61.2|17.8|
+|2.0|98.8%|44.2|12.9|
+|3.0|99.9%|27.2|7.9|
 
 **LTC assumptions**
 
-Bounds: [0.00,2.00]; draw ratio: 0.74; bias: 30.00; TC: 60+0.6; duration: 40 moves; time consumed: 0.90.
+Bounds: [0.25,1.75]; draw ratio: 0.74; bias: 30.00; TC: 60+0.6; duration: 40 moves; time consumed: 0.90.
 
 **Table**
 
-https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0&elo-1=2&draw-ratio=0.74&rms-bias=30
+https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.25&elo-1=1.75&draw-ratio=0.74&rms-bias=30
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
-|-4.0|0.0%|9.0|15.7|
-|-3.0|0.0%|11.2|19.6|
-|-2.0|0.0%|15.0|26.2|
-|-1.0|0.3%|22.3|39.1|
-|0.0|5.0%|40.4|70.7|
-|0.5|18.7%|56.3|98.5|
-|1.0|50.0%|66.1|115.6|
-|1.5|81.3%|56.3|98.5|
-|2.0|95.0%|40.4|70.7|
-|3.0|99.7%|22.3|39.1|
-|4.0|100.0%|15.0|26.2|
+|-1.0|0.0%|29.9|52.3|
+|0.0|1.9%|57.5|100.6|
+|0.5|12.3%|90.2|157.8|
+|1.0|50.0%|117.5|205.6|
+|1.5|87.7%|90.2|157.8|
+|2.0|98.1%|57.5|100.6|
+|3.0|100.0%|29.9|52.3|
 
 ### Non-functional changes
 
