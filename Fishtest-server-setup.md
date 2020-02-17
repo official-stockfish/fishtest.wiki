@@ -201,7 +201,7 @@ EOF
 cat << EOF > /etc/systemd/system/fishtest@.service
 [Unit]
 Description=Fishtest Server port %i
-After=multi-user.target mongodb.service
+After=network.target mongodb.service
 
 [Service]
 Type=simple
@@ -219,7 +219,7 @@ EOF
 cat << EOF > /etc/systemd/system/fishtest_dbg.service
 [Unit]
 Description=Fishtest Server Debug port 6542
-After=multi-user.target mongodb.service
+After=network.target mongodb.service
 
 [Service]
 Type=simple
