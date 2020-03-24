@@ -33,6 +33,7 @@
 #### setup script for Ubuntu 18.04
 ```bash
 #!/bin/bash
+# 200324
 # to setup a fishtest server on Ubuntu, simply run: 
 # sudo -H bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -119,7 +120,7 @@ server {
 
     location ~ ^/(css|html|img|js|favicon.ico|robots.txt) {
         root        ${user_home}/fishtest/fishtest/fishtest/static;
-        expires     30d;
+        expires     1y;
         add_header  Cache-Control public;
         access_log  off;
     }
@@ -177,9 +178,9 @@ apt install -y mongodb-org
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 1.25
+#      cacheSizeGB: 1.50
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.25/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.50/' /etc/mongod.conf
 
 # download fishtest
 sudo -i -u ${user_name} << EOF
@@ -201,7 +202,7 @@ EOF
 cat << EOF > /etc/systemd/system/fishtest@.service
 [Unit]
 Description=Fishtest Server port %i
-After=network.target mongodb.service
+After=network.target mongod.service
 
 [Service]
 Type=simple
@@ -219,7 +220,7 @@ EOF
 cat << EOF > /etc/systemd/system/fishtest_dbg.service
 [Unit]
 Description=Fishtest Server Debug port 6542
-After=network.target mongodb.service
+After=network.target mongod.service
 
 [Service]
 Type=simple
@@ -282,6 +283,9 @@ UPATH=${HOME}/fishtest/fishtest/utils
 
 # Move old runs
 33 4 * * * \${VENV}/bin/python \${UPATH}/move2old_runs.py
+
+# Clean up old mail (more than 9 days old)
+33 5 * * * screen -D -m mutt -e 'push D~d>9d<enter>qy<enter>'
 
 EOF0
 ) | crontab -
