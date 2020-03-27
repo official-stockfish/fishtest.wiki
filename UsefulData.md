@@ -102,3 +102,31 @@ Elo difference: -66.00 +/- 7.15
 ```
 
 So, 1 -> 8 threads has about 83% scaling efficiency (327 / (327 + 66)) using this test.
+
+## Elo from speedups
+
+![](https://user-images.githubusercontent.com/4202567/77511220-ea07e580-6e70-11ea-9c25-1c3bfeca7b31.png)
+
+for small speedups (<~5%) the linear estimate can be used that gives Elo gain as a function of speedup percentage (x) as:
+
+```
+Elo_stc(x) = 2.10 x
+Elo_ltc(x) = 1.43 x
+```
+
+To have 50% passing chance at STC{-0.5,1.5}, we need a 0.24% speedup, while at LTC{0.25,1.75} we need 0.70% speedup. A 1% speedup has nearly 85% passing chance at LTC.
+
+and raw data:
+```
+tc 10+0.1:
+16   32.42  3.06
+ 8   13.67  3.05
+ 4    8.99  3.04
+ 2    3.52  3.05
+
+tc 60+0.6:
+16   20.85  2.59
+ 8   12.20  2.57
+ 4    4.67  2.57
+```
+note that numbers will depend on the precise hardware.
