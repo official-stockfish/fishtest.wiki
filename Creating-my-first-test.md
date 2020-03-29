@@ -183,7 +183,7 @@ Definitions:
 * *hippopotamus* = a patch which adds at least 10 lines of code. Please avoid them if possible, it is often better to make a minimal version of your idea.
 * *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same complexity (aiming at same number of processor instructions).
 * *simplification* = a way to make the code and the algorithms clearer. Most of the time, a necessary condition is that the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down -- but this is by no means a sufficient condition, because it is of course unfortunately possible to lower the number of lines in the code while obfuscating it.
-* *bug* = a bug which has been discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
+* *bug* = a bug which has been discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) or as an issue in github and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
 * *STC* = Short time control (10+0.1)
 * *LTC* = Long time control (60+0.6)
 * *SPRT(x,y)* = SPRT test with elo0 = x and elo1 = y
@@ -253,17 +253,20 @@ https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.25&elo-1=1.75&
 
 ### Non-functional changes
 
-If your patch is a non functional change, you usually do not need to run it through fishtest.
+If your patch is a non functional change, you might still need to run it through through fishtest, but there are exceptions
 
-#### Code refactoring
+#### Small cleanups
 
-Code refactoring and non-functional change simplifications are a very wide family of patches and, by their nature, more subjective than other kind of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience and sensibility.
+Usually there is an open PR to collect small cleanups. They are trivial, don't change the bench, and are generally non-controversial. This might be typos, variable names, dead code, and similar.
 
-Send a pull request directly, explaining the rationale of your changes in the pull request. Then the maintainer, according to his judgement, will either:
+#### Code refactoring and non-functional simplifications
 
-* Reject because the patch is worse than the original
-* Apply with no further activity
-* Ask for a regression test at STC that can be SPRT[-1.5, 0.5] or SPRT[-2, 0] according to maintainer judgement.
+Code refactoring and non-functional simplifications are a very wide family of patches and, by their nature, more subjective than other kind of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience and sensibility. 
+
+Anything not fitting the above small cleanup category should typically be tested on fishtest, unless the code is not really exercised on fishtest (e.g. syzygy) and doesn't change bench. This approach verifies code correctness (no crashes), and makes sure there are no unexpected side effects or slowdowns.
+
+* Regression tests will be be SPRT[-1.5, 0.5] or exceptionally SPRT[-2, 0] according to maintainer judgement.
+* Rejects are always possible if the patch is worse than the original
 
 These kind of patches, although very important for long term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgement by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these ones, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo winning idea.
 
@@ -288,13 +291,12 @@ This command will run bench 5 times, counting instructions and cycles and averag
 
 Note the very small error, in case you get a sensibly bigger one, please run the test twice. If you run Linux behind a VM, like VMWare, you have to enable performance counters in virtual machine settings.
 
-Then send us a pull request. We will verify the speed up, for 3 reasons:
+If the code is a trivial change send us a pull request, speedups need to be further verified, for at least 2 reasons:
 
 1. The speedup needs to be statistically significant and not just random noise.
 1. The speedup needs to be confirmed on different machines. Sometimes a speedup on one machine is a slowdown on another.
-1. The speedup needs to be put in perspective with the code changes. If the code changes are invasive and/or ugly, only to achieve a small speedup, we will probably not accept the patch. This is subject to our appreciation.
 
-If the above steps are not enough to clarify the opportunity to commit the patch, then the patch will go under  normal STC+LTC fishtest tests. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions.
+To be considered for inclusion the speedup should be around 0.5%. If the patch is more complex, then the patch will go under  normal STC+LTC fishtest tests. This will require about 0.25% speedup at STC and about 0.7% speedup at LTC for a 50% passing chance. 1% speedups pass with 85% chance. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Some data and discussion in the following issue: https://github.com/official-stockfish/Stockfish/issues/2593
 
 ## I'm ready for my pull request!
 
