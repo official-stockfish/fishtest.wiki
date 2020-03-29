@@ -74,9 +74,12 @@ python3 -m venv \${VENV}
 arch_cpu=x86-64
 
 if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-arch_cpu=x86-64-bmi2
+  if [ "$(g++ -Q -march=native --help=target | grep march | grep 'znver[12]')" ] ; then
+    arch_cpu=x86-64-modern
+  else
+    arch_cpu=x86-64-bmi2
 elif [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-arch_cpu=x86-64-modern
+  arch_cpu=x86-64-modern
 fi
 echo "CXXFLAGS='-march=native' make profile-build -j ARCH=\${arch_cpu} COMP=gcc" > \${HOME}/fishtest/worker/custom_make.txt
 
