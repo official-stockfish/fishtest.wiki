@@ -72,10 +72,11 @@ python3 -m venv \${VENV}
 \${VENV}/bin/pip install requests
 
 arch_cpu=x86-64
-if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-arch_cpu=x86-64-modern
-elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+
+if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
 arch_cpu=x86-64-bmi2
+elif [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+arch_cpu=x86-64-modern
 fi
 echo "CXXFLAGS='-march=native' make profile-build -j ARCH=\${arch_cpu} COMP=gcc" > \${HOME}/fishtest/worker/custom_make.txt
 
