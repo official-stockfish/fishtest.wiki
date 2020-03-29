@@ -67,12 +67,12 @@ mv fishtest-master/worker ${fish_path}
 # find the CPU architecture
 # CPU without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
 arch_cpu=x86-64
-# CPU with popcnt instruction (e.g. Intel Sandy Bridge)
-if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-  arch_cpu=x86-64-modern
 # CPU with bmi2 instruction (e.g. Intel Haswell or newer)
-elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
+if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
   arch_cpu=x86-64-bmi2
+# CPU with popcnt instruction (e.g. Intel Sandy Bridge)
+elif [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
+  arch_cpu=x86-64-modern
 fi
  
 echo "make -j profile-build ARCH=${arch_cpu} COMP=mingw" > ${fish_path}/worker/custom_make.txt
