@@ -69,7 +69,11 @@ mv fishtest-master/worker ${fish_path}
 arch_cpu=x86-64
 # CPU with bmi2 instruction (e.g. Intel Haswell or newer)
 if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-  arch_cpu=x86-64-bmi2
+  # AMD zen CPU
+  if [ "$(g++ -Q -march=native --help=target | grep march | grep 'znver[12]')" ] ; then
+    arch_cpu=x86-64-modern
+  else
+    arch_cpu=x86-64-bmi2
 # CPU with popcnt instruction (e.g. Intel Sandy Bridge)
 elif [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
   arch_cpu=x86-64-modern
