@@ -78,6 +78,7 @@ if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; the
     arch_cpu=x86-64-modern
   else
     arch_cpu=x86-64-bmi2
+  fi
 elif [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
   arch_cpu=x86-64-modern
 fi
