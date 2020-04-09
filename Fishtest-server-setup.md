@@ -46,6 +46,9 @@ server_name=$(hostname --all-ip-addresses)
 # use a fully qualified domain names (http/https)
 # server_name='<fully_qualified_domain_name>'
 
+git_user_name='your_name'
+git_user_email='you@example.com'
+
 # create user for fishtest
 useradd -m -s /bin/bash ${user_name}
 echo ${user_name}:${user_pwd} | chpasswd
@@ -186,8 +189,8 @@ sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1
 sudo -i -u ${user_name} << EOF
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 cd fishtest
-git config user.email "you@example.com"
-git config user.name "your_name"
+git config user.email "${git_user_email}"
+git config user.name "${git_user_name}"
 EOF
 
 # setup fishtest
