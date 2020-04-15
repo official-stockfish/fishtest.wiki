@@ -284,9 +284,6 @@ UPATH=${HOME}/fishtest/fishtest/utils
 # Purge old pgn files
 33 3 * * * \${VENV}/bin/python \${UPATH}/purge_pgn.py
 
-# Move old runs
-33 4 * * * \${VENV}/bin/python \${UPATH}/move2old_runs.py
-
 # Clean up old mail (more than 9 days old)
 33 5 * * * screen -D -m mutt -e 'push D~d>9d<enter>qy<enter>'
 
