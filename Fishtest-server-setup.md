@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04
 ```bash
 #!/bin/bash
-# 200408
+# 200415
 # to setup a fishtest server on Ubuntu, simply run: 
 # sudo -H bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -46,7 +46,7 @@ server_name=$(hostname --all-ip-addresses)
 # use a fully qualified domain names (http/https)
 # server_name='<fully_qualified_domain_name>'
 
-git_user_name='your_name'
+git_user_name='your_name'	
 git_user_email='you@example.com'
 
 # create user for fishtest
@@ -94,7 +94,7 @@ EOF
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
 apt purge -y apache2 apache2-data apache2-doc apache2-utils apache2-bin
-apt install -y ufw git nginx mutt curl cpulimit
+apt install -y ufw git bash-completion nginx mutt curl cpulimit
 
 # configure ufw
 ufw allow ssh
@@ -153,7 +153,7 @@ server {
             proxy_pass http://backend_tests;
         }
 
-        location /tests/user/ {
+        location ~ ^/tests/(finished|user/) {
             proxy_pass http://backend_all;
         }
 
