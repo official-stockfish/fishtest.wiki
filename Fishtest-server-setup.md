@@ -46,7 +46,7 @@ server_name=$(hostname --all-ip-addresses)
 # use a fully qualified domain names (http/https)
 # server_name='<fully_qualified_domain_name>'
 
-git_user_name='your_name'	
+git_user_name='your_name'
 git_user_email='you@example.com'
 
 # create user for fishtest
