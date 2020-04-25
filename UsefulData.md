@@ -130,3 +130,7 @@ tc 60+0.6:
  4    4.67  2.57
 ```
 note that numbers will depend on the precise hardware.
+
+## Distribution of lengths of games at LTC (60+0.6) on fishtest
+
+![LTC game length distribution](https://user-images.githubusercontent.com/4202567/80273698-ed42fb00-86d4-11ea-8a69-ac1803cff7a3.png)
