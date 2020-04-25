@@ -129,8 +129,10 @@ tc 60+0.6:
  8   12.20  2.57
  4    4.67  2.57
 ```
-note that numbers will depend on the precise hardware.
+note that numbers will depend on the precise hardware. The model was verified quite accurately on fishtest see https://github.com/locutus2/Stockfish/commit/82958c97214b6d418e5bc95e3bf1961060cd6113#commitcomment-38646654
 
 ## Distribution of lengths of games at LTC (60+0.6) on fishtest
 
 ![LTC game length distribution](https://user-images.githubusercontent.com/4202567/80273698-ed42fb00-86d4-11ea-8a69-ac1803cff7a3.png)
+
+in a collection of a few million games, the longest was 902 plies. 
