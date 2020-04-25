@@ -135,4 +135,4 @@ note that numbers will depend on the precise hardware. The model was verified qu
 
 ![LTC game length distribution](https://user-images.githubusercontent.com/4202567/80273698-ed42fb00-86d4-11ea-8a69-ac1803cff7a3.png)
 
-in a collection of a few million games, the longest was 902 plies. 
+in a collection of a few million games, the longest was [902 plies](https://github.com/protonspring/Stockfish/files/4532568/long.pgn.txt). 
