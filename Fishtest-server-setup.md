@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04
 ```bash
 #!/bin/bash
-# 200415
+# 200429
 # to setup a fishtest server on Ubuntu, simply run: 
 # sudo -H bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -244,6 +244,11 @@ systemctl enable fishtest@{6543..6544}.service
 # start fishtest server
 systemctl start mongod.service
 systemctl start fishtest@{6543..6544}.service
+
+# add mongodb indexes
+sudo -i -u ${user_name} << 'EOF'
+${VENV}/bin/python ${HOME}/fishtest/fishtest/utils/create_indexes.py actions flag_cache pgns runs users
+EOF
 
 # add some default users:
 # "user00" (with password "user00"), as approver
