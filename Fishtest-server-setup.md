@@ -392,13 +392,15 @@ cd fishtest
 git config user.email "you@example.com"
 git config user.name "your_name"
 
-# add here the upstream branch to be tested
-#git remote add <your_upstream> https://github.com/<your_username>/fishtest
-#git pull --no-edit <your_upstream> <your_branch>
+# add here the upstream branches to be tested
+#git remote add <upstream_0> https://github.com/<username_0>/fishtest
+#git pull --no-edit <upstream_0> <branch_0>
+#git remote add <upstream_1> https://github.com/<username_1>/fishtest
+#git pull --no-edit <upstream_1> <branch_1>
 
-# add here the PR/PRs to be tested
-#git pull --no-edit origin pull/<PR_number>/head
-#git pull --no-edit origin pull/<PR_number>/head
+# add here the PRs to be tested
+#git pull --no-edit origin pull/<PR_number_0>/head
+#git pull --no-edit origin pull/<PR_number_1>/head
 
 cd worker
 arch_cpu=x86-64
