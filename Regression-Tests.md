@@ -3,23 +3,23 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 * Progress rate for the current development version (SF12 dev):
 
-![Progress rate SF12dev](https://imgur.com/ruyYzl7.png)
+![Progress rate SF12dev](https://imgur.com/lfReKHp.png)
 
 * Progress rate compared to previous 4 development periods (SF8, SF9, SF10 and SF11)
 
-![Progress rate compared to previous 4 runs (SF8, SF9, SF10 and SF11)](https://imgur.com/n008hXs.png)
+![Progress rate compared to previous 4 runs (SF8, SF9, SF10 and SF11)](https://imgur.com/MSJSiBy.png)
 
 * Continued progress since SF7
 
-![Continued progress since SF7](https://imgur.com/0tfDcwN.png)
+![Continued progress since SF7](https://imgur.com/89ArSwK.png)
 
 * Monthly progress rate compared
 
-![Monthly progress rate compared](https://imgur.com/1aJywxh.png)
+![Monthly progress rate compared](https://imgur.com/nA5jlBi.png)
 
 * Draw rate vs elo delta compared
 
-![Draw rate vs elo delta compared](https://imgur.com/RjWf5Q5.png)
+![Draw rate vs elo delta compared](https://imgur.com/McZ1fk0.png)
 
 ----------------------------
 
