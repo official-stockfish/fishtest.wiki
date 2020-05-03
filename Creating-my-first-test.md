@@ -78,14 +78,10 @@ echo "Done."
 
 1. In terminal, browse to the Stockfish folder
 2. Create a branch for your work `git checkout -b my_tuning_branch`
-3. Merge the tuning branch from the official master `git merge official/tune -m "merge official/tune"`
+3. Remove `const` qualifiers from the variables in the source code that you want to tune.
+4. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
 
-Remark: people unfamiliar with the Terminal or who don't manage to type commands for merging can try to do that in a graphical Git client. For instance, see the screenshots in this thread for instructions on how to do steps 1, 2, 3 when using GitHub Desktop: https://github.com/official-stockfish/Stockfish/pull/1525.
-
-4. Remove `const` qualifiers from the variables in the source code that you want to tune.
-5. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
-
-If possible, use single letters variable names for the parameters to tune, as this decreases network load, see https://github.com/official-stockfish/Stockfish/issues/1460.
+If possible, use short variable names for the parameters to tune, as this decreases network load, see https://github.com/official-stockfish/Stockfish/issues/1460.
 
  ```c++
  int myKing = 10, myQueen = 20; 
@@ -161,14 +157,13 @@ If possible, use single letters variable names for the parameters to tune, as th
 
 ### SPSA tests
 1. Go to https://tests.stockfishchess.org/tests/run
-1. Set the test branch and base branch **both to the tuning branch** and fill in the branch signatures.
 1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. For search parameters, normal TC tuning is usually preferred.
 1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using nodestimes, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The nodestime games will usually finish long before the time is up.
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
 1. **A good tune run exhibits a significant change in the tuned values while minimizing random change.** As a general rule, tuning many values at once (like a PSQT table) generate random change; while values which are only rarely used to score a position can have a hard time moving at all. Tweaking the ck value often helps to get a better result, with a higher ck forcing value change and a lower one reducing random change.
 
- Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0.
-1. Leave "SPSA clipping" and "SPSA rounding" at their defaults ("old" and "deterministic") unless you have tried the defaults already and seen poor convergence.  These are experimental options which should be used with care; for more details please see https://groups.google.com/forum/#!topic/fishcooking/LT55ExR0m9U
+ Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0 and empty intervals are not tuned.
+
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Click run test.
