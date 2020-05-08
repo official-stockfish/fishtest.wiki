@@ -92,7 +92,7 @@ If possible, use short variable names for the parameters to tune, as this decrea
  ```c++
  TUNE(myKing, myBonus, myValue);
  ```
- Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. 
+ Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. Note that the variables will only be allowed to vary in the range[0, 2*v], where v is the initial value. See also point 7.
 
  You can have multiple invocations of `TUNE` in different places. For example the code below is equivalent to the one above:
 
@@ -115,7 +115,7 @@ If possible, use short variable names for the parameters to tune, as this decrea
  ```
  You can add multiple functions and they will be called in the order you add them.
 
-7. By default, a variable `v` is tuned in the range `0` and `2 * v`. You can change that by adding a custom range as another argument to `TUNE` as follows:
+7. By default, a variable `v` is tuned in the range `0` and `2 * v`, and only that range is allowed for the parameter. You can change that by adding a custom range as another argument to `TUNE` as follows:
  
  ```c++
  TUNE(SetRange(-100, 100), myKing, myQueen); 
@@ -133,7 +133,7 @@ If possible, use short variable names for the parameters to tune, as this decrea
  ```
  so that the range for `myQueen` is default.
 
- Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below.
+ Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below. However, that range must be within the allowed range for the parameter (so reduced from what stockfish prints out).
 
 8. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
 9. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
