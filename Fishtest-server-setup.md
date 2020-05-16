@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04
 ```bash
 #!/bin/bash
-# 200429
+# 200516
 # to setup a fishtest server on Ubuntu, simply run: 
 # sudo -H bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -84,11 +84,12 @@ echo '' > fishtest.captcha.secret
 
 cat << EOF0 > .netrc
 # GitHub authentication to raise API rate limit
+# create a <personal-access-token> https://github.com/settings/tokens
 machine api.github.com
-login
-password
+login <personal-access-token>
+password x-oauth-basic
 EOF0
-chmod 400 .netrc
+chmod 600 .netrc
 EOF
 
 # install required packages
