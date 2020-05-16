@@ -89,3 +89,26 @@ icc                > Intel compiler
 To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
 
 By the way you can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command window, using the `kill` command on linux etc. The games played by your worker will be used by the framework but the total batch games number will be credited to the user that will complete your batch.
+
+## GitHub API requests rate limit
+
+The worker makes some GitHub API requests.
+GitHub sets these [rate limits](https://developer.github.com/v3/#rate-limiting):
+* 60 requests/hour for single IP address for unauthenticated requests
+* 5000 requests/hour for authenticated requests
+
+To avoid to hit the rate limit when running a big number of workers:
+* make an account on [GitHub](https://github.com)
+* create an authorization token from the [token creation page](https://github.com/settings/tokens), enabling "public_repo" scope, copy the <personal-access-token> number
+* write a text file `~/.netrc` (for Linux and Windows Subsystem for Linux) or `C:\Users\<Your_Username>\.netrc` (for Windows) in one of this ways:
+```
+machine api.github.com
+login <personal-access-token>
+password x-oauth-basic
+```
+or
+```
+machine api.github.com
+login <your_github_username>
+password <personal-access-token>
+```
