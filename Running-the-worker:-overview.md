@@ -99,7 +99,7 @@ GitHub sets these [rate limits](https://developer.github.com/v3/#rate-limiting):
 
 To avoid to hit the rate limit when running a big number of workers:
 * make an account on [GitHub](https://github.com)
-* create an authorization token from the [token creation page](https://github.com/settings/tokens), enabling "public_repo" scope, copy the <personal-access-token> number
+* create an authorization token from the [token creation page](https://github.com/settings/tokens), enabling "public_repo" scope, copy the `<personal-access-token>` number
 * write a text file `~/.netrc` (for Linux and Windows Subsystem for Linux) or `C:\Users\<Your_Username>\.netrc` (for Windows) in one of this ways:
 ```
 machine api.github.com
