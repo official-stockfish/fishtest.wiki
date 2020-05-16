@@ -97,10 +97,13 @@ GitHub sets these [rate limits](https://developer.github.com/v3/#rate-limiting):
 * 60 requests/hour for single IP address for unauthenticated requests
 * 5000 requests/hour for authenticated requests
 
-To avoid to hit the rate limit when running a big number of workers:
-* make an account on [GitHub](https://github.com)
-* create an authorization token from the [token creation page](https://github.com/settings/tokens), enabling "public_repo" scope, copy the `<personal-access-token>` number
-* write a text file `~/.netrc` (for Linux and Windows Subsystem for Linux) or `C:\Users\<Your_Username>\.netrc` (for Windows) in one of this ways:
+The lower rate is perfectly fine for the majority of CPU contributors, to switch to the higher rate:
+* login on your GitHub account (sign up for a free account on [GitHub](https://github.com))
+* from the [token creation page](https://github.com/settings/tokens) create a new authorization token enabling the "public_repo" scope, copy the `<personal-access-token>` number
+* create a text file:
+  * Linux and Windows Subsystem for Linux: `touch ${HOME}/.netrc && chmod 600 touch ${HOME}/.netrc`
+  * Windows: `C:\Users\<Your_Username>\.netrc` or `C:\Users\<Your_Username>\_netrc` (check your $HOME)
+* write this content:
 ```
 machine api.github.com
 login <personal-access-token>
