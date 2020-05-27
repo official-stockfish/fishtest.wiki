@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04
 ```bash
 #!/bin/bash
-# 200523
+# 200527
 # to setup a fishtest server on Ubuntu, simply run: 
 # sudo -H bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -85,9 +85,9 @@ echo '' > fishtest.captcha.secret
 cat << EOF0 > .netrc
 # GitHub authentication to raise API rate limit
 # create a <personal-access-token> https://github.com/settings/tokens
-machine api.github.com
-login <personal-access-token>
-password x-oauth-basic
+#machine api.github.com
+#login <personal-access-token>
+#password x-oauth-basic
 EOF0
 chmod 600 .netrc
 EOF
@@ -95,7 +95,7 @@ EOF
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
 apt purge -y apache2 apache2-data apache2-doc apache2-utils apache2-bin
-apt install -y ufw git bash-completion nginx mutt curl cpulimit
+apt install -y ufw git bash-completion nginx mutt curl
 
 # configure ufw
 ufw allow ssh
@@ -171,7 +171,7 @@ systemctl enable nginx.service
 systemctl restart nginx.service
 
 # install python
-apt install -y python3 python3-pip python3-venv
+apt install -y python3 python3-venv
 
 # install mongodb community edition
 wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add -
