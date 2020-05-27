@@ -118,6 +118,6 @@ This question comes up after almost every regression test. Note that regression 
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
 
-- Elo estimates also come with typically large error bars. Takes this into account when adding Elo estimates.
+- Elo estimates also come with typically large error bars. Take this into account when adding Elo estimates.
 
 - Elo estimates are biased. Actually this has to be qualified. The Elo estimates are unbiased if one takes _all_ patches into account, both passed and non-passed ones. However the Elo estimates extracted from passing patches only are biased. As a result, the Elo gain measured by a regression test will typically be less than the sum of the estimated Elo gains of the individual patches since the previous regression test.  
