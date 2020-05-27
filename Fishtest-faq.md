@@ -107,3 +107,17 @@ make clean
 make -j ARCH=x86-64-modern COMPILER=mpic++ build
 mpirun -np 4 ./stockfish bench
 ```
+
+### Why is the regression test bad? ###
+
+This question comes up after almost every regression test. Note that regression tests are not actually run to detect regressions but to get an idea of SF's progress over time. But what if the result is disappointingly low? 
+
+- First of all: wait till the test is finished. Drawing conclusions from an unfinished test is statistically meaningless.
+
+- Look at the error bars. The previous test may have been a lucky run and the current one is perhaps an unlucky one.
+
+- Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
+
+- Elo estimates also come with typically large error bars. Takes this into account when adding Elo estimates.
+
+- Elo estimates are biased. Actually this has to be qualified. The Elo estimates are unbiased if one takes _all_ patches into account, both passed and non-passed ones. However the Elo estimates extracted from passing patches only are biased. As a result, the Elo gain measured by a regression test will typically be less than the sum of the estimated Elo gains of the individual patches since the previous regression test.  
