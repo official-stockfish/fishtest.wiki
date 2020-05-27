@@ -4,10 +4,10 @@ Read [[Running the worker: overview]] before installing the worker.
 
 ## Minimal worker setup
 
-To run the worker on Ubuntu install the required packages and clone fishtest with git:
+To run the worker on Ubuntu 18.04 install the required packages and clone fishtest with git:
 ```
 sudo apt update
-sudo apt install -y python3 python3-pip python3-requests git build-essential
+sudo apt install -y python3 python3-requests git build-essential
 git clone https://github.com/glinscott/fishtest.git
 ```
 Run the worker with:
@@ -31,7 +31,7 @@ sudo -H bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
 ```bash
 #!/bin/bash
 # setup_worker.sh
-# to setup a fishtest worker on Ubuntu, simply run: 
+# to setup a fishtest worker on Ubuntu 18.04, simply run: 
 # sudo -H bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
 
 # replace YOUR_USERNAME and YOUR_PASSWORD with your fishtest username and password
@@ -44,7 +44,7 @@ n_cores="NUMBER_OF_CORES"
 
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-apt install -y python3 python3-pip python3-venv git build-essential 
+apt install -y python3 python3-venv git build-essential 
 
 # new linux account used to run the worker
 worker_user='fishtest'
