@@ -108,7 +108,7 @@ make -j ARCH=x86-64-modern COMPILER=mpic++ build
 mpirun -np 4 ./stockfish bench
 ```
 
-### Why is the regression test bad? ###
+#### Why is the regression test bad? ####
 
 This question comes up after almost every regression test. Note that regression tests are not actually run to detect regressions but to get an idea of SF's progress over time, which is impressive. See
 
