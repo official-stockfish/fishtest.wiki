@@ -110,13 +110,19 @@ mpirun -np 4 ./stockfish bench
 
 ### Why is the regression test bad? ###
 
-This question comes up after almost every regression test. Note that regression tests are not actually run to detect regressions but to get an idea of SF's progress over time. But what if the result is disappointingly low? 
+This question comes up after almost every regression test. Note that regression tests are not actually run to detect regressions but to get an idea of SF's progress over time, which is impressive. See
+
+https://github.com/glinscott/fishtest/wiki/Regression-Tests
+
+But what if the result is disappointingly low? 
 
 - First of all: wait till the test is finished. Drawing conclusions from an unfinished test is statistically meaningless.
 
 - Look at the error bars. The previous test may have been a lucky run and the current one is perhaps an unlucky one.
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
+
+- Regression tests are run with a "human" book whereas for testing patches a book is used that maximizes Elo resolution. So the results of regression tests are somewhat compressed.
 
 - Elo estimates also come with typically large error bars. Take this into account when adding Elo estimates.
 
