@@ -114,7 +114,7 @@ This question comes up after almost every regression test. Note that regression 
 
 https://github.com/glinscott/fishtest/wiki/Regression-Tests
 
-But what if the result is disappointingly low? 
+But what if the result is disappointingly low? Usually there is little reason to worry.
 
 - First of all: wait till the test is finished. Drawing conclusions from an unfinished test is statistically meaningless.
 
