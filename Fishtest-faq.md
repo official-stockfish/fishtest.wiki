@@ -122,7 +122,7 @@ But what if the result is disappointingly low? Usually there is little reason to
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
 
-- Regression tests are run with a "human" book whereas for testing patches a book is used that maximizes Elo resolution. So the results of regression tests are somewhat compressed.
+- Regression tests are run with a "human" book whereas for testing patches a book is used that maximizes Elo resolution. So the results of regression tests are compressed by a factor of 0.65.
 
 - Elo estimates also come with typically large error bars. Take this into account when adding Elo estimates.
 
