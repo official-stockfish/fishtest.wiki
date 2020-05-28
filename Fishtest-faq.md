@@ -118,12 +118,10 @@ But still... what if the result of a regression test is disappointingly low? Usu
 
 - First of all: wait till the test is finished. Drawing conclusions from an unfinished test is statistically meaningless.
 
-- Look at the error bars. The previous test may have been a lucky run and the current one is perhaps an unlucky one.
+- Look at the error bars. The previous test may have been a lucky run and the current one is perhaps an unlucky one. Note that error bar is for the Elo relative to the fixed release (base). Differences between two such Elo estimates have nearly double the statistical error (2-3 Elo)
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
 
-- Regression tests are run with a "human" book whereas for testing patches a book is used that maximizes Elo resolution. So the results of regression tests are compressed, currently by a factor of around 0.65.
+- Regression tests are run with a book based on human games (8moves_v3.pgn) whereas for testing patches a book is used that maximizes Elo resolution (noob_3moves.epd). So the results of regression tests are compressed, currently by a factor of around 0.65, relative to what would be obtained with the testing book.
 
-- Elo estimates of patches typically come with large error bars. Take this into account when adding Elo estimates.
-
-- Elo estimates of patches are biased. Actually this has to be qualified. The Elo estimates are unbiased if one takes _all_ patches into account, both passed and non-passed ones. However the Elo estimates extracted from passing patches only are biased. As a result, the Elo gain measured by a regression test will typically be less than the sum of the estimated Elo gains of the individual patches since the previous regression test.  
+- Elo estimates of single patches (SPRT runs) typically come with large error bars. Take this into account when adding Elo estimates. Furthermore, Elo estimates of passing patches are biased. The SPRT Elo estimates are only unbiased if one takes _all_ patches into account, both passed and non-passed ones. As a result, the Elo gain measured by a regression test will typically be less than the sum of the estimated Elo gains of the individual patches since the previous regression test.  
