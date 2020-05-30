@@ -114,11 +114,11 @@ First note that regression tests are not actually run to detect regressions. SF 
 
 https://github.com/glinscott/fishtest/wiki/Regression-Tests
 
-But still... what if the result of a regression test is disappointingly low? Usually there is little reason to worry.
+But still... what if the Elo outcome of a regression test is disappointingly low? Usually there is little reason to worry.
 
 - First of all: wait till the test is finished. Drawing conclusions from an unfinished test is statistically meaningless.
 
-- Look at the error bars. The previous test may have been a lucky run and the current one is perhaps an unlucky one. Note that the error bar is for the Elo relative to the fixed release (base). Differences between two such Elo estimates have nearly double the statistical error (2-3 Elo)
+- Look at the error bars. The previous test may have been a lucky run and the current one is perhaps an unlucky one. Note that the error bar is for the Elo relative to the fixed release (base). Differences between two such Elo estimates have nearly double the statistical error (2-3 Elo).
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
 
