@@ -7,3 +7,7 @@ Note that tuning games are NOT stored and that PGN files are not available until
 All LTC games are archived in a compressed format (.bz2) on a Google drive:
 
 https://drive.google.com/open?id=1fR2gmzKpxjomb4GhyOLcNDFCodzSXq-O
+
+Yearly collections are available as .zip:
+
+https://drive.google.com/drive/folders/1OcJHHOOjSsKehZRmQbf8o5lgBFlpFyhz?usp=sharing
