@@ -3,15 +3,15 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 * Progress rate for the current development version (SF12 dev):
 
-![Progress rate SF12dev](https://imgur.com/ZqbeQzj.png)
+![Progress rate SF12dev](https://imgur.com/QnJqihK.png)
 
 * Progress rate compared to previous 4 development periods (SF8, SF9, SF10 and SF11)
 
-![Progress rate compared to previous 4 runs (SF8, SF9, SF10 and SF11)](https://imgur.com/xkiR0ZG.png)
+![Progress rate compared to previous 4 runs (SF8, SF9, SF10 and SF11)](https://imgur.com/UQQ6OEb.png)
 
 * Continued progress since SF7
 
-![Continued progress since SF7](https://imgur.com/OmCDjxM.png)
+![Continued progress since SF7](https://imgur.com/DXkqwBd.png)
 
 * Monthly progress rate compared
 
@@ -19,11 +19,11 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 * Draw rate vs elo delta compared - single core
 
-![Draw rate vs elo delta compared - single core](https://imgur.com/nMlm74n.png)
+![Draw rate vs elo delta compared - single core](https://imgur.com/TlyJGnM.png)
 
 * Draw rate vs elo delta compared - 8 cores
 
-![Draw rate vs elo delta compared - 8 cores](https://imgur.com/TaxLuma.png)
+![Draw rate vs elo delta compared - 8 cores](https://imgur.com/9Gbn8SS.png)
 ----------------------------
 
 #### Fishtest links ####
