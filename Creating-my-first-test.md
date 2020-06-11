@@ -181,7 +181,7 @@ Definitions:
 * *bug* = a bug which has been discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) or as an issue in github and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
 * *STC* = Short time control (10+0.1)
 * *LTC* = Long time control (60+0.6)
-* *TC* = time control, should almost always be STC or LTC, but exceptionally (e.g. testing time managment) can be 40/10 or 40/10+0.1 (40 moves in 10s or 10s + increment), or 10+0 (sudden death).
+* *TC* = time control, should almost always be STC or LTC, but exceptionally (e.g. testing time management) can be 40/10 or 40/10+0.1 (40 moves in 10s or 10s + increment), or 10+0 (sudden death).
 * *SPRT(x,y)* = SPRT test with elo0 = x and elo1 = y
 
 The following recommendations to choose the right parameters can be best understood with the [graphical SPRT calculator](https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.61&rms-bias=0), which draws nice curves displaying pass-rate and average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard tests parameters.
@@ -274,7 +274,7 @@ In case you have access to Linux, the most reliable way is to use the amazing [p
 
 `$ sudo perf stat -r 5 -a -B -e cycles:u,instructions:u ./stockfish bench > /dev/null `
 
-This command will run bench 5 times, counting instructions and cycles and averaging. At the end a report will be print:
+This command will run bench 5 times, counting instructions and cycles and averaging. At the end a report will be printed:
 
 ```
  Performance counter stats for 'system wide' (5 runs):
@@ -324,5 +324,5 @@ Thanks for reading, have fun :-)
 
 ### Advanced options
 
-The section advanced options in the test creation page contain options which should toggled on/off only by advanced users. Currently, the only advanced option is: 
+The section advanced options in the test creation page contain options which should be toggled on/off only by advanced users. Currently, the only advanced option is: 
 * Auto-purge: toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manner. 
