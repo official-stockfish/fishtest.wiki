@@ -1,8 +1,8 @@
 ## MSYS2 & MinGW-w64
 
-MSYS2 is software distribution and a building platform for Windows. It provides an Unix-like environment, a command-line interface and a software repository making it easy to install software on Windows or build software on Windows with the GCC compiler. Read on the MSYS2 wiki the [installation instruction](https://github.com/msys2/msys2/wiki/MSYS2-installation) and the short [introduction](https://github.com/msys2/msys2/wiki/MSYS2-introduction) to understand MSYS2 subsystems and shelles.
+MSYS2 is software distribution and a building platform for Windows. It provides an Unix-like environment, a command-line interface and a software repository making it easy to install software on Windows or build software on Windows with the GCC compiler. Read on the MSYS2 wiki the [installation instruction](https://github.com/msys2/msys2/wiki/MSYS2-installation) and the short [introduction](https://github.com/msys2/msys2/wiki/MSYS2-introduction) to understand MSYS2 subsystems and shells.
 
-### TL;DR: MSYS2 subsystems, shelles, installation
+### TL;DR: MSYS2 subsystems, shells, installation
 
 MSYS2 consists of three subsystems and their corresponding package repositories, `msys2`, `mingw32`, and `mingw64`:
 * the `mingw` subsystems provide native Windows programs that use Win32 API.
