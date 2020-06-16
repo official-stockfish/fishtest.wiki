@@ -1,30 +1,42 @@
-## MSYS2 & MinGW-w64
+## Windows Settings
 
-MSYS2 is software distribution and a building platform for Windows. It provides an Unix-like environment, a command-line interface and a software repository making it easy to install software on Windows or build software on Windows with the GCC compiler. Read on the MSYS2 wiki the [installation instruction](https://github.com/msys2/msys2/wiki/MSYS2-installation) and the short [introduction](https://github.com/msys2/msys2/wiki/MSYS2-introduction) to understand MSYS2 subsystems and shells.
+You may need to turn off _"Force randomization for images (Mandatory ASLR)"_ and _"Randomize memory allocations (Bottom-up ASLR)"_ via `Windows Security` >> `App & Browser Control` >> `Exploit Protection Settings` for the following tutorial to work.
 
-### TL;DR: MSYS2 subsystems, shells, installation
+## About MSYS2 & MinGW-w64
 
-MSYS2 consists of three subsystems and their corresponding package repositories, `msys2`, `mingw32`, and `mingw64`:
-* the `mingw` subsystems provide native Windows programs that use Win32 API.
-* the `msys2` subsystem provides an emulated mostly-POSIX-compliant environment based on Cygwin.
+MSYS2 is software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler. Refer to the [MSYS2 wiki](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and shells.
 
-Every subsystem has an associated "shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly:
-* *MSYS2 MinGW 64-bit*, used to build Windows native 64 bit applications.
-* *MSYS2 MinGW 32-bit*, used to build Windows native 32 bit applications.
-* *MSYS2 MSYS*, used to build POSIX application.
+MSYS2 consists of three subsystems, `msys2`, `mingw32`, and `mingw64`:
+* The `mingw32` and `mingw64' subsystems are native Windows applications that use Win32 API.
+* The `msys2` subsystem provides an emulated mostly-POSIX-compliant environment based on Cygwin.
 
-Download and install [MSYS2](http://msys2.github.io/), use the 64 bit or 32 bit installer according your operating system, and update the MSYS2 packages:
-1. update the core packages executing `pacman -Syuu`, when requested close the windows pushing the top right X button
-2. open a *MSYS2 MSYS* shell and update the others packages executing `pacman -Syuu`
+Each subsystem has an associated "shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly:
+* *MSYS2 MinGW 64-bit*, used to build Windows-native 64-bit applications.
+* *MSYS2 MinGW 32-bit*, used to build Windows-native 32-bit applications.
+* *MSYS2 MSYS*, used to build POSIX applications.
 
-The default setting installs MSYS2 in to *C:\msys64* folder, the user home is the folder *C:\msys64\home\<your_username>* 
- (*C:\msys32* for 32 bit Windows).
+## Installing and Updating MSYS2
 
-### Build Stockfish
+1. Run `dxdiag` and look under `System` >> `System Information` >> `Operating System` to check whether you have a 32-bit or a 64-bit version of Windows.
+2a. 64-bit Windows: Download and install the [one-click installer for MSYS2](http://msys2.github.io/).
+2b. 32-bit Windows: MSYS2 no longer officially supports 32-bit builds, but you can download the last official 32-bit (i686) release [here](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17). 
+3. Run `MSYS2 MSYS`.
+4. Update the core packages by typing and executing `pacman -Syuu`. When prompted, close the window.
+5. Run `MSYS2 MSYS` again.
+6. Update the remaining packages by typing and executing `pacman -Syuu` again.
 
-Write with a text editor this bash script.
+By default, MSYS2 will be installed to `C:\msys64` (or `C:\msys32`), and your home directory will be `C:\msys64\home\<your_username>`. Note that within the MSYS2 shell, paths are written differently:
 
-* 64 bit Windows: open a *MSYS2 MinGW 64-bit* shell and start `bash makefish.sh`
+* Windows path: `C:\msys64`
+* Unix-like path: `/c/msys64`
+* Windows path: `C:\msys64\home`
+* Unix-like path: `/home` or `/c/msys64/home`
+
+## Building Stockfish
+
+1. Using your favorite text editor, copy and paste the following bash script, calling it `makefish.sh`:
+
+* 64-bit Windows
 
 ```bash
 #!/bin/bash
@@ -71,7 +83,7 @@ make clean
 cd
 ```
 
-* 32 bit Windows: open a *MSYS2 MinGW 32-bit* shell and start `bash makefish.sh`
+* 32-bit Windows
 
 ```bash
 #!/bin/bash
@@ -102,7 +114,13 @@ make clean
 cd
 ```
 
-### Using other MinGW-w64 with MSYS2
+2. Run `MSYS2 MSYS`.
+3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`.)
+4. Run the scrcipt by typing and executing `bash makefish.sh`.
+
+Note that you can also use `ls` to list the files and folders in a directory, similar to how you would use `dir` in Windows.
+
+## Using other MinGW-w64 with MSYS2
 To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instruction (Windows 64 bit):
 1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 8.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z), extract the *mingw64* folder renaming it to *mingw64-810*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-810\bin*
 
