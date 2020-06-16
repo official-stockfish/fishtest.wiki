@@ -4,7 +4,7 @@ You may need to turn off _"Force randomization for images (Mandatory ASLR)"_ and
 
 ## About MSYS2 & MinGW-w64
 
-MSYS2 is software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler. Refer to the [MSYS2 wiki](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and shells.
+MSYS2 is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
 
 MSYS2 consists of three subsystems, `msys2`, `mingw32`, and `mingw64`:
 * The `mingw32` and `mingw64' subsystems are native Windows applications that use Win32 API.
@@ -14,6 +14,8 @@ Each subsystem has an associated "shell", which is essentially a set of environm
 * *MSYS2 MinGW 64-bit*, used to build Windows-native 64-bit applications.
 * *MSYS2 MinGW 32-bit*, used to build Windows-native 32-bit applications.
 * *MSYS2 MSYS*, used to build POSIX applications.
+
+Refer to the [MSYS2 wiki](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and shells.
 
 ## Installing and Updating MSYS2
 
