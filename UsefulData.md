@@ -3,22 +3,17 @@
 Data that shows dependance of elo difference between SFdev of october 2018 and older versions of Stockfish depending on contempt value.
 Upper and lower bounds represent value with maximum error.
 
-![](https://i.imgur.com/hnckGJO.png)
-![](https://i.imgur.com/0zRWEEF.png)
-![](https://i.imgur.com/O7krCsC.png)
-![](https://i.imgur.com/IjAUWDc.png)
-![](https://i.imgur.com/B1w9N05.png)
-![](https://i.imgur.com/NP0HPuT.png)
-
-Hash = 4 - the same number used at STC
-
-![](https://i.imgur.com/pdYUcP0.png)
-
+| opponent  | STC                      | LTC                      |
+|-----------|--------------------------|--------------------------|
+| 7         | <img src="https://i.imgur.com/hnckGJO.png" width="400"> | <img src="https://i.imgur.com/0zRWEEF.png" width="400"> |
+| 8         | <img src="https://i.imgur.com/O7krCsC.png" width="400"> | <img src="https://i.imgur.com/IjAUWDc.png" width="400"> |
+| 9         | <img src="https://i.imgur.com/B1w9N05.png" width="400"> | <img src="https://i.imgur.com/pdYUcP0.png" width="400"> |
 
 Full data with values https://docs.google.com/spreadsheets/d/1R_eopD8_ujlBbt_Q0ygZMvuMsP1sc4UyO3Md4qL1z5M/edit#gid=1878521689
 
 ## Depth vs. TC
-![Depth_vs_TC](https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png)
+<img src="https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png" width="800">
+
 roughly speaking completedDepth is ~16 at STC, and ~21 at LTC around move 25.
 
 Obviously, this depends a bit on hardware, and the variance is pretty large (sigma=+-3)
@@ -40,7 +35,7 @@ see https://github.com/official-stockfish/Stockfish/issues/1859#issuecomment-449
 
 discussed here https://github.com/official-stockfish/Stockfish/pull/2401#issuecomment-552768526
 
-![TC dependence of futility pruning and singular extension](https://user-images.githubusercontent.com/4202567/68650355-17d53900-0525-11ea-9d5d-b2482e7e73cf.png)
+<img src="https://user-images.githubusercontent.com/4202567/68650355-17d53900-0525-11ea-9d5d-b2482e7e73cf.png" width="800">
 
 ## Elo contributions from various evaluation terms
 See spreadsheet at: https://github.com/official-stockfish/Stockfish/files/3828738/Stockfish.Feature.s.Estimated.Elo.worth.1.xlsx
@@ -105,7 +100,7 @@ So, 1 -> 8 threads has about 83% scaling efficiency (327 / (327 + 66)) using thi
 
 ## Elo from speedups
 
-![](https://user-images.githubusercontent.com/4202567/77511220-ea07e580-6e70-11ea-9c25-1c3bfeca7b31.png)
+<img src="https://user-images.githubusercontent.com/4202567/77511220-ea07e580-6e70-11ea-9c25-1c3bfeca7b31.png" width="800">
 
 for small speedups (<~5%) the linear estimate can be used that gives Elo gain as a function of speedup percentage (x) as:
 
@@ -133,7 +128,7 @@ note that numbers will depend on the precise hardware. The model was verified qu
 
 ## Distribution of lengths of games at LTC (60+0.6) on fishtest
 
-![LTC game length distribution](https://user-images.githubusercontent.com/4202567/80273698-ed42fb00-86d4-11ea-8a69-ac1803cff7a3.png)
+<img src="https://user-images.githubusercontent.com/4202567/80273698-ed42fb00-86d4-11ea-8a69-ac1803cff7a3.png" width="800">
 
 in a collection of a few million games, the longest was [902 plies](https://github.com/protonspring/Stockfish/files/4532568/long.pgn.txt). 
 
@@ -142,7 +137,7 @@ in a collection of a few million games, the longest was [902 plies](https://gith
 The following graphs give information on the Win-Loss-Draw (WLD) statistics, relating them to score, move number, and material count. They answer the question 'What fraction of positions that have a given score + (move number/ material) in fishtest LTC, have a Win a Loss or a Draw ?'.
 
 ### for all positions 
-<img src="https://user-images.githubusercontent.com/4202567/84799497-a0a4dd80-affc-11ea-9556-68ddd94a5967.png" width="600">
+<img src="https://user-images.githubusercontent.com/4202567/84799497-a0a4dd80-affc-11ea-9556-68ddd94a5967.png" width="800">
 
 ### for positions grouped by move number
 |Win  | Draw          |
