@@ -136,3 +136,23 @@ note that numbers will depend on the precise hardware. The model was verified qu
 ![LTC game length distribution](https://user-images.githubusercontent.com/4202567/80273698-ed42fb00-86d4-11ea-8a69-ac1803cff7a3.png)
 
 in a collection of a few million games, the longest was [902 plies](https://github.com/protonspring/Stockfish/files/4532568/long.pgn.txt). 
+
+## Win-Loss-Draw statistics of LTC games on fishtest
+
+The following graphs give information on the Win-Loss-Draw (WLD) statistics, relating them to score, move number, and material count. They answer the question 'What fraction of positions that have a given score + (move number/ material) in fishtest LTC, have a Win a Loss or a Draw ?'.
+
+### for all positions 
+<img src="https://user-images.githubusercontent.com/4202567/84799497-a0a4dd80-affc-11ea-9556-68ddd94a5967.png" width="600">
+
+### for positions grouped by move number
+|Win  | Draw          |
+|-----|---------------|
+|   <img src="https://user-images.githubusercontent.com/4202567/84799570-bca87f00-affc-11ea-91cd-587f22097638.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/84799555-b6b29e00-affc-11ea-85c5-14dcbf829025.png" width="400">       |
+
+
+### for positions grouped by material value (summing pieces using values 1, 3, 3, 5, 9)
+
+|Win  | Draw          |
+|-----|---------------|
+|   <img src="https://user-images.githubusercontent.com/4202567/84799518-a8fd1880-affc-11ea-8304-2988c4240b53.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/84799537-aef2f980-affc-11ea-8c17-68b877e438a5.png" width="400">       |
+
