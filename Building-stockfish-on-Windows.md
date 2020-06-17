@@ -120,6 +120,13 @@ cd
 3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`.)
 4. Run the scrcipt by typing and executing `bash makefish.sh`.
 
+If you see an error like `make[2]: g++: No such file or directory`, add a line to `makefish.sh` that adds your compiler path to your PATH environment variable, for example:
+
+```bash
+# add path to g++ compiler to PATH
+PATH="${PATH}:/c/msys64/mingw64/bin"
+``` 
+
 Note that you can also use `ls` to list the files and folders in a directory, similar to how you would use `dir` in Windows.
 
 ## Using other MinGW-w64 with MSYS2
