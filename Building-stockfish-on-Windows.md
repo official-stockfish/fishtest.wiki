@@ -7,7 +7,7 @@ You may need to turn off _"Force randomization for images (Mandatory ASLR)"_ and
 MSYS2 is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
 
 MSYS2 consists of three subsystems, `msys2`, `mingw32`, and `mingw64`:
-* The `mingw32` and `mingw64' subsystems are native Windows applications that use Win32 API.
+* The `mingw32` and `mingw64` subsystems are native Windows applications that use Win32 API.
 * The `msys2` subsystem provides an emulated mostly-POSIX-compliant environment based on Cygwin.
 
 Each subsystem has an associated "shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly:
