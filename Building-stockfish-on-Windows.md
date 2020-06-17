@@ -20,8 +20,9 @@ Refer to the [MSYS2 wiki](https://www.msys2.org/) for more detailed information 
 ## Installing and Updating MSYS2
 
 1. Run `dxdiag` and look under `System` >> `System Information` >> `Operating System` to check whether you have a 32-bit or a 64-bit version of Windows.
-2a. 64-bit Windows: Download and install the [one-click installer for MSYS2](http://msys2.github.io/).
-2b. 32-bit Windows: MSYS2 no longer officially supports 32-bit builds, but you can download the last official 32-bit (i686) release [here](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17). 
+2. Download and install MSYS2.
+* 64-bit Windows: Download and install the [one-click installer for MSYS2](http://msys2.github.io/).
+* 32-bit Windows: MSYS2 no longer officially supports 32-bit builds, but you can download the last official 32-bit (i686) release [here](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17). 
 3. Run `MSYS2 MSYS`.
 4. Update the core packages by typing and executing `pacman -Syuu`. When prompted, close the window.
 5. Run `MSYS2 MSYS` again.
