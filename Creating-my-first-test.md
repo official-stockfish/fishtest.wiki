@@ -146,9 +146,10 @@ If possible, use short variable names for the parameters to tune, as this decrea
 ### Standard tests
 
 1. Go to https://tests.stockfishchess.org/tests/run
-1. Fill the "test branch" field with the name of the branch `passed_pawns`, and the "test signature" field with the bench output of your patch `4190940`. If you added a line containing "Bench: [the bench of the patch]" to the commit message, you don't need to insert this information.
-1. Do the same for "base branch" and "base signature": in base branch usually `master`, and in base signature the bench output for master branch. This field defaults to the bench of the latest master on the official repository.
-1. Make sure your test repo is correct (has no trailing slash, eg. https://github.com/yourname/Stockfish)
+1. Fill in the "test branch" field with the name of your branch, e.g. `my_branch`. This *MUST* exactly match the actual name of the branch on github! (It will not be deduced from your test repo link.)
+1. Fill in the "test signature" field with the bench output of your patch, e.g. `4190940`. If you added a line containing "Bench: [the bench of the patch]" to the commit message, you don't need to insert this information.
+1. Do the same for "base branch" and "base signature". (The base branch is usually `master`, and the base signature defaults to the bench output for the official repository's current master branch.)
+1. Fill in the "test repo" field with the link to the *BASE* github repo of your fork of Stockfish, with no trailing slash, e.g. `https://github.com/yourname/Stockfish`. This is *NOT* a link to the repo of the test branch itself. Your "test repo" will remain constant for all of your tests across all of your branches.
 1. Fill in the notes describing your change
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
 1. Click run test.
