@@ -1,6 +1,6 @@
 # Collection of useful data concerning SF
 ## Contempt measurements
-Data that shows dependance of elo difference between SFdev of october 2018 and older versions of Stockfish depending on contempt value.
+Data that shows dependance of elo difference between SFdev of october 2018 and older versions of Stockfish depending on contempt value (The SFdev used is approx. 40Elo above SF9).
 Upper and lower bounds represent value with maximum error.
 
 | opponent  | STC                      | LTC                      |
