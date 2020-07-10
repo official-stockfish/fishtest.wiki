@@ -16,7 +16,7 @@
 ### Running the Worker
 Launch the `ONE_CLICK_RUN.bat` file. That's it.
 
-**You don't have that file?  Download the portable worker setup and run the `PROFILER` file.  See instructions below.**
+**You don't have that file?  Download the portable worker setup and run the `PROFILER` file.  See [a video](https://www.youtube.com/watch?v=5acVpXBNOR4&t=2s&ab_channel=Ricoh06) or the instructions below.**
 
 ***
 
