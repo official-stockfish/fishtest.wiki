@@ -26,13 +26,13 @@ Use this script:
 
 Write your fishtest credentials and the number of cores to be dedicated to fishtest at the start of the script, and run the script with:
 ```bash
-sudo -H bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
+sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
 ```
 ```bash
 #!/bin/bash
 # setup_worker.sh
 # to setup a fishtest worker on Ubuntu 18.04, simply run: 
-# sudo -H bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
+# sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
 
 # replace YOUR_USERNAME and YOUR_PASSWORD with your fishtest username and password
 # and NUMBER_OF_CORES with the number of cores to be contributed
