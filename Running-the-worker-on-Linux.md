@@ -68,8 +68,8 @@ EOF
 # this uses the fish.exit file to stop the worker after writing the configuration file 
 sudo -i -u ${worker_user} << EOF
 python3 -m venv \${VENV}
-\${VENV}/bin/pip install --upgrade pip setuptools wheel
-\${VENV}/bin/pip install requests
+\${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
+\${VENV}/bin/python3 -m pip install requests
 
 arch_cpu=x86-64
 
