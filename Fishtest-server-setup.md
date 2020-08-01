@@ -4,7 +4,7 @@
    2. (optional to use https) writing your fully qualified domain name in the variable `hostname` 
 3. Run the setup script with:
   ```
-  sudo -H bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
+  sudo bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
   ```
 4. Open a web browser using the ip_address of the fishtest server (http://ip_address/login) and create some tests with these users:
    * user00 (with password user00), to approve test
@@ -35,7 +35,7 @@
 #!/bin/bash
 # 200801
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
-# sudo -H bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
+# sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
 # to use fishtest connect a browser to:
 # http://<ip_address> or http://<fully_qualified_domain_name>
@@ -305,7 +305,7 @@ EOF
 
 #### Let's Encrypt setup script for Ubuntu 18.04
 ```bash
-# sudo -H bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
+# sudo bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
 # install certbot to setup let's encrypt
 # https://certbot.eff.org/
 # requires a DNS and a fully qualified domain name as servername
@@ -326,7 +326,7 @@ Use this script to test a PR/branch
 ```bash
 #!/bin/bash
 # to update a fishtest server simply run:
-# sudo -H bash update_fishtest.sh 2>&1 | tee update_fishtest.sh.log
+# sudo bash update_fishtest.sh 2>&1 | tee update_fishtest.sh.log
 #
 # to use fishtest connect a browser to:
 # http://<ip_address>
