@@ -30,11 +30,11 @@
   sudo systemctl stop fishtest_dbg.service
   ```
 
-#### setup script for Ubuntu 18.04
+#### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 200527
-# to setup a fishtest server on Ubuntu, simply run: 
+# 200801
+# to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo -H bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
 # to use fishtest connect a browser to:
@@ -137,7 +137,7 @@ server {
         proxy_set_header X-Forwarded-Host   \$host:\$server_port;
         proxy_set_header X-Forwarded-Port   \$server_port;
 
-        client_max_body_size        10m;
+        client_max_body_size        100m;
         client_body_buffer_size     128k;
         proxy_connect_timeout       60s;
         proxy_send_timeout          90s;
@@ -173,18 +173,18 @@ systemctl restart nginx.service
 # install python
 apt install -y python3 python3-venv
 
-# install mongodb community edition
-wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add -
-echo "deb [ arch=amd64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.2.list
+# install mongodb community edition for Ubuntu 18.04 (bionic), change for other releases
+wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -
+echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
 apt update
 apt install -y mongodb-org
 
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 1.50
+#      cacheSizeGB: 1.00
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.50/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.00/' /etc/mongod.conf
 
 # download fishtest
 sudo -i -u ${user_name} << EOF
@@ -197,9 +197,9 @@ EOF
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
-${VENV}/bin/pip install --upgrade pip setuptools wheel
+${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 cd ${HOME}/fishtest/fishtest
-${VENV}/bin/pip install -e .
+${VENV}/bin/python3 -m pip install -e .
 EOF
 
 # install fishtest as systemd service
@@ -361,9 +361,9 @@ git config user.name 'your_name'
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
-${VENV}/bin/pip install --upgrade pip setuptools wheel
+${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 cd ${HOME}/fishtest/fishtest
-${VENV}/bin/pip install -e .
+${VENV}/bin/python3 -m pip install -e .
 EOF
 
 # start fishtest
