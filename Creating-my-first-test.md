@@ -75,7 +75,7 @@ echo "Done."
 1. Commit your changes locally with `git commit -am "My commit message"`
 1. Push your branch to Github: `git push origin my_branch`
 
-## NNUE net tests
+### NNUE net tests
 
 [WORK IN PROGRESS, tests can not yet be submitted, but nets can be uploaded already]
 To test new nets, first, upload these nets to [fishtest](https://tests.stockfishchess.org/upload) (account needed).
