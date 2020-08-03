@@ -84,7 +84,7 @@ The networks must follow the naming convention
 nn-SHA.nnue
 ```
 where SHA are the first 12 digits of the sha256sum of the nn.nnue data file (`sha256sum nn.nnue | cut -c1-12`).
-On a Stockfish git branch, change the default value of `EvalFile` (see ucioptions.cpp) to the name of this net and proceed as usual with  SPRT tests of this branch. Making sure the `Testing options` contain `Use NNUE=true`.
+On a Stockfish git branch, change the default value of `EvalFile` (see ucioptions.cpp) to the name of this net and proceed as usual with  SPRT tests of this branch. Make sure the `Testing options` contain `Use NNUE=true`.
 
 ### Tuning with SPSA
 
