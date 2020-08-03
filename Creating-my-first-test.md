@@ -13,6 +13,7 @@ To write patches for Stockfish and test them in the framework, you will need:
 * a GitHub account
 * a git client on your computer (we recommend GitHub Desktop, for its simplicity)
 
+
 ## Initial setup
 
 Create a fork of the official Stockfish repository at https://github.com/official-stockfish/Stockfish and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
@@ -73,6 +74,17 @@ echo "Done."
 1. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
 1. Commit your changes locally with `git commit -am "My commit message"`
 1. Push your branch to Github: `git push origin my_branch`
+
+## NNUE net tests
+
+To test new nets, first, upload these nets to [fishtest](https://tests.stockfishchess.org/upload) (account needed).
+By uploading you license your network under a [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license. 
+The networks must follow the naming convention
+```
+nn-SHA.nnue
+```
+where SHA are the first 12 digits of the sha256sum of the nn.nnue data file (`sha256sum nn.nnue | cut -c1-12`).
+On a Stockfish git branch, change the default value of `EvalFile` (see ucioptions.cpp) to the name of this net and proceed as usual with  SPRT tests of this branch. Making sure the `Testing options` contain `Use NNUE=true`.
 
 ### Tuning with SPSA
 
