@@ -77,7 +77,7 @@ echo "Done."
 
 ## NNUE net tests
 
-[WORK IN PROGRESS, tests can not yet be submitted]
+[WORK IN PROGRESS, tests can not yet be submitted, but nets can be uploaded already]
 To test new nets, first, upload these nets to [fishtest](https://tests.stockfishchess.org/upload) (account needed).
 By uploading you license your network under a [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license. 
 The networks must follow the naming convention
