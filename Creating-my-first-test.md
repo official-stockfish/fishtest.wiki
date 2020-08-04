@@ -85,7 +85,7 @@ The networks must follow the naming convention
 nn-SHA.nnue
 ```
 where SHA are the first 12 digits of the sha256sum of the nn.nnue data file (`sha256sum nn.nnue | cut -c1-12`).
-On a Stockfish git branch, change the default value of `EvalFile` (see ucioptions.cpp) to the name of this net and proceed as usual with  STC and LTC SPRT tests of this branch. Elo measurements will be done as part of the usual progression/regression tests, which will likely be more frequent. Make sure the `Testing options` contain `Use NNUE=true`, do not add an `EvalFile` test option. 
+On a Stockfish git branch, change the default value of `EvalFile` (see ucioptions.cpp) to the name of this net and proceed as usual with  STC and LTC SPRT tests of this branch. Elo measurements will be done as part of the usual progression/regression tests, which will likely be more frequent. Make sure the `Testing options` contain `Use NNUE=true`, do not add an `EvalFile` test option. (Note: changing the Test type with the buttons resets the Testing options, be careful until this is fixed)
 The bench specified is the result of `./stockfish bench` (i.e. currently the bench based on the classical evaluation).
 
 Please, use resources wisely. Select a limited number of nets for uploading and testing, as disk space, bandwidth and compute resources are limited. Only upload nets that will be SPRT tested afterwards, do not auto-upload. However, enjoy the power of fishtest for making progress!
