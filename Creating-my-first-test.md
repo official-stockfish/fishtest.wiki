@@ -323,14 +323,16 @@ Guidelines for a great pull request:
 * **Do I provide easy ways to check my data?** All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](https://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
 ````
 STC: 
-LLR: 2.96 (-2.94,2.94) [0.00,5.00]
-Total: 8449 W: 2018 L: 1842 D: 4589
-https://tests.stockfishchess.org/tests/view/5a6fc09c0ebc590297c36c47
+LLR: 2.94 (-2.94,2.94) {-0.50,1.50}
+Total: 6672 W: 1052 L: 898 D: 4722
+Ptnml(0-2): 63, 600, 1868, 730, 75
+https://tests.stockfishchess.org/tests/view/5f2d00b461e3b6af64881f21
 
 LTC: 
-LLR: 2.95 (-2.94,2.94) [0.00,5.00] 
-Total: 28600 W: 3752 L: 3543 D: 21305 
-https://tests.stockfishchess.org/tests/view/5a76c5b90ebc5902971a9830
+LLR: 2.96 (-2.94,2.94) {0.25,1.75}
+Total: 7576 W: 573 L: 463 D: 6540
+Ptnml(0-2): 8, 392, 2889, 480, 19
+https://tests.stockfishchess.org/tests/view/5f2d052a61e3b6af64881f29
 ````
 * **How could we continue after the patch?** Write a few words in the commit message to offer perspectives for future work. This is often a nice way to get momentum for continuing research on this subject in Stockfish, and maybe somebody else in the community will pick-up the challenge.
 * **What will be the next signature of Stockfish if my patch is accepted?** Both the commit message and the pull request comment on GitHub must mention if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
