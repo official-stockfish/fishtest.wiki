@@ -15,9 +15,10 @@ Refer to the [MSYS2 homepage](https://www.msys2.org/) for more detailed informat
 
 ## Installing and Updating MSYS2
 Run `Control Panel` and look under `System`to check whether you have a 32-bit or a 64-bit version of Windows.
-### Install MSYS2 with chocolatey
-[chocolatey](https://chocolatey.org/) is a packages manager for Windows, always run chocolatey commands in a powershell with administrator rights (right click on `Start` menu, select `Windows Powershell (Admin)`)
-1. Open a powershell (admin) and copy the official [chocolatey install command](https://chocolatey.org/install) to install chocolatey.
+
+### Install MSYS2 with Chocolatey
+[Chocolatey](https://chocolatey.org/) is a package manager for Windows, always run Chocolatey commands in a powershell with administrator rights (right click on `Start` menu, select `Windows Powershell (Admin)`)
+1. Open a powershell (admin) and copy the official [Chocolatey install command](https://chocolatey.org/install) to install Chocolatey.
 2. In the powershell (admin) execute the command `choco install msys2 -y`.
 
 As alternative write this text file `install_choco_msys2.cmd`, right click and select `Run as administrator` 
@@ -34,8 +35,7 @@ choco install msys2 -y
 
 ### Install MSYS2 with the official installer
 1. Download and start the [one-click installer for MSYS2](https://www.msys2.org/). It's suggested to chose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer officially provides an installer for Windows 32-bit, but you can download the last official 32-bit (i686) release [here](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17). 
-2. The installer runs a `MSYS2 MSYS` shell as last step.
-3. Update the core packages by typing and executing `pacman -Syuu`. When finished, close the terminal.
+2. The installer runs a `MSYS2 MSYS` shell as last step. Update the core packages by typing and executing `pacman -Syuu`. When finished, close the `MSYS2 MSYS` shell.
 
 With MSYS2 installed to `C:\tools\msys64` (or `C:\tools\msys32` for 32 bit version) your home directory will be `C:\tools\msys64\home\<your_username>`. Note that within the MSYS2 shell, paths are written in Unix-like way:
 
