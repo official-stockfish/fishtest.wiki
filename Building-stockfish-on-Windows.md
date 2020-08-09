@@ -1,7 +1,3 @@
-## Windows Settings
-
-You may need to turn off _"Force randomization for images (Mandatory ASLR)"_ and _"Randomize memory allocations (Bottom-up ASLR)"_ via `Windows Security` >> `App & Browser Control` >> `Exploit Protection Settings` for the following tutorial to work.
-
 ## About MSYS2 & MinGW-w64
 
 MSYS2 is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
@@ -11,29 +7,42 @@ MSYS2 consists of three subsystems, `msys2`, `mingw32`, and `mingw64`:
 * The `msys2` subsystem provides an emulated mostly-POSIX-compliant environment based on Cygwin.
 
 Each subsystem has an associated "shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly:
-* *MSYS2 MinGW 64-bit*, used to build Windows-native 64-bit applications.
-* *MSYS2 MinGW 32-bit*, used to build Windows-native 32-bit applications.
-* *MSYS2 MSYS*, used to build POSIX applications.
+* `MSYS2 MinGW 64-bit`, used to build Windows-native 64-bit applications.
+* `MSYS2 MinGW 32-bit`, used to build Windows-native 32-bit applications.
+* `MSYS2 MSYS`, used to build POSIX applications.
 
-Refer to the [MSYS2 wiki](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and shells.
+Refer to the [MSYS2 homepage](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and shells.
 
 ## Installing and Updating MSYS2
+Run `Control Panel` and look under `System`to check whether you have a 32-bit or a 64-bit version of Windows.
+### Install MSYS2 with chocolatey
+[chocolatey](https://chocolatey.org/) is a packages manager for Windows, always run chocolatey commands in a powershell with administrator rights (right click on `Start` menu, select `Windows Powershell (Admin)`)
+1. Open a powershell (admin) and copy the official [chocolatey install command](https://chocolatey.org/install) to install chocolatey.
+2. In the powershell (admin) execute the command `choco install msys2 -y`.
 
-1. Run `dxdiag` and look under `System` >> `System Information` >> `Operating System` to check whether you have a 32-bit or a 64-bit version of Windows.
-2. Download and install MSYS2.
-* 64-bit Windows: Download and install the [one-click installer for MSYS2](http://msys2.github.io/).
-* 32-bit Windows: MSYS2 no longer officially supports 32-bit builds, but you can download the last official 32-bit (i686) release [here](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17). 
-3. Run `MSYS2 MSYS`.
-4. Update the core packages by typing and executing `pacman -Syuu`. When prompted, close the window.
-5. Run `MSYS2 MSYS` again.
-6. Update the remaining packages by typing and executing `pacman -Syuu` again.
+As alternative write this text file `install_choco_msys2.cmd`, right click and select `Run as administrator` 
+```cmd
+@echo off
+::https://chocolatey.org/install
+::https://chocolatey.org/courses/installation/installing?method=installing-chocolatey?quiz=true
 
-By default, MSYS2 will be installed to `C:\msys64` (or `C:\msys32`), and your home directory will be `C:\msys64\home\<your_username>`. Note that within the MSYS2 shell, paths are written differently:
+::download and run install.ps1
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -InputFormat None -ExecutionPolicy Bypass -Command "[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
+::install msys2
+choco install msys2 -y
+```
 
-* Windows path: `C:\msys64`
-* Unix-like path: `/c/msys64`
-* Windows path: `C:\msys64\home`
-* Unix-like path: `/home` or `/c/msys64/home`
+### Install MSYS2 with the official installer
+1. Download and start the [one-click installer for MSYS2](https://www.msys2.org/). It's suggested to chose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer officially provides an installer for Windows 32-bit, but you can download the last official 32-bit (i686) release [here](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17). 
+2. The installer runs a `MSYS2 MSYS` shell as last step.
+3. Update the core packages by typing and executing `pacman -Syuu`. When finished, close the terminal.
+
+With MSYS2 installed to `C:\tools\msys64` (or `C:\tools\msys32` for 32 bit version) your home directory will be `C:\tools\msys64\home\<your_username>`. Note that within the MSYS2 shell, paths are written in Unix-like way:
+
+* Windows path: `C:\tools\msys64`
+* Unix-like path: `/c/tools/msys64`
+* Windows path: `C:\tools\msys64\home`
+* Unix-like path: `/home` or `/c/tools/msys64/home`
 
 ## Building Stockfish
 
@@ -117,18 +126,17 @@ make clean
 cd
 ```
 
-2. Run `MSYS2 MSYS`.
+2. Start a `MSYS2 MinGW 64-bit` shell (not a `MSYS2 MSYS` one), `C:\tools\msys64\mingw64.exe`.
 3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`.)
-4. Run the scrcipt by typing and executing `bash makefish.sh`.
-
-If you see an error like `make[2]: g++: No such file or directory`, add a line to `makefish.sh` that adds your compiler path to your PATH environment variable, for example:
-
-```bash
-# add path to g++ compiler to PATH
-PATH="${PATH}:/c/msys64/mingw64/bin"
-``` 
+4. Run the script by typing and executing `bash makefish.sh`.
 
 Note that you can also use `ls` to list the files and folders in a directory, similar to how you would use `dir` in Windows.
+
+## Troubleshooting
+
+If this tutorial will not work on your pc you may try to change the `Windows Security` settings in via `Windows Security` >> `App & Browser Control` >> `Exploit Protection Settings`:
+ 1. Try to turn off _"Force randomization for images (Mandatory ASLR)"_, if this not solve the problem,
+ 2. Try to turn off also _"Randomize memory allocations (Bottom-up ASLR)"_ .
 
 ## Using other MinGW-w64 with MSYS2
 To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instruction (Windows 64 bit):
