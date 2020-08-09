@@ -14,7 +14,6 @@ In case you have not installed the worker on your computer yet, follow the insta
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
-* [[A portable fishtest worker for Windows 64 bit]]
 
 ## Launch the worker
 
@@ -57,8 +56,7 @@ python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-
 
 ### Override default make command
 
-Once launched, fishtest will automatically connect to host, download the book, the cutechess-cli game manager and the engine sources that will be compiled according to the type of worker platform. If default make command is not suitable
-for you, for instance if you need to use some other compiler than gcc/mingw, then you can create a `custom_make.txt` file in *worker* directory, containing a single line command that fishtest will run to compile the sources.
+Once launched, fishtest will automatically connect to host, download the book, the cutechess-cli game manager and the engine sources that will be compiled according to the type of worker platform. If default make command is not suitable for you, for instance if you need to use some other compiler than gcc/mingw, then you can create a `custom_make.txt` file in *worker* directory, containing a single line command that fishtest will run to compile the sources.
 
 ```
 [CXXFLAGS=compiler_flags] make [-j [<n_cores>]] target ARCH=arch COMP=compiler
