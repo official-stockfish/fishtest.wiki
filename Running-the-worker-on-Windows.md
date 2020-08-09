@@ -10,12 +10,12 @@ If you are a Linux user and you have a supported Windows platform, you can run t
 
 ## MSYS2
 
-MSYS2 is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
+[MSYS2](https://www.msys2.org/) is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
 
 ### Windows 10 and Windows 8 instructions
 
-The setup installs [Chocolatey](https://chocolatey.org/), a Windows package manager, and [MSYS2](https://www.msys2.org/) using Chocolatey.
-If you have already installed `MSYS2`, please uninstall it: the fishtest worker is expecting to have MSYS2 installed in `C:\tools\msys64`
+The setup installs [Chocolatey](https://chocolatey.org/), a Windows package manager, and MSYS2 using Chocolatey.
+If you have already installed MSYS2, please uninstall it: the fishtest worker is expecting to have MSYS2 installed in `C:\tools\msys64`
 
 Instructions:
  1. download and unzip the [worker setup archive](https://github.com/ppigazzini/worker-setup/archive/master.zip)
