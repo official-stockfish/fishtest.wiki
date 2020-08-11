@@ -11,6 +11,7 @@ If you are a Linux user and you have a supported Windows platform, you can run t
 ## MSYS2
 
 [MSYS2](https://www.msys2.org/) is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
+The first setup can take some time depending your download bandwidth (8-20 minutes).
 
 ### Windows 10 and Windows 8 instructions
 
