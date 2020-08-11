@@ -24,6 +24,8 @@ Instructions:
  4. enter the new created "worker" folder and double click on `fishtest.cmd` to start the fishtest worker. You can move the "worker" folder in your preferred place
  5. from time to time update Chocolatey and the MSYS2 packages: right click on `04_update_msys2_choco_admin.cmd` and select `Run as administrator`
 
+[This video](https://www.youtube.com/watch?v=VwtGiVcfWQ4&feature=youtu.be) is a tutorial of how to setup the worker on Windows 10.
+
 ### Windows 7 instructions
 
 MSYS2 must be installed by hand because Chocolatey installation on Windows 7 is not simple to automate.
