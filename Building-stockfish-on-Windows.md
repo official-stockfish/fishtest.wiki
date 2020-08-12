@@ -6,22 +6,22 @@ MSYS2 consists of three subsystems, `msys2`, `mingw32`, and `mingw64`:
 * The `mingw32` and `mingw64` subsystems are native Windows applications that use Win32 API.
 * The `msys2` subsystem provides an emulated mostly-POSIX-compliant environment based on Cygwin.
 
-Each subsystem has an associated "shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly:
+Each subsystem has an associated "terminal/shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly:
 * `MSYS2 MinGW 64-bit`, used to build Windows-native 64-bit applications.
 * `MSYS2 MinGW 32-bit`, used to build Windows-native 32-bit applications.
 * `MSYS2 MSYS`, used to build POSIX applications.
 
-Refer to the [MSYS2 homepage](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and shells.
+Refer to the [MSYS2 homepage](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and terminals/shells.
 
-## Installing and Updating MSYS2
-Run `Control Panel` and look under `System`to check whether you have a 32-bit or a 64-bit version of Windows.
+## Installing MSYS2
+Run `Control Panel` and look under `System`to check whether you have a 32-bit or a 64-bit version of Windows and chose your preferred way to install MSYS2.
 
 ### Install MSYS2 with Chocolatey
-[Chocolatey](https://chocolatey.org/) is a package manager for Windows, always run Chocolatey commands in a powershell with administrator rights (right click on `Start` menu, select `Windows Powershell (Admin)`)
-1. Open a powershell (admin) and copy the official [Chocolatey install command](https://chocolatey.org/install) to install Chocolatey.
-2. In the powershell (admin) execute the command `choco install msys2 -y`.
+[Chocolatey](https://chocolatey.org/) is a command line package manager for Windows, always run Chocolatey commands in a powershell/cmd with administrator rights (right click on `Start` menu, select `Windows Powershell (Admin)` or `Command Prompt (Admin)`):
+1. Open a powershell (admin) (not a cmd) and copy the official [Chocolatey install command](https://chocolatey.org/install) to install Chocolatey
+2. In a powershell/cmd (admin) execute the command `choco install msys2 -y`
 
-As alternative write this text file `install_choco_msys2.cmd`, right click and select `Run as administrator` 
+As alternative write this text file `install_choco_msys2.cmd`, right click and select `Run as administrator`:
 ```cmd
 @echo off
 ::https://chocolatey.org/install
@@ -43,6 +43,8 @@ With MSYS2 installed to `C:\tools\msys64` (or `C:\tools\msys32` for 32 bit versi
 * Unix-like path: `/c/tools/msys64`
 * Windows path: `C:\tools\msys64\home`
 * Unix-like path: `/home` or `/c/tools/msys64/home`
+
+Note that you can also use `ls` to list the files and folders in a directory, similar to how you would use `dir` in Windows.
 
 ## Building Stockfish
 
@@ -130,12 +132,10 @@ cd
 3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`.)
 4. Run the script by typing and executing `bash makefish.sh`.
 
-Note that you can also use `ls` to list the files and folders in a directory, similar to how you would use `dir` in Windows.
-
 ## Troubleshooting
 
 If this tutorial will not work on your pc you may try to change the `Windows Security` settings in via `Windows Security` >> `App & Browser Control` >> `Exploit Protection Settings`:
- 1. Try to turn off _"Force randomization for images (Mandatory ASLR)"_, if this not solve the problem,
+ 1. Try to turn off _"Force randomization for images (Mandatory ASLR)"_, if this not solve the problem then,
  2. Try to turn off also _"Randomize memory allocations (Bottom-up ASLR)"_ .
 
 ## Using other MinGW-w64 with MSYS2
