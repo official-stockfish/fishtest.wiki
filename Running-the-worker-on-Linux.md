@@ -4,7 +4,7 @@ Read [[Running the worker: overview]] before installing the worker.
 
 ## Minimal worker setup
 
-To run the worker on Ubuntu 18.04 install the required packages and clone fishtest with git:
+To run the worker on Ubuntu 20.04 install the required packages and clone fishtest with git:
 ```
 sudo apt update
 sudo apt install -y python3 python3-requests git build-essential
@@ -31,7 +31,7 @@ sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
 ```bash
 #!/bin/bash
 # setup_worker.sh
-# to setup a fishtest worker on Ubuntu 18.04, simply run: 
+# to setup a fishtest worker on Ubuntu 20.04, simply run: 
 # sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
 
 # replace YOUR_USERNAME and YOUR_PASSWORD with your fishtest username and password
@@ -70,19 +70,6 @@ sudo -i -u ${worker_user} << EOF
 python3 -m venv \${VENV}
 \${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 \${VENV}/bin/python3 -m pip install requests
-
-arch_cpu=x86-64
-
-if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-  if [ "$(g++ -Q -march=native --help=target | grep march | grep 'znver[12]')" ] ; then
-    arch_cpu=x86-64-modern
-  else
-    arch_cpu=x86-64-bmi2
-  fi
-elif [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-  arch_cpu=x86-64-modern
-fi
-echo "CXXFLAGS='-march=native' make profile-build -j ARCH=\${arch_cpu} COMP=gcc" > \${HOME}/fishtest/worker/custom_make.txt
 
 touch \${HOME}/fishtest/worker/fish.exit
 \${VENV}/bin/python3 \${HOME}/fishtest/worker/worker.py --concurrency ${n_cores} ${usr_name} ${usr_pwd}
@@ -220,6 +207,7 @@ This works also for Windows Subsystem for Linux.
 
 ```bash
 #!/bin/bash
+# add gcc 10 to Ubuntu 20.04
 # launch this script using "sudo"
 
 # install the default building tools
@@ -232,14 +220,11 @@ add-apt-repository -y ppa:ubuntu-toolchain-r/test
 apt update
 
 # install other GCC versions
-apt install -y gcc-5 g++-5
-apt install -y gcc-6 g++-6
-apt install -y gcc-7 g++-7
+apt install -y gcc-10 g++-10
 
 # configure the alternatives for gcc and g++, setting a higher priority to a newer version (ymmv)
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50 --slave /usr/bin/g++ g++ /usr/bin/g++-5
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 60 --slave /usr/bin/g++ g++ /usr/bin/g++-6
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 70 --slave /usr/bin/g++ g++ /usr/bin/g++-7
+update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 50 --slave /usr/bin/g++ g++ /usr/bin/g++-9
+update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60 --slave /usr/bin/g++ g++ /usr/bin/g++-10
 
 # check or change the alternatives configuration
 update-alternatives --config gcc
