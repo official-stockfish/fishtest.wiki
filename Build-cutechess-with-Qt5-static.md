@@ -1,5 +1,21 @@
 Fishtest uses [cutechess-cli](https://github.com/cutechess/cutechess), a command-line chess game manager. To maximize the compatibility with the workers running fishtest, use these instructions to build `cutechess-cli.exe` static on Windows and `cutechess-cli` with Qt 5 static on Linux. The building process requires some time.
 
+## Running cutechess 
+
+To run cutechess in a way equivalent to fishtest use (linux example below):
+
+```
+./cutechess-cli -repeat -rounds 10000 -games 2 -tournament gauntlet \
+                -resign movecount=3 score=400 -draw movenumber=34 movecount=8 score=20 \
+                -concurrency 8 -openings file=noob_3moves.epd format=epd order=random plies=16 \
+                -engine name=base cmd=stockfish.base option.EvalFile=/home/user/nn-c157e0a5755b.nnue option."Use NNUE=true" \
+                -engine name=test cmd=stockfish.test option.EvalFile=/home/user/nn-c157e0a5755b.nnue option."Use NNUE=true" \
+                -ratinginterval 1 -each tc=10.0+0.1 proto=uci option.Threads=1 -pgnout result.pgn
+```
+
+The book `noob_3moves.epd` can be downloaded from the [books repo](https://github.com/official-stockfish/books).
+The `EvalFile` is specific to the binary, can be downloaded from [the network server](https://tests.stockfishchess.org/nns), and must be specified with the full path. Look at `./cutechess-cli --help` for more options.
+
 ## Windows
 
 Download and install [MSYS2](http://msys2.github.io/) using the default settings. Use the 64 bit or 32 bit installer according your operating system and follow the official instructions to update the MSYS2 packages (here below the shortest way):
