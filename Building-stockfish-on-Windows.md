@@ -79,7 +79,7 @@ arch_cpu=x86-64
 if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
   # CPU AMD zen
   if [ "$(g++ -Q -march=native --help=target | grep march | grep 'znver[12]')" ] ; then
-    arch_cpu=x86-64-modern
+    arch_cpu=x86-64-avx2
   else
     arch_cpu=x86-64-bmi2
   fi
