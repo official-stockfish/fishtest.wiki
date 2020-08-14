@@ -58,6 +58,7 @@ echo
 echo "Compiling new master..."
 make clean
 make build ARCH=x86-64-modern -j 8
+make net
 
 echo
 echo "Done."
