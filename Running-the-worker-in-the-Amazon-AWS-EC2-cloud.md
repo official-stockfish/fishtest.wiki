@@ -82,7 +82,6 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
           mkdir part_\$partitionid
           cd part_\$partitionid
           unzip ../master.zip
-          echo "CXXFLAGS='-march=native' make -j \$partition profile-build ARCH=x86-64-bmi2 COMP=gcc" > fishtest-master/worker/custom_make.txt
           (
           # put fishtest in a loop restarting every 4h to deal with eventual hangs or crashes
           while [ true ]; do
