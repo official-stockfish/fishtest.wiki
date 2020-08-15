@@ -404,17 +404,9 @@ git config user.name "your_name"
 #git pull --no-edit origin pull/<PR_number_1>/head
 
 cd worker
-arch_cpu=x86-64
-if [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-arch_cpu=x86-64-modern
-elif [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-arch_cpu=x86-64-bmi2
-fi
-echo "CXXFLAGS='-march=native' make -j profile-build ARCH=${arch_cpu} COMP=gcc" > custom_make.txt
-
 python3 -m venv ${virtual_env}
-${virtual_env}/bin/pip install --upgrade pip setuptools wheel
-${virtual_env}/bin/pip install requests
+${virtual_env}/bin/python3 -m pip install --upgrade pip setuptools wheel
+${virtual_env}/bin/python3 -m pip install requests
 
 ${virtual_env}/bin/python3 worker.py user00 user00 --protocol http --host <ip-address> --port 80 --concurrency 3 
 ```
