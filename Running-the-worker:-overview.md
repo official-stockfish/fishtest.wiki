@@ -54,34 +54,6 @@ python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-
 -t / --min_threads : minimum number of thread that a test must have to be assigned to the worker (default: 1) 
 ```
 
-### Override default make command
-
-Once launched, fishtest will automatically connect to host, download the book, the cutechess-cli game manager and the engine sources that will be compiled according to the type of worker platform. If default make command is not suitable for you, for instance if you need to use some other compiler than gcc/mingw, then you can create a `custom_make.txt` file in *worker* directory, containing a single line command that fishtest will run to compile the sources.
-
-```
-[CXXFLAGS=compiler_flags] make [-j [<n_cores>]] target ARCH=arch COMP=compiler
-
-target:
-build              > normal build
-profile-build      > build with Profile Guided Optimization (PGO)
-
-arch:
-x86-64-bmi2        > x86 64-bit with pext support (also enables SSE4)
-x86-64-modern      > x86 64-bit with popcnt support (also enables SSE3)
-x86-64             > x86 64-bit generic
-x86-32             > x86 32-bit (also enables SSE)
-
-compiler:         
-gcc                > Gnu compiler (default)
-mingw              > Gnu compiler with MinGW under Windows
-clang              > LLVM Clang compiler
-icc                > Intel compiler
-
-[-j [<n_cores>]]          : speedup compiling using all the CPU cores or the number of CPU cores if indicated
-
-[CXXFLAGS=compiler_flags] : on linux passes optional compiler flags to the make command, e.g. CXXFLAGS='-march=native'
-```
-
 ## Stop the worker
 
 To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
