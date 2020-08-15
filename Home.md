@@ -37,4 +37,3 @@ Even if you do not know programming yet, you can help the Stockfish developers t
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
-* [[A portable fishtest worker for Windows 64 bit]]
