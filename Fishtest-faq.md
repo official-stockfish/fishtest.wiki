@@ -8,7 +8,6 @@ Instructions on how to connect you computer on the fishtest network are given th
 * [[Running the worker on Linux]]
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
-* [[A portable fishtest worker for Windows 64 bit]]
 
 #### Can I take my computer off at anytime without wasting work? ####
 
@@ -119,6 +118,8 @@ But still... what if the Elo outcome of a regression test is disappointingly low
 - First of all: wait till the test is finished. Drawing conclusions from an unfinished test is statistically meaningless.
 
 - Look at the error bars. The previous test may have been a lucky run and the current one is perhaps an unlucky one. Note that the error bar is for the Elo relative to the fixed release (base). Differences between two such Elo estimates have nearly double the statistical error (2-3 Elo).
+
+- SFdev vs SF11 : NNUE vs classical evaluation is very sensitive to the hardware mix present at the time of testing. If a fleet of AVX512 workers is present/absent, Elo will be larger/smaller.
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
 
