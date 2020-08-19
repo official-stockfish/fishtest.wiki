@@ -34,10 +34,10 @@ choco install msys2 -y
 ```
 
 ### Install MSYS2 with the official installer
-1. Download and start the [one-click installer for MSYS2](https://www.msys2.org/). It's suggested to chose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer officially provides an installer for Windows 32-bit, but you can download the last official 32-bit (i686) release [here](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17). 
+1. Download and start the [one-click installer for MSYS2](https://www.msys2.org/). It's suggested to chose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer support an installer for Windows 32-bit, the [latest provided](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17) is not able to install packages.
 2. The installer runs a `MSYS2 MSYS` shell as last step. Update the core packages by typing and executing `pacman -Syuu`. When finished, close the `MSYS2 MSYS` shell.
 
-With MSYS2 installed to `C:\tools\msys64` (or `C:\tools\msys32` for 32 bit version) your home directory will be `C:\tools\msys64\home\<your_username>`. Note that within the MSYS2 shell, paths are written in Unix-like way:
+With MSYS2 installed to `C:\tools\msys64` your home directory will be `C:\tools\msys64\home\<your_username>`. Note that within the MSYS2 shell, paths are written in Unix-like way:
 
 * Windows path: `C:\tools\msys64`
 * Unix-like path: `/c/tools/msys64`
@@ -128,7 +128,7 @@ make clean
 cd
 ```
 
-2. Start a `MSYS2 MinGW 64-bit` shell (not a `MSYS2 MSYS` one), `C:\tools\msys64\mingw64.exe`.
+2. Start a `MSYS2 MinGW 64-bit` shell (not a `MSYS2 MSYS` one), `C:\tools\msys64\mingw64.exe`, or start a `MSYS2 MinGW 32-bit` shell , `C:\tools\msys64\mingw32.exe`, to build a 32 bit application.
 3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`.)
 4. Run the script by typing and executing `bash makefish.sh`.
 
