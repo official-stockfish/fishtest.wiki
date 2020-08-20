@@ -207,10 +207,10 @@ The following recommendations to choose the right parameters can be best underst
 
 ### Standard tests
 
-We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity. Standard tests are also the fastest tests in the framework.
+We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
 
-1. STC: SPRT(-0.5, 1.5)
-1. LTC: SPRT(0.25, 1.75)
+1. STC: SPRT{-0.25, 1.25}
+1. LTC: SPRT{0.25, 1.25}
 
 ### Parameter tweaks tests
 
@@ -224,47 +224,46 @@ Among parameter tweaks a special sub-case is the so called **union patch** or **
 
 These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
 
-1. STC: SPRT(-1.5, 0.5)
-1. LTC: SPRT(-1.5, 0.5)
+1. STC: SPRT{-1.25, 0.25}
+1. LTC: SPRT{-0.75, 0.25}
 
 **Pass-rate and expected cost**
 
 **STC assumptions**
 
-Bounds: [-0.5,1.5]; draw ratio: 0.61; bias: 30.00; TC: 10+0.1; duration: 40 moves; time consumed: 0.90.
+Bounds: {-0.25, 1.25}; draw ratio: 0.78; bias: 30.00; TC: 10+0.1; duration: 68 moves; time consumed: 0.92.
 
 **Table**
 
-https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-0.5&elo-1=1.5&draw-ratio=0.61&rms-bias=30
+https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-0.25&elo-1=1.25&draw-ratio=0.78&rms-bias=30
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
-|-2.0|0.1%|27.2|7.9|
-|-1.0|1.2%|44.2|12.9|
-|0.0|18.7%|85.2|24.8|
-|0.5|50.0%|100.1|29.2|
-|1.0|81.3%|85.2|24.85|
-|1.5|95.0%|61.2|17.8|
-|2.0|98.8%|44.2|12.9|
-|3.0|99.9%|27.2|7.9|
+|-1.0|0.3%|33.4|12.0|
+|-0.5|1.9%|48.4|17.4|
+|0.0|12.3%|75.9|27.2|
+|0.5|50.0%|98.9|35.5|
+|1.0|87.7%|75.9|27.2|
+|1.5|98.1%|48.4|17.4|
+|2.0|99.7%|33.4|12.0|
 
 **LTC assumptions**
 
-Bounds: [0.25,1.75]; draw ratio: 0.74; bias: 30.00; TC: 60+0.6; duration: 40 moves; time consumed: 0.90.
+Bounds: {0.25, 1.25}; draw ratio: 0.91; bias: 30.00; TC: 60+0.6; duration: 68 moves; time consumed: 0.92.
 
 **Table**
 
-https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.25&elo-1=1.75&draw-ratio=0.74&rms-bias=30
+https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.25&elo-1=1.25&draw-ratio=0.91&rms-bias=30
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
-|-1.0|0.0%|29.9|52.3|
-|0.0|1.9%|57.5|100.6|
-|0.5|12.3%|90.2|157.8|
-|1.0|50.0%|117.5|205.6|
-|1.5|87.7%|90.2|157.8|
-|2.0|98.1%|57.5|100.6|
-|3.0|100.0%|29.9|52.3|
+|-1.0|0.0%|16.8|36.2|
+|-0.5|0.1%|23.5|50.6|
+|0.0|1.2%|38.2|82.2|
+|0.5|18.7%|73.6|158.4|
+|1.0|81.3%|73.6|158.4|
+|1.5|98.8%|38.2|82.2|
+|2.0|99.9%|23.5|50.6|
 
 ### Non-functional changes
 
@@ -280,7 +279,7 @@ Code refactoring and non-functional simplifications are a very wide family of pa
 
 Anything not fitting the above small cleanup category should typically be tested on fishtest, unless the code is not really exercised on fishtest (e.g. syzygy) and doesn't change bench. This approach verifies code correctness (no crashes), and makes sure there are no unexpected side effects or slowdowns.
 
-* Regression tests will be be SPRT[-1.5, 0.5] or exceptionally SPRT[-2, 0] according to maintainer judgement.
+* Regression tests will be be SPRT{-1.25, 0.25} for STC and SPRT {-0.75, 0.25} for LTC or exceptionally other SPRT bounds according to maintainer judgement.
 * Rejects are always possible if the patch is worse than the original
 
 These kind of patches, although very important for long term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgement by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these ones, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo winning idea.
