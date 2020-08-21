@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 200801
+# 200821
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -81,6 +81,7 @@ EOF
 sudo -i -u ${user_name} << EOF
 echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
+echo '' > fishtest.upload
 
 cat << EOF0 > .netrc
 # GitHub authentication to raise API rate limit
