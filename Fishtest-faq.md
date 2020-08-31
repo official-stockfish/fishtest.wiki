@@ -70,21 +70,9 @@ See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff92115
 
 #### Why SF crashes on incorrect fen? ####
 
-Stockfish simply is not supposed to be fed uncontrolled data. If you still feed it uncontrolled data, then that is your mistake and you will just have to live with the disaster it may cause.
+Stockfish simply is not supposed to be fed incorrect fens, full validation code is complex to write, and there is no established mechanism t o communicate such an error back to the GUI.
 
-If this one crash is "fixed", then 999,999 ways of crashing Stockfish remain. What you are asking for is to be provided with an false sense of security. You would like to think that you can rely on Stockfish being secure, but it is not and it will never be. Not if this crash is "fixed" and not if the next 100 crashes you will report are "fixed". So better wisen up and accept this before your hard disk gets eaten by corrupted fens.
-
-Abusing Stockfish can eat your files. But so can abusing the DEL command. If you cannot handle dangerous commands, stick to the GUI.
-
-Anyway, have you thought about what you would want SF to do?
-
-Silently accept corrupted input and produce nonsensical output? (An engine could swallows an incorrect fen without crashing and happily searches it. I say that is worse than crashing from the point of view of someone who refuses to check the correctness of what he is feeding the engine.)
-
-Output an error message? Please let us know which UCI diagnostic you are thinking of... none exists.
-
-I guess SF could be made to exit(1) upon encountering illegal input. But there is no need for that and it would needlessly clutter the code.
-
-On the other hand, the GUI must carefully check fens and pgns. If you find a GUI through which you can crash Stockfish or any other engine, then by all means report it to that GUI's developers.
+On the other hand, the GUI must carefully check fens. If you find a GUI through which you can crash Stockfish or any other engine, then by all means report it to that GUI's developers.
 
 #### Is there a cluster version of Stockfish? ####
 
