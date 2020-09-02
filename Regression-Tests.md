@@ -1,29 +1,30 @@
 All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6 for single core, 30sec + 0.3 for 8 cores tests). Results have thus a confidence interval of +- 2 Elo.
 Note: since 21.11.2019 single core tests are played over 60,000 games. 
 
-* Progress rate for the current development version (SF12 dev):
+## Progress rate for the current development version (SF12 dev):
 
-![Progress rate SF12dev](https://imgur.com/GoQqL0m.png)
+<img alt="Progress rate SF12dev" src="https://imgur.com/GoQqL0m.png" width="1000">
 
-* Progress rate compared to previous 4 development periods (SF8, SF9, SF10 and SF11)
+## Progress rate compared to previous 4 development periods (SF8, SF9, SF10 and SF11)
 
-![Progress rate compared to previous 4 runs (SF8, SF9, SF10 and SF11)](https://imgur.com/sBWBOXm.png)
+<img alt="Progress rate compared to previous 4 runs (SF8, SF9, SF10 and SF11)" src="https://imgur.com/sBWBOXm.png" width="1000">
 
-* Continued progress since SF7
+## Continued progress since SF7
 
-![Continued progress since SF7](https://imgur.com/cMzgXE5.png)
+<img alt="Continued progress since SF7" src="https://imgur.com/cMzgXE5.png" width="1000">
 
-* Monthly progress rate compared
+## Monthly progress rate compared
 
-![Monthly progress rate compared](https://imgur.com/R8KddCM.png)
+<img alt="Monthly progress rate compared" src="https://imgur.com/R8KddCM.png" width="1000">
 
-* Draw rate vs elo delta compared - single core
+## Draw rate vs elo delta compared - single core
 
-![Draw rate vs elo delta compared - single core](https://imgur.com/7srHBfq.png)
+<img alt="Draw rate vs elo delta compared - single core" src="https://imgur.com/7srHBfq.png" width="1000">
 
-* Draw rate vs elo delta compared - 8 cores
+## Draw rate vs elo delta compared - 8 cores
 
-![Draw rate vs elo delta compared - 8 cores](https://imgur.com/XCM4OWB.png)
+<img alt="Draw rate vs elo delta compared - 8 cores" src="https://imgur.com/XCM4OWB.png" width="1000">
+
 ----------------------------
 
 #### Fishtest links ####
