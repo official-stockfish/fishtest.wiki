@@ -3,7 +3,7 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 ## Progress rate for the current development version (SF12 dev):
 
-<img alt="Progress rate SF12dev" src="https://imgur.com/oO5Y72R.pgn" width="1000">
+<img alt="Progress rate SF12dev" src="https://imgur.com/3s1qfBC.png" width="1000">
 
 ## Progress rate compared to previous 4 development periods (SF8, SF9, SF10 and SF11)
 
