@@ -42,6 +42,7 @@ a couple of key regression tests are:
 | +57 Elo | SF9 vs SF8     | [link](http://tests.stockfishchess.org/tests/view/5a673c8a0ebc590d945d5815) |
 | +54 Elo | SF10 vs SF9    | [link](http://tests.stockfishchess.org/tests/view/5bfcfa2b0ebc5902bced8acf) | 
 | +53 Elo | SF11 vs SF10   | [link](http://tests.stockfishchess.org/tests/view/5e2258dd346e35ac603b7d8c) | 
+| +134 Elo | SF12 vs SF11   | [link](http://tests.stockfishchess.org/tests/view/5f4faef2ba100690c5cc5e79) | 
 
 #### External links ####
 
