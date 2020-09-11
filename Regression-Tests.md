@@ -1,29 +1,29 @@
 All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6 for single core, 30sec + 0.3 for 8 cores tests). Results have thus a confidence interval of +- 2 Elo.
 Note: since 21.11.2019 single core tests are played over 60,000 games. 
 
-## Progress rate for the current development version (SF12 dev):
+## Progress rate for the current development version (SF13 dev):
 
-<img alt="Progress rate SF12dev" src="https://imgur.com/3s1qfBC.png" width="1000">
+<img alt="Progress rate SF13dev" src="https://imgur.com/oRhYf6i.png" width="1000">
 
-## Progress rate compared to previous 4 development periods (SF8, SF9, SF10 and SF11)
+## Progress rate compared to previous 5 development periods (SF8, SF9, SF10, SF11 and SF12)
 
-<img alt="Progress rate compared to previous 4 runs (SF8, SF9, SF10 and SF11)" src="https://imgur.com/Gdjiqvp.png" width="1000">
+<img alt="Progress rate compared to previous 5 runs (SF8, SF9, SF10, SF11 and SF12)" src="https://imgur.com/Tm1oiDt.png" width="1000">
 
 ## Continued progress since SF7
 
-<img alt="Continued progress since SF7" src="https://imgur.com/ctwUV3r.png" width="1000">
+<img alt="Continued progress since SF7" src="https://imgur.com/XiKGZSC.png" width="1000">
 
 ## Monthly progress rate compared
 
-<img alt="Monthly progress rate compared" src="https://imgur.com/pSlq3mk.png" width="1000">
+<img alt="Monthly progress rate compared" src="https://imgur.com/AiUjprE.png" width="1000">
 
 ## Draw rate vs elo delta compared - single core
 
-<img alt="Draw rate vs elo delta compared - single core" src="https://imgur.com/O47JKk4.png" width="1000">
+<img alt="Draw rate vs elo delta compared - single core" src="https://imgur.com/a6TXwxd.png" width="1000">
 
 ## Draw rate vs elo delta compared - 8 cores
 
-<img alt="Draw rate vs elo delta compared - 8 cores" src="https://imgur.com/aXG7Ga1.png" width="1000">
+<img alt="Draw rate vs elo delta compared - 8 cores" src="https://imgur.com/GPcV4Pw.png" width="1000">
 
 ----------------------------
 
