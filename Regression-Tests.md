@@ -55,3 +55,5 @@ There are several pages on the Web run by chess engine fans, collecting progress
 [SF versions CCRL 40/40](http://www.computerchess.org.uk/ccrl/4040/cgi/compare_engines.cgi?family=Stockfish&print=Rating+list&print=Results+table&print=LOS+table&print=Ponder+hit+table&print=Eval+difference+table&print=Comopp+gamenum+table&print=Overlap+table&print=Score+with+common+opponents)
 
 [SPCC Stockfish testing](http://www.sp-cc.de/index.htm)
+
+[FastGMs rating lists (FGRL)](http://www.fastgm.de/60-0.60.html)
