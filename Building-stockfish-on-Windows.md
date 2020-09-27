@@ -68,7 +68,7 @@ g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-x86_64-gcc
 # rm mingw-w64-x86_64-libwinpthread-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz mingw-w64-x86_64-winpthreads-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
 
 # download the Stockfish source code
-wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
 unzip master.zip
 cd Stockfish-master/src
 
@@ -115,7 +115,7 @@ g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-i686-gcc
 # rm mingw-w64-i686-libwinpthread-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz mingw-w64-i686-winpthreads-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
 
 # download the Stockfish source code
-wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
 unzip master.zip
 cd Stockfish-master/src
 
@@ -157,7 +157,7 @@ else
 fi
 
 # download the Stockfish source code
-wget https://github.com/official-stockfish/Stockfish/archive/master.zip
+wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
 unzip master.zip
 cd Stockfish-master/src
 
