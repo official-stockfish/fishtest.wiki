@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 200821
+# 201001
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -73,7 +73,7 @@ cat << 'EOF0' >> .profile
 export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
-export VENV=${HOME}/fishtest/fishtest/env
+export VENV="$HOME/fishtest/fishtest/env"
 EOF0
 EOF
 
@@ -171,8 +171,29 @@ ln -sf /etc/nginx/sites-available/fishtest.conf /etc/nginx/sites-enabled/fishtes
 systemctl enable nginx.service
 systemctl restart nginx.service
 
-# install python
-apt install -y python3 python3-venv
+# setup pyenv and install the latest python version
+# https://github.com/pyenv/pyenv
+apt update
+apt install -y --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+
+sudo -i -u ${user_name} << 'EOF'
+cat << 'EOF0' >> .profile
+
+# pyenv: keep at the end of the file
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+if command -v pyenv &>/dev/null; then
+  eval "$(pyenv init -)"
+fi
+EOF0
+EOF
+
+sudo -i -u ${user_name} << 'EOF'
+python_ver="3.8.6"
+git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
+pyenv install ${python_ver}
+pyenv global ${python_ver}
+EOF
 
 # install mongodb community edition for Ubuntu 18.04 (bionic), change for other releases
 wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -
@@ -183,9 +204,9 @@ apt install -y mongodb-org
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 1.00
+#      cacheSizeGB: 2.25
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.00/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.25/' /etc/mongod.conf
 
 # download fishtest
 sudo -i -u ${user_name} << EOF
@@ -249,14 +270,14 @@ systemctl start fishtest@{6543..6544}.service
 
 # add mongodb indexes
 sudo -i -u ${user_name} << 'EOF'
-${VENV}/bin/python ${HOME}/fishtest/fishtest/utils/create_indexes.py actions flag_cache pgns runs users
+${VENV}/bin/python3 ${HOME}/fishtest/fishtest/utils/create_indexes.py actions flag_cache pgns runs users
 EOF
 
 # add some default users:
 # "user00" (with password "user00"), as approver
 # "user01" (with password "user01"), as normal user
 sudo -i -u ${user_name} << 'EOF'
-${VENV}/bin/python << EOF0
+${VENV}/bin/python3 << EOF0
 from fishtest.rundb import RunDb
 rdb = RunDb()
 rdb.userdb.create_user('user00', 'user00', 'user00@user00.user00')
@@ -264,12 +285,12 @@ rdb.userdb.add_user_group('user00', 'group:approvers')
 user = rdb.userdb.get_user('user00')
 user['blocked'] = False
 user['machine_limit'] = 100
-rdb.userdb.users.save(user)
+rdb.userdb.save_user(user)
 rdb.userdb.create_user('user01', 'user01','user01@user01.user01')
 user = rdb.userdb.get_user('user01')
 user['blocked'] = False
 user['machine_limit'] = 100
-rdb.userdb.users.save(user)
+rdb.userdb.save_user(user)
 EOF0
 EOF
 
@@ -283,13 +304,13 @@ UPATH=${HOME}/fishtest/fishtest/utils
 # 3 * * * * sh \${UPATH}/backup.sh
 
 # Remove clients that are not updating any more
-*/5 * * * * \${VENV}/bin/python \${UPATH}/scavenge.py
+*/5 * * * * \${VENV}/bin/python3 \${UPATH}/scavenge.py
 
 # Update the users table
-1,16,31,46 * * * * \${VENV}/bin/python \${UPATH}/delta_update_users.py
+1,16,31,46 * * * * \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
 
 # Purge old pgn files
-33 3 * * * \${VENV}/bin/python \${UPATH}/purge_pgn.py
+33 3 * * * \${VENV}/bin/python3 \${UPATH}/purge_pgn.py
 
 # Clean up old mail (more than 9 days old)
 33 5 * * * screen -D -m mutt -e 'push D~d>9d<enter>qy<enter>'
