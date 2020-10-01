@@ -204,9 +204,9 @@ apt install -y mongodb-org
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 2.25
+#      cacheSizeGB: 2.00
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.25/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.00/' /etc/mongod.conf
 
 # download fishtest
 sudo -i -u ${user_name} << EOF
