@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 201001
+# 201003
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -301,7 +301,7 @@ UPATH=${HOME}/fishtest/fishtest/utils
 
 # Backup mongodb database every hour and upload to s3
 # keep disabled on dev server
-# 3 * * * * sh \${UPATH}/backup.sh
+# 3 * * * * /usr/bin/cpulimit -l 50 -f -m -- sh ${UPATH}/backup.sh
 
 # Remove clients that are not updating any more
 */5 * * * * \${VENV}/bin/python3 \${UPATH}/scavenge.py
