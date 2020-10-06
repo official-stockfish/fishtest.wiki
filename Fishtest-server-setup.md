@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 201003
+# 201006
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -208,6 +208,30 @@ apt install -y mongodb-org
 cp /etc/mongod.conf mongod.conf.bkp
 sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.00/' /etc/mongod.conf
 
+# setup logrotate for mongodb
+sed -i '/^  logAppend: true/a\  logRotate: reopen' /etc/mongod.conf
+sed -i '/^  timeZoneInfo:*/a\  pidFilePath: /var/run/mongodb/mongod.pid' /etc/mongod.conf
+
+mkdir /var/run/mongodb
+chown mongodb:mongodb /var/run/mongodb
+
+cat << 'EOF' > /etc/logrotate.d/mongod
+/var/log/mongodb/mongod.log
+{
+    daily
+    missingok
+    rotate 14
+    compress
+    delaycompress
+    notifempty
+    create 0600 mongodb mongodb
+    sharedscripts
+    postrotate
+        /bin/kill -SIGUSR1 $(cat /var/run/mongodb/mongod.pid 2>/dev/null) 2>/dev/null || true
+    endscript
+}
+EOF
+
 # download fishtest
 sudo -i -u ${user_name} << EOF
 git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
@@ -299,9 +323,9 @@ sudo -i -u ${user_name} << 'EOF'
 VENV=${HOME}/fishtest/fishtest/env
 UPATH=${HOME}/fishtest/fishtest/utils
 
-# Backup mongodb database every hour and upload to s3
+# Backup mongodb database and upload to s3
 # keep disabled on dev server
-# 3 * * * * /usr/bin/cpulimit -l 50 -f -m -- sh ${UPATH}/backup.sh
+# 3 */6 * * * /usr/bin/cpulimit -l 50 -f -m -- sh ${UPATH}/backup.sh
 
 # Remove clients that are not updating any more
 */5 * * * * \${VENV}/bin/python3 \${UPATH}/scavenge.py
