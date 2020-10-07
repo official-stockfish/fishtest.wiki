@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 201006
+# 201007
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -212,8 +212,11 @@ sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2
 sed -i '/^  logAppend: true/a\  logRotate: reopen' /etc/mongod.conf
 sed -i '/^  timeZoneInfo:*/a\  pidFilePath: /var/run/mongodb/mongod.pid' /etc/mongod.conf
 
-mkdir /var/run/mongodb
-chown mongodb:mongodb /var/run/mongodb
+cat << EOF > /etc/tmpfiles.d/mongod.conf
+d /run/mongodb 0755 mongodb mongodb -
+EOF
+
+systemd-tmpfiles --create /etc/tmpfiles.d/mongod.conf
 
 cat << 'EOF' > /etc/logrotate.d/mongod
 /var/log/mongodb/mongod.log
