@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 201007
+# 201010
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -96,7 +96,7 @@ EOF
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
 apt purge -y apache2 apache2-data apache2-doc apache2-utils apache2-bin
-apt install -y ufw git bash-completion nginx mutt curl
+apt install -y ufw git bash-completion nginx mutt curl procps
 
 # configure ufw
 ufw allow ssh
@@ -210,13 +210,6 @@ sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2
 
 # setup logrotate for mongodb
 sed -i '/^  logAppend: true/a\  logRotate: reopen' /etc/mongod.conf
-sed -i '/^  timeZoneInfo:*/a\  pidFilePath: /var/run/mongodb/mongod.pid' /etc/mongod.conf
-
-cat << EOF > /etc/tmpfiles.d/mongod.conf
-d /run/mongodb 0755 mongodb mongodb -
-EOF
-
-systemd-tmpfiles --create /etc/tmpfiles.d/mongod.conf
 
 cat << 'EOF' > /etc/logrotate.d/mongod
 /var/log/mongodb/mongod.log
@@ -230,7 +223,7 @@ cat << 'EOF' > /etc/logrotate.d/mongod
     create 0600 mongodb mongodb
     sharedscripts
     postrotate
-        /bin/kill -SIGUSR1 $(cat /var/run/mongodb/mongod.pid 2>/dev/null) 2>/dev/null || true
+        /bin/kill -SIGUSR1 $(pgrep mongod 2>/dev/null) 2>/dev/null || true
     endscript
 }
 EOF
