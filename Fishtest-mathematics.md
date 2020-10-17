@@ -3,7 +3,7 @@
 The _generalized likelihood ratio_ ((2.2) in loc. cit.) for the pentanomial model is calculated using the formula (1.2) in this [document](http://hardy.uhasselt.be/Fishtest/support_MLE_multinomial.pdf).
 * For parameter tuning Fishtest uses the [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm.
 * To calculate Elo estimates from the results of GSPRT tests Fishtest uses the formula (6.1) in this [document](http://hardy.uhasselt.be/Fishtest/brownian_approximation.pdf). To model a GSPRT as a random walk we use the formula (2.1) of this [document](http://hardy.uhasselt.be/Fishtest/GSPRT_approximation.pdf) which essentially shows that a GSPRT may be approximated by an SPRT for the drift of a Brownian motion where the infinitesimal variance is estimated from the sample.
-* The [SPRT calculator](http://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-1&elo-1=3&draw-ratio=0.61&rms-bias=0) and the resource consumption tables are based on the formulas in this [document](http://hardy.uhasselt.be/Fishtest/sprta.pdf).
+* The [SPRT calculator](https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-0.25&elo-1=1.25&draw-ratio=0.78&rms-bias=30) and the resource consumption tables are based on the formulas in this [document](http://hardy.uhasselt.be/Fishtest/sprta.pdf).
 * Fishtest uses a [&chi;<sup>2</sup>-test](https://en.wikipedia.org/wiki/Chi-squared_test) to detect anomalous workers.
 
 Fishtest calculates some interesting meta information about tests.
