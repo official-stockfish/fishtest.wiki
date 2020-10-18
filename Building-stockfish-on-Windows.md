@@ -129,7 +129,6 @@ if [[ "${gcc_enabled}" =~ "-mpopcnt" && "${gcc_enabled}" =~ "-msse4.1" ]] ; then
   arch_cpu="x86-32-sse41-popcnt"
 elif [[ "${gcc_enabled}" =~ "--msse2" ]] ; then
   arch_cpu="x86-32-sse2"
-elif  [[ "${gcc_enabled}" =~ "-mavx2" ]] ; then
 else
   arch_cpu="x86-32"
 fi
