@@ -51,7 +51,6 @@ Note that you can also use `ls` to list the files and folders in a directory, si
 1. Using your favorite text editor, copy and paste the following bash script, calling it `makefish.sh`:
 
 * 64-bit Windows
-
 ```bash
 #!/bin/bash
 # makefish.sh
@@ -73,27 +72,30 @@ unzip master.zip
 cd Stockfish-master/src
 
 # find the CPU architecture
-# CPU without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
-arch_cpu=x86-64
-# CPU with bmi2 instruction (e.g. Intel Haswell or newer)
-if [ "$(g++ -Q -march=native --help=target | grep mbmi2 | grep enabled)" ] ; then
-  # CPU AMD zen
-  if [ "$(g++ -Q -march=native --help=target | grep march | grep 'znver[12]')" ] ; then
-    arch_cpu=x86-64-avx2
-  else
-    arch_cpu=x86-64-bmi2
-  fi
-# CPU with popcnt instruction (e.g. Intel Sandy Bridge)
-elif [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ; then
-  arch_cpu=x86-64-modern
+gcc_enabled=$(g++ -Q -march=native --help=target | grep "\[enabled\]")
+gcc_arch=$(g++ -Q -march=native --help=target | grep "march")
+
+if [[ "${gcc_enabled}" =~ "-mavx512vnni" && "${gcc_enabled}" =~ "-mavx512dq" && "${gcc_enabled}" =~ "-mavx512f" && "${gcc_enabled}" =~ "-mavx512bw" && "${gcc_enabled}" =~ "-mavx512vl" ]] ; then
+  arch_cpu="x86-64-vnni256"
+elif [[ "${gcc_enabled}" =~ "-mbmi2" && ! "${gcc_arch}" =~ znver[12] ]] ; then
+  arch_cpu="x86-64-bmi2"
+elif  [[ "${gcc_enabled}" =~ "-mavx2" ]] ; then
+  arch_cpu="x86-64-bmi2"
+elif  [[ "${gcc_enabled}" =~ "-mpopcnt" && "${gcc_enabled}" =~ "-msse4.1" ]] ; then
+  arch_cpu="x86-64-modern"
+elif  [[ "${gcc_enabled}" =~ "-mssse3" ]] ; then
+  arch_cpu="x86-64-ssse3"
+elif  [[ "${gcc_enabled}" =~ "-mpopcnt" && "${gcc_enabled}" =~ "-msse3" ]] ; then
+  arch_cpu="x86-64-sse3-popcnt"
+else
+  arch_cpu="x86-64"
 fi
 
 # build the fastest stockfish executable
-# delete CXXFLAGS='-march=native' if you want distribute the executable
-CXXFLAGS='-march=native' make -j profile-build ARCH=${arch_cpu} COMP=mingw
+make -j profile-build ARCH=${arch_cpu} COMP=mingw
 strip stockfish.exe
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
-make clean 
+make clean
 cd
 ```
 
@@ -119,11 +121,23 @@ wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/maste
 unzip master.zip
 cd Stockfish-master/src
 
+# find the CPU architecture
+gcc_enabled=$(g++ -Q -march=native --help=target | grep "\[enabled\]")
+gcc_arch=$(g++ -Q -march=native --help=target | grep "march")
+
+if [[ "${gcc_enabled}" =~ "-mpopcnt" && "${gcc_enabled}" =~ "-msse4.1" ]] ; then
+  arch_cpu="x86-32-sse41-popcnt"
+elif [[ "${gcc_enabled}" =~ "--msse2" ]] ; then
+  arch_cpu="x86-32-sse2"
+elif  [[ "${gcc_enabled}" =~ "-mavx2" ]] ; then
+else
+  arch_cpu="x86-32"
+fi
+
 # build the fastest stockfish executable
-# delete CXXFLAGS='-march=native' if you want distribute the executable
-CXXFLAGS='-march=native' make -j profile-build ARCH=x86-32 COMP=mingw
+make -j profile-build ARCH=${arch_cpu} COMP=mingw
 strip stockfish.exe
-mv stockfish.exe ../../stockfish_x86-32.exe
+mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean
 cd
 ```
