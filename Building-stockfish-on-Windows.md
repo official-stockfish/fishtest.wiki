@@ -60,12 +60,6 @@ unzip -v &> /dev/null || pacman -S --noconfirm unzip
 make -v &> /dev/null || pacman -S --noconfirm make
 g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-x86_64-gcc
 
-# uncomment to make a build working also for Windows XP and Windows server 2003
-# wget http://repo.msys2.org/mingw/x86_64/mingw-w64-x86_64-libwinpthread-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
-# wget http://repo.msys2.org/mingw/x86_64/mingw-w64-x86_64-winpthreads-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
-# pacman -U --noconfirm mingw-w64-x86_64-libwinpthread-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz mingw-w64-x86_64-winpthreads-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
-# rm mingw-w64-x86_64-libwinpthread-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz mingw-w64-x86_64-winpthreads-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
-
 # download the Stockfish source code
 wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
 unzip master.zip
@@ -109,12 +103,6 @@ cd
 unzip -v &> /dev/null || pacman -S --noconfirm unzip
 make -v &> /dev/null || pacman -S --noconfirm make
 g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-i686-gcc
-
-# uncomment to make a build working also for Windows XP and Windows server 2003
-# wget http://repo.msys2.org/mingw/i686/mingw-w64-i686-libwinpthread-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
-# wget http://repo.msys2.org/mingw/i686/mingw-w64-i686-winpthreads-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
-# pacman -U --noconfirm mingw-w64-i686-libwinpthread-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz mingw-w64-i686-winpthreads-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
-# rm mingw-w64-i686-libwinpthread-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz mingw-w64-i686-winpthreads-git-7.0.0.5273.3e5acf5d-1-any.pkg.tar.xz
 
 # download the Stockfish source code
 wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
