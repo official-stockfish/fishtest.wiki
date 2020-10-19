@@ -54,6 +54,10 @@ python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-
 -t / --min_threads : minimum number of thread that a test must have to be assigned to the worker (default: 1) 
 ```
 
+### Worker limitations for systems with a large number of cores
+
+Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency. Hardware with more than 32 cores should run multiple worker instances (using a separate worker directory for each one) each with smaller concurrency (e.g. 16).
+
 ## Stop the worker
 
 To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
