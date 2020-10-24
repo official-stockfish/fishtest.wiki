@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 201010
+# 201024
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -204,9 +204,9 @@ apt install -y mongodb-org
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 2.00
+#      cacheSizeGB: 1.75
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.00/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.75/' /etc/mongod.conf
 
 # setup logrotate for mongodb
 sed -i '/^  logAppend: true/a\  logRotate: reopen' /etc/mongod.conf
@@ -322,9 +322,6 @@ UPATH=${HOME}/fishtest/fishtest/utils
 # Backup mongodb database and upload to s3
 # keep disabled on dev server
 # 3 */6 * * * /usr/bin/cpulimit -l 50 -f -m -- sh ${UPATH}/backup.sh
-
-# Remove clients that are not updating any more
-*/5 * * * * \${VENV}/bin/python3 \${UPATH}/scavenge.py
 
 # Update the users table
 1,16,31,46 * * * * \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
