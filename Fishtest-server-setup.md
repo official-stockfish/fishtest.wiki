@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 201024
+# 201025
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -73,7 +73,7 @@ cat << 'EOF0' >> .profile
 export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
-export VENV="$HOME/fishtest/fishtest/env"
+export VENV="$HOME/fishtest/server/env"
 EOF0
 EOF
 
@@ -124,7 +124,7 @@ server {
     server_name ${server_name};
 
     location ~ ^/(css|html|img|js|favicon.ico|robots.txt) {
-        root        ${user_home}/fishtest/fishtest/fishtest/static;
+        root        ${user_home}/fishtest/server/fishtest/static;
         expires     1y;
         add_header  Cache-Control public;
         access_log  off;
@@ -240,7 +240,7 @@ EOF
 sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
 ${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
-cd ${HOME}/fishtest/fishtest
+cd ${HOME}/fishtest/server
 ${VENV}/bin/python3 -m pip install -e .
 EOF
 
@@ -252,11 +252,11 @@ After=network.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=${user_home}/fishtest/fishtest/env/bin/pserve production.ini http_port=%i
+ExecStart=${user_home}/fishtest/server/env/bin/pserve production.ini http_port=%i
 Restart=on-failure
 RestartSec=3
 User=${user_name}
-WorkingDirectory=${user_home}/fishtest/fishtest
+WorkingDirectory=${user_home}/fishtest/server
 
 [Install]
 WantedBy=multi-user.target
@@ -270,9 +270,9 @@ After=network.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=${user_home}/fishtest/fishtest/env/bin/pserve development.ini --reload
+ExecStart=${user_home}/fishtest/server/env/bin/pserve development.ini --reload
 User=${user_name}
-WorkingDirectory=${user_home}/fishtest/fishtest
+WorkingDirectory=${user_home}/fishtest/server
 
 [Install]
 WantedBy=multi-user.target
@@ -290,7 +290,7 @@ systemctl start fishtest@{6543..6544}.service
 
 # add mongodb indexes
 sudo -i -u ${user_name} << 'EOF'
-${VENV}/bin/python3 ${HOME}/fishtest/fishtest/utils/create_indexes.py actions flag_cache pgns runs users
+${VENV}/bin/python3 ${HOME}/fishtest/server/utils/create_indexes.py actions flag_cache pgns runs users
 EOF
 
 # add some default users:
@@ -316,8 +316,8 @@ EOF
 
 sudo -i -u ${user_name} << 'EOF'
 (crontab -l; cat << EOF0
-VENV=${HOME}/fishtest/fishtest/env
-UPATH=${HOME}/fishtest/fishtest/utils
+VENV=${HOME}/fishtest/server/env
+UPATH=${HOME}/fishtest/server/utils
 
 # Backup mongodb database and upload to s3
 # keep disabled on dev server
@@ -401,7 +401,7 @@ git config user.name 'your_name'
 sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
 ${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
-cd ${HOME}/fishtest/fishtest
+cd ${HOME}/fishtest/server
 ${VENV}/bin/python3 -m pip install -e .
 EOF
 
