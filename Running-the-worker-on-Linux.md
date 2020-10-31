@@ -106,9 +106,9 @@ EOF0
 chown ${SUDO_USER}:${SUDO_USER} worker_start.sh
 
 echo
-echo "setup fishtest-worker as a service"
-echo "stop here with windows subsystem for linux"
-read -p "press <Enter> to continue or <CTRL+C> to exit ..."
+echo "Setup fishtest-worker as a service"
+echo "Stop here with Windows Subsystem for Linux"
+read -p "Press <Enter> to continue or <CTRL+C> to exit ..."
 
 # install fishtest-worker as systemd service
 # start/stop the worker with:
@@ -160,13 +160,13 @@ EOF0
 chown ${SUDO_USER}:${SUDO_USER} worker_config.sh
 
 echo
-echo "start fishtest-worker service"
-read -p "press <Enter> to continue or <CTRL+C> to exit ..."
+echo "Start fishtest-worker service"
+read -p "Press <Enter> to continue or <CTRL+C> to exit ..."
 systemctl start fishtest-worker.service
 
 echo
-echo "enable fishtest-worker service auto start"
-read -p "press <Enter> to continue or <CTRL+C> to exit ..."
+echo "Enable fishtest-worker service auto start"
+read -p "Press <Enter> to continue or <CTRL+C> to exit ..."
 systemctl enable fishtest-worker.service
 
 ```
