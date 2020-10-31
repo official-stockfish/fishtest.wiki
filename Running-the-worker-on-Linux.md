@@ -24,7 +24,7 @@ Use this script:
 * to write a bash script to start the worker in the cli
 * (optional) to configure a systemd unit to run the worker as a service; write a bash script to configure the worker concurrency; to enable the auto startup
 
-Write your fishtest credentials and the number of cores to be dedicated to fishtest at the start of the script, and run the script with:
+Run the script with:
 ```bash
 sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
 ```
