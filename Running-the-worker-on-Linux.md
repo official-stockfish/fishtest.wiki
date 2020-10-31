@@ -34,13 +34,28 @@ sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
 # to setup a fishtest worker on Ubuntu 20.04, simply run: 
 # sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
 
-# replace YOUR_USERNAME and YOUR_PASSWORD with your fishtest username and password
-# and NUMBER_OF_CORES with the number of cores to be contributed
-# the double quotes deal with symbols in username or password: don't delete them
-usr_name="YOUR_USERNAME"
-usr_pwd="YOUR_PASSWORD"
-n_cores="NUMBER_OF_CORES"
+# print CPU information
+cpu_model=$(grep "^model name" /proc/cpuinfo | sort | uniq | cut -d ':' -f 2)
+n_cpus=$( grep "^physical id" /proc/cpuinfo | sort | uniq | wc -l)
+online_cores=$(grep "^bogo" /proc/cpuinfo | wc -l)
+n_siblings=$(grep "^siblings" /proc/cpuinfo | sort | uniq | cut -d ':' -f 2)
+n_cpu_cores=$(grep "^cpu cores" /proc/cpuinfo | sort | uniq | cut -d ':' -f 2)
+total_siblings=$((${n_cpus} * ${n_siblings}))
+total_cpu_cores=$((${n_cpus} * ${n_cpu_cores}))
+printf "CPU model : ${cpu_model}\n"
+printf "CPU       : %3d  -  Online cores    : %3d\n" ${n_cpus} ${online_cores}
+printf "Siblings  : %3d  -  Total siblings  : %3d\n" ${n_siblings} ${total_siblings}
+printf "CPU cores : %3d  -  Total CPU cores : %3d\n" ${n_cpu_cores} ${total_cpu_cores}
 
+# read the fishtest credentials and the number of cores to be contributed
+echo
+echo "Write your fishtest username:"
+read usr_name
+echo "Write your fishtest password:"
+read usr_pwd
+echo "Write the number of cores to be contributed to fishtest:"
+echo "(max suggested 'Total CPU cores - 1')"
+read n_cores
 
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
@@ -64,16 +79,13 @@ git config user.email "you@example.com"
 git config user.name "your_name"
 EOF
 
-# fishtest worker setup and first start to write the "fishtest.cfg" configuration file
-# this uses the fish.exit file to stop the worker after writing the configuration file 
+# fishtest worker setup and first start only to write the "fishtest.cfg" configuration file
 sudo -i -u ${worker_user} << EOF
 python3 -m venv \${VENV}
 \${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 \${VENV}/bin/python3 -m pip install requests
 
-touch \${HOME}/fishtest/worker/fish.exit
-\${VENV}/bin/python3 \${HOME}/fishtest/worker/worker.py --concurrency ${n_cores} ${usr_name} ${usr_pwd}
-rm -f \${HOME}/fishtest/worker/fish.exit
+\${VENV}/bin/python3 \${HOME}/fishtest/worker/worker.py --concurrency ${n_cores} ${usr_name} ${usr_pwd} --only_config True
 EOF
 
 # write a script to start the worker from a cli with the option to change the number of cores
@@ -142,9 +154,7 @@ if [ \${#} -ne 1 ]; then
 fi
 
 sudo -i -u ${worker_user} << EOF
-touch \\\${HOME}/fishtest/worker/fish.exit
-\\\${VENV}/bin/python3 \\\${HOME}/fishtest/worker/worker.py --concurrency \${1}
-rm -f \\\${HOME}/fishtest/worker/fish.exit
+\\\${VENV}/bin/python3 \\\${HOME}/fishtest/worker/worker.py --concurrency \${1} --only_config True
 EOF
 EOF0
 chown ${SUDO_USER}:${SUDO_USER} worker_config.sh
