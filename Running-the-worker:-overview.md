@@ -60,7 +60,7 @@ python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-
 
 ### Worker limitations for systems with a large number of cores
 
-Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency. Hardware with more than 32 cores should run multiple worker instances (using a separate worker directory for each one) each with smaller concurrency (e.g. 16).
+Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency for very fast games. Hardware with more than 32 cores will therefore be assigned to tests running at long time control (LTC). In very rare cases no LTC tests run on fishtest, in which case the worker might be idle.
 
 ## Stop the worker
 
