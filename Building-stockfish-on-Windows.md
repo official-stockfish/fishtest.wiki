@@ -74,7 +74,7 @@ if [[ "${gcc_enabled}" =~ "-mavx512vnni " && "${gcc_enabled}" =~ "-mavx512dq " &
 elif [[ "${gcc_enabled}" =~ "-mbmi2 " && ! "${gcc_arch}" =~ "znver1" && ! "${gcc_arch}" =~ "znver2" ]] ; then
   arch_cpu="x86-64-bmi2"
 elif [[ "${gcc_enabled}" =~ "-mavx2 " ]] ; then
-  arch_cpu="x86-64-bmi2"
+  arch_cpu="x86-64-avx2"
 elif [[ "${gcc_enabled}" =~ "-mpopcnt " && "${gcc_enabled}" =~ "-msse4.1 " ]] ; then
   arch_cpu="x86-64-modern"
 elif [[ "${gcc_enabled}" =~ "-mssse 3 " ]] ; then
