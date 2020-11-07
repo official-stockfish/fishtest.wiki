@@ -71,6 +71,8 @@ gcc_arch=$(g++ -Q -march=native --help=target | grep "march")
 
 if [[ "${gcc_enabled}" =~ "-mavx512vnni " && "${gcc_enabled}" =~ "-mavx512dq " && "${gcc_enabled}" =~ "-mavx512f " && "${gcc_enabled}" =~ "-mavx512bw " && "${gcc_enabled}" =~ "-mavx512vl " ]] ; then
   arch_cpu="x86-64-vnni256"
+elif [[ "${gcc_enabled}" =~ "-mavx512f " && "${gcc_enabled}" =~ "-mavx512bw " ]] ; then
+  arch_cpu="x86-64-avx512"
 elif [[ "${gcc_enabled}" =~ "-mbmi2 " && ! "${gcc_arch}" =~ "znver1" && ! "${gcc_arch}" =~ "znver2" ]] ; then
   arch_cpu="x86-64-bmi2"
 elif [[ "${gcc_enabled}" =~ "-mavx2 " ]] ; then
