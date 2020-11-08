@@ -114,3 +114,7 @@ But still... what if the Elo outcome of a regression test is disappointingly low
 - Regression tests are run with a book based on human games (8moves_v3.pgn) whereas for testing patches a book is used that maximizes Elo resolution (noob_3moves.epd). So the results of regression tests are compressed, currently by a factor of around 0.65, relative to what would be obtained with the testing book.
 
 - Elo estimates of single patches (SPRT runs) typically come with large error bars. Take this into account when adding Elo estimates. Furthermore, Elo estimates of passing patches are biased. The SPRT Elo estimates are only unbiased if one takes _all_ patches into account, both passed and non-passed ones. As a result, the Elo gain measured by a regression test will typically be less than the sum of the estimated Elo gains of the individual patches since the previous regression test.  
+
+### How to re-enable Travis-CI results in pull requests? ###
+
+If the Travis-CI results do not show up in pull requests, the maintainers can try the points 1 and 3 suggested by user "javeme" in this post comment (revoking access and authorizing it again): https://travis-ci.community/t/github-pr-is-being-built-but-result-is-not-shown/7025/2 .
