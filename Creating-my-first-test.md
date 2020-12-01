@@ -90,7 +90,7 @@ On a Stockfish git branch, change the default value of `EvalFileDefaultName` (se
 
 Elo measurements will be done as part of the usual progression/regression tests, which will likely be more frequent. 
 
-Only upload nets that will be SPRT tested afterwards. Enjoy the power of fishtest for making progress!
+Enjoy the power of fishtest for making progress!
 
 ### Tuning with SPSA
 
