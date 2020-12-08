@@ -478,7 +478,7 @@ Approvers (and only approvers) can now block malicious users on fishtest:
 
 1. login with your own approver username/password
 2. click on a run to see the test page
-3. all the workers names are now a hyperlink for the approvers
+3. all the workers' names are now a hyperlink for the approvers
 4. click on a worker name (field "username")
 5. you view some info about the user: e.g. the email
-6. you can block/unblock the user. If blocked the user cannot login in fishtest (e.g. submitting a test) and the workers cannot join the framework
+6. you can block/unblock the user. If blocked, the user cannot login in fishtest (e.g. submitting a test) and the workers cannot join the framework
