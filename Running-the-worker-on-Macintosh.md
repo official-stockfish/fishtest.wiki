@@ -22,7 +22,7 @@ git clone https://github.com/glinscott/fishtest.git
 
 ### Finishing installation on your Macintosh 
 
-To terminate installation on your Macintosh open a Terminal window, navigate 
+To terminate installation on your Macintosh, open a Terminal window, navigate 
 to the *fishtest-master* directory and type the following command. You will be prompted
 for the password of your Mac user account.
 
@@ -44,7 +44,7 @@ sh  macintosh-INSTALL
 
 ## Launching the worker
 
-To launch the worker open a Terminal window in *fishtest-master/worker* directory and run
+To launch the worker, open a Terminal window in *fishtest-master/worker* directory and run
 the following command (after changing *concurrency* to the correct value for
 your system, see below), providing username and password you've chosen on fishnet.
 
