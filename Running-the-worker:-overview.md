@@ -60,13 +60,13 @@ python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-
 
 ### Worker limitations for systems with a large number of cores
 
-Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency for very fast games. Hardware with more than 32 cores will therefore be assigned to tests running at long time control (LTC). In very rare cases no LTC tests run on fishtest, in which case the worker might be idle.
+Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency for very fast games. Hardware with more than 32 cores will therefore be assigned to tests running at long time control (LTC). In very rare cases, no LTC tests run on fishtest, in which case the worker might be idle.
 
 ## Stop the worker
 
 To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
 
-By the way you can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command window, using the `kill` command on linux etc. The games played by your worker will be used by the framework but the total batch games number will be credited to the user that will complete your batch.
+By the way you can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command window, using the `kill` command on linux etc. The games played by your worker will be used by the framework, but the total batch games number will be credited to the user that will complete your batch.
 
 ## GitHub API requests rate limit
 
