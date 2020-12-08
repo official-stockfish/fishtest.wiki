@@ -34,8 +34,8 @@ choco install msys2 -y
 ```
 
 ### Install MSYS2 with the official installer
-1. Download and start the [one-click installer for MSYS2](https://www.msys2.org/). It's suggested to chose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer support an installer for Windows 32-bit, the [latest provided](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17) is not able to install packages.
-2. The installer runs a `MSYS2 MSYS` shell as last step. Update the core packages by typing and executing `pacman -Syuu`. When finished, close the `MSYS2 MSYS` shell.
+1. Download and start the [one-click installer for MSYS2](https://www.msys2.org/). It's suggested to choose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer support an installer for Windows 32-bit, the [latest provided](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17) is not able to install packages.
+2. The installer runs a `MSYS2 MSYS` shell as a last step. Update the core packages by typing and executing `pacman -Syuu`. When finished, close the `MSYS2 MSYS` shell.
 
 With MSYS2 installed to `C:\tools\msys64` your home directory will be `C:\tools\msys64\home\<your_username>`. Note that within the MSYS2 shell, paths are written in Unix-like way:
 
@@ -87,7 +87,7 @@ else
   arch_cpu="x86-64"
 fi
 
-# build the fastest stockfish executable
+# build the fastest Stockfish executable
 make -j profile-build ARCH=${arch_cpu} COMP=mingw
 strip stockfish.exe
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
@@ -123,7 +123,7 @@ else
   arch_cpu="x86-32"
 fi
 
-# build the fastest stockfish executable
+# build the fastest Stockfish executable
 make -j profile-build ARCH=${arch_cpu} COMP=mingw
 strip stockfish.exe
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
@@ -137,15 +137,15 @@ cd
 
 ## Troubleshooting
 
-If this tutorial will not work on your pc you may try to change the `Windows Security` settings in via `Windows Security` >> `App & Browser Control` >> `Exploit Protection Settings`:
+If this tutorial will not work on your pc, you may try to change the `Windows Security` settings in via `Windows Security` >> `App & Browser Control` >> `Exploit Protection Settings`:
  1. Try to turn off _"Force randomization for images (Mandatory ASLR)"_, if this not solve the problem then,
  2. Try to turn off also _"Randomize memory allocations (Bottom-up ASLR)"_ .
 
 ## Using other MinGW-w64 with MSYS2
-To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instruction (Windows 64 bit):
+To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instructions (Windows 64 bit):
 1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 8.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z), extract the *mingw64* folder renaming it to *mingw64-810*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-810\bin*
 
-2. build stockfish writing and executing this bash script
+2. build Stockfish writing and executing this bash script
 
 ```bash
 #!/bin/bash
@@ -180,7 +180,7 @@ elif [ "$(g++ -Q -march=native --help=target | grep mpopcnt | grep enabled)" ] ;
   arch_cpu=x86-64-modern
 fi
 
-# build the stockfish executable
+# build the Stockfish executable
 make profile-build ARCH=${arch_cpu} COMP=mingw
 strip stockfish.exe
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
@@ -199,15 +199,15 @@ fi
 ```
 
 ## Advanced topics
-### How to measure the speedup of stockfish
-To measure the speedup of several builds of stockfish use one of these applications:
+### How to measure the speedup of Stockfish
+To measure the speedup of several builds of Stockfish, use one of these applications:
 * [FishBench](https://github.com/zardav/FishBench): download the latest release [Fishbench v6.0](https://github.com/zardav/FishBench/releases/download/v6.0/FishBench.zip)
 * [Buildtester](http://software.farseer.org/): download the latest release [Buildtester 1.4.7.0](http://software.farseer.org/Software/BuildTester.7z)
 * [pyshbench](https://github.com/hazzl/pyshbench): download the latest release [pyshbench](https://github.com/hazzl/pyshbench/archive/master.zip)
 
 Note:
-* Don't run other applications when measuring the speedup of stockfish (i.e. stop fishtest)
-* Run at least 20 benches for each build of stockfish to have accurate measures
+* Don't run other applications when measuring the speedup of Stockfish (i.e. stop fishtest)
+* Run at least 20 benches for each build of Stockfish to have accurate measures
 * A speedup of 0.3% could be meaningless (i.e. within the measurement noise)
 
 You can use also this bash script `bench_parallel.sh`
@@ -285,8 +285,8 @@ cat sf_temp0.txt | awk '{sum1 += $1 ; sumq1 += $1**2 ;sum2 += $2 ; sumq2 += $2**
 rm -f sf_base0.txt sf_test0.txt sf_temp0.txt sf_base1.txt sf_test1.txt
 ```
  
-### Building stockfish with Link Time Optimization (LTO)
-It is possible to build stockfish with Link Time Optimization: on Haswell and newer CPU this gave a speedup of 2%, on Ivy Bridge and older CPU at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell CPU and newer:
+### Building Stockfish with Link Time Optimization (LTO)
+It is possible to build Stockfish with Link Time Optimization: on Haswell and newer CPU this gave a speedup of 2%, on Ivy Bridge and older CPU at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell CPU and newer:
 
 ```
 make profile-build ARCH=x86-64-bmi2 COMP=gcc
@@ -308,8 +308,8 @@ It is possible to lower the compile time on cpu multi core using make with the f
 make -j <n_jobs> profile-build ARCH=x86-64-modern COMP=mingw
 ```
 
-### Building stockfish optimized for your cpu with *-march=native*
-To get the max speedup for your CPU (1.5% on Ivy Bridge) simply prepend the shell variable `CXXFLAGS='-march=native'` to the `make` command. At example for a CPU Sandy/Ivy Bridge use this command:
+### Building Stockfish optimized for your cpu with *-march=native*
+To get the max speedup for your CPU (1.5% on Ivy Bridge) simply prepend the shell variable `CXXFLAGS='-march=native'` to the `make` command. At example, for a CPU Sandy/Ivy Bridge use this command:
 
 ```
 CXXFLAGS='-march=native' make -j profile-build ARCH=x86-64-modern COMP=mingw
@@ -323,7 +323,7 @@ gcc -Q -march=native --help=target | grep -v "\[disabled\]"
 
 *-march=native* implies *-mtune=native*, below a high level explanation of the compiler flags *-march* and *-mtune*, view the [gcc manual](https://gcc.gnu.org/onlinedocs/gcc-5.3.0/gcc/x86-Options.html#x86-Options) for more technically sound details:
 
-  * *-march*: determines what instruction sets are used in the binary. An instruction set is the list of commands implemented by the cpu. **The generate code may not run at all on processors other than the one indicated.**
+  * *-march*: determines what instruction sets are used in the binary. An instruction set is the list of commands implemented by the cpu. **The generated code may not run at all on processors other than the one indicated.**
 
   * *-mtune*: determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
 
@@ -332,7 +332,7 @@ Write and run this script.
 
 ```bash
 #!/bin/bash
-# functions to build stockfish
+# functions to build Stockfish
 _build_sf () {
 make build ARCH=x86-64$1 COMP=mingw -j                                      
 strip stockfish.exe                                                                                                     
@@ -356,11 +356,11 @@ sudo apt install -y \
   wine64 \
   binutils
 
-# clone stockfish source code
+# clone Stockfish source code
 git clone --single-branch --branch master https://github.com/official-stockfish/Stockfish.git
 cd Stockfish/src
 
-# build stockfish executables
+# build Stockfish executables
 # to speedup the building process you can keep only the section fitting your CPU architecture
 
 # build the binary for CPUs without popcnt and bmi2 instructions (e.g. older than Intel Sandy Bridge)
@@ -384,7 +384,7 @@ fi
 
 ### Can I use Microsoft Visual Studio to build Stockfish? ###
 
-Yes, but it is required to explicitly set the stack reserve, to avoid crashes. See point 5. below.
+Yes, but it is required to explicitly set the stack reserve to avoid crashes. See point 5. below.
 
 If you want to use MSVC to get a "optimized" build, you can change these settings in the IDE:
 
