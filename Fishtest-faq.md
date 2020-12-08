@@ -70,7 +70,7 @@ See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff92115
 
 #### Why SF crashes on incorrect fen? ####
 
-Stockfish simply is not supposed to be fed incorrect fens, full validation code is complex to write, and there is no established mechanism t o communicate such an error back to the GUI.
+Stockfish simply is not supposed to be fed incorrect fens, full validation code is complex to write, and there is no established mechanism to communicate such an error back to the GUI.
 
 On the other hand, the GUI must carefully check fens. If you find a GUI through which you can crash Stockfish or any other engine, then by all means report it to that GUI's developers.
 
