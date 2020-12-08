@@ -16,12 +16,12 @@ Creating your Amazon Web Services (AWS) account is free, but requires a credit c
 
 ## Starting instances to contribute to fishtest
 
-With the above two user names and passwords, you can launch AWS Elastic Compute Cloud (EC2) instances relatively easily. Ignore the wide variety of options offered by AWS, the defaults will work fine.
+With the above two usernames and passwords, you can launch AWS Elastic Compute Cloud (EC2) instances relatively easily. Ignore the wide variety of options offered by AWS, the defaults will work fine.
 
 ### Create your instance
 
 1. After login to AWS, go to the **EC2 dashboard**.
-2. From the top right hand corner, select the geographic region where you will be launching your instance.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region.  Lowest prices are typically available in the following geographic regions: Asian Pacific (Seoul), Canada (Central), EU (Ireland).
+2. From the top right-hand corner, select the geographic region where you will be launching your instance.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region.  Theowest prices are typically available in the following geographic regions: Asian Pacific (Seoul), Canada (Central), EU (Ireland).
 3. Go to **INSTANCES / Spot Requests : Pricing History**. To optimize your cost you might iterate between steps 2 and 3 to find the region and zone which seems best for the **instance type c4.8xlarge**. 
 4. Go to **INSTANCES / Spot Requests : Request Spot Instances**. 
 5. Go through the various instance configuration steps:
@@ -104,12 +104,12 @@ With the above two user names and passwords, you can launch AWS Elastic Compute 
         ```
   4. Click **Review**, fill the checkbox to ignore the warnings about the key pair.
   5. Click **Launch**
-  6. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green : 'active'.
+  6. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green: 'active'.
 
 ### Manage your instance
    1. See http://tests.stockfishchess.org/tests . Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with two workers, one with 14 and another with 3 cores (depending on the choice of partition in the script, and provided there are pending/running tests). The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
    2. The instance will be terminated if no tests are available, or if fishtest is down.
-   3. To manually terminate a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances. You can right click the instance, and select instance state / terminate. Confirm that it is OK to lose all storage.
+   3. To manually terminate a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances. You can right click the instance and select instance state / terminate. Confirm that it is OK to lose all storage.
    4. Note that spot instances can be terminated by AWS at anytime, if the maximum price you selected is not competitive anymore.
    5. To get an overview of your EC2 usage and costs, go to the AWS dashboard / reports / EC2 Instance Usage Report
    
