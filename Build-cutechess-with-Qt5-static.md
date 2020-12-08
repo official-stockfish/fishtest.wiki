@@ -1,4 +1,4 @@
-Fishtest uses [cutechess-cli](https://github.com/cutechess/cutechess), a command-line chess game manager. To maximize the compatibility with the workers running fishtest, use these instructions to build `cutechess-cli.exe` static on Windows and `cutechess-cli` with Qt 5 static on Linux. The building process requires some time.
+Fishtest uses [cutechess-cli](https://github.com/cutechess/cutechess), a command-line chess game manager. To maximize the compatibility with the workers running fishtest, use these instructions to build `cutechess-cli.exe` static on Windows and `cutechess-cli` with Qt5 static on Linux. The building process requires some time.
 
 ## Running cutechess 
 
