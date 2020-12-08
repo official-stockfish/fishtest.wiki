@@ -3,7 +3,7 @@
 1. Keep your final change as small and neat as possible: https://tirania.org/blog/archive/2010/Dec-31.html
 1. Even if a change passes the fishtest tests, it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a big benefit to be considered.
 1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
-1. Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will likely get valuable feedback.
+1. Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking). This is the place to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will probably get valuable feedback.
 
 ## Requirements
 
@@ -88,7 +88,7 @@ where SHA are the first 12 digits of the `sha256sum` (`shasum -a 256`) of the nn
 
 On a Stockfish git branch, change the default value of `EvalFileDefaultName` (see evaluate.h) to the name of this net and proceed as usual with  STC and LTC SPRT tests of this branch. Do not add an `EvalFile` test option, this is not supported on fishtest, i.e. only the default net will be visible to the engine. Nets that require different features or are of different size can be tested as well, obviously with the needed changes made to the sources in the testing branch. 
 
-Elo measurements will be done as part of the usual progression/regression tests, which will likely be more frequent. 
+Elo measurements will be done as part of the usual progression/regression tests, which will probably be more frequent. 
 
 Enjoy the power of fishtest for making progress!
 
@@ -112,7 +112,7 @@ If possible, use short variable names for the parameters to tune, as this decrea
  ```
  Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. Note that the variables will only be allowed to vary in the range[0, 2*v], where v is the initial value. See also point 7.
 
- You can have multiple invocations of `TUNE` in different places. For example the code below is equivalent to the one above:
+ You can have multiple invocations of `TUNE` in different places. For example, the code below is equivalent to the one above:
 
  ```c++
  TUNE(myKing);
@@ -138,7 +138,7 @@ If possible, use short variable names for the parameters to tune, as this decrea
  ```c++
  TUNE(SetRange(-100, 100), myKing, myQueen); 
  ```
- This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables
+ This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables.
 
  ```c++
  TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen); 
@@ -179,7 +179,7 @@ If possible, use short variable names for the parameters to tune, as this decrea
 1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. For search parameters, normal TC tuning is usually preferred.
 1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using nodestimes, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The nodestime games will usually finish long before the time is up.
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
-1. **A good tune run exhibits a significant change in the tuned values while minimizing random change.** As a general rule, tuning many values at once (like a PSQT table) generate random change; while values which are only rarely used to score a position can have a hard time moving at all. Tweaking the ck value often helps to get a better result, with a higher ck forcing value change and a lower one reducing random change.
+1. **A good tune run exhibits a significant change in the tuned values while minimizing random change.** As a general rule, tuning many values at once (like a PSQT table) generates random change; while values which are only rarely used to score a position can have a hard time moving at all. Tweaking the ck value often helps to get a better result, with a higher ck forcing value change and a lower one reducing random change.
 
  Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0 and empty intervals are not tuned.
 
@@ -195,7 +195,7 @@ If possible, use short variable names for the parameters to tune, as this decrea
 Definitions:
 
 * *hippopotamus* = a patch which adds at least 10 lines of code. Please avoid them if possible, it is often better to make a minimal version of your idea.
-* *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same complexity (aiming at same number of processor instructions).
+* *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same complexity (aiming at the same number of processor instructions).
 * *simplification* = a way to make the code and the algorithms clearer. Most of the time, a necessary condition is that the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down -- but this is by no means a sufficient condition, because it is of course unfortunately possible to lower the number of lines in the code while obfuscating it.
 * *bug* = a bug which has been discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) or as an issue in github and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
 * *STC* = Short time control (10+0.1)
@@ -267,7 +267,7 @@ https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.25&elo-1=1.25&
 
 ### Non-functional changes
 
-If your patch is a non functional change, you might still need to run it through through fishtest, but there are exceptions
+If your patch is a non functional change, you might still need to run it through fishtest, but there are exceptions
 
 #### Small cleanups
 
@@ -279,20 +279,20 @@ Code refactoring and non-functional simplifications are a very wide family of pa
 
 Anything not fitting the above small cleanup category should typically be tested on fishtest, unless the code is not really exercised on fishtest (e.g. syzygy) and doesn't change bench. This approach verifies code correctness (no crashes), and makes sure there are no unexpected side effects or slowdowns.
 
-* Regression tests will be be SPRT{-1.25, 0.25} for STC and SPRT {-0.75, 0.25} for LTC or exceptionally other SPRT bounds according to maintainer judgement.
+* Regression tests will be SPRT{-1.25, 0.25} for STC and SPRT {-0.75, 0.25} for LTC or exceptionally other SPRT bounds according to maintainer judgement.
 * Rejects are always possible if the patch is worse than the original
 
-These kind of patches, although very important for long term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgement by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these ones, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo winning idea.
+These kind of patches, although very important for long term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgement by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo winning idea.
 
 #### Speed optimization
 
-Test it on your machine, by running `stockfish bench`. It is recommended to run it several times, and compute a mean and stdev to see if the improvement is statistically significant. For Linux/Windows you can use [psybench](https://github.com/hazzl/pyshbench), for Windows you can use the specialized tools [FishBench](https://github.com/zardav/FishBench/releases/latest) and [BuildTester](http://software.farseer.org/), both excellent.
+Test it on your machine by running `stockfish bench`. It is recommended to run it several times and compute a mean and stdev to see if the improvement is statistically significant. For Linux/Windows you can use [psybench](https://github.com/hazzl/pyshbench), for Windows you can use the specialized tools [FishBench](https://github.com/zardav/FishBench/releases/latest) and [BuildTester](http://software.farseer.org/), both excellent.
 
 In case you have access to Linux, the most reliable way is to use the amazing [perf](https://perf.wiki.kernel.org/index.php/Tutorial#Options_controlling_event_selection) tool:
 
 `$ sudo perf stat -r 5 -a -B -e cycles:u,instructions:u ./stockfish bench > /dev/null `
 
-This command will run bench 5 times, counting instructions and cycles and averaging. At the end a report will be printed:
+This command will run bench 5 times, counting instructions and cycles and averaging. At the end, a report will be printed:
 
 ```
  Performance counter stats for 'system wide' (5 runs):
@@ -305,12 +305,12 @@ This command will run bench 5 times, counting instructions and cycles and averag
 
 Note the very small error, in case you get a sensibly bigger one, please run the test twice. If you run Linux behind a VM, like VMWare, you have to enable performance counters in virtual machine settings.
 
-If the code is a trivial change send us a pull request, speedups need to be further verified, for at least 2 reasons:
+If the code is a trivial change, send us a pull request. Speedups need to be further verified, for at least 2 reasons:
 
 1. The speedup needs to be statistically significant and not just random noise.
 1. The speedup needs to be confirmed on different machines. Sometimes a speedup on one machine is a slowdown on another.
 
-To be considered for inclusion the speedup should be around 0.5%. If the patch is more complex, then the patch will go under  normal STC+LTC fishtest tests. This will require about 0.25% speedup at STC and about 0.7% speedup at LTC for a 50% passing chance. 1% speedups pass with 85% chance. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Some data and discussion in the following issue: https://github.com/official-stockfish/Stockfish/issues/2593
+To be considered for inclusion, the speedup should be around 0.5%. If the patch is more complex, then the patch will go under  normal STC+LTC fishtest tests. This will require about 0.25% speedup at STC and about 0.7% speedup at LTC for a 50% passing chance. 1% speedups pass with 85% chance. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve ELO, so it makes sense to test under the same conditions. Some data and discussion in the following issue: https://github.com/official-stockfish/Stockfish/issues/2593
 
 ## I'm ready for my pull request!
 
