@@ -2,7 +2,7 @@
 
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the fishnet. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
 
-Instructions on how to connect you computer on the fishtest network are given there:
+Instructions on how to connect your computer on the fishtest network are given there:
 * [[Running the worker: overview]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
@@ -23,14 +23,14 @@ You should first check if the test has not been run previously. You can look at 
 
 #### What time-control/method should I use for my test? ####
 
-Most tests should use the two stage approach, starting with stage 1, and if that passes, using
+Most tests should use the two-stage approach, starting with stage 1, and if that passes, using
 the reschedule button to create the stage 2 test.
   1. Stage 1 - TC 10+0.1, stop rule SPRT - fast button
   2. Stage 2 - TC 60+0.6, stop rule SPRT - slow button
 
 #### What is SPRT? ####
 
-SPRT stands for sequential probability ratio test. In SPRT, we have a null hypothesis that the two engines are equal in strength while an alternative hypothesis that one of the engine is stronger. With SPRT, we can test the hypothesis with the least expected number of games, that is, we don't attempt to fix the number of games to be played. The parameters to the test control the Type 1 and Type 2 errors. Essentially, we run matches sequentially, for each match we update a value from a likelihood function. The test is terminated when the value is below a lower-bound threshold or above an upper-bound threshold. The threshold is calculated based on the two parameters given to the test (please read the paragraph "_Testing methodology_" in the page [[Creating my first test]] for details).
+SPRT stands for sequential probability ratio test. In SPRT, we have a null hypothesis that the two engines are equal in strength, while an alternative hypothesis that one of the engine is stronger. With SPRT, we can test the hypothesis with the least expected number of games, that is, we don't attempt to fix the number of games to be played. The parameters to the test control the Type 1 and Type 2 errors. Essentially, we run matches sequentially, for each match we update a value from a likelihood function. The test is terminated when the value is below a lower-bound threshold or above an upper-bound threshold. The threshold is calculated based on the two parameters given to the test (please read the paragraph "_Testing methodology_" in the page [[Creating my first test]] for details).
 
 #### What if my test is tuning parameters? ####
 
@@ -76,11 +76,11 @@ On the other hand, the GUI must carefully check fens. If you find a GUI through 
 
 #### Is there a cluster version of Stockfish? ####
 
-Yes, there is a branch developed with a MPI cluster implementation of Stockfish, allowing stockfish to run on clusters of compute nodes connected with a high speed network. See https://github.com/official-stockfish/Stockfish/pull/1571 for some discussion of the initial implementation, and https://github.com/official-stockfish/Stockfish/pull/1931 for some early performance results.
+Yes, there is a branch developed with a MPI cluster implementation of Stockfish, allowing stockfish to run on clusters of compute nodes connected with a high-speed network. See https://github.com/official-stockfish/Stockfish/pull/1571 for some discussion of the initial implementation and https://github.com/official-stockfish/Stockfish/pull/1931 for some early performance results.
 
 Feedback on this branch is welcome! Here are some git commands for people interested to test this MPI/Cluster idea:
 
-1. If you dont have the cluster branch yet on your local git repository, you can download the latest state of the `official-stockfish/cluster` branch (See also https://github.com/official-stockfish/Stockfish/tree/cluster), then switch to it with the following commands:
+1. If you don't have the cluster branch yet on your local git repository, you can download the latest state of the `official-stockfish/cluster` branch (See also https://github.com/official-stockfish/Stockfish/tree/cluster), then switch to it with the following commands:
 
 ```bash
 git fetch official cluster:cluster
@@ -105,13 +105,13 @@ But still... what if the Elo outcome of a regression test is disappointingly low
 
 - First of all: wait till the test is finished. Drawing conclusions from an unfinished test is statistically meaningless.
 
-- Look at the error bars. The previous test may have been a lucky run and the current one is perhaps an unlucky one. Note that the error bar is for the Elo relative to the fixed release (base). Differences between two such Elo estimates have nearly double the statistical error (2-3 Elo).
+- Look at the error bars. The previous test may have been a lucky run, and the current one is perhaps an unlucky one. Note that the error bar is for the Elo relative to the fixed release (base). Differences between two such Elo estimates have nearly double the statistical error (2-3 Elo).
 
 - SFdev vs SF11 : NNUE vs classical evaluation is very sensitive to the hardware mix present at the time of testing. If a fleet of AVX512 workers is present/absent, Elo will be larger/smaller.
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
 
-- Regression tests are run with a book based on human games (8moves_v3.pgn) whereas for testing patches a book is used that maximizes Elo resolution (noob_3moves.epd). So the results of regression tests are compressed, currently by a factor of around 0.65, relative to what would be obtained with the testing book.
+- Regression tests are run with a book based on human games (8moves_v3.pgn) whereas for testing patches, a book is used that maximizes Elo resolution (noob_3moves.epd). So the results of regression tests are compressed, currently by a factor of around 0.65, relative to what would be obtained with the testing book.
 
 - Elo estimates of single patches (SPRT runs) typically come with large error bars. Take this into account when adding Elo estimates. Furthermore, Elo estimates of passing patches are biased. The SPRT Elo estimates are only unbiased if one takes _all_ patches into account, both passed and non-passed ones. As a result, the Elo gain measured by a regression test will typically be less than the sum of the estimated Elo gains of the individual patches since the previous regression test.  
 
