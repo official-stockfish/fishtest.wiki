@@ -3,7 +3,7 @@
 Fishtest is a distributed task queue for testing chess engines through self playing. The main instance
 for testing the chess engine [Stockfish](https://github.com/official-stockfish/Stockfish) is at this web page: https://tests.stockfishchess.org
 
-#### How does Fishtest work ? ####
+#### How does Fishtest work? ####
 
 Developers submit patches with new ideas and improvements, CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing the patches.
 
