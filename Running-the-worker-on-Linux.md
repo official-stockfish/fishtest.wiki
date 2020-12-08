@@ -173,7 +173,7 @@ systemctl enable fishtest-worker.service
 
 ## How to choose the number of cores
 
-Option *--concurrency* refers to the number of cores dedicated to the worker, the safest max setting is to use the number of physical cores leaving one core for the OS. If you do not know the number of physical cores on your system, execute:
+Option *--concurrency* refers to the number of cores dedicated to the worker. The safest max setting is to use the number of physical cores, leaving one core for the OS. If you do not know the number of physical cores on your system, execute:
 ```bash
 lscpu | awk '/^Core\(s\) per socket:/ {cores=$NF}; /^Socket\(s\):/ {sockets=$NF}; END{print cores*sockets}'
 ```
