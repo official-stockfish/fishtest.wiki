@@ -36,7 +36,8 @@ echo "This command will sync with master of official-stockfish"
 echo
 
 echo "Adding official Stockfish's public GitHub repository URL as a remote in my local git repository..."
-git remote add official http://github.com/official-stockfish/Stockfish.git
+git remote add     official https://github.com/official-stockfish/Stockfish.git
+git remote set-url official https://github.com/official-stockfish/Stockfish.git
 
 echo
 echo "Going to my local master branch..."
