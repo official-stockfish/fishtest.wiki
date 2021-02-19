@@ -36,6 +36,7 @@ Instructions:
  
 ### Windows 7 instructions
 
+Update Windows 7 with the latest Service Pack.
 MSYS2 must be installed by hand because Chocolatey installation on Windows 7 is not simple to automate.
 
 Instructions:
