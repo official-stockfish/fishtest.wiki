@@ -8,7 +8,7 @@ the right libc++ library for the Clang compiler with recent c++17 support).
 But it is quite possible to compile and run Stockfish on older versions of macOS! Below
 we describe a method to install a recent GNU compiler on these Macs, to get
 the c++17 support. We have tested the following procedure to install gcc10 on
-machines running OS X 10.7, OS X 10.9 and macOS 10.13:
+machines running macOS 10.7, macOS 10.9 and macOS 10.13.
 
 1) install Xcode for your machine.
 
