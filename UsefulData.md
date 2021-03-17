@@ -151,3 +151,8 @@ The following graphs give information on the Win-Loss-Draw (WLD) statistics, rel
 |-----|---------------|
 |   <img src="https://user-images.githubusercontent.com/4202567/84799518-a8fd1880-affc-11ea-8304-2988c4240b53.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/84799537-aef2f980-affc-11ea-8c17-68b877e438a5.png" width="400">       |
 
+### Elo gain with time odds
+
+<img src="https://user-images.githubusercontent.com/4202567/111422950-d5f76c80-86ef-11eb-8aed-29b4a0e842b2.png" width="400">
+
+see also https://github.com/official-stockfish/Stockfish/discussions/3402
