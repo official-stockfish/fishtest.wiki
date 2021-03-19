@@ -79,7 +79,7 @@ elif [[ "${gcc_enabled}" =~ "-mavx2 " ]] ; then
   arch_cpu="x86-64-avx2"
 elif [[ "${gcc_enabled}" =~ "-mpopcnt " && "${gcc_enabled}" =~ "-msse4.1 " ]] ; then
   arch_cpu="x86-64-modern"
-elif [[ "${gcc_enabled}" =~ "-mssse 3 " ]] ; then
+elif [[ "${gcc_enabled}" =~ "-mssse3 " ]] ; then
   arch_cpu="x86-64-ssse3"
 elif [[ "${gcc_enabled}" =~ "-mpopcnt " && "${gcc_enabled}" =~ "-msse3 " ]] ; then
   arch_cpu="x86-64-sse3-popcnt"
