@@ -32,17 +32,18 @@ a couple of key regression tests are:
 
 | Elo | version | link |
 |-----|-----|-----|
-| +31 Elo | SF3 vs SF2.3.1 | [link](http://tests.stockfishchess.org/tests/view/517f5f538f0c3e0fd9df8d35) |
-| +57 Elo | SF4 vs SF3     | [link](http://tests.stockfishchess.org/tests/view/521077fb0ebc593f4bb9a39d) |
-| +67 Elo | SFDD vs SF4    | [link](http://tests.stockfishchess.org/tests/view/529939330ebc5903719161c0) |
-| +55 Elo | SF5 vs SFDD    | [link](http://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28) |
-| +52 Elo | SF6 vs SF5     | [link](http://tests.stockfishchess.org/tests/view/54bbf1c10ebc59238ddbd4d0) | 
-| +62 Elo | SF7 vs SF6     | [link](http://tests.stockfishchess.org/tests/view/562df8850ebc5964d34460a6) | 
-| +77 Elo | SF8 vs SF7     | [link](http://tests.stockfishchess.org/tests/view/57ff482c0ebc5910626b9414) |
-| +57 Elo | SF9 vs SF8     | [link](http://tests.stockfishchess.org/tests/view/5a673c8a0ebc590d945d5815) |
-| +54 Elo | SF10 vs SF9    | [link](http://tests.stockfishchess.org/tests/view/5bfcfa2b0ebc5902bced8acf) | 
-| +53 Elo | SF11 vs SF10   | [link](http://tests.stockfishchess.org/tests/view/5e2258dd346e35ac603b7d8c) | 
-| +134 Elo | SF12 vs SF11   | [link](http://tests.stockfishchess.org/tests/view/5f4faef2ba100690c5cc5e79) | 
+| +31 Elo | SF3 vs SF2.3.1 | [link](https://tests.stockfishchess.org/tests/view/517f5f538f0c3e0fd9df8d35) |
+| +57 Elo | SF4 vs SF3     | [link](https://tests.stockfishchess.org/tests/view/521077fb0ebc593f4bb9a39d) |
+| +67 Elo | SFDD vs SF4    | [link](https://tests.stockfishchess.org/tests/view/529939330ebc5903719161c0) |
+| +55 Elo | SF5 vs SFDD    | [link](https://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28) |
+| +52 Elo | SF6 vs SF5     | [link](https://tests.stockfishchess.org/tests/view/54bbf1c10ebc59238ddbd4d0) | 
+| +62 Elo | SF7 vs SF6     | [link](https://tests.stockfishchess.org/tests/view/562df8850ebc5964d34460a6) | 
+| +77 Elo | SF8 vs SF7     | [link](https://tests.stockfishchess.org/tests/view/57ff482c0ebc5910626b9414) |
+| +57 Elo | SF9 vs SF8     | [link](https://tests.stockfishchess.org/tests/view/5a673c8a0ebc590d945d5815) |
+| +54 Elo | SF10 vs SF9    | [link](https://tests.stockfishchess.org/tests/view/5bfcfa2b0ebc5902bced8acf) | 
+| +53 Elo | SF11 vs SF10   | [link](https://tests.stockfishchess.org/tests/view/5e2258dd346e35ac603b7d8c) | 
+| +134 Elo | SF12 vs SF11   | [link](https://tests.stockfishchess.org/tests/view/5f4faef2ba100690c5cc5e79) | 
+| +36 Elo | SF13 vs SF12   | [link](https://tests.stockfishchess.org/tests/view/602bcccf7f517a561bc49b11) |
 
 #### External links ####
 
