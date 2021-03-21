@@ -79,7 +79,7 @@ The lower rate is perfectly fine for the majority of CPU contributors, to switch
 * login on your GitHub account (sign up for a free account on [GitHub](https://github.com))
 * from the [token creation page](https://github.com/settings/tokens) create a new authorization token enabling the "public_repo" scope, copy the `<personal-access-token>` number
 * create a text file:
-  * Linux and Windows Subsystem for Linux: `touch ${HOME}/.netrc && chmod 600 touch ${HOME}/.netrc`
+  * Linux and Windows Subsystem for Linux: `touch ${HOME}/.netrc && chmod 600 ${HOME}/.netrc`
   * Windows: `C:\Users\<Your_Username>\.netrc` or `C:\Users\<Your_Username>\_netrc` (check your $HOME)
 * write this content:
 ```
