@@ -3,7 +3,7 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 ## Progress rate for the current development version (SF14 dev):
 
-<img alt="Progress rate SF14dev" src="https://imgur.com/wOgxNXl.png" width="1000">
+<img alt="Progress rate SF14dev" src="https://imgur.com/lXoUUHt.png" width="1000">
 
 ## Progress rate compared to previous 5 development periods (SF8, SF9, SF10, SF11, SF12 and SF13)
 
@@ -23,7 +23,7 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 ## Draw rate vs elo delta compared - 8 cores
 
-<img alt="Draw rate vs elo delta compared - 8 cores" src="https://imgur.com/AWk93w0.png" width="1000">
+<img alt="Draw rate vs elo delta compared - 8 cores" src="https://imgur.com/WxoKoB3.png" width="1000">
 
 ----------------------------
 
