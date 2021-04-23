@@ -230,43 +230,49 @@ These must be used for all **functional changing** simplifications, even one-lin
 
 **Pass-rate and expected cost**
 
-(Currently outdated)
-
 **STC assumptions**
 
-Bounds: {-0.25, 1.25}; draw ratio: 0.78; bias: 30.00; TC: 10+0.1; duration: 68 moves; time consumed: 0.92.
+Bounds: [-0.5,2.5]; draw ratio: 0.82; bias: 30; TC: 10+0.1; duration: 68 moves; time consumed: 92%.
 
 **Table**
 
-https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-0.25&elo-1=1.25&draw-ratio=0.78&rms-bias=30
+https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-0.5&elo-1=2.5&draw-ratio=0.82&rms-bias=30
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
-|-1.0|0.3%|33.4|12.0|
-|-0.5|1.9%|48.4|17.4|
-|0.0|12.3%|75.9|27.2|
-|0.5|50.0%|98.9|35.5|
-|1.0|87.7%|75.9|27.2|
-|1.5|98.1%|48.4|17.4|
-|2.0|99.7%|33.4|12.0|
+|-4.0|0.0%|11.1|4.0|
+|-3.0|0.0%|14.4|5.2|
+|-2.0|0.0%|20.4|7.3|
+|-1.0|0.1%|34.7|12.4|
+|0.0|12.3%|89.3|31.9|
+|0.5|59.9%|114.8|41.1|
+|1.0|94.1%|74.2|26.5|
+|1.5|99.4%|44.8|16.0|
+|2.0|99.9%|31.0|11.1|
+|3.0|100.0%|19.0|6.8|
+|4.0|100.0%|13.7|4.9|
 
 **LTC assumptions**
 
-Bounds: {0.25, 1.25}; draw ratio: 0.91; bias: 30.00; TC: 60+0.6; duration: 68 moves; time consumed: 0.92.
+Bounds: [0.5,3.5]; draw ratio: 0.924; bias: 23; TC: 60+0.6; duration: 68 moves; time consumed: 92%.
 
 **Table**
 
-https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.25&elo-1=1.25&draw-ratio=0.91&rms-bias=30
+https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.5&elo-1=3.5&draw-ratio=0.924&rms-bias=23
 
 |Elo|%Pass|Kgames|CPUdays|
 |---:|---:|---:|---:|
-|-1.0|0.0%|16.8|36.2|
-|-0.5|0.1%|23.5|50.6|
-|0.0|1.2%|38.2|82.2|
-|0.5|18.7%|73.6|158.4|
-|1.0|81.3%|73.6|158.4|
-|1.5|98.8%|38.2|82.2|
-|2.0|99.9%|23.5|50.6|
+|-4.0|0.0%|7.0|15.0|
+|-3.0|0.0%|9.0|19.3|
+|-2.0|0.0%|12.5|26.8|
+|-1.0|0.0%|20.7|44.3|
+|0.0|1.9%|56.9|122.2|
+|0.5|43.6%|115.6|248.2|
+|1.0|96.8%|63.9|137.1|
+|1.5|99.9%|32.8|70.4|
+|2.0|100.0%|21.6|46.5|
+|3.0|100.0%|12.9|27.6|
+|4.0|100.0%|9.2|19.6|
 
 ### Non-functional changes
 
