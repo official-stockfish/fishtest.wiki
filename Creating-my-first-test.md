@@ -215,6 +215,8 @@ We use these for almost all our tests. It is our workhorse, designed to commit o
 
 **Pass-rate and expected cost**
 
+Note that Fishtest SPRT bounds are expressed in _normalized Elo_ https://hardy.uhasselt.be/Fishtest/normalized_elo_practical.pdf. This ensures that resource consumption is independent of the draw ratio and the opening book. Currently all tests have a peak expected duration of 116K games.
+
 **STC assumptions**
 
 Bounds: [-0.5,2.5]; draw ratio: 0.82; bias: 30; TC: 10+0.1; duration: 68 moves; time consumed: 92%.
