@@ -213,21 +213,6 @@ We use these for almost all our tests. It is our workhorse, designed to commit o
 1. STC: SPRT<-0.5, 2.5>
 1. LTC: SPRT<0.5, 3.5>
 
-### Parameter tweaks tests
-
-Among parameter tweaks a special sub-case is the so called **union patch** or **combo patch**, that is a bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
-
-   - Maximum 2 patches per union
-   - Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
-
-
-### No-regression functional changing tests
-
-These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
-
-1. STC: SPRT<-2.5, 0.5>
-1. LTC: SPRT<-2.5, 0.5>
-
 **Pass-rate and expected cost**
 
 **STC assumptions**
@@ -273,6 +258,21 @@ https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.5&elo-1=3.5&dr
 |2.0|100.0%|21.6|46.5|
 |3.0|100.0%|12.9|27.6|
 |4.0|100.0%|9.2|19.6|
+
+### Parameter tweaks tests
+
+Among parameter tweaks a special sub-case is the so called **union patch** or **combo patch**, that is a bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
+
+   - Maximum 2 patches per union
+   - Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
+
+### No-regression functional changing tests
+
+These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
+
+1. STC: SPRT<-2.5, 0.5>
+1. LTC: SPRT<-2.5, 0.5>
+
 
 ### Non-functional changes
 
