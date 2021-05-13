@@ -177,11 +177,13 @@ apt update
 apt install -y --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 
 sudo -i -u ${user_name} << 'EOF'
-cat << 'EOF0' >> .profile
+
+cp .profile .profile.bkp
+sed -i 's/^#umask 022/#umask 022:\n\n# pyenv: keep before sourcing .bashrc\nexport PYENV_ROOT="$HOME\/.pyenv"\nexport PATH="$PYENV_ROOT\/bin:$PATH"\neval "$(pyenv init --path)"/' .profile
+
+cat << 'EOF0' >> .bashrc
 
 # pyenv: keep at the end of the file
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
 if command -v pyenv &>/dev/null; then
   eval "$(pyenv init -)"
 fi
@@ -189,7 +191,7 @@ EOF0
 EOF
 
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.8.6"
+python_ver="3.9.5"
 git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
@@ -279,7 +281,7 @@ WantedBy=multi-user.target
 EOF
 
 # enable the autostart for mongod.service and fishtest@.service
-# check the log with: sudo journalctl -u fishtest@6543.service
+# check the log with: sudo journalctl -u fishtest@6543.service --since "2 days ago"
 systemctl daemon-reload
 systemctl enable mongod.service
 systemctl enable fishtest@{6543..6544}.service
@@ -306,7 +308,7 @@ user = rdb.userdb.get_user('user00')
 user['blocked'] = False
 user['machine_limit'] = 100
 rdb.userdb.save_user(user)
-rdb.userdb.create_user('user01', 'user01','user01@user01.user01')
+rdb.userdb.create_user('user01', 'user01', 'user01@user01.user01')
 user = rdb.userdb.get_user('user01')
 user['blocked'] = False
 user['machine_limit'] = 100
@@ -321,7 +323,7 @@ UPATH=${HOME}/fishtest/server/utils
 
 # Backup mongodb database and upload to s3
 # keep disabled on dev server
-# 3 */6 * * * /usr/bin/cpulimit -l 50 -f -m -- sh ${UPATH}/backup.sh
+# 3 */6 * * * /usr/bin/cpulimit -l 50 -f -m -- sh \${UPATH}/backup.sh
 
 # Update the users table
 1,16,31,46 * * * * \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
