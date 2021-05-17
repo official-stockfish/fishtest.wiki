@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 210513
+# 210517
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -43,6 +43,8 @@
 user_name='fishtest'
 user_pwd='<your_password>'
 server_name=$(hostname --all-ip-addresses)
+server_name="${server_name#"${server_name%%[![:space:]]*}"}"
+server_name="${server_name%"${server_name##*[![:space:]]}"}"
 # use a fully qualified domain names (http/https)
 # server_name='<fully_qualified_domain_name>'
 
@@ -74,6 +76,7 @@ export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export VENV="$HOME/fishtest/server/env"
+export VENV0="$HOME/post-server/env"
 EOF0
 EOF
 
@@ -81,7 +84,7 @@ EOF
 sudo -i -u ${user_name} << EOF
 echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
-echo '' > fishtest.upload
+echo 'http://127.0.0.1/upload_net' > fishtest.upload
 
 cat << EOF0 > .netrc
 # GitHub authentication to raise API rate limit
@@ -117,6 +120,10 @@ upstream backend_all {
     server 127.0.0.1:6544;
 }
 
+upstream upload_server {
+    server 127.0.0.1:8080;
+}
+
 server {
     listen 80;
     listen [::]:80;
@@ -129,6 +136,13 @@ server {
         add_header  Cache-Control public;
         access_log  off;
     }
+	
+	location /nn/ {
+        root       ${user_home}/post-server;
+        expires    1y;
+        gzip       on;
+        gzip_types *;
+    }
 
     location / {
         proxy_pass http://backend_all;
@@ -138,7 +152,7 @@ server {
         proxy_set_header X-Forwarded-Host   \$host:\$server_port;
         proxy_set_header X-Forwarded-Port   \$server_port;
 
-        client_max_body_size        100m;
+        client_max_body_size        120m;
         client_body_buffer_size     128k;
         proxy_connect_timeout       60s;
         proxy_send_timeout          90s;
@@ -162,6 +176,10 @@ server {
         location /tests {
             proxy_pass http://backend_tests;
         }
+		
+        location /upload_net/ {
+            proxy_pass http://upload_server;
+        }
     }
 }
 EOF
@@ -177,7 +195,6 @@ apt update
 apt install -y --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 
 sudo -i -u ${user_name} << 'EOF'
-
 cp .profile .profile.bkp
 sed -i 's/^#umask 022/#umask 022:\n\n# pyenv: keep before sourcing .bashrc\nexport PYENV_ROOT="$HOME\/.pyenv"\nexport PATH="$PYENV_ROOT\/bin:$PATH"\neval "$(pyenv init --path)"/' .profile
 
@@ -236,6 +253,8 @@ git clone --single-branch --branch master https://github.com/glinscott/fishtest.
 cd fishtest
 git config user.email "${git_user_email}"
 git config user.name "${git_user_name}"
+# change the net server address
+sed -i 's/"https:\/\/data.stockfishchess.org\/nn\/"/"http:\/\/${server_name}\/nn\/"/' server/fishtest/api.py
 EOF
 
 # setup fishtest
@@ -337,6 +356,92 @@ UPATH=${HOME}/fishtest/server/utils
 EOF0
 ) | crontab -
 EOF
+
+# setup post-server
+sudo -i -u ${user_name} << 'EOF'
+mkdir -p ${HOME}/post-server/nn
+python3 -m venv ${VENV0}
+${VENV0}/bin/python3 -m pip install --upgrade pip setuptools wheel
+
+cat << EOF0 > ${HOME}/post-server/server.py
+#!/usr/bin/env python3
+
+# From https://gist.github.com/mdonkers/63e115cc0c79b4f6b8b3a6b797e485c7
+
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+import logging
+
+class S(BaseHTTPRequestHandler):
+    def _set_response(self):
+        self.send_response(200)
+        self.send_header('Content-type', 'text/html')
+        self.end_headers()
+
+    def do_GET(self):
+        logging.info("GET request,\nPath: %s\nHeaders:\n%s\n", str(self.path), str(self.headers))
+        self._set_response()
+        self.wfile.write("GET request for {}".format(self.path).encode('utf-8'))
+
+    def do_POST(self):
+        content_length = int(self.headers['Content-Length']) # <--- Gets the size of data
+        post_data = self.rfile.read(content_length) # <--- Gets the data itself
+        logging.info("POST request,\nPath: %s\nHeaders:\n%s\n\nBody length:\n%s\n",
+                str(self.path), str(self.headers), len(post_data))
+        self._set_response()
+        self.wfile.write("POST request for {}".format(self.path).encode('utf-8'))
+
+        file_name = Path("${HOME}/post-server/nn/") / Path(self.path).name
+        try:
+            with open(file_name, "wb") as f:
+                f.write(post_data)
+        except Exception as e:
+            self.wfile.write(str(e))
+
+def run(server_class=HTTPServer, handler_class=S, port=8080):
+    logging.basicConfig(level=logging.INFO)
+    server_address = ('', port)
+    httpd = server_class(server_address, handler_class)
+    logging.info('Starting httpd...\n')
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    httpd.server_close()
+    logging.info('Stopping httpd...\n')
+
+if __name__ == '__main__':
+    from sys import argv
+
+    if len(argv) == 2:
+        run(port=int(argv[1]))
+    else:
+        run()
+EOF0
+EOF
+
+### install post-server as systemd service
+cat << EOF > /etc/systemd/system/post-server.service
+[Unit]
+Description=simple HTTP server in python
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=${user_home}/post-server/env/bin/python3 ${user_home}/post-server/server.py
+Restart=on-failure
+RestartSec=3
+User=${user_name}
+WorkingDirectory=${user_home}/post-server
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable post-server.service
+systemctl start post-server.service
+
 
 cat << EOF
 connect a browser to:
