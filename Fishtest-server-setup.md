@@ -6,14 +6,18 @@
   ```
   sudo bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
   ```
-4. Open a web browser using the ip_address of the fishtest server (http://ip_address/login) and create some tests with these users:
+4. Setup the nets workflow
+   1. Download from the official fishtest server [NN Stats page](https://tests.stockfishchess.org/nns) the nets required by the tests (e.g. the default one) 
+   2. Open a web browser using the ip_address of the fishtest server (http://ip_address/login), login as user01 (with password user01), select the "NN Upload page" (http://ip_address/upload) and upload the nets. The nets will be written in `/home/fishtest/post-server/nn`
+   3. (optional) use the script `/home/fishtest/post-server/set_netserver.sh` to set the server (the official server or the local development server) to download the nets from during the tests
+5. Create some tests with these users:
    * user00 (with password user00), to approve test
    * user01 (with password user01), to create test
-5. Connect a worker using the ip_address of the fishtest server, to have multiple workers make some copies of *worker* folder.
+6. Connect a worker using the ip_address of the fishtest server, to have multiple workers make some copies of *worker* folder.
   ```
   python3 worker.py <username> <password> --protocol <http/https> --host <ip_address> --port <80/443/custom> --concurrency <n_cores> 
   ```
-6. Stop, start the fishtest services with:
+7. Stop, start the fishtest services with:
   ```
   # start the services
   sudo systemctl start fishtest@{6543..6544}.service
@@ -21,7 +25,7 @@
   # stop the services
   sudo systemctl stop fishtest@{6543..6544}.service
   ```
-7. To debug the server with the Pyramid Debug Toolbar, login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
+8. To debug the server with the Pyramid Debug Toolbar, login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
   ```
   # start the debug session
   sudo systemctl start fishtest_dbg.service
