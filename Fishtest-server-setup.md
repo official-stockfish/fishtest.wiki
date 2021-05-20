@@ -33,7 +33,7 @@
 #### setup script for Ubuntu 18.04 (bionic)
 ```bash
 #!/bin/bash
-# 210517
+# 210520
 # to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -42,6 +42,7 @@
 
 user_name='fishtest'
 user_pwd='<your_password>'
+# try to find the ip address
 server_name=$(hostname --all-ip-addresses)
 server_name="${server_name#"${server_name%%[![:space:]]*}"}"
 server_name="${server_name%"${server_name##*[![:space:]]}"}"
@@ -76,7 +77,7 @@ export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export VENV="$HOME/fishtest/server/env"
-export VENV0="$HOME/post-server/env"
+export PSVENV="$HOME/post-server/env"
 EOF0
 EOF
 
@@ -138,10 +139,10 @@ server {
     }
 	
 	location /nn/ {
-        root       ${user_home}/post-server;
-        expires    1y;
-        gzip       on;
-        gzip_types *;
+        root        ${user_home}/post-server;
+        expires     1y;
+        gzip        on;
+        gzip_types  *;
     }
 
     location / {
@@ -253,8 +254,6 @@ git clone --single-branch --branch master https://github.com/glinscott/fishtest.
 cd fishtest
 git config user.email "${git_user_email}"
 git config user.name "${git_user_name}"
-# change the net server address
-sed -i 's/"https:\/\/data.stockfishchess.org\/nn\/"/"http:\/\/${server_name}\/nn\/"/' server/fishtest/api.py
 EOF
 
 # setup fishtest
@@ -360,8 +359,8 @@ EOF
 # setup post-server
 sudo -i -u ${user_name} << 'EOF'
 mkdir -p ${HOME}/post-server/nn
-python3 -m venv ${VENV0}
-${VENV0}/bin/python3 -m pip install --upgrade pip setuptools wheel
+python3 -m venv ${PSVENV}
+${PSVENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 
 cat << EOF0 > ${HOME}/post-server/server.py
 #!/usr/bin/env python3
@@ -420,6 +419,39 @@ if __name__ == '__main__':
 EOF0
 EOF
 
+# script to set the server to download the nets from
+sudo -i -u ${user_name} << EOF
+cat << EOF0 > \${HOME}/post-server/set_netserver.sh
+
+#!/bin/bash
+
+_usage () {
+cat << EOF1
+usage: bash \\\${0} <o|l>
+  set the server to download the nets from:
+  o: the "official" server used in fishtest
+  l: this development "local" server
+EOF1
+exit
+}
+
+if [[ \\\${#} == '0' ]] ; then
+  _usage
+fi
+
+if [[ \\\${1} == 'l' ]]; then
+  sed -i 's/"https:\/\/data.stockfishchess.org\/nn\/"/"http:\/\/${server_name}\/nn\/"/' \\\${HOME}/fishtest/server/fishtest/api.py
+elif [[ \\\${1} == 'o' ]]; then
+  sed -i 's/"http:\/\/${server_name}\/nn\/"/"https:\/\/data.stockfishchess.org\/nn\/"/' \\\${HOME}/fishtest/server/fishtest/api.py
+else
+  _usage
+fi
+
+echo 'fishtest restart to apply the new setting:'
+sudo systemctl restart fishtest@{6543..6544}
+EOF0
+EOF
+
 ### install post-server as systemd service
 cat << EOF > /etc/systemd/system/post-server.service
 [Unit]
@@ -441,7 +473,6 @@ EOF
 systemctl daemon-reload
 systemctl enable post-server.service
 systemctl start post-server.service
-
 
 cat << EOF
 connect a browser to:
