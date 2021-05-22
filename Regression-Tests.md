@@ -5,9 +5,9 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 <img alt="Progress rate SF14dev" src="https://imgur.com/lXoUUHt.png" width="1000">
 
-## Progress rate compared to previous 5 development periods (SF8, SF9, SF10, SF11, SF12 and SF13)
+## Progress rate compared to previous 6 development periods (SF8, SF9, SF10, SF11, SF12 and SF13)
 
-<img alt="Progress rate compared to previous 5 runs (SF8, SF9, SF10, SF11, SF12 and SF13)" src="https://imgur.com/CzdcopC.png" width="1000">
+<img alt="Progress rate compared to previous 6 runs (SF8, SF9, SF10, SF11, SF12 and SF13)" src="https://imgur.com/CzdcopC.png" width="1000">
 
 ## Continued progress since SF7
 
