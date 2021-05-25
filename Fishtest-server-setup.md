@@ -1,4 +1,4 @@
-1. Use a clean install Ubuntu 18.04 (virtual machine, cloud instance etc.)
+1. Use a clean install of Ubuntu 18.04 (virtual machine, cloud instance etc.)
 2. Copy the script *setup-fishtest.sh*:
    1. writing your password in the variable `usrpwd`
    2. (optional to use https) writing your fully qualified domain name in the variable `hostname` 
@@ -6,9 +6,9 @@
   ```
   sudo bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
   ```
-4. Setup the nets workflow
-   1. Download from the official fishtest server [NN Stats page](https://tests.stockfishchess.org/nns) the nets required by the tests (e.g. the default one) 
-   2. Open a web browser using the ip_address of the fishtest server (http://ip_address/login), login as user01 (with password user01), select the "NN Upload page" (http://ip_address/upload) and upload the nets. The nets will be written in `/home/fishtest/post-server/nn`
+4. Setup the nets workflow:
+   1. Download the nets required by the tests (e.g. the default one) from the official fishtest server [NN Stats page](https://tests.stockfishchess.org/nns)  
+   2. Open a web browser using the ip_address of the fishtest server (http://ip_address/login), login as user01 (with password user01), select the "NN Upload page" (http://ip_address/upload) and upload the nets. The nets is written in `/home/fishtest/post-server/nn`
    3. (optional) use the script `/home/fishtest/post-server/set_netserver.sh` to set the server (the official server or the local development server) to download the nets from during the tests
 5. Create some tests with these users:
    * user00 (with password user00), to approve test
