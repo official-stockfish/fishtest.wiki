@@ -1,6 +1,6 @@
 1. Use a clean install of Ubuntu 18.04 (virtual machine, cloud instance etc.)
 2. Copy the script *setup-fishtest.sh*:
-   1. writing your password in the variable `usrpwd`
+   1. writing your password in the variable `usr_pwd`
    2. (optional to use https) writing your fully qualified domain name in the variable `hostname` 
 3. Run the setup script with:
   ```
