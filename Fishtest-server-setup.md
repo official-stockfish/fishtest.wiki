@@ -213,7 +213,7 @@ EOF0
 EOF
 
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.9.5"
+python_ver="3.8.10"
 git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
