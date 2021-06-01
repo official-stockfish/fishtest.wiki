@@ -7,17 +7,17 @@
   sudo bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
   ```
 4. Setup the nets workflow:
-   1. Download the nets required by the tests (e.g. the default one) from the official fishtest server [NN Stats page](https://tests.stockfishchess.org/nns)  
-   2. Open a web browser using the ip_address of the fishtest server (http://ip_address/login), login as user01 (with password user01), select the "NN Upload page" (http://ip_address/upload) and upload the nets. The nets is written in `/home/fishtest/post-server/nn`
-   3. (optional) use the script `/home/fishtest/post-server/set_netserver.sh` to set the server (the official server or the local development server) to download the nets from during the tests
+   1. download the nets required by the tests (e.g. the default one) from the official fishtest server [NN Stats page](https://tests.stockfishchess.org/nns)  
+   2. open a web browser using the ip_address of the fishtest server (http://ip_address/login), login as user01 (with password user01), select the "NN Upload page" (http://ip_address/upload) and upload the net. The net is written in `/home/fishtest/post-server/nn`
+   3. (optional) use the script `/home/fishtest/post-server/set_netserver.sh` to set the server (the official server or the local development server) from which to download the nets during the tests
 5. Create some tests with these users:
    * user00 (with password user00), to approve test
    * user01 (with password user01), to create test
-6. Connect a worker using the ip_address of the fishtest server, to have multiple workers make some copies of *worker* folder.
+6. Connect a worker using the ip_address of the fishtest server, to have multiple workers make some copies of the *worker* folder.
   ```
   python3 worker.py <username> <password> --protocol <http/https> --host <ip_address> --port <80/443/custom> --concurrency <n_cores> 
   ```
-7. Stop, start the fishtest services with:
+7. Stop/start the fishtest services with:
   ```
   # start the services
   sudo systemctl start fishtest@{6543..6544}.service
