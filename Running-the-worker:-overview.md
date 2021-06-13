@@ -71,7 +71,7 @@ By the way you can stop as soon as possible the worker simply killing the proces
 ## GitHub API requests rate limit
 
 The worker makes some GitHub API requests.
-GitHub sets these [rate limits](https://developer.github.com/v3/#rate-limiting):
+GitHub sets these [rate limits](https://docs.github.com/en/rest/overview/resources-in-the-rest-api#rate-limiting):
 * 60 requests/hour for single IP address for unauthenticated requests
 * 5000 requests/hour for authenticated requests
 
