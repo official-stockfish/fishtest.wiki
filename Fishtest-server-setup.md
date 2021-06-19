@@ -1,7 +1,7 @@
-1. Use a clean install of Ubuntu 18.04 (virtual machine, cloud instance etc.)
+1. Use a clean install of Ubuntu 18.04 (bionic) or 20.04 (focal) on a virtual machine, cloud instance etc.
 2. Copy the script *setup-fishtest.sh*:
-   1. writing your password in the variable `usr_pwd`
-   2. (optional to use https) writing your fully qualified domain name in the variable `server_name` 
+   1. write your password in the variable `usr_pwd`
+   2. (optional to use https) write your fully qualified domain name in the variable `server_name` 
 3. Run the setup script with:
   ```
   sudo bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
@@ -34,11 +34,11 @@
   sudo systemctl stop fishtest_dbg.service
   ```
 
-#### setup script for Ubuntu 18.04 (bionic)
+#### setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
 ```bash
 #!/bin/bash
-# 210520
-# to setup a fishtest server on Ubuntu 18.04 (bionic), simply run:
+# 210619
+# to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
 # to use fishtest connect a browser to:
@@ -219,9 +219,10 @@ pyenv install ${python_ver}
 pyenv global ${python_ver}
 EOF
 
-# install mongodb community edition for Ubuntu 18.04 (bionic), change for other releases
+# install mongodb community edition for Ubuntu 18.04 (bionic) or 20.04 (focal)
 wget -qO - https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add -
-echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
+ubuntu_release=$(lsb_release -c | awk '{print $2}')
+echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/4.4 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.4.list
 apt update
 apt install -y mongodb-org
 
@@ -484,7 +485,7 @@ http://${server_name}
 EOF
 ```
 
-#### Let's Encrypt setup script for Ubuntu 18.04
+#### Let's Encrypt setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
 ```bash
 # sudo bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
 # install certbot to setup let's encrypt
