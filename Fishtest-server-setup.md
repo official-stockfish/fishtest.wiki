@@ -37,7 +37,7 @@
 #### setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
 ```bash
 #!/bin/bash
-# 210619
+# 210623
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -197,7 +197,7 @@ systemctl restart nginx.service
 # setup pyenv and install the latest python version
 # https://github.com/pyenv/pyenv
 apt update
-apt install -y --no-install-recommends make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 
 sudo -i -u ${user_name} << 'EOF'
 cp .profile .profile.bkp
