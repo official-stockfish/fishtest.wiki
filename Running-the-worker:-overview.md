@@ -93,4 +93,4 @@ machine api.github.com
 login <your_github_username>
 password <personal-access-token>
 ```
-* on Windows be sure to delete the ".txt" extension
+* on Windows be sure to delete the `.txt` extension (`_netrc`, not `_netrc.txt`)
