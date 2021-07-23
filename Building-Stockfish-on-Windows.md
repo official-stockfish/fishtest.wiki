@@ -56,9 +56,7 @@ Note that you can also use `ls` to list the files and folders in a directory, si
 # makefish.sh
 
 # install packages if not already installed
-unzip -v &> /dev/null || pacman -S --noconfirm unzip
-make -v &> /dev/null || pacman -S --noconfirm make
-g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-x86_64-gcc
+pacman -S --noconfirm --needed unzip make mingw-w64-x86_64-gcc
 
 # download the Stockfish source code
 wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
@@ -102,9 +100,7 @@ cd
 # makefish.sh
 
 # install packages if not already installed
-unzip -v &> /dev/null || pacman -S --noconfirm unzip
-make -v &> /dev/null || pacman -S --noconfirm make
-g++ -v &> /dev/null || pacman -S --noconfirm mingw-w64-i686-gcc
+pacman -S --noconfirm --needed unzip make mingw-w64-i686-gcc
 
 # download the Stockfish source code
 wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
