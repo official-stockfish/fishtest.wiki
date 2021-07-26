@@ -62,7 +62,8 @@ pacman -S --noconfirm --needed unzip make mingw-w64-x86_64-gcc
 wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
 unzip -o master.zip
 cd Stockfish-master/src
-ls -tp nn-*.nnue | grep -v '/$' | tail -n +2 | xargs -d '\n' -r rm --
+file_nnue=$(grep 'define.*EvalFileDefaultName' evaluate.h | grep -Ewo 'nn-[a-z0-9]{12}.nnue')
+ls *.nnue | grep -v ${file_nnue} | xargs -d '\n' -r rm --
 
 # find the CPU architecture
 gcc_enabled=$(g++ -Q -march=native --help=target | grep "\[enabled\]")
@@ -107,7 +108,8 @@ pacman -S --noconfirm --needed unzip make mingw-w64-i686-gcc
 wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
 unzip -o master.zip
 cd Stockfish-master/src
-ls -tp nn-*.nnue | grep -v '/$' | tail -n +2 | xargs -d '\n' -r rm --
+file_nnue=$(grep 'define.*EvalFileDefaultName' evaluate.h | grep -Ewo 'nn-[a-z0-9]{12}.nnue')
+ls *.nnue | grep -v ${file_nnue} | xargs -d '\n' -r rm --
 
 # find the CPU architecture
 gcc_enabled=$(g++ -Q -march=native --help=target | grep "\[enabled\]")
