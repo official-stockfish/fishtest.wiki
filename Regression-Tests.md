@@ -11,7 +11,7 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 ## Continued progress since SF7
 
-<img alt="Continued progress since SF7" src="https://imgur.com/2Tr1Fut.png" width="1000">
+<img alt="Continued progress since SF7" src="https://imgur.com/jjwS6ZK.png" width="1000">
 
 ## Monthly progress rate compared
 
