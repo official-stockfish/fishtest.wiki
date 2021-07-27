@@ -1,25 +1,25 @@
 All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6 for single core, 30sec + 0.3 for 8 cores tests). Results have thus a confidence interval of +- 2 Elo.
 Note: since 21.11.2019 single core tests are played over 60,000 games. 
 
-## Progress rate for the current development version (SF14 dev):
+## Progress rate for the current development version (SF15 dev):
 
-<img alt="Progress rate SF14dev" src="https://imgur.com/yiR7qe6.png" width="1000">
+<img alt="Progress rate SF15dev" src="https://imgur.com/J3ARnFk.png" width="1000">
 
-## Progress rate compared to previous 6 development periods (SF8, SF9, SF10, SF11, SF12 and SF13)
+## Progress rate compared to previous 7 development periods (SF8, SF9, SF10, SF11, SF12, SF13 and SF14)
 
-<img alt="Progress rate compared to previous 6 runs (SF8, SF9, SF10, SF11, SF12 and SF13)" src="https://imgur.com/jYv7fs3.png" width="1000">
+<img alt="Progress rate compared to previous 7 runs (SF8, SF9, SF10, SF11, SF12, SF13 and SF14)" src="https://imgur.com/fH6kjBo.png" width="1000">
 
 ## Continued progress since SF7
 
-<img alt="Continued progress since SF7" src="https://imgur.com/BgTW6xE.png" width="1000">
+<img alt="Continued progress since SF7" src="https://imgur.com/2Tr1Fut.png" width="1000">
 
 ## Monthly progress rate compared
 
-<img alt="Monthly progress rate compared" src="https://imgur.com/hPtf83x.png" width="1000">
+<img alt="Monthly progress rate compared" src="https://imgur.com/jldvA7Q.png" width="1000">
 
 ## Draw rate vs elo delta compared - single core
 
-<img alt="Draw rate vs elo delta compared - single core" src="https://imgur.com/hasH9Qu.png" width="1000">
+<img alt="Draw rate vs elo delta compared - single core" src="https://imgur.com/49koNb1.png" width="1000">
 
 ## Draw rate vs elo delta compared - 8 cores
 
