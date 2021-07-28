@@ -37,7 +37,7 @@
 #### setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
 ```bash
 #!/bin/bash
-# 210623
+# 210728
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -141,10 +141,9 @@ server {
         add_header  Cache-Control public;
         access_log  off;
     }
-	
+
 	location /nn/ {
         root        ${user_home}/post-server;
-        expires     1y;
         gzip        on;
         gzip_types  *;
     }
@@ -181,7 +180,7 @@ server {
         location /tests {
             proxy_pass http://backend_tests;
         }
-		
+
         location /upload_net/ {
             proxy_pass http://upload_server;
         }
@@ -213,7 +212,7 @@ EOF0
 EOF
 
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.8.10"
+python_ver="3.8.11"
 git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
@@ -427,7 +426,6 @@ EOF
 # script to set the server to download the nets from
 sudo -i -u ${user_name} << EOF
 cat << EOF0 > \${HOME}/post-server/set_netserver.sh
-
 #!/bin/bash
 
 _usage () {
