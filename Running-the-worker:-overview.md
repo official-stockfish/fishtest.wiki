@@ -6,6 +6,19 @@ https://tests.stockfishchess.org/signup
 
 Please mind that after the registration you will be automatically redirected to the [login page](https://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
 
+## Run the worker on Google Colaboratory
+
+You can test how the fishtest worker works using a free 2 cores instance for max 6 hours on [Google Colaboratory](https://colab.research.google.com/):
+- signup for a free account
+- create a new notebook
+- paste this text writing your fishtest account/password:
+```
+!git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+!python3 fishtest/worker/worker.py <your_username> <your_password> --use_all_cores True
+```
+- start the notebook
+- you can save the notebook on your Google Drive
+
 ## Install the worker
 
 In case you have not installed the worker on your computer yet, follow the installation instructions on these pages :
