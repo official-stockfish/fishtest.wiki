@@ -3,27 +3,27 @@ Note: since 21.11.2019 single core tests are played over 60,000 games.
 
 ## Progress rate for the current development version (SF15 dev):
 
-<img alt="Progress rate SF15dev" src="https://imgur.com/J3ARnFk.png" width="1000">
+<img alt="Progress rate SF15dev" src="https://imgur.com/x6ForzZ.png" width="1000">
 
 ## Progress rate compared to previous 7 development periods (SF8, SF9, SF10, SF11, SF12, SF13 and SF14)
 
-<img alt="Progress rate compared to previous 7 runs (SF8, SF9, SF10, SF11, SF12, SF13 and SF14)" src="https://imgur.com/fH6kjBo.png" width="1000">
+<img alt="Progress rate compared to previous 7 runs (SF8, SF9, SF10, SF11, SF12, SF13 and SF14)" src="https://imgur.com/2IOxuKa.png" width="1000">
 
 ## Continued progress since SF7
 
-<img alt="Continued progress since SF7" src="https://imgur.com/jjwS6ZK.png" width="1000">
+<img alt="Continued progress since SF7" src="https://imgur.com/plAAByX.png" width="1000">
 
 ## Monthly progress rate compared
 
-<img alt="Monthly progress rate compared" src="https://imgur.com/jldvA7Q.png" width="1000">
+<img alt="Monthly progress rate compared" src="https://imgur.com/AdZ9ZPS.png" width="1000">
 
 ## Draw rate vs elo delta compared - single core
 
-<img alt="Draw rate vs elo delta compared - single core" src="https://imgur.com/49koNb1.png" width="1000">
+<img alt="Draw rate vs elo delta compared - single core" src="https://imgur.com/MVGsunY.png" width="1000">
 
 ## Draw rate vs elo delta compared - 8 cores
 
-<img alt="Draw rate vs elo delta compared - 8 cores" src="https://imgur.com/4UnvUlp.png" width="1000">
+<img alt="Draw rate vs elo delta compared - 8 cores" src="https://imgur.com/a5asMrK.png" width="1000">
 
 ----------------------------
 
