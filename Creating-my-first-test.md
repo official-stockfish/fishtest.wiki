@@ -348,10 +348,29 @@ https://tests.stockfishchess.org/tests/view/5f2d052a61e3b6af64881f29
 * **How could we continue after the patch?** Write a few words in the commit message to offer perspectives for future work. This is often a nice way to get momentum for continuing research on this subject in Stockfish, and maybe somebody else in the community will pick-up the challenge.
 * **What will be the next signature of Stockfish if my patch is accepted?** Both the commit message and the pull request comment on GitHub must mention if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
 * **Is my patch portable?** We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which will check for standard conformance and reproducibility of search using various compilers.
+* **Closes what pull request?** Add a line containing the pull request number for easy checking of the original PR.
 
+Here is a sample of a standard pull request:
+````
+STC: 
+LLR: 2.94 (-2.94,2.94) {-0.50,1.50}
+Total: 6672 W: 1052 L: 898 D: 4722
+Ptnml(0-2): 63, 600, 1868, 730, 75
+https://tests.stockfishchess.org/tests/view/5f2d00b461e3b6af64881f21
+
+LTC: 
+LLR: 2.96 (-2.94,2.94) {0.25,1.75}
+Total: 7576 W: 573 L: 463 D: 6540
+Ptnml(0-2): 8, 392, 2889, 480, 19
+https://tests.stockfishchess.org/tests/view/5f2d052a61e3b6af64881f29
+
+Closes https://github.com/official-stockfish/Stockfish/pull/2923
+
+Bench: 4390086
+````
 Thanks for reading, have fun :-)
 
 ### Advanced options
 
 The section advanced options in the test creation page contain options which should be toggled on/off only by advanced users. Currently, the only advanced option is: 
-* Auto-purge: toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manner. 
+* Auto-purge: toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manner.
