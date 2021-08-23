@@ -14,6 +14,7 @@ Run the worker with:
 ```
 python3 fishtest/worker/worker.py YOUR_USERNAME YOUR_PASSWORD --concurrency NUMBER_OF_CORES
 ```
+Use single quotes wrapping your username and password if your username or password has special characters.
 
 ## Worker setup script for Ubuntu
 
