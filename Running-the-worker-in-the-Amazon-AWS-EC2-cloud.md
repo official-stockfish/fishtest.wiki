@@ -21,7 +21,7 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
 ### Create your instance
 
 1. After login to AWS, go to the **EC2 dashboard**.
-2. From the top right-hand corner, select the geographic region where you will be launching your instance.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region.  Theowest prices are typically available in the following geographic regions: Asian Pacific (Seoul), Canada (Central), EU (Ireland).
+2. From the top right-hand corner, select the geographic region where you will be launching your instance.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region.  The lowest prices are typically available in the following geographic regions: Asian Pacific (Seoul), Canada (Central), EU (Ireland).
 3. Go to **INSTANCES / Spot Requests : Pricing History**. To optimize your cost you might iterate between steps 2 and 3 to find the region and zone which seems best for the **instance type c4.8xlarge**. 
 4. Go to **INSTANCES / Spot Requests : Request Spot Instances**. 
 5. Go through the various instance configuration steps:
