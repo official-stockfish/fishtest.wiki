@@ -37,7 +37,7 @@
 #### setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
 ```bash
 #!/bin/bash
-# 210728
+# 210824
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -143,9 +143,9 @@ server {
     }
 
 	location /nn/ {
-        root        ${user_home}/post-server;
-        gzip        on;
-        gzip_types  *;
+        root         ${user_home}/post-server;
+        gzip_static  always;
+        gunzip       on;
     }
 
     location / {
@@ -324,16 +324,16 @@ sudo -i -u ${user_name} << 'EOF'
 ${VENV}/bin/python3 << EOF0
 from fishtest.rundb import RunDb
 rdb = RunDb()
-rdb.userdb.create_user('user00', 'user00', 'user00@user00.user00')
-rdb.userdb.add_user_group('user00', 'group:approvers')
-user = rdb.userdb.get_user('user00')
-user['blocked'] = False
-user['machine_limit'] = 100
+rdb.userdb.create_user("user00", "user00", "user00@user00.user00")
+rdb.userdb.add_user_group("user00", "group:approvers")
+user = rdb.userdb.get_user("user00")
+user["blocked"] = False
+user["machine_limit"] = 100
 rdb.userdb.save_user(user)
-rdb.userdb.create_user('user01', 'user01', 'user01@user01.user01')
-user = rdb.userdb.get_user('user01')
-user['blocked'] = False
-user['machine_limit'] = 100
+rdb.userdb.create_user("user01", "user01", "user01@user01.user01")
+user = rdb.userdb.get_user("user01")
+user["blocked"] = False
+user["machine_limit"] = 100
 rdb.userdb.save_user(user)
 EOF0
 EOF
@@ -371,49 +371,60 @@ cat << EOF0 > ${HOME}/post-server/server.py
 
 # From https://gist.github.com/mdonkers/63e115cc0c79b4f6b8b3a6b797e485c7
 
+import gzip
+import logging
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-import logging
 
 class S(BaseHTTPRequestHandler):
     def _set_response(self):
         self.send_response(200)
-        self.send_header('Content-type', 'text/html')
+        self.send_header("Content-type", "text/html")
         self.end_headers()
 
     def do_GET(self):
-        logging.info("GET request,\nPath: %s\nHeaders:\n%s\n", str(self.path), str(self.headers))
+        logging.info(
+            "GET request,\nPath: {}\nHeaders:\n{}\n".format(
+                str(self.path), str(self.headers)
+            )
+        )
         self._set_response()
-        self.wfile.write("GET request for {}".format(self.path).encode('utf-8'))
+        self.wfile.write("GET request for {}".format(self.path).encode("utf-8"))
 
     def do_POST(self):
-        content_length = int(self.headers['Content-Length']) # <--- Gets the size of data
-        post_data = self.rfile.read(content_length) # <--- Gets the data itself
-        logging.info("POST request,\nPath: %s\nHeaders:\n%s\n\nBody length:\n%s\n",
-                str(self.path), str(self.headers), len(post_data))
+        # Gets the size of data
+        content_length = int(self.headers["Content-Length"])
+        # Gets the data itself
+        post_data = self.rfile.read(content_length)
+        logging.info(
+            "POST request,\nPath: {}\nHeaders:\n{}\n\nBody length:\n{}\n".format(
+                str(self.path), str(self.headers), len(post_data)
+            )
+        )
         self._set_response()
-        self.wfile.write("POST request for {}".format(self.path).encode('utf-8'))
+        self.wfile.write("POST request for {}".format(self.path).encode("utf-8"))
 
         file_name = Path("${HOME}/post-server/nn/") / Path(self.path).name
+        file_name = file_name.with_suffix(file_name.suffix + ".gz")
         try:
-            with open(file_name, "wb") as f:
+            with gzip.open(file_name, "wb") as f:
                 f.write(post_data)
         except Exception as e:
             self.wfile.write(str(e))
 
 def run(server_class=HTTPServer, handler_class=S, port=8080):
     logging.basicConfig(level=logging.INFO)
-    server_address = ('', port)
+    server_address = ("", port)
     httpd = server_class(server_address, handler_class)
-    logging.info('Starting httpd...\n')
+    logging.info("Starting httpd...\n")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
         pass
     httpd.server_close()
-    logging.info('Stopping httpd...\n')
+    logging.info("Stopping httpd...\n")
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     from sys import argv
 
     if len(argv) == 2:
