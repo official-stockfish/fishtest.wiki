@@ -231,11 +231,12 @@ add-apt-repository -y ppa:ubuntu-toolchain-r/test
 apt update
 
 # install other GCC versions
-apt install -y gcc-10 g++-10
+apt install -y gcc-10 g++-10 gcc-11 g++-11
 
 # configure the alternatives for gcc and g++, setting a higher priority to a newer version (ymmv)
 update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 50 --slave /usr/bin/g++ g++ /usr/bin/g++-9
 update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60 --slave /usr/bin/g++ g++ /usr/bin/g++-10
+update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 70 --slave /usr/bin/g++ g++ /usr/bin/g++-11
 
 # check or change the alternatives configuration
 update-alternatives --config gcc
