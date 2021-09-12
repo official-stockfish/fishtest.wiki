@@ -37,7 +37,7 @@
 #### setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
 ```bash
 #!/bin/bash
-# 210824
+# 210912
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -200,19 +200,19 @@ apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline
 
 sudo -i -u ${user_name} << 'EOF'
 cp .profile .profile.bkp
-sed -i 's/^#umask 022/#umask 022:\n\n# pyenv: keep before sourcing .bashrc\nexport PYENV_ROOT="$HOME\/.pyenv"\nexport PATH="$PYENV_ROOT\/bin:$PATH"\neval "$(pyenv init --path)"/' .profile
+sed -i 's/^#umask 022/#umask 022\n\n# pyenv: keep before sourcing .bashrc\nexport PYENV_ROOT="$HOME\/.pyenv"\nexport PATH="$PYENV_ROOT\/bin:$PATH"/' .profile
 
-cat << 'EOF0' >> .bashrc
+cat << 'EOF0' >> .profile
 
 # pyenv: keep at the end of the file
 if command -v pyenv &>/dev/null; then
-  eval "$(pyenv init -)"
+  eval "$(pyenv init --path)"
 fi
 EOF0
 EOF
 
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.8.11"
+python_ver="3.8.12"
 git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
