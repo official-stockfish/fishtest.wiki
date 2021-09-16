@@ -6,7 +6,14 @@ All the graphs below are generated from the results of tests performed on the [F
 
 ### SF14+ Development Progress Rate
 
-<img alt="SF14+ Development Progress Rate" src="https://imgur.com/EfhIYYH.png" width="100%">
+<img alt="SF14+ Development Progress Rate" src="https://imgur.com/EfhIYYH.png" width="100%"><br/>
+
+| 1 Thread | 8 Threads | Date |
+|----------|-----------|------|
+| [+2.74](https://tests.stockfishchess.org/tests/view/60fe4fa2d8a6b65b2f3a7a59) | | 26/07/21 |
+| [+9.31](https://tests.stockfishchess.org/tests/view/6118e9ae4977aa1525c9c746) | [+6.08](https://tests.stockfishchess.org/tests/view/6118e9f04977aa1525c9c748) | 15/08/21 |
+| [+15.04](https://tests.stockfishchess.org/tests/view/612e0b9fbb4956d8b78eb635) | | 31/08/21 |
+| [+16.64](https://tests.stockfishchess.org/tests/view/6142172c7315e7c73204a614) | [+12.39](https://tests.stockfishchess.org/tests/view/614217467315e7c73204a616) | 15/09/21 |
 
 ***
 
@@ -70,6 +77,7 @@ There are several pages on the web run by chess engine fans. Some collect progre
 [SF Versions CCRL Blitz](http://ccrl.chessdom.com/ccrl/404/)<br/>
 [SF Versions CCRL 40/2 FRC](http://ccrl.chessdom.com/ccrl/404FRC/)<br/>
 [SF Versions CCRL 40/15](http://ccrl.chessdom.com/ccrl/4040/)<br/>
+[Ipman Chess](http://ipmanchess.yolasite.com)<br/>
 [SPCC Stockfish Testing](http://www.sp-cc.de/index.htm)<br/>
 [SPCC Stockfish Regression Testing](https://www.sp-cc.de/stockfish-regression.htm)<br/>
 [FastGMs Rating Lists (FGRL)](http://www.fastgm.de/60-0.60.html)
