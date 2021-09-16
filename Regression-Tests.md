@@ -28,21 +28,21 @@ All the graphs below are generated from the results of tests performed on the [F
 
 ***
 
-### Draw Rate vs Elo Delta (single thread) Compared
+### Draw Rate vs Elo Delta Compared (single thread)
 
-<img alt="Draw Rate vs Elo Delta (single thread) Compared" src="https://imgur.com/5dpmcS8.png" width="100%">
+<img alt="Draw Rate vs Elo Delta Compared (single thread)" src="https://imgur.com/5dpmcS8.png" width="100%">
 
 ***
 
-### Draw Rate vs Elo Delta (eight threads) Compared
+### Draw Rate vs Elo Delta Compared (eight threads)
 
-<img alt="Draw Rate vs Elo Delta (eight threads) Compared" src="https://imgur.com/IwdW212.png" width="100%">
+<img alt="Draw Rate vs Elo Delta Compared (eight threads)" src="https://imgur.com/IwdW212.png" width="100%">
 
 ***
 
 ### Fishtest Links
 
-Some key single core progression tests:
+Some key single thread progression tests:
 
 | Version | Elo | Date |
 |---------|-----|------|
