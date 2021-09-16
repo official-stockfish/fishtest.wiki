@@ -1,63 +1,77 @@
-All the graphs below are results of tests in the fishtest framework, exclusively from 40.000 games tests at long time control (60sec + 0.6 for single core, 30sec + 0.3 for 8 cores tests). Results have thus a confidence interval of +- 2 Elo.
-Note: since 21.11.2019 single core tests are played over 60,000 games. 
+All the graphs below are generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All single thread tests are performed over 60.000 games at a time control of 60 seconds + 0.6 seconds. All eight thread tests are performed over 40.000 games at a time control of 30 seconds + 0.3 seconds. Results have a confidence interval of +- 1 elo.
 
-## Progress rate for the current development version (SF15 dev):
+**Note:** Beginning 21/11/19, all single thread tests were updated to be performed over 60.000 games.
 
-<img alt="Progress rate SF15dev" src="https://imgur.com/lMPn2yY.png" width="1000">
+***
 
-## Progress rate compared to previous 7 development periods (SF8, SF9, SF10, SF11, SF12, SF13 and SF14)
+### SF14+ Development Progress Rate
 
-<img alt="Progress rate compared to previous 7 runs (SF8, SF9, SF10, SF11, SF12, SF13 and SF14)" src="https://imgur.com/9N5AmHS.png" width="1000">
+<img alt="SF14+ Development Progress Rate" src="https://imgur.com/EfhIYYH.png" width="100%">
 
-## Continued progress since SF7
+***
 
-<img alt="Continued progress since SF7" src="https://imgur.com/uNtnB2v.png" width="1000">
+### Development Progress Rate Compared
 
-## Monthly progress rate compared
+<img alt="Development Progress Rate Compared" src="https://imgur.com/ZAJurbU.png" width="100%">
 
-<img alt="Monthly progress rate compared" src="https://imgur.com/Ej7jIWT.png" width="1000">
+***
 
-## Draw rate vs elo delta compared - single core
+### Average 30 Day Progress Rate Compared
 
-<img alt="Draw rate vs elo delta compared - single core" src="https://imgur.com/90Sfk7g.png" width="1000">
+<img alt="Average 30 Day Progress Rate Compared" src="https://imgur.com/NrgXHJb.png" width="100%">
 
-## Draw rate vs elo delta compared - 8 cores
+***
 
-<img alt="Draw rate vs elo delta compared - 8 cores" src="https://imgur.com/a5asMrK.png" width="1000">
+### Total Development Progress Rate
 
-----------------------------
+<img alt="Total Development Progress Rate" src="https://imgur.com/49JrGqH.png" width="100%">
 
-#### Fishtest links ####
-a couple of key regression tests are:
+***
 
-| Elo | version | link |
-|-----|-----|-----|
-| +31 Elo | SF3 vs SF2.3.1 | [link](https://tests.stockfishchess.org/tests/view/517f5f538f0c3e0fd9df8d35) |
-| +57 Elo | SF4 vs SF3     | [link](https://tests.stockfishchess.org/tests/view/521077fb0ebc593f4bb9a39d) |
-| +67 Elo | SFDD vs SF4    | [link](https://tests.stockfishchess.org/tests/view/529939330ebc5903719161c0) |
-| +55 Elo | SF5 vs SFDD    | [link](https://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28) |
-| +52 Elo | SF6 vs SF5     | [link](https://tests.stockfishchess.org/tests/view/54bbf1c10ebc59238ddbd4d0) | 
-| +62 Elo | SF7 vs SF6     | [link](https://tests.stockfishchess.org/tests/view/562df8850ebc5964d34460a6) | 
-| +77 Elo | SF8 vs SF7     | [link](https://tests.stockfishchess.org/tests/view/57ff482c0ebc5910626b9414) |
-| +57 Elo | SF9 vs SF8     | [link](https://tests.stockfishchess.org/tests/view/5a673c8a0ebc590d945d5815) |
-| +54 Elo | SF10 vs SF9    | [link](https://tests.stockfishchess.org/tests/view/5bfcfa2b0ebc5902bced8acf) | 
-| +53 Elo | SF11 vs SF10   | [link](https://tests.stockfishchess.org/tests/view/5e2258dd346e35ac603b7d8c) | 
-| +134 Elo | SF12 vs SF11   | [link](https://tests.stockfishchess.org/tests/view/5f4faef2ba100690c5cc5e79) | 
-| +36 Elo | SF13 vs SF12   | [link](https://tests.stockfishchess.org/tests/view/602bcccf7f517a561bc49b11) |
-| +30 Elo | SF14 vs SF13   | [link](https://tests.stockfishchess.org/tests/view/60dae5363beab81350aca077) |
+### Draw Rate vs Elo Delta (single thread) Compared
 
-#### External links ####
+<img alt="Draw Rate vs Elo Delta (single thread) Compared" src="https://imgur.com/5dpmcS8.png" width="100%">
 
-There are several pages on the Web run by chess engine fans, collecting progress of Stockfish over its previous stable versions or development builds, or comparing it to other chess engines. Here a collection of some useful links in this regard.
+***
 
-[Nextchessmove](https://nextchessmove.com/dev-builds)
+### Draw Rate vs Elo Delta (eight threads) Compared
 
-[SF versions CCRL 40/4](http://www.computerchess.org.uk/ccrl/404/cgi/compare_engines.cgi?family=Stockfish&print=Rating+list&print=Results+table&print=LOS+table&print=Ponder+hit+table&print=Eval+difference+table&print=Comopp+gamenum+table&print=Overlap+table&print=Score+with+common+opponents)
+<img alt="Draw Rate vs Elo Delta (eight threads) Compared" src="https://imgur.com/IwdW212.png" width="100%">
 
-[SF versions CCRL 40/40](http://www.computerchess.org.uk/ccrl/4040/cgi/compare_engines.cgi?family=Stockfish&print=Rating+list&print=Results+table&print=LOS+table&print=Ponder+hit+table&print=Eval+difference+table&print=Comopp+gamenum+table&print=Overlap+table&print=Score+with+common+opponents)
+***
 
-[SPCC Stockfish testing](http://www.sp-cc.de/index.htm)
+### Fishtest Links
 
-[SPCC Stockfish regression testing](https://www.sp-cc.de/stockfish-regression.htm)
+Some key single core progression tests:
 
-[FastGMs rating lists (FGRL)](http://www.fastgm.de/60-0.60.html)
+| Version | Elo | Date |
+|---------|-----|------|
+| SF3 vs SF2.3.1 | [+30.86](https://tests.stockfishchess.org/tests/view/517f5f538f0c3e0fd9df8d35)  | 30/04/13 |
+| SF4 vs SF3     | [+56.66](https://tests.stockfishchess.org/tests/view/521077fb0ebc593f4bb9a39d)  | 18/08/13 |
+| SFDD vs SF4    | [+67.44](https://tests.stockfishchess.org/tests/view/529939330ebc5903719161c0)  | 30/11/13 |
+| SF5 vs SFDD    | [+55.26](https://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28)  | 26/05/14 |
+| SF6 vs SF5     | [+51.71](https://tests.stockfishchess.org/tests/view/54bbf1c10ebc59238ddbd4d0)  | 18/01/15 |
+| SF7 vs SF6     | [+61.76](https://tests.stockfishchess.org/tests/view/562df8850ebc5964d34460a6)  | 26/10/15 |
+| SF8 vs SF7     | [+77.45](https://tests.stockfishchess.org/tests/view/57ff482c0ebc5910626b9414)  | 13/10/16 |
+| SF9 vs SF8     | [+57.25](https://tests.stockfishchess.org/tests/view/5a673c8a0ebc590d945d5815)  | 23/01/18 |
+| SF10 vs SF9    | [+54.21](https://tests.stockfishchess.org/tests/view/5bfcfa2b0ebc5902bced8acf)  | 27/11/18 |
+| SF11 vs SF10   | [+53.59](https://tests.stockfishchess.org/tests/view/5e2258dd346e35ac603b7d8c)  | 18/01/20 |
+| SF12 vs SF11   | [+133.65](https://tests.stockfishchess.org/tests/view/5f4faef2ba100690c5cc5e79) | 02/09/20 |
+| SF13 vs SF12   | [+36.03](https://tests.stockfishchess.org/tests/view/602bcccf7f517a561bc49b11)  | 16/02/21 |
+| SF14 vs SF13   | [+30.27](https://tests.stockfishchess.org/tests/view/60dae5363beab81350aca077)  | 29/06/21 |
+
+***
+
+### External Links
+
+There are several pages on the web run by chess engine fans. Some collect progress of Stockfish over previous stable versions and development builds. Some compare Stockfish progress to other chess engines. Here is a collection of some useful links in that regard.
+
+[Next Chess Move](https://nextchessmove.com/dev-builds)<br/>
+[SF Versions CCRL Blitz](http://ccrl.chessdom.com/ccrl/404/)<br/>
+[SF Versions CCRL 40/2 FRC](http://ccrl.chessdom.com/ccrl/404FRC/)<br/>
+[SF Versions CCRL 40/15](http://ccrl.chessdom.com/ccrl/4040/)<br/>
+[SPCC Stockfish Testing](http://www.sp-cc.de/index.htm)<br/>
+[SPCC Stockfish Regression Testing](https://www.sp-cc.de/stockfish-regression.htm)<br/>
+[FastGMs Rating Lists (FGRL)](http://www.fastgm.de/60-0.60.html)
+
+***
