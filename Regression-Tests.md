@@ -35,37 +35,37 @@ All the graphs below are generated from the results of tests performed on the [F
 
 ***
 
-### Draw Rate vs Elo Delta Compared (single thread)
+### Draw Rate vs Elo Delta Compared (1 thread)
 
-<img alt="Draw Rate vs Elo Delta Compared (single thread)" src="https://imgur.com/5dpmcS8.png" width="100%">
+<img alt="Draw Rate vs Elo Delta Compared (1 thread)" src="https://imgur.com/5dpmcS8.png" width="100%">
 
 ***
 
-### Draw Rate vs Elo Delta Compared (eight threads)
+### Draw Rate vs Elo Delta Compared (8 threads)
 
-<img alt="Draw Rate vs Elo Delta Compared (eight threads)" src="https://imgur.com/IwdW212.png" width="100%">
+<img alt="Draw Rate vs Elo Delta Compared (8 threads)" src="https://imgur.com/IwdW212.png" width="100%">
 
 ***
 
 ### Fishtest Links
 
-Some key single thread progression tests:
+Some key progression tests:
 
-| Version | Elo | Date |
-|---------|-----|------|
-| SF3 vs SF2.3.1 | [+30.86](https://tests.stockfishchess.org/tests/view/517f5f538f0c3e0fd9df8d35)  | 30/04/13 |
-| SF4 vs SF3     | [+56.66](https://tests.stockfishchess.org/tests/view/521077fb0ebc593f4bb9a39d)  | 18/08/13 |
-| SFDD vs SF4    | [+67.44](https://tests.stockfishchess.org/tests/view/529939330ebc5903719161c0)  | 30/11/13 |
-| SF5 vs SFDD    | [+55.26](https://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28)  | 26/05/14 |
-| SF6 vs SF5     | [+51.71](https://tests.stockfishchess.org/tests/view/54bbf1c10ebc59238ddbd4d0)  | 18/01/15 |
-| SF7 vs SF6     | [+61.76](https://tests.stockfishchess.org/tests/view/562df8850ebc5964d34460a6)  | 26/10/15 |
-| SF8 vs SF7     | [+77.45](https://tests.stockfishchess.org/tests/view/57ff482c0ebc5910626b9414)  | 13/10/16 |
-| SF9 vs SF8     | [+57.25](https://tests.stockfishchess.org/tests/view/5a673c8a0ebc590d945d5815)  | 23/01/18 |
-| SF10 vs SF9    | [+54.21](https://tests.stockfishchess.org/tests/view/5bfcfa2b0ebc5902bced8acf)  | 27/11/18 |
-| SF11 vs SF10   | [+53.59](https://tests.stockfishchess.org/tests/view/5e2258dd346e35ac603b7d8c)  | 18/01/20 |
-| SF12 vs SF11   | [+133.65](https://tests.stockfishchess.org/tests/view/5f4faef2ba100690c5cc5e79) | 02/09/20 |
-| SF13 vs SF12   | [+36.03](https://tests.stockfishchess.org/tests/view/602bcccf7f517a561bc49b11)  | 16/02/21 |
-| SF14 vs SF13   | [+30.27](https://tests.stockfishchess.org/tests/view/60dae5363beab81350aca077)  | 29/06/21 |
+| Version | 1 Thread | 8 Threads | Date |
+|---------|----------|-----------|------|
+| SF3 vs SF2.3.1 | [+30.86](https://tests.stockfishchess.org/tests/view/517f5f538f0c3e0fd9df8d35) | | 30/04/13 |
+| SF4 vs SF3     | [+56.66](https://tests.stockfishchess.org/tests/view/521077fb0ebc593f4bb9a39d) | | 18/08/13 |
+| SFDD vs SF4    | [+67.44](https://tests.stockfishchess.org/tests/view/529939330ebc5903719161c0) | | 30/11/13 |
+| SF5 vs SFDD    | [+55.26](https://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28) | | 26/05/14 |
+| SF6 vs SF5     | [+51.71](https://tests.stockfishchess.org/tests/view/54bbf1c10ebc59238ddbd4d0) | | 18/01/15 |
+| SF7 vs SF6     | [+61.76](https://tests.stockfishchess.org/tests/view/562df8850ebc5964d34460a6) | | 26/10/15 |
+| SF8 vs SF7     | [+77.45](https://tests.stockfishchess.org/tests/view/57ff482c0ebc5910626b9414) | | 13/10/16 |
+| SF9 vs SF8     | [+57.25](https://tests.stockfishchess.org/tests/view/5a673c8a0ebc590d945d5815) | | 23/01/18 |
+| SF10 vs SF9    | [+54.21](https://tests.stockfishchess.org/tests/view/5bfcfa2b0ebc5902bced8acf) | | 27/11/18 |
+| SF11 vs SF10   | [+53.59](https://tests.stockfishchess.org/tests/view/5e2258dd346e35ac603b7d8c) | [+58.07](https://tests.stockfishchess.org/tests/view/5e22593d346e35ac603b7d8f) | 18/01/20 |
+| SF12 vs SF11   | [+133.65](https://tests.stockfishchess.org/tests/view/5f4faef2ba100690c5cc5e79) | [+117.62](https://tests.stockfishchess.org/tests/view/5f4faf0eba100690c5cc5e7b) | 02/09/20 |
+| SF13 vs SF12   | [+36.03](https://tests.stockfishchess.org/tests/view/602bcccf7f517a561bc49b11) | [+29.08](https://tests.stockfishchess.org/tests/view/602bd7b27f517a561bc49b1e) | 16/02/21 |
+| SF14 vs SF13   | [+30.27](https://tests.stockfishchess.org/tests/view/60dae5363beab81350aca077) | [+22.62](https://tests.stockfishchess.org/tests/view/60dae6033beab81350aca07b) | 29/06/21 |
 
 ***
 
