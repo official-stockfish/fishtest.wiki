@@ -67,6 +67,45 @@ Some key progression tests:
 | 16/02/21 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) | [+36.03](https://tests.stockfishchess.org/tests/view/602bcccf7f517a561bc49b11) | [+29.08](https://tests.stockfishchess.org/tests/view/602bd7b27f517a561bc49b1e) |
 | 29/06/21 | [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [SF14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) | [+30.27](https://tests.stockfishchess.org/tests/view/60dae5363beab81350aca077) | [+22.62](https://tests.stockfishchess.org/tests/view/60dae6033beab81350aca07b) |
 
+<br/>
+<details>
+  <summary>Full Progression History <i>(work in progress)</i></summary>
+  <br/>
+
+  <details>
+    <summary>SF13</summary>
+
+| Date | Version | 1 Thread | 8 Threads |
+|------|---------|----------|-----------|
+| 08/09/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Double probability of using classical eval](https://github.com/official-stockfish/Stockfish/commit/0405f3540366cc16245d51531881c55d3726c8b5) | [+6.49](https://tests.stockfishchess.org/tests/view/5f57f1762f5ee9c2a401eb7c) |
+| 21/09/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Add large page support for NNUE weights](https://github.com/official-stockfish/Stockfish/commit/485d517c687a2d3cb0b88cc8c198483759eaf2c7) | [+13.88](https://tests.stockfishchess.org/tests/view/5f684d23ded68c240be72173) | [+8.97](https://tests.stockfishchess.org/tests/view/5f684d42ded68c240be7217c) |
+| 28/09/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Include pawns in NNUE scaling](https://github.com/official-stockfish/Stockfish/commit/5af09cfda5b71f9470ef233298e0f4233651337d) | [+23.15](https://tests.stockfishchess.org/tests/view/5f724c7fc96941256e85618f) |
+| 18/10/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Do more reductions for late quiet moves](https://github.com/official-stockfish/Stockfish/commit/560c776397483feaaa0deb5b666f46ff3f5b655f) | [+24.09](https://tests.stockfishchess.org/tests/view/5f8c3442e669321c019e509f) | [+21.17](https://tests.stockfishchess.org/tests/view/5f8c346ae669321c019e50a1) |
+| 01/11/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Update default net to nn-cb26f10b1fd9.nnue](https://github.com/official-stockfish/Stockfish/commit/dfc7f88650bf8bda4a381d36e209209cf63a9bcc) | [+28.02](https://tests.stockfishchess.org/tests/view/5f9e7c786a2c112b60691e39) |
+| 15/11/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Rook Mobility Tweak](https://github.com/official-stockfish/Stockfish/commit/f9595828eb7e5e970b0be3ee5f84ddd726845523) | [+29.99](https://tests.stockfishchess.org/tests/view/5fb11f8467cbf42301d6ab62) | [+25.49](https://tests.stockfishchess.org/tests/view/5fb11fac67cbf42301d6ab64) |
+| 29/11/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Update default net to nn-62ef826d1a6d.nnue](https://github.com/official-stockfish/Stockfish/commit/736400675746c6b84a0bdf131babce1b07ade0df) | [+30.61](https://tests.stockfishchess.org/tests/view/5fc3ca3442a050a89f02c9bf) |
+| 14/12/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Increase reduction in case of stable best move](https://github.com/official-stockfish/Stockfish/commit/a88a38c3a91749181ffa5d6dc0af7314a70a1c41) | [+32.09](https://tests.stockfishchess.org/tests/view/5fd70ce51ac1691201888628) | [+27.50](https://tests.stockfishchess.org/tests/view/5fd70d211ac169120188862d) |
+| 31/12/20 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [WeakUnopposed penalty for backwards on file A or H](https://github.com/official-stockfish/Stockfish/commit/d21e421ad74cff3b157d156d6ea8fdee3634e75b) | [+33.71](https://tests.stockfishchess.org/tests/view/5fee0bee6019e097de3eea80) |
+| 13/01/21 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Optimize generate_moves](https://github.com/official-stockfish/Stockfish/commit/6dddcecb09df268d93810a1a38deb116f97672af) | [+32.40](https://tests.stockfishchess.org/tests/view/6000a2616019e097de3ef77d) | [+28.29](https://tests.stockfishchess.org/tests/view/6000a2796019e097de3ef77f) |
+| 16/02/21 | [SF12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) | [+36.03](https://tests.stockfishchess.org/tests/view/602bcccf7f517a561bc49b11) | [+29.08](https://tests.stockfishchess.org/tests/view/602bd7b27f517a561bc49b1e) |
+  </details>
+
+  <details>
+    <summary>SF14</summary>
+
+| Date | Version | 1 Thread | 8 Threads |
+|------|---------|----------|-----------|
+| 26/02/21 | [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Introduce DistanceFromPV](https://github.com/official-stockfish/Stockfish/commit/0f3f5d85fb5c9f75199f27fbf7a725ff3e8bb4dc) | [+1.34](https://tests.stockfishchess.org/tests/view/603c9ed1e8971688486fff85) |
+| 24/03/21 | [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Small cleanups (march 2021)](https://github.com/official-stockfish/Stockfish/commit/83eac08e7562d93787f75eccd4b7781c4bd45dd3) | [+0.61](https://tests.stockfishchess.org/tests/view/605c304bfa3cc97981cfaab7) |
+| 15/04/21 | [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Use classical eval for Bishop vs Pawns](https://github.com/official-stockfish/Stockfish/commit/a7ab92ec25c91e8413630c52cfc2db6b4ecacf0c) | [+1.47](https://tests.stockfishchess.org/tests/view/60795147162adf76afa5b7a1) | [+0.89](https://tests.stockfishchess.org/tests/view/607951a5162adf76afa5b7a6) |
+| 22/05/21 | [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Sometimes change the (materialist, positional) balance](https://github.com/official-stockfish/Stockfish/commit/a2f01c07eb91524fc372bd82d6513ab058d3e043) | [+10.12](https://tests.stockfishchess.org/tests/view/60a959adce8ea25a3ef04161) |
+| 14/06/21 | [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Update default net to nn-8e47cf062333.nnue](https://github.com/official-stockfish/Stockfish/commit/f8c779dbe538315aa6f65556d0acf11640558504) | [+21.80](https://tests.stockfishchess.org/tests/view/60c70ba5457376eb8bcaaede) | [+16.96](https://tests.stockfishchess.org/tests/view/60c711ab457376eb8bcaaef5) |
+| 18/06/21 | [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Make net nn-50144f835024.nnue the default](https://github.com/official-stockfish/Stockfish/commit/adfb23c029e54c7522aadca1adf3e0b15fdcebcd) | [+25.56](https://tests.stockfishchess.org/tests/view/60cd9589457376eb8bcab62d) |
+| 29/06/21 | [SF13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [SF14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) | [+30.27](https://tests.stockfishchess.org/tests/view/60dae5363beab81350aca077) | [+22.62](https://tests.stockfishchess.org/tests/view/60dae6033beab81350aca07b) |
+  </details>
+
+</details>
+
 ***
 
 ### External Links
