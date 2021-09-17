@@ -29,7 +29,7 @@ All the graphs below are generated from the results of tests performed on the [F
 
 ***
 
-### Total Development Progress Rate
+### Total Development Progress Rate since SF7
 
 <img alt="Total Development Progress Rate" src="https://imgur.com/49JrGqH.png" width="100%">
 
