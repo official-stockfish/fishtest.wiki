@@ -9,6 +9,7 @@ ________________________________________________________________________________
 <a href="https://i.imgur.com/clGtOTn.png">
   <img alt="Stockfish 14+ Development Progress" src="https://i.imgur.com/clGtOTn.png" title="Stockfish 14+ Development Progress" width="100%">
 </a>
+<blockquote class="imgur-embed-pub" lang="en" data-id="clGtOTn"><a href="https://imgur.com/clGtOTn">View post on imgur.com</a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:--------------------:|:---------------------:|
