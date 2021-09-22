@@ -6,12 +6,10 @@ ________________________________________________________________________________
 
 ### Stockfish 14+ Development Progress
 
-<a href="https://i.imgur.com/clGtOTn.png">
-  <img alt="Stockfish 14+ Development Progress" src="https://i.imgur.com/clGtOTn.png" title="Stockfish 14+ Development Progress" width="100%">
-</a>
+[![](https://i.imgur.com/fRRMctu.png)](https://i.imgur.com/fRRMctu.png)
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
-|:------:|-----------|:--------------------:|:---------------------:|
+|:------:|-----------|:---------------------:|:----------------------:|
 | 02/07/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) <a href="https://stockfishchess.org/blog/2021/stockfish-14/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 26/07/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Update default net to nn-26abeed38351.nnue](https://github.com/official-stockfish/Stockfish/commit/237ed1ef8fddea77779e7fdcde8e4195d92f123b) | [+2.74](https://tests.stockfishchess.org/tests/view/60fe4fa2d8a6b65b2f3a7a59) |
 | 15/08/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [New NNUE architecture and net](https://github.com/official-stockfish/Stockfish/commit/d61d38586ee35fd4d93445eb547e4af27cc86e6b) | [+9.31](https://tests.stockfishchess.org/tests/view/6118e9ae4977aa1525c9c746) | [+6.08](https://tests.stockfishchess.org/tests/view/6118e9f04977aa1525c9c748) |
@@ -22,94 +20,41 @@ ________________________________________________________________________________
 
 ### Total Development Progress Since Stockfish 7
 
-<a href="https://i.imgur.com/Yet2BnV.png">
-  <img alt="Total Development Progress Rate Since Stockfish 7" src="https://i.imgur.com/Yet2BnV.png" title="Total Development Progress Rate Since Stockfish 7" width="100%">
-</a>
+[![](https://i.imgur.com/LT1sRpb.png)](https://i.imgur.com/LT1sRpb.png)
 
 __________________________________________________________________________________________________________
 
 ### Development Progress Compared
 
-<table>
-  <tbody>
-    <tr>
-      <th align="center"><code>1 Thread</code></th>
-      <th align="center"><code>8 Threads</code></th>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://i.imgur.com/nGO0erJ.png">
-          <img alt="Development Progress Compared (1 Thread)" src="https://i.imgur.com/nGO0erJ.png" title="Development Progress Compared (1 Thread)">
-        </a>
-      </td>
-      <td>
-        <a href="https://i.imgur.com/0TZeJIq.png">
-          <img alt="Development Progress Compared (8 Threads)" src="https://i.imgur.com/0TZeJIq.png" title="Development Progress Compared (8 Threads)">
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
+| `1 Thread` | `8 Threads` |
+|:----------:|:-----------:|
+| [![](https://i.imgur.com/nGO0erJ.png)](https://i.imgur.com/nGO0erJ.png) | [![](https://i.imgur.com/0TZeJIq.png)](https://i.imgur.com/0TZeJIq.png) |
 
 __________________________________________________________________________________________________________
 
 ### 30 Day Average Development Progress Compared
 
-<table>
-  <tbody>
-    <tr>
-      <th align="center"><code>1 Thread</code></th>
-      <th align="center"><code>8 Threads</code></th>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://i.imgur.com/TVdjwM5.png">
-          <img alt="30 Day Average Development Progress Compared (1 Thread)" src="https://i.imgur.com/TVdjwM5.png" title="30 Day Average Development Progress Compared (1 Thread)">
-        </a>
-      </td>
-      <td>
-        <a href="https://i.imgur.com/CSTftGW.png">
-          <img alt="30 Day Average Development Progress Compared (8 Threads)" src="https://i.imgur.com/CSTftGW.png" title="30 Day Average Development Progress Compared (8 Threads)">
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
+| `1 Thread` | `8 Threads` |
+|:----------:|:-----------:|
+| [![](https://i.imgur.com/TVdjwM5.png)](https://i.imgur.com/TVdjwM5.png) | [![](https://i.imgur.com/CSTftGW.png)](https://i.imgur.com/CSTftGW.png) |
 
 __________________________________________________________________________________________________________
 
 ### Draw Percentage vs Elo Compared
 
-<table>
-  <tbody>
-    <tr>
-      <th align="center"><code>1 Thread</code></th>
-      <th align="center"><code>8 Threads</code></th>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://i.imgur.com/8pb83uK.png">
-          <img alt="Draw Percentage vs Elo Compared (1 Thread)" src="https://i.imgur.com/8pb83uK.png" title="Draw Percentage vs Elo Compared (1 Thread)">
-        </a>
-      </td>
-      <td>
-        <a href="https://i.imgur.com/O8Pi4qr.png">
-          <img alt="Draw Percentage vs Elo Compared (8 Threads)" src="https://i.imgur.com/O8Pi4qr.png" title="Draw Percentage vs Elo Compared (8 Threads)">
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
+| `1 Thread` | `8 Threads` |
+|:----------:|:-----------:|
+| [![](https://i.imgur.com/8pb83uK.png)](https://i.imgur.com/8pb83uK.png) | [![](https://i.imgur.com/O8Pi4qr.png)](https://i.imgur.com/O8Pi4qr.png) |
 
 __________________________________________________________________________________________________________
 
 ### Fishtest Progression History
 
 <details>
-  <summary><code>Stockfish 3 (21/09/12 - 30/04/13)</code></summary><br />
+  <summary><code>Stockfish 3 Development (21/09/12 - 30/04/13)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
-|:------:|-----------|:--------------------:|
+|:------:|-----------|:---------------------:|
 | 21/09/12 | [Stockfish 2.3.1](https://github.com/official-stockfish/Stockfish/commit/3caeabf73b12ad53ac7ba64122a2feab819c6527) <a href="https://stockfishchess.org/blog/2012/stockfish-2-3-1/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 04/03/13 | [Stockfish 2.3.1](https://github.com/official-stockfish/Stockfish/commit/3caeabf73b12ad53ac7ba64122a2feab819c6527) vs [Increase see prune depth](https://github.com/official-stockfish/Stockfish/commit/10429dd616b97250107a64c1b91fdffee03e4790) | [+15.00](https://tests.stockfishchess.org/tests/view/51345f228f0c3e28913c9cf0) |
 | 11/03/13 | [Stockfish 2.3.1](https://github.com/official-stockfish/Stockfish/commit/3caeabf73b12ad53ac7ba64122a2feab819c6527) vs [Check for easy move just once](https://github.com/official-stockfish/Stockfish/commit/a24da071f0d6128c633febab7df55f14475217c3) | [+13.42](https://tests.stockfishchess.org/tests/view/513e4c258f0c3e7dc24b8186) |
@@ -128,10 +73,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 4 (30/04/13 - 20/08/13)</code></summary><br />
+  <summary><code>Stockfish 4 Development (30/04/13 - 20/08/13)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
-|:------:|-----------|:--------------------:|
+|:------:|-----------|:---------------------:|
 | 30/04/13 | [Stockfish 3](https://github.com/official-stockfish/Stockfish/commit/aa2368a6878a867fe63247ee2adf2fde3dfe22be) <a href="https://stockfishchess.org/blog/2013/stockfish-3/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 16/05/13 | [Stockfish 3](https://github.com/official-stockfish/Stockfish/commit/aa2368a6878a867fe63247ee2adf2fde3dfe22be) vs [Use two counter moves instead of one](https://github.com/official-stockfish/Stockfish/commit/f7c013edd08a0e2d26491eb087c145e103e0f708) | [+22.11](https://tests.stockfishchess.org/tests/view/519547768f0c3e3efd273e4f) |
 | 25/05/13 | [Stockfish 3](https://github.com/official-stockfish/Stockfish/commit/aa2368a6878a867fe63247ee2adf2fde3dfe22be) vs [Bunch of 3 small patches](https://github.com/official-stockfish/Stockfish/commit/d4a02b135deade2f3273716ccedb6f8a97316263) | [+26.70](https://tests.stockfishchess.org/tests/view/51a02c038f0c3e3acadfbb11) |
@@ -147,10 +92,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 4.5 (DD) (20/08/13 - 29/11/13)</code></summary><br />
+  <summary><code>Stockfish DD Development (20/08/13 - 29/11/13)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
-|:------:|-----------|:--------------------:|
+|:------:|-----------|:---------------------:|
 | 20/08/13 | [Stockfish 4](https://github.com/official-stockfish/Stockfish/commit/4d120ee02edff250a6661e63d913e70efc37e2b6) <a href="https://stockfishchess.org/blog/2013/stockfish-4/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 29/08/13 | [Stockfish 4](https://github.com/official-stockfish/Stockfish/commit/4d120ee02edff250a6661e63d913e70efc37e2b6) vs [Enable LMR for dangerous moves](https://github.com/official-stockfish/Stockfish/commit/5d90c149b5804403e5e8c1a25d0b37577b059712) | [+16.18](https://tests.stockfishchess.org/tests/view/521fbafc0ebc5972cf4733d6) |
 | 02/09/13 | [Stockfish 4](https://github.com/official-stockfish/Stockfish/commit/4d120ee02edff250a6661e63d913e70efc37e2b6) vs [Don't use lpthread for Android](https://github.com/official-stockfish/Stockfish/commit/849b089a63cb40833006704fb6e3fc66e8010dfa) | [+19.30](https://tests.stockfishchess.org/tests/view/5224c2350ebc594ff262acc7) |
@@ -178,45 +123,45 @@ ________________________________________________________________________________
 | 11/11/13 | [Stockfish 4](https://github.com/official-stockfish/Stockfish/commit/4d120ee02edff250a6661e63d913e70efc37e2b6) vs [Remove opposed flag for doubled pawns](https://github.com/official-stockfish/Stockfish/commit/4ef6b2c32a0f4e7b6193349312da5e335d48416b) | [+61.23](https://tests.stockfishchess.org/tests/view/52803e7a0ebc594ba1fac466) |
 | 12/11/13 | [Stockfish 4](https://github.com/official-stockfish/Stockfish/commit/4d120ee02edff250a6661e63d913e70efc37e2b6) vs [Simplify generate<EVASIONS>](https://github.com/official-stockfish/Stockfish/commit/9763c69fa5683accd7e81786977be4b195370a7b) | [+63.85](https://tests.stockfishchess.org/tests/view/5281e2820ebc594ba1fac4a5) |
 | 30/11/13 | [Stockfish 4](https://github.com/official-stockfish/Stockfish/commit/4d120ee02edff250a6661e63d913e70efc37e2b6) vs [Add support for PPC 64bit on Linux](https://github.com/official-stockfish/Stockfish/commit/67e5581e37df2c7481be6261dcefa9fb41439c81) | [+67.44](https://tests.stockfishchess.org/tests/view/529939330ebc5903719161c0) |
-| 29/11/13 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) <a href="https://stockfishchess.org/blog/2013/stockfish-dd/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
+| 29/11/13 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) <a href="https://stockfishchess.org/blog/2013/stockfish-dd/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 </details>
 
 <details>
-  <summary><code>Stockfish 5 (29/11/13 - 31/05/14)</code></summary><br />
+  <summary><code>Stockfish 5 Development (29/11/13 - 31/05/14)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
-|:------:|-----------|:--------------------:|
-| 29/11/13 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) <a href="https://stockfishchess.org/blog/2013/stockfish-dd/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
-| 09/12/13 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Research at intermediate depth if LMR is very high](https://github.com/official-stockfish/Stockfish/commit/8e9d4081ee9def12f50dbd3169b765839fcb4c86) | [+7.94](https://tests.stockfishchess.org/tests/view/52a61e9e0ebc5949c4e733f6) |
-| 20/12/13 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Faster and simplified threat eval](https://github.com/official-stockfish/Stockfish/commit/26689d8c2ae506e4da1a5654fcfdfe04886c3692) | [+11.35](https://tests.stockfishchess.org/tests/view/52b462600ebc5954c3432bbb) |
-| 24/12/13 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Loosened trigger condition for king safety](https://github.com/official-stockfish/Stockfish/commit/899a2c033e2e74d3da97c7aefff74fb05a59db0a) | [+18.62](https://tests.stockfishchess.org/tests/view/52b8fab60ebc5954c3432c6e) |
-| 30/12/13 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Retire asymmThreshold](https://github.com/official-stockfish/Stockfish/commit/f7742669cb52dff7a64bd1a9ba466e333abb87bc) | [+19.54](https://tests.stockfishchess.org/tests/view/52c0bf040ebc5954c3432e1d) |
-| 02/01/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Ensure move_importance() is non-zero](https://github.com/official-stockfish/Stockfish/commit/8454d871ec105749fb5e2e7e9aea9e7c25cfdf6e) | [+25.36](https://tests.stockfishchess.org/tests/view/52c5ad780ebc5954c3432f07) |
-| 09/01/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Position::gives_check - use ci.ksq](https://github.com/official-stockfish/Stockfish/commit/262c380c4bf8dcadf07741ec458a9e6565ecf8b4) | [+29.85](https://tests.stockfishchess.org/tests/view/52ce26de0ebc594082ffce98) |
-| 14/01/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Introduce 'follow up' moves](https://github.com/official-stockfish/Stockfish/commit/53ab32ef0b6e47d8d962f8c1fccd32d3c22f138c) | [+29.84](https://tests.stockfishchess.org/tests/view/52d584ce0ebc590891e7abc5) |
-| 21/01/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Small simplification to Position::see](https://github.com/official-stockfish/Stockfish/commit/a08a21d5a0b5aafcdb340364bf73b13d852349a0) | [+32.49](https://tests.stockfishchess.org/tests/view/52de28590ebc59025698f817) |
-| 29/01/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Tweak bishop PSQT tables](https://github.com/official-stockfish/Stockfish/commit/77341f67f30456dc456177062309ad5e73e2e1a4) | [+36.66](https://tests.stockfishchess.org/tests/view/52e936590ebc59025698f9ce) |
-| 11/02/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Faster handling of king captures in Position::see](https://github.com/official-stockfish/Stockfish/commit/ddeb01612b122bbeeb59a26ba6f8c6f1e4283199) | [+38.63](https://tests.stockfishchess.org/tests/view/52fa72e90ebc5901df50f9c8) |
-| 27/02/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Dynamic draw value](https://github.com/official-stockfish/Stockfish/commit/b917cd275e6f9825bc860d2fc7b7d67dacef2915) | [+39.25](https://tests.stockfishchess.org/tests/view/530eebad0ebc591a7be1a097) |
-| 27/02/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Fix a warning with Intel compiler](https://github.com/official-stockfish/Stockfish/commit/0949f06a60579a4dd70ad5bf66c694988528596e) | [+38.93](https://tests.stockfishchess.org/tests/view/530fbd8a0ebc591a7be1a0a8) |
-| 14/03/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Depth dependant aspiration window delta](https://github.com/official-stockfish/Stockfish/commit/36c381154bcfb23b1ba9f1178c9eb9232099b821) | [+40.85](https://tests.stockfishchess.org/tests/view/532352350ebc590d680856df) |
-| 25/03/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Simplify TT replace strategy](https://github.com/official-stockfish/Stockfish/commit/865b71309c4dd5c6c67c9c9422df5790cbb22440) | [+43.70](https://tests.stockfishchess.org/tests/view/53311b1a0ebc597b9673c33b) |
-| 08/04/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Restrict queen mobility to safe squares](https://github.com/official-stockfish/Stockfish/commit/5c75455c8ea998bb3e60bafbc3fab850bb877187) | [+47.70](https://tests.stockfishchess.org/tests/view/53447c7c0ebc593d8c927638) |
-| 12/04/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Move args parsing to UCI::loop](https://github.com/official-stockfish/Stockfish/commit/b2c0634d4898a78a9e82fca9197467d442e5cb95) | [+49.21](https://tests.stockfishchess.org/tests/view/534931e80ebc5909cec073da) |
-| 21/04/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Reset DrawValue[] before new search](https://github.com/official-stockfish/Stockfish/commit/56273fca1edc51ffa0efc73715609f428c000c97) | [+54.53](https://tests.stockfishchess.org/tests/view/5355380a0ebc5949818c04c0) |
-| 26/04/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Speed up picking of killers](https://github.com/official-stockfish/Stockfish/commit/7ddbcf7e87a0b0c882d8d33841bd7ae53969619d) | [+57.08](https://tests.stockfishchess.org/tests/view/535b388d0ebc593bee1c3bc2) |
-| 08/05/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Revert dynamic contempt](https://github.com/official-stockfish/Stockfish/commit/5413fda7397f8ffe32e41b9c7f13297c39929f5c) | [+53.27](https://tests.stockfishchess.org/tests/view/536bfe840ebc597126891867) |
-| 15/05/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Drop to qsearch at low depth in razoring](https://github.com/official-stockfish/Stockfish/commit/5ec63eb6b6f43cbd4e25b8f8b97bc8980dbbabef) | [+57.15](https://tests.stockfishchess.org/tests/view/53752dc30ebc5935dbfeea67) |
-| 26/05/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Fix a warning with Intel compiler](https://github.com/official-stockfish/Stockfish/commit/495a0fa699fb3f8ed36fe343fbd910479df4e2f1) | [+53.28](https://tests.stockfishchess.org/tests/view/53828e440ebc595e74193f03) |
-| 26/05/14 | [Stockfish 4.5 (DD)](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Fix an off-by-one bug in extract_pv_from_tt](https://github.com/official-stockfish/Stockfish/commit/5e03734eacc8e52a6c92be19e73b69ab3e398518) | [+55.26](https://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28) |
+|:------:|-----------|:---------------------:|
+| 29/11/13 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) <a href="https://stockfishchess.org/blog/2013/stockfish-dd/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
+| 09/12/13 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Research at intermediate depth if LMR is very high](https://github.com/official-stockfish/Stockfish/commit/8e9d4081ee9def12f50dbd3169b765839fcb4c86) | [+7.94](https://tests.stockfishchess.org/tests/view/52a61e9e0ebc5949c4e733f6) |
+| 20/12/13 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Faster and simplified threat eval](https://github.com/official-stockfish/Stockfish/commit/26689d8c2ae506e4da1a5654fcfdfe04886c3692) | [+11.35](https://tests.stockfishchess.org/tests/view/52b462600ebc5954c3432bbb) |
+| 24/12/13 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Loosened trigger condition for king safety](https://github.com/official-stockfish/Stockfish/commit/899a2c033e2e74d3da97c7aefff74fb05a59db0a) | [+18.62](https://tests.stockfishchess.org/tests/view/52b8fab60ebc5954c3432c6e) |
+| 30/12/13 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Retire asymmThreshold](https://github.com/official-stockfish/Stockfish/commit/f7742669cb52dff7a64bd1a9ba466e333abb87bc) | [+19.54](https://tests.stockfishchess.org/tests/view/52c0bf040ebc5954c3432e1d) |
+| 02/01/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Ensure move_importance() is non-zero](https://github.com/official-stockfish/Stockfish/commit/8454d871ec105749fb5e2e7e9aea9e7c25cfdf6e) | [+25.36](https://tests.stockfishchess.org/tests/view/52c5ad780ebc5954c3432f07) |
+| 09/01/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Position::gives_check - use ci.ksq](https://github.com/official-stockfish/Stockfish/commit/262c380c4bf8dcadf07741ec458a9e6565ecf8b4) | [+29.85](https://tests.stockfishchess.org/tests/view/52ce26de0ebc594082ffce98) |
+| 14/01/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Introduce 'follow up' moves](https://github.com/official-stockfish/Stockfish/commit/53ab32ef0b6e47d8d962f8c1fccd32d3c22f138c) | [+29.84](https://tests.stockfishchess.org/tests/view/52d584ce0ebc590891e7abc5) |
+| 21/01/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Small simplification to Position::see](https://github.com/official-stockfish/Stockfish/commit/a08a21d5a0b5aafcdb340364bf73b13d852349a0) | [+32.49](https://tests.stockfishchess.org/tests/view/52de28590ebc59025698f817) |
+| 29/01/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Tweak bishop PSQT tables](https://github.com/official-stockfish/Stockfish/commit/77341f67f30456dc456177062309ad5e73e2e1a4) | [+36.66](https://tests.stockfishchess.org/tests/view/52e936590ebc59025698f9ce) |
+| 11/02/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Faster handling of king captures in Position::see](https://github.com/official-stockfish/Stockfish/commit/ddeb01612b122bbeeb59a26ba6f8c6f1e4283199) | [+38.63](https://tests.stockfishchess.org/tests/view/52fa72e90ebc5901df50f9c8) |
+| 27/02/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Dynamic draw value](https://github.com/official-stockfish/Stockfish/commit/b917cd275e6f9825bc860d2fc7b7d67dacef2915) | [+39.25](https://tests.stockfishchess.org/tests/view/530eebad0ebc591a7be1a097) |
+| 27/02/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Fix a warning with Intel compiler](https://github.com/official-stockfish/Stockfish/commit/0949f06a60579a4dd70ad5bf66c694988528596e) | [+38.93](https://tests.stockfishchess.org/tests/view/530fbd8a0ebc591a7be1a0a8) |
+| 14/03/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Depth dependant aspiration window delta](https://github.com/official-stockfish/Stockfish/commit/36c381154bcfb23b1ba9f1178c9eb9232099b821) | [+40.85](https://tests.stockfishchess.org/tests/view/532352350ebc590d680856df) |
+| 25/03/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Simplify TT replace strategy](https://github.com/official-stockfish/Stockfish/commit/865b71309c4dd5c6c67c9c9422df5790cbb22440) | [+43.70](https://tests.stockfishchess.org/tests/view/53311b1a0ebc597b9673c33b) |
+| 08/04/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Restrict queen mobility to safe squares](https://github.com/official-stockfish/Stockfish/commit/5c75455c8ea998bb3e60bafbc3fab850bb877187) | [+47.70](https://tests.stockfishchess.org/tests/view/53447c7c0ebc593d8c927638) |
+| 12/04/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Move args parsing to UCI::loop](https://github.com/official-stockfish/Stockfish/commit/b2c0634d4898a78a9e82fca9197467d442e5cb95) | [+49.21](https://tests.stockfishchess.org/tests/view/534931e80ebc5909cec073da) |
+| 21/04/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Reset DrawValue[] before new search](https://github.com/official-stockfish/Stockfish/commit/56273fca1edc51ffa0efc73715609f428c000c97) | [+54.53](https://tests.stockfishchess.org/tests/view/5355380a0ebc5949818c04c0) |
+| 26/04/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Speed up picking of killers](https://github.com/official-stockfish/Stockfish/commit/7ddbcf7e87a0b0c882d8d33841bd7ae53969619d) | [+57.08](https://tests.stockfishchess.org/tests/view/535b388d0ebc593bee1c3bc2) |
+| 08/05/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Revert dynamic contempt](https://github.com/official-stockfish/Stockfish/commit/5413fda7397f8ffe32e41b9c7f13297c39929f5c) | [+53.27](https://tests.stockfishchess.org/tests/view/536bfe840ebc597126891867) |
+| 15/05/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Drop to qsearch at low depth in razoring](https://github.com/official-stockfish/Stockfish/commit/5ec63eb6b6f43cbd4e25b8f8b97bc8980dbbabef) | [+57.15](https://tests.stockfishchess.org/tests/view/53752dc30ebc5935dbfeea67) |
+| 26/05/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Fix a warning with Intel compiler](https://github.com/official-stockfish/Stockfish/commit/495a0fa699fb3f8ed36fe343fbd910479df4e2f1) | [+53.28](https://tests.stockfishchess.org/tests/view/53828e440ebc595e74193f03) |
+| 26/05/14 | [Stockfish DD](https://github.com/official-stockfish/Stockfish/commit/c5bb9b9da943c49fbead1507ba7213bd7fb5e415) vs [Fix an off-by-one bug in extract_pv_from_tt](https://github.com/official-stockfish/Stockfish/commit/5e03734eacc8e52a6c92be19e73b69ab3e398518) | [+55.26](https://tests.stockfishchess.org/tests/view/5382e5190ebc59646b252a28) |
 | 31/05/14 | [Stockfish 5](https://github.com/official-stockfish/Stockfish/commit/54f8a9cb138a1bc0b0054b98f911fafd8d1b03ad) <a href="https://stockfishchess.org/blog/2014/stockfish-5/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 </details>
 
 <details>
-  <summary><code>Stockfish 6 (31/05/14 - 27/01/15)</code></summary><br />
+  <summary><code>Stockfish 6 Development (31/05/14 - 27/01/15)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
-|:------:|-----------|:--------------------:|
+|:------:|-----------|:---------------------:|
 | 31/05/14 | [Stockfish 5](https://github.com/official-stockfish/Stockfish/commit/54f8a9cb138a1bc0b0054b98f911fafd8d1b03ad) <a href="https://stockfishchess.org/blog/2014/stockfish-5/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 03/06/14 | [Stockfish 5](https://github.com/official-stockfish/Stockfish/commit/54f8a9cb138a1bc0b0054b98f911fafd8d1b03ad) vs [Symmetric King Safety: take 2](https://github.com/official-stockfish/Stockfish/commit/adeded29fb6ce483bbbafaa0f67aa086cad968f9) | [+5.35](https://tests.stockfishchess.org/tests/view/538e10500ebc5940a3b7f018) |
 | 15/06/14 | [Stockfish 5](https://github.com/official-stockfish/Stockfish/commit/54f8a9cb138a1bc0b0054b98f911fafd8d1b03ad) vs [Simplify pawn threats and merge into ThreatenedByPawn[]](https://github.com/official-stockfish/Stockfish/commit/84dabe5982dab5ee65770eeb77c4f966db9514f8) | [+8.30](https://tests.stockfishchess.org/tests/view/539d0ccf0ebc59659be39682) |
@@ -237,10 +182,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 7 (27/01/15 - 02/01/16)</code></summary><br />
+  <summary><code>Stockfish 7 Development (27/01/15 - 02/01/16)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
-|:------:|-----------|:--------------------:|
+|:------:|-----------|:---------------------:|
 | 27/01/15 | [Stockfish 6](https://github.com/official-stockfish/Stockfish/commit/5b555525d2f9cbff446b7461d1317948e8e21cd1) <a href="https://stockfishchess.org/blog/2015/stockfish-6/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 09/02/15 | [Stockfish 6](https://github.com/official-stockfish/Stockfish/commit/5b555525d2f9cbff446b7461d1317948e8e21cd1) vs [Pawn Center Bind Bonus](https://github.com/official-stockfish/Stockfish/commit/e118570038f2d9b668b445fe6d31df94151a717b) | [+7.50](https://tests.stockfishchess.org/tests/view/54d869130ebc592194804134) |
 | 20/03/15 | [Stockfish 6](https://github.com/official-stockfish/Stockfish/commit/5b555525d2f9cbff446b7461d1317948e8e21cd1) vs [Retire ConditionVariable](https://github.com/official-stockfish/Stockfish/commit/ebf3735754d015dfda72930a676b8b43f0614086) | [+15.92](https://tests.stockfishchess.org/tests/view/550c678f0ebc5902160ec2f7) |
@@ -257,7 +202,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 8 (02/01/16 - 01/11/16)</code></summary><br />
+  <summary><code>Stockfish 8 Development (02/01/16 - 01/11/16)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:--------------------:|
@@ -275,10 +220,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 9 (01/11/16 - 31/01/18)</code></summary><br />
+  <summary><code>Stockfish 9 Development (01/11/16 - 31/01/18)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
-|:------:|-----------|:--------------------:|
+|:------:|-----------|:---------------------:|
 | 01/11/16 | [Stockfish 8](https://github.com/official-stockfish/Stockfish/commit/369eff437cc081eb4b8ab5f519cf3f86b79e87d0) <a href="https://stockfishchess.org/blog/2016/stockfish-8/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 31/12/16 | [Stockfish 8](https://github.com/official-stockfish/Stockfish/commit/369eff437cc081eb4b8ab5f519cf3f86b79e87d0) vs [Small eval cleanup and renaming](https://github.com/official-stockfish/Stockfish/commit/43f6b33e50c4bea354b963b0e1e47445c8298299) | [+5.21](https://tests.stockfishchess.org/tests/view/5867b55c0ebc5903140c639c) |
 | 29/01/17 | [Stockfish 8](https://github.com/official-stockfish/Stockfish/commit/369eff437cc081eb4b8ab5f519cf3f86b79e87d0) vs [Simplify TT penalty stat (#980)](https://github.com/official-stockfish/Stockfish/commit/fa24cc25a43da5ac41a086edda02dfc2e8e9b830) | [+8.82](https://tests.stockfishchess.org/tests/view/588dc7620ebc5915193f7d19) |
@@ -295,10 +240,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 10 (31/01/18 - 29/11/18)</code></summary><br />
+  <summary><code>Stockfish 10 Development (31/01/18 - 29/11/18)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
-|:------:|-----------|:--------------------:|
+|:------:|-----------|:---------------------:|
 | 31/01/18 | [Stockfish 9](https://github.com/official-stockfish/Stockfish/commit/378c8bdbb8f930472fc4316aa6c417802294bbad) <a href="https://stockfishchess.org/blog/2018/stockfish-9/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 28/02/18 | [Stockfish 9](https://github.com/official-stockfish/Stockfish/commit/378c8bdbb8f930472fc4316aa6c417802294bbad) vs [Reintroduce depth 2 razoring (with additional margin)](https://github.com/official-stockfish/Stockfish/commit/94abc2a0cfa262e2e040886394c782af226bc1bd) | [+5.16](https://tests.stockfishchess.org/tests/view/5a96cfdb0ebc590297cc8d2b) |
 | 07/03/18 | [Stockfish 9](https://github.com/official-stockfish/Stockfish/commit/378c8bdbb8f930472fc4316aa6c417802294bbad) vs [Simplification: use Arctan for the optimism S-curve](https://github.com/official-stockfish/Stockfish/commit/82697f1193cc8c99c99c282361a3ada25c758243) | [+6.94](https://tests.stockfishchess.org/tests/view/5aa06d050ebc590297cb62d9) |
@@ -337,10 +282,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 11 (29/11/18 - 17/01/20)</code></summary><br />
+  <summary><code>Stockfish 11 Development (29/11/18 - 17/01/20)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
-|:------:|-----------|:--------------------:|:---------------------:|
+|:------:|-----------|:---------------------:|:----------------------:|
 | 29/11/18 | [Stockfish 10](https://github.com/official-stockfish/Stockfish/commit/b4c239b625285307c5871f1104dc3fb80aa6d5d2) <a href="https://stockfishchess.org/blog/2018/stockfish-10/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 06/12/18 | [Stockfish 10](https://github.com/official-stockfish/Stockfish/commit/b4c239b625285307c5871f1104dc3fb80aa6d5d2) vs [Revert "pseudo_legal() and MOVE_NONE"](https://github.com/official-stockfish/Stockfish/commit/5c2fbcd09b43bd6867780a3ace303ffb1e09d763) | [+4.32](https://tests.stockfishchess.org/tests/view/5c092f8b0ebc5902bcee8877) |
 | 13/12/18 | [Stockfish 10](https://github.com/official-stockfish/Stockfish/commit/b4c239b625285307c5871f1104dc3fb80aa6d5d2) vs [A combo of parameter tweaks](https://github.com/official-stockfish/Stockfish/commit/31ac538f96a54b294e79213d33aacf5d8a182c87) | [+8.06](https://tests.stockfishchess.org/tests/view/5c126a140ebc5902ba11afb0) | [+12.70](https://tests.stockfishchess.org/tests/view/5d01302d0ebc5925cf09d044) |
@@ -377,10 +322,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 12 (17/01/20 - 02/09/20)</code></summary><br />
+  <summary><code>Stockfish 12 Development (17/01/20 - 02/09/20)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
-|:------:|-----------|:--------------------:|:---------------------:|
+|:------:|-----------|:---------------------:|:----------------------:|
 | 17/01/20 | [Stockfish 11](https://github.com/official-stockfish/Stockfish/commit/c3483fa9a7d7c0ffa9fcc32b467ca844cfb63790) <a href="https://stockfishchess.org/blog/2020/stockfish-11/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 28/01/20 | [Stockfish 11](https://github.com/official-stockfish/Stockfish/commit/c3483fa9a7d7c0ffa9fcc32b467ca844cfb63790) vs [More bonus for bestMoves on past PV nodes](https://github.com/official-stockfish/Stockfish/commit/71e0b5385e2717679a57c6b77d8c7ac5fff3b89f) | [-2.47](https://tests.stockfishchess.org/tests/view/5e307251ab2d69d58394fdb9) |
 | 31/01/20 | [Stockfish 11](https://github.com/official-stockfish/Stockfish/commit/c3483fa9a7d7c0ffa9fcc32b467ca844cfb63790) vs [Revert 5 recent patches](https://github.com/official-stockfish/Stockfish/commit/6ccb1cac5aaaf7337da8b1738448793be63fdfdb) | [+0.85](https://tests.stockfishchess.org/tests/view/5e334851708b13464ceea33c) |
@@ -405,10 +350,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 13 (02/09/20 - 18/02/21)</code></summary><br />
+  <summary><code>Stockfish 13 Development (02/09/20 - 18/02/21)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
-|:------:|-----------|:--------------------:|:---------------------:|
+|:------:|-----------|:---------------------:|:----------------------:|
 | 02/09/20 | [Stockfish 12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) <a href="https://stockfishchess.org/blog/2020/stockfish-12/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 08/09/20 | [Stockfish 12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Double probability of using classical eval](https://github.com/official-stockfish/Stockfish/commit/0405f3540366cc16245d51531881c55d3726c8b5) | [+6.49](https://tests.stockfishchess.org/tests/view/5f57f1762f5ee9c2a401eb7c) |
 | 21/09/20 | [Stockfish 12](https://github.com/official-stockfish/Stockfish/commit/c306d838697011da0a960758dde3f7ede6849060) vs [Add large page support for NNUE weights](https://github.com/official-stockfish/Stockfish/commit/485d517c687a2d3cb0b88cc8c198483759eaf2c7) | [+13.88](https://tests.stockfishchess.org/tests/view/5f684d23ded68c240be72173) | [+8.97](https://tests.stockfishchess.org/tests/view/5f684d42ded68c240be7217c) |
@@ -425,10 +370,10 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 14 (18/02/21 - 02/07/21)</code></summary><br />
+  <summary><code>Stockfish 14 Development (18/02/21 - 02/07/21)</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
-|:------:|-----------|:--------------------:|:---------------------:|
+|:------:|-----------|:---------------------:|:----------------------:|
 | 18/02/21 | [Stockfish 13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) <a href="https://stockfishchess.org/blog/2021/stockfish-13/"><img height="21px" alt="Stockfish Logo" title="Release Notes" src="https://stockfishchess.org/images/logo/icon_128x128.png"></a> |
 | 26/02/21 | [Stockfish 13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Introduce DistanceFromPV](https://github.com/official-stockfish/Stockfish/commit/0f3f5d85fb5c9f75199f27fbf7a725ff3e8bb4dc) | [+1.34](https://tests.stockfishchess.org/tests/view/603c9ed1e8971688486fff85) |
 | 24/03/21 | [Stockfish 13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Small cleanups (march 2021)](https://github.com/official-stockfish/Stockfish/commit/83eac08e7562d93787f75eccd4b7781c4bd45dd3) | [+0.61](https://tests.stockfishchess.org/tests/view/605c304bfa3cc97981cfaab7) |
