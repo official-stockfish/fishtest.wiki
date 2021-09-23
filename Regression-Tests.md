@@ -1,4 +1,4 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. The graphs and all information used to build the graphs can be found [here](https://drive.google.com/file/d/12vZQcpJ5AC4mX5_TWGsNI7moXsFGEP_O/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. The graphs and all information used to build the graphs can be found [here](https://drive.google.com/file/d/14VXwaSDfC11ytZs4lrbbBQdhuwKFU2jM/view?usp=sharing).
 
 All single thread tests are performed over 60.000 games at a time control of 60 seconds + 0.6 seconds. All eight thread tests are performed over 40.000 games at a time control of 30 seconds + 0.3 seconds. Results have a confidence interval of +- 1 elo.
 
