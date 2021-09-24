@@ -4,7 +4,7 @@ All single thread tests are performed over 60.000 games at a time control of 60 
 
 __________________________________________________________________________________________________________
 
-### Current Development Progress
+### Current Development
 
 [![](https://i.imgur.com/CHIx6Iw.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
 
@@ -18,13 +18,13 @@ ________________________________________________________________________________
 
 __________________________________________________________________________________________________________
 
-### Total Development Progress Since Stockfish 7
+### Development Progress Since Stockfish 7
 
 [![](https://i.imgur.com/XLFgQMl.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
 
 __________________________________________________________________________________________________________
 
-### Development Progress Compared
+### Development Progress
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
@@ -32,7 +32,7 @@ ________________________________________________________________________________
 
 __________________________________________________________________________________________________________
 
-### 30 Day Average Development Progress Compared
+### 30 Day Average
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
@@ -40,7 +40,7 @@ ________________________________________________________________________________
 
 __________________________________________________________________________________________________________
 
-### Draw Percentage vs Elo Compared
+### Draw Percentage vs Elo
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
