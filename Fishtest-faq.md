@@ -57,7 +57,7 @@ A union is the bundling of patches that failed SPRT but with positive or near po
 
 If your branch name is `passed_pawn`, you can enter `passed_pawn^`, `passed_pawn^^`, ... in the branch field of the test submission page at https://tests.stockfishchess.org/tests/run .
 
-#### What is the "residual" ####
+#### What is a "residual"? ####
 
 The statistical models that Fishtest uses are based on the assumption that the pentanomial probalities (a variation on the win, loss, draw probabilities) are the same for each worker. Therefore for each worker a "residual" is shown on the overview page of every test.  It is a measure of how far the worker deviates from the average. Small deviations are normally just due to statistical fluctuations and these will be colored green. However if the deviation is exceptionally large then the residual will be colored yellow or even red. If this happens on a regular basis for a particular worker then this may be some cause for concern.
 
