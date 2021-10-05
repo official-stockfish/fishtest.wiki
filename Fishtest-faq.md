@@ -11,7 +11,7 @@ Instructions on how to connect your computer on the fishtest network are given t
 
 #### Can I take my computer off at anytime without wasting work? ####
 
-For SPRT tests, which are by far the most common type, the worker will send an update to fishtest every eight games. So on average you can expect to lose four games when quitting the worker. Four STC games for a 1 core worker represents about 2 minutes of work. Four LTC games (which are less common) represent about 12 minutes of work.
+For SPRT tests, which are by far the most common type, the worker will send an update to fishtest every eight games. So on average you can expect to lose four games when quitting the worker. Four STC games for a 1 core worker represents about 2 minutes of work. Four LTC games (which are less common) represents about 12 minutes of work.
 
 #### What is a "residual"? ####
 
