@@ -1,7 +1,7 @@
 #### I am a Stockfish fan. How can I give computer time to the Stockfish community? ####
 
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the fishnet. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
-
+qh
 Instructions on how to connect your computer on the fishtest network are given there:
 * [[Running the worker: overview]]
 * [[Running the worker on Windows]]
@@ -12,6 +12,11 @@ Instructions on how to connect your computer on the fishtest network are given t
 #### Can I take my computer off at anytime without wasting work? ####
 
 Each result of each game played by your computer when connected to fishtest is immediately sent to the fishtest database and is used to update the statistics of the current test. So you can take your computer off fishtest at anytime with a free mind, if you have more important work to do, without wasting the games you have already finished.
+
+#### What is a "residual"? ####
+
+The statistical models that Fishtest uses are based on the assumption that the pentanomial probalities (a variation on the win, loss, draw probabilities) are the same for each worker. Therefore for each worker a "residual" is shown on the overview page of every test.  It is a measure of how far the worker deviates from the average. Small deviations are normally just due to statistical fluctuations and these will be colored green. However if the deviation is exceptionally large then the residual will be colored yellow or even red. If this happens on a regular basis for a particular worker then this may be some cause for concern.
+
 
 ----------------------------------
 
@@ -56,11 +61,6 @@ A union is the bundling of patches that failed SPRT but with positive or near po
 #### How can I test commits N-1, N-2, ... of a branch? ####
 
 If your branch name is `passed_pawn`, you can enter `passed_pawn^`, `passed_pawn^^`, ... in the branch field of the test submission page at https://tests.stockfishchess.org/tests/run .
-
-#### What is a "residual"? ####
-
-The statistical models that Fishtest uses are based on the assumption that the pentanomial probalities (a variation on the win, loss, draw probabilities) are the same for each worker. Therefore for each worker a "residual" is shown on the overview page of every test.  It is a measure of how far the worker deviates from the average. Small deviations are normally just due to statistical fluctuations and these will be colored green. However if the deviation is exceptionally large then the residual will be colored yellow or even red. If this happens on a regular basis for a particular worker then this may be some cause for concern.
-
 
 #### How to disable NUMA? ####
 
