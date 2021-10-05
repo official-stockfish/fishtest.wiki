@@ -11,7 +11,7 @@ Instructions on how to connect your computer on the fishtest network are given t
 
 #### Can I take my computer off at anytime without wasting work? ####
 
-Each result of each game played by your computer when connected to fishtest is immediately sent to the fishtest database and is used to update the statistics of the current test. So you can take your computer off fishtest at anytime with a free mind, if you have more important work to do, without wasting the games you have already finished.
+For SPRT tests, which are by far the most common type, the worker will send an update to fishtest every eight games. So on average you can expect to lose four games when quitting the worker. Four STC games for a 1 core worker represents about 2 minutes of work. Four LTC games (which are less common) represent about 12 minutes of work.
 
 #### What is a "residual"? ####
 
