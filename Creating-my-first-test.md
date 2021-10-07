@@ -1,5 +1,6 @@
 ## Contributor Guidelines
 
+1. Read how we try to work together in open-source projects: https://css-tricks.com/open-source-etiquette-guidebook/
 1. Keep your final change as small and neat as possible: https://tirania.org/blog/archive/2010/Dec-31.html
 1. Even if a change passes the fishtest tests, it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a big benefit to be considered.
 1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
