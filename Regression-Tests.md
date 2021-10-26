@@ -1,4 +1,4 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/15pb3qF2yZ7Iw3BGI_zI6tiMS847x0dor/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/15xJQAvvFtXFDIoQYK2CF5porhETf93uu/view?usp=sharing).
 
 <div>Current Testing Criteria</div>
 
@@ -21,7 +21,7 @@ ________________________________________________________________________________
 
 ### Current Development
 
-[![](https://i.imgur.com/JQ1qGGh.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
+[![](https://i.imgur.com/CX2B8hU.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:---------------------:|:----------------------:|
@@ -32,12 +32,13 @@ ________________________________________________________________________________
 | 15/09/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Update default net to nn-13406b1dcbe0.nnue](https://github.com/official-stockfish/Stockfish/commit/723f48dec0eb05204b51cace54b033a5a85a66b9) | [+16.64](https://tests.stockfishchess.org/tests/view/6142172c7315e7c73204a614) | [+12.39](https://tests.stockfishchess.org/tests/view/614217467315e7c73204a616) |
 | 06/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Capping stat bonus at 2000](https://github.com/official-stockfish/Stockfish/commit/54a989930ebed200c3278c725151e26a2c0da37a) | [+18.68](https://tests.stockfishchess.org/tests/view/615dcb711a32f4036ac7fc47) | [+11.74](https://tests.stockfishchess.org/tests/view/615dcb871a32f4036ac7fc49) |
 | 18/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Simplify probCutCount away](https://github.com/official-stockfish/Stockfish/commit/67d06164833857d3497010e952fd0d2c5f00c095) | [+17.69](https://tests.stockfishchess.org/tests/view/616ddbf44f95b438f7a860af) |
+| 23/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Adjust ButterflyHistory decay parameter](https://github.com/official-stockfish/Stockfish/commit/2c86ae196df8b2a1197e0de1853a6458e404a976) | [+17.87](https://tests.stockfishchess.org/tests/view/6175c320af70c2be1788fa2b) | [+10.27](https://tests.stockfishchess.org/tests/view/6175c334af70c2be1788fa2d) |
 
 __________________________________________________________________________________________________________
 
 ### Development Progress Since Stockfish 7
 
-[![](https://i.imgur.com/4r5E14P.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
+[![](https://i.imgur.com/p0UCPg3.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
 
 __________________________________________________________________________________________________________
 
@@ -45,7 +46,7 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/AZh2V4H.png)](https://drive.google.com/uc?export=view&id=10ZS54UeiPq4rYJUv0KUE3ijDikW85-Ve) | [![](https://i.imgur.com/tw2XGSi.png)](https://drive.google.com/uc?export=view&id=12aiFQ6-aY_OXugGzb9epyOiRscxWT9i2) |
+| [![](https://i.imgur.com/jXAUzWr.png)](https://drive.google.com/uc?export=view&id=10ZS54UeiPq4rYJUv0KUE3ijDikW85-Ve) | [![](https://i.imgur.com/pPaYpr0.png)](https://drive.google.com/uc?export=view&id=12aiFQ6-aY_OXugGzb9epyOiRscxWT9i2) |
 
 __________________________________________________________________________________________________________
 
@@ -53,7 +54,7 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/0uMbO5b.png)](https://drive.google.com/uc?export=view&id=10akXpEiaFi5ZEx87zfBslxdI5I5WN5Lp) | [![](https://i.imgur.com/qs94ds9.png)](https://drive.google.com/uc?export=view&id=12a9aMWN_CW6DQwIOmSYtJrAisso95UOY) |
+| [![](https://i.imgur.com/9jqFF8J.png)](https://drive.google.com/uc?export=view&id=10akXpEiaFi5ZEx87zfBslxdI5I5WN5Lp) | [![](https://i.imgur.com/BirrRTY.png)](https://drive.google.com/uc?export=view&id=12a9aMWN_CW6DQwIOmSYtJrAisso95UOY) |
 
 __________________________________________________________________________________________________________
 
@@ -61,14 +62,14 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/QXZt2HD.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/goS0M6y.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
+| [![](https://i.imgur.com/AZInjTD.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/3QqdRMQ.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
 
 __________________________________________________________________________________________________________
 
 ### Fishtest Progression History
 
 <details>
-  <summary><code>Stockfish 3 Development (01/03/13 - 30/04/13)</code></summary><br />
+  <summary><code>Stockfish 3 Development 01/03/13 - 30/04/13</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:---------------------:|
@@ -90,7 +91,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 4 Development (30/04/13 - 20/08/13)</code></summary><br />
+  <summary><code>Stockfish 4 Development 30/04/13 - 20/08/13</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:---------------------:|
@@ -109,7 +110,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish DD Development (20/08/13 - 29/11/13)</code></summary><br />
+  <summary><code>Stockfish DD Development 20/08/13 - 29/11/13</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:---------------------:|
@@ -144,7 +145,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 5 Development (29/11/13 - 31/05/14)</code></summary><br />
+  <summary><code>Stockfish 5 Development 29/11/13 - 31/05/14</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:---------------------:|
@@ -175,7 +176,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 6 Development (31/05/14 - 27/01/15)</code></summary><br />
+  <summary><code>Stockfish 6 Development 31/05/14 - 27/01/15</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:---------------------:|
@@ -199,7 +200,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 7 Development (27/01/15 - 02/01/16)</code></summary><br />
+  <summary><code>Stockfish 7 Development 27/01/15 - 02/01/16</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:---------------------:|
@@ -219,7 +220,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 8 Development (02/01/16 - 01/11/16)</code></summary><br />
+  <summary><code>Stockfish 8 Development 02/01/16 - 01/11/16</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:--------------------:|
@@ -237,7 +238,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 9 Development (01/11/16 - 31/01/18)</code></summary><br />
+  <summary><code>Stockfish 9 Development 01/11/16 - 31/01/18</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:---------------------:|
@@ -257,7 +258,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 10 Development (31/01/18 - 29/11/18)</code></summary><br />
+  <summary><code>Stockfish 10 Development 31/01/18 - 29/11/18</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` |
 |:------:|-----------|:---------------------:|
@@ -299,7 +300,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 11 Development (29/11/18 - 17/01/20)</code></summary><br />
+  <summary><code>Stockfish 11 Development 29/11/18 - 17/01/20</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:---------------------:|:----------------------:|
@@ -339,7 +340,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 12 Development (17/01/20 - 02/09/20)</code></summary><br />
+  <summary><code>Stockfish 12 Development 17/01/20 - 02/09/20</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:---------------------:|:----------------------:|
@@ -367,7 +368,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 13 Development (02/09/20 - 18/02/21)</code></summary><br />
+  <summary><code>Stockfish 13 Development 02/09/20 - 18/02/21</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:---------------------:|:----------------------:|
@@ -387,7 +388,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 14 Development (18/02/21 - 02/07/21)</code></summary><br />
+  <summary><code>Stockfish 14 Development 18/02/21 - 02/07/21</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:---------------------:|:----------------------:|
