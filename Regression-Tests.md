@@ -1,4 +1,4 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/15xJQAvvFtXFDIoQYK2CF5porhETf93uu/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/16LHu-0SGZTZYh-rQ-9teRZiZcVYKmhj8/view?usp=sharing).
 
 <div>Current Testing Criteria</div>
 
@@ -21,7 +21,7 @@ ________________________________________________________________________________
 
 ### Current Development
 
-[![](https://i.imgur.com/CX2B8hU.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
+[![](https://i.imgur.com/Nv5MBsP.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:---------------------:|:----------------------:|
@@ -33,12 +33,13 @@ ________________________________________________________________________________
 | 06/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Capping stat bonus at 2000](https://github.com/official-stockfish/Stockfish/commit/54a989930ebed200c3278c725151e26a2c0da37a) | [+18.68](https://tests.stockfishchess.org/tests/view/615dcb711a32f4036ac7fc47) | [+11.74](https://tests.stockfishchess.org/tests/view/615dcb871a32f4036ac7fc49) |
 | 18/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Simplify probCutCount away](https://github.com/official-stockfish/Stockfish/commit/67d06164833857d3497010e952fd0d2c5f00c095) | [+17.69](https://tests.stockfishchess.org/tests/view/616ddbf44f95b438f7a860af) |
 | 23/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Adjust ButterflyHistory decay parameter](https://github.com/official-stockfish/Stockfish/commit/2c86ae196df8b2a1197e0de1853a6458e404a976) | [+17.87](https://tests.stockfishchess.org/tests/view/6175c320af70c2be1788fa2b) | [+10.27](https://tests.stockfishchess.org/tests/view/6175c334af70c2be1788fa2d) |
+| 28/10/21 | [Stockfish 14.1](https://github.com/official-stockfish/Stockfish/commit/7262fd5d14810b7b495b5038e348a448fda1bcc3) <a href="https://stockfishchess.org/blog/2021/stockfish-14-1/"><img title="Release Notes" alt="Stockfish Logo" src="https://stockfishchess.org/images/logo/icon_128x128.png" height="20" width="20" align="absmiddle"></a> <a href="https://drive.google.com/uc?export=view&id=16B4eQfWLGq9C9HskGQAwFkIQc76XRV1f"><img title="Development Progress" alt="Chart" src="https://github.githubassets.com/images/icons/emoji/unicode/1f4c8.png" height="20" width="20" align="absmiddle"></a> |
 
 __________________________________________________________________________________________________________
 
 ### Development Progress Since Stockfish 7
 
-[![](https://i.imgur.com/p0UCPg3.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
+[![](https://i.imgur.com/zX4UBLF.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
 
 __________________________________________________________________________________________________________
 
@@ -46,7 +47,7 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/jXAUzWr.png)](https://drive.google.com/uc?export=view&id=10ZS54UeiPq4rYJUv0KUE3ijDikW85-Ve) | [![](https://i.imgur.com/pPaYpr0.png)](https://drive.google.com/uc?export=view&id=12aiFQ6-aY_OXugGzb9epyOiRscxWT9i2) |
+| [![](https://i.imgur.com/2uz5RRb.png)](https://drive.google.com/uc?export=view&id=10ZS54UeiPq4rYJUv0KUE3ijDikW85-Ve) | [![](https://i.imgur.com/C8SSdFM.png)](https://drive.google.com/uc?export=view&id=12aiFQ6-aY_OXugGzb9epyOiRscxWT9i2) |
 
 __________________________________________________________________________________________________________
 
@@ -54,7 +55,7 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/9jqFF8J.png)](https://drive.google.com/uc?export=view&id=10akXpEiaFi5ZEx87zfBslxdI5I5WN5Lp) | [![](https://i.imgur.com/BirrRTY.png)](https://drive.google.com/uc?export=view&id=12a9aMWN_CW6DQwIOmSYtJrAisso95UOY) |
+| [![](https://i.imgur.com/ntaeQHR.png)](https://drive.google.com/uc?export=view&id=10akXpEiaFi5ZEx87zfBslxdI5I5WN5Lp) | [![](https://i.imgur.com/Luq1V1e.png)](https://drive.google.com/uc?export=view&id=12a9aMWN_CW6DQwIOmSYtJrAisso95UOY) |
 
 __________________________________________________________________________________________________________
 
@@ -62,7 +63,7 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/AZInjTD.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/3QqdRMQ.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
+| [![](https://i.imgur.com/D4MooU1.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/YIk55w5.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
 
 __________________________________________________________________________________________________________
 
@@ -401,6 +402,22 @@ ________________________________________________________________________________
 | 18/06/21 | [Stockfish 13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Make net nn-50144f835024.nnue the default](https://github.com/official-stockfish/Stockfish/commit/adfb23c029e54c7522aadca1adf3e0b15fdcebcd) | [+25.56](https://tests.stockfishchess.org/tests/view/60cd9589457376eb8bcab62d) |
 | 29/06/21 | [Stockfish 13](https://github.com/official-stockfish/Stockfish/commit/3597f1942ec6f2cfbd50b905683739b0900ff5dd) vs [Update Top CPU Contributors](https://github.com/official-stockfish/Stockfish/commit/2275923d3cbca85b433a4d16d40fae5c8de6784a) | [+30.27](https://tests.stockfishchess.org/tests/view/60dae5363beab81350aca077) | [+22.62](https://tests.stockfishchess.org/tests/view/60dae6033beab81350aca07b) |
 | 02/07/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) <a href="https://stockfishchess.org/blog/2021/stockfish-14/"><img title="Release Notes" alt="Stockfish Logo" src="https://stockfishchess.org/images/logo/icon_128x128.png" height="20" width="20" align="absmiddle"></a> <a href="https://drive.google.com/uc?export=view&id=13AK4Hp4ttWByGMoi87rODDCUJN4wCqH7"><img title="Development Progress" alt="Chart" src="https://github.githubassets.com/images/icons/emoji/unicode/1f4c8.png" height="20" width="20" align="absmiddle"></a> |
+</details>
+
+<details>
+  <summary><code>Stockfish 14.1 Development 02/07/21 - 28/10/21</code></summary><br />
+
+| `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
+|:------:|-----------|:---------------------:|:----------------------:|
+| 02/07/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) |
+| 26/07/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Update default net to nn-26abeed38351.nnue](https://github.com/official-stockfish/Stockfish/commit/237ed1ef8fddea77779e7fdcde8e4195d92f123b) | [+2.74](https://tests.stockfishchess.org/tests/view/60fe4fa2d8a6b65b2f3a7a59) |
+| 15/08/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [New NNUE architecture and net](https://github.com/official-stockfish/Stockfish/commit/d61d38586ee35fd4d93445eb547e4af27cc86e6b) | [+9.31](https://tests.stockfishchess.org/tests/view/6118e9ae4977aa1525c9c746) | [+6.08](https://tests.stockfishchess.org/tests/view/6118e9f04977aa1525c9c748) |
+| 31/08/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Update default net to nn-735bba95dec0.nnue](https://github.com/official-stockfish/Stockfish/commit/2807dcfab671bfc7a1bea79f5639dbbd505703ad) | [+15.04](https://tests.stockfishchess.org/tests/view/612e0b9fbb4956d8b78eb635) |
+| 15/09/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Update default net to nn-13406b1dcbe0.nnue](https://github.com/official-stockfish/Stockfish/commit/723f48dec0eb05204b51cace54b033a5a85a66b9) | [+16.64](https://tests.stockfishchess.org/tests/view/6142172c7315e7c73204a614) | [+12.39](https://tests.stockfishchess.org/tests/view/614217467315e7c73204a616) |
+| 06/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Capping stat bonus at 2000](https://github.com/official-stockfish/Stockfish/commit/54a989930ebed200c3278c725151e26a2c0da37a) | [+18.68](https://tests.stockfishchess.org/tests/view/615dcb711a32f4036ac7fc47) | [+11.74](https://tests.stockfishchess.org/tests/view/615dcb871a32f4036ac7fc49) |
+| 18/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Simplify probCutCount away](https://github.com/official-stockfish/Stockfish/commit/67d06164833857d3497010e952fd0d2c5f00c095) | [+17.69](https://tests.stockfishchess.org/tests/view/616ddbf44f95b438f7a860af) |
+| 23/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Adjust ButterflyHistory decay parameter](https://github.com/official-stockfish/Stockfish/commit/2c86ae196df8b2a1197e0de1853a6458e404a976) | [+17.87](https://tests.stockfishchess.org/tests/view/6175c320af70c2be1788fa2b) | [+10.27](https://tests.stockfishchess.org/tests/view/6175c334af70c2be1788fa2d) |
+| 28/10/21 | [Stockfish 14.1](https://github.com/official-stockfish/Stockfish/commit/7262fd5d14810b7b495b5038e348a448fda1bcc3) <a href="https://stockfishchess.org/blog/2021/stockfish-14-1/"><img title="Release Notes" alt="Stockfish Logo" src="https://stockfishchess.org/images/logo/icon_128x128.png" height="20" width="20" align="absmiddle"></a> <a href="https://drive.google.com/uc?export=view&id=16B4eQfWLGq9C9HskGQAwFkIQc76XRV1f"><img title="Development Progress" alt="Chart" src="https://github.githubassets.com/images/icons/emoji/unicode/1f4c8.png" height="20" width="20" align="absmiddle"></a> |
 </details>
 
 __________________________________________________________________________________________________________
