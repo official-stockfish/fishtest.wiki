@@ -164,11 +164,11 @@ Enjoy the power of fishtest for making progress!
 ### Standard tests
 
 1. Go to https://tests.stockfishchess.org/tests/run
-1. Fill in the "test branch" field with the name of your branch, e.g. `my_branch`. This *MUST* exactly match the actual name of the branch on github! (It will not be deduced from your test repo link.)
-1. Fill in the "test signature" field with the bench output of your patch, e.g. `4190940`. If you added a line containing "Bench: [the bench of the patch]" to the commit message, you don't need to insert this information.
-1. Do the same for "base branch" and "base signature". (The base branch is usually `master`, and the base signature defaults to the bench output for the official repository's current master branch.)
-1. Fill in the "test repo" field with the link to the *BASE* github repo of your fork of Stockfish, with no trailing slash, e.g. `https://github.com/yourname/Stockfish`. This is *NOT* a link to the repo of the test branch itself. Your "test repo" will remain constant for all of your tests across all of your branches.
-1. Fill in the notes describing your change
+1. Fill in the "Test branch" field with the name of your branch, e.g. `my_branch`. This *MUST* exactly match the actual name of the branch on github! (It will not be deduced from your test repo link.)
+1. Fill in the "Test signature" field with the bench output of your patch, e.g. `4190940`. If you added a line containing "Bench: [the bench of the patch]" to the commit message, you don't need to insert this information.
+1. Do the same for "Base branch" and "Base signature". (The base branch is usually `master`, and the base signature defaults to the bench output for the official repository's current master branch.)
+1. Fill in the "Test repo" field with the link to the *BASE* github repo of your fork of Stockfish, with no trailing slash, e.g. `https://github.com/yourname/Stockfish`. This is *NOT* a link to the repo of the test branch itself. Your "test repo" will remain constant for all of your tests across all of your branches.
+1. Fill in the "Info" field describing your change, keep it short but exhaustive.
 1. Please follow the testing methodology below, unless you have a good reason to do differently.
 1. Click run test.
 1. If your STC test passes, you can move on to a LTC test (see below for parameters).
