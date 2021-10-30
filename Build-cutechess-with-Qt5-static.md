@@ -26,6 +26,7 @@ Download and install [MSYS2](https://www.msys2.org/) using the default settings 
 
 1. start a *MSYS2 MinGW 32-bit* console
 2. write and start this script:
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -50,11 +51,13 @@ strip projects/cli/cutechess-cli.exe
 strip projects/gui/cutechess.exe
 zip -j9 ../cutechess-cli-win.zip COPYING projects/cli/cutechess-cli.exe
 ```
+</details>
 
 ### 64 bit version
 
 1. start a *MSYS2 MinGW 64-bit* console
 2. write and start this script:
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -79,11 +82,13 @@ strip projects/cli/cutechess-cli.exe
 strip projects/gui/cutechess.exe
 zip -j9 ../cutechess-cli-win-64bit.zip COPYING projects/cli/cutechess-cli.exe
 ```
+</details>
 
 ## Linux
 Use Ubuntu 14.04 (32 bit and 64 bit) to build cutechess-cli for fishtest, in order to link the older versions of shared libraries. cutechess-cli tested working with several Linux distro (Ubuntu, CentOS, Debian, Fedora, OpenSuse, Arch, Gentoo, Clear Linux) and Windows Subsystem for Linux (Ubuntu, Debian, OpenSuse).
 
 Write and start this script:
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -129,8 +134,11 @@ strip projects/cli/cutechess-cli
 strip projects/gui/cutechess
 zip -j9 ../cutechess-cli-linux-$(getconf LONG_BIT)bit.zip COPYING projects/cli/cutechess-cli
 ```
+</details>
 
 Use this script to test the linux `cutechess-cli` binaries with some major linux distributions:
+<details><summary>click to view</summary>
+
 ```
 #!/bin/bash
 # use lxc/lxd on Ubuntu 18.04 or later
@@ -182,3 +190,4 @@ _test_cute ubuntu:18.04/i386 32
 
 _test_cute images:centos/7/i386 32
 ```
+</details>
