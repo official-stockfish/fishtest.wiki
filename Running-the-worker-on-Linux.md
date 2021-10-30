@@ -29,6 +29,8 @@ Run the script with:
 ```bash
 sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
 ```
+<details><summary>click to view</summary>
+
 ```bash
 #!/bin/bash
 # setup_worker.sh
@@ -171,6 +173,7 @@ read -p "Press <Enter> to continue or <CTRL+C> to exit ..."
 systemctl enable fishtest-worker.service
 
 ```
+</details>
 
 ## How to choose the number of cores
 
