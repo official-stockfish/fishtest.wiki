@@ -35,6 +35,8 @@
   ```
 
 #### setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
+<details><summary>click to view</summary>
+
 ```bash
 #!/bin/bash
 # 210912
@@ -566,8 +568,11 @@ connect a browser to:
 http://$(hostname --all-ip-addresses)
 EOF
 ```
+</details>
 
 #### fishtest worker script to test a PR/branch
+<details><summary>click to view</summary>
+
 ```bash
 #!/bin/bash
 # requirements:
@@ -612,6 +617,8 @@ Stop fishtest and cron services before a mongodb restore:
 sudo systemctl stop fishtest@{6543..6544}
 sudo systemctl stop cron
 ```
+</details>
+
 ----------------------------
 
 ## FAQ (server maintenance, etc.) ##
