@@ -22,6 +22,8 @@ Run `Control Panel` and look under `System`to check whether you have a 32-bit or
 2. In a powershell/cmd (admin) execute the command `choco install msys2 -y`
 
 As alternative write this text file `install_choco_msys2.cmd`, right click and select `Run as administrator`:
+<details><summary>click to view</summary>
+
 ```cmd
 @echo off
 ::https://chocolatey.org/install
@@ -32,6 +34,7 @@ As alternative write this text file `install_choco_msys2.cmd`, right click and s
 ::install msys2
 choco install msys2 -y
 ```
+</details>
 
 ### Install MSYS2 with the official installer
 1. Download and start the [one-click installer for MSYS2](https://www.msys2.org/). It's suggested to choose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer support an installer for Windows 32-bit, the [latest provided](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17) is not able to install packages.
@@ -51,6 +54,8 @@ Note that you can also use `ls` to list the files and folders in a directory, si
 1. Using your favorite text editor, copy and paste the following bash script, calling it `makefish.sh`:
 
 * 64-bit Windows
+<details><summary>click to view</summary>
+
 ```bash
 #!/bin/bash
 # makefish.sh
@@ -94,8 +99,10 @@ mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean
 cd
 ```
+</details>
 
 * 32-bit Windows
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -130,6 +137,7 @@ mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean
 cd
 ```
+</details>
 
 2. Start a `MSYS2 MinGW 64-bit` shell (not a `MSYS2 MSYS` one), `C:\tools\msys64\mingw64.exe`, or start a `MSYS2 MinGW 32-bit` shell , `C:\tools\msys64\mingw32.exe`, to build a 32 bit application.
 3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`.)
@@ -146,6 +154,7 @@ To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instr
 1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 8.1.0](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z), extract the *mingw64* folder renaming it to *mingw64-810*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-810\bin*
 
 2. build Stockfish writing and executing this bash script
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -187,6 +196,8 @@ mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean 
 cd
 ```
+</details>
+
 To use the compiler in the CLI write and run the script `use_gcc810.sh` in the user home folder
 ```bash
 # set PATH to use GCC 8.1.0
@@ -211,6 +222,7 @@ Note:
 * A speedup of 0.3% could be meaningless (i.e. within the measurement noise)
 
 You can use also this bash script `bench_parallel.sh`
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -279,11 +291,12 @@ paste sf_base1.txt sf_test1.txt | awk '{printf "%d\t%d\t%d\n", $1, $2, $2-$1}' >
 
 # compute: sample mean, 1.96 * std of sample mean (95% of samples), speedup
 # std of sample mean = sqrt(NR/(NR-1)) * (std population) / sqrt(NR)
-cat sf_temp0.txt | awk '{sum1 += $1 ; sumq1 += $1**2 ;sum2 += $2 ; sumq2 += $2**2 ;sum3 += $3 ; sumq3 += $3**2 } END {printf "\nsf_base = %10d +/- %d\nsf_test = %10d +/- %d\ndiff = %10d +/- %d\nspeedup = %.6f\n\n", sum1/NR , 1.96 * sqrt(sumq1/NR - (sum1/NR)**2)/sqrt(NR-1) , sum2/NR , 1.96 * sqrt(sumq2/NR - (sum2/NR)**2)/sqrt(NR-1) , sum3/NR  , 1.96 * sqrt(sumq3/NR - (sum3/NR)**2)/sqrt(NR-1) , (sum2 - sum1)/sum1 }'
+cat sf_temp0.txt | awk '{sum1 += $1 ; sumq1 += $1**2 ;sum2 += $2 ; sumq2 += $2**2 ;sum3 += $3 ; sumq3 += $3**2 } END {printf "\nsf_base = %10d +/- %d\nsf_test = %10d +/- %d\ndiff   = %10d +/- %d\nspeedup = %.6f\n\n", sum1/NR , 1.96 * sqrt(sumq1/NR - (sum1/NR)**2)/sqrt(NR-1) , sum2/NR , 1.96 * sqrt(sumq2/NR - (sum2/NR)**2)/sqrt(NR-1) , sum3/NR  , 1.96 * sqrt(sumq3/NR - (sum3/NR)**2)/sqrt(NR-1) , (sum2 - sum1)/sum1 }'
 
 # remove temporary files
 rm -f sf_base0.txt sf_test0.txt sf_temp0.txt sf_base1.txt sf_test1.txt
 ```
+</details>
  
 ### Building Stockfish with Link Time Optimization (LTO)
 It is possible to build Stockfish with Link Time Optimization: on Haswell and newer CPU this gave a speedup of 2%, on Ivy Bridge and older CPU at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell CPU and newer:
@@ -329,6 +342,7 @@ gcc -Q -march=native --help=target | grep -v "\[disabled\]"
 
 ### Cross compilation with Ubuntu 18.04
 Write and run this script.
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -380,6 +394,7 @@ else
   _build_sf -bmi2
 fi
 ```
+</details>
 
 
 ### Can I use Microsoft Visual Studio to build Stockfish? ###
