@@ -237,7 +237,7 @@ EOF
 
 if [[ ${#} -ne 4 ]]; then
 cat << EOF
-usage: ${0} ./stockfish_base ./tosckfish_test depth n_runs
+usage: ${0} ./stockfish_base ./stockfish_test depth n_runs
 fast bench:
 ${0} ./stockfish_base ./stockfish_test 13 10
 slow bench:
