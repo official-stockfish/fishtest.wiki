@@ -237,10 +237,10 @@ EOF
 
 if [[ ${#} -ne 4 ]]; then
 cat << EOF
-usage: ${0} sf_base sf_test depth n_runs
-fast sf_test:
+usage: ${0} ./stockfish_base ./tosckfish_test depth n_runs
+fast bench:
 ${0} ./stockfish_base ./stockfish_test 13 10
-slow sf_test:
+slow bench:
 ${0} ./stockfish_base ./stockfish_test 20 10
 EOF
 exit 1
@@ -252,8 +252,9 @@ depth=${3}
 n_runs=${4}
 
 # preload of CPU/cache/memory
+printf "preload CPU"
 (_bench ${sf_base} sf_base0.txt)&
-(_bench ${sf_test} sf_test0.txt)& 
+(_bench ${sf_test} sf_test0.txt)&
 wait
 
 # temporary files initialization
@@ -263,7 +264,7 @@ wait
 
 # bench loop: SMP bench with background subshells
 for ((k=1; k<=${n_runs}; k++)); do
-    printf "run %3d /%3d\n" ${k} ${n_runs}
+    printf "\rrun %3d /%3d" ${k} ${n_runs}
 
     # swap the execution order to avoid bias
     if [ $((k%2)) -eq 0 ]; then
@@ -285,13 +286,14 @@ for ((k=1; k<=${n_runs}; k++)); do
     echo ${k} >> sf_temp0.txt
 done
 
-printf "\nrun\tsf_base\tsf_test\tdiff\n"
-paste sf_temp0.txt sf_base1.txt sf_test1.txt | awk '{printf "%3d  %d  %d  %+d\n", $1, $2, $3, $3-$2}'
+printf "\rrun   sf_base   sf_test      diff\n"
+paste sf_temp0.txt sf_base1.txt sf_test1.txt | awk '{printf "%3d  %8d  %8d  %8+d\n", $1, $2, $3, $3-$2}'
+#paste sf_temp0.txt sf_base1.txt sf_test1.txt | awk '{printf "%3d\t%8d\t%8d\t%7+d\n", $1, $2, $3, $3-$2}'
 paste sf_base1.txt sf_test1.txt | awk '{printf "%d\t%d\t%d\n", $1, $2, $2-$1}' > sf_temp0.txt
 
 # compute: sample mean, 1.96 * std of sample mean (95% of samples), speedup
 # std of sample mean = sqrt(NR/(NR-1)) * (std population) / sqrt(NR)
-cat sf_temp0.txt | awk '{sum1 += $1 ; sumq1 += $1**2 ;sum2 += $2 ; sumq2 += $2**2 ;sum3 += $3 ; sumq3 += $3**2 } END {printf "\nsf_base = %10d +/- %d\nsf_test = %10d +/- %d\ndiff   = %10d +/- %d\nspeedup = %.6f\n\n", sum1/NR , 1.96 * sqrt(sumq1/NR - (sum1/NR)**2)/sqrt(NR-1) , sum2/NR , 1.96 * sqrt(sumq2/NR - (sum2/NR)**2)/sqrt(NR-1) , sum3/NR  , 1.96 * sqrt(sumq3/NR - (sum3/NR)**2)/sqrt(NR-1) , (sum2 - sum1)/sum1 }'
+cat sf_temp0.txt | awk '{sum1 += $1 ; sumq1 += $1**2 ;sum2 += $2 ; sumq2 += $2**2 ;sum3 += $3 ; sumq3 += $3**2 } END {printf "\nsf_base = %10d +/- %d\nsf_test = %10d +/- %d\ndiff    = %10d +/- %d\nspeedup = %.6f\n\n", sum1/NR , 1.96 * sqrt(sumq1/NR - (sum1/NR)**2)/sqrt(NR-1) , sum2/NR , 1.96 * sqrt(sumq2/NR - (sum2/NR)**2)/sqrt(NR-1) , sum3/NR  , 1.96 * sqrt(sumq3/NR - (sum3/NR)**2)/sqrt(NR-1) , (sum2 - sum1)/sum1 }'
 
 # remove temporary files
 rm -f sf_base0.txt sf_test0.txt sf_temp0.txt sf_base1.txt sf_test1.txt
