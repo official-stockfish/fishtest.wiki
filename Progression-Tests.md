@@ -1,4 +1,4 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/16RJESDtsscOTvLRcZZT9QA-TRmdsLeAv/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/16kXBPHPuJMmRTSGcVB_WbBx_gtNxS5bt/view?usp=sharing).
 
 <div>Current Testing Criteria</div>
 
