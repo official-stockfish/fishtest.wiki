@@ -62,18 +62,17 @@ ________________________________________________________________________________
 
 ### Draw Percentage vs Elo
 
+Current Development
+
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
 | [![](https://i.imgur.com/gy1Hnbp.png)](https://drive.google.com/uc?export=view&id=16sG0LVkwMLYU5QaDqPTmsNuSNvfF946i) | [![](https://i.imgur.com/3GfwmJa.png)](https://drive.google.com/uc?export=view&id=16w2lsyr-FdXTG1ieBOxCRw829GXOUI61) |
 
-<details>
-  <summary>All Versions</summary>
+All Versions
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
 | [![](https://i.imgur.com/RYxde4w.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/pKuGEwg.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
-
-</details>
 
 __________________________________________________________________________________________________________
 
