@@ -276,7 +276,7 @@ for ((k=1; k<=${n_runs}; k++)); do
         (_bench ${sf_base} sf_base0.txt)&
         wait
     fi
-  done
+done
 
 # text processing to extract nps values
 cat sf_base0.txt | grep second | grep -Eo '[0-9]{1,}' > sf_base1.txt
