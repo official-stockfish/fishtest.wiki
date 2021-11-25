@@ -1,4 +1,4 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/16xVJOAg6PJDfVEmTJDF7JCAJ3Opd2m2x/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/18C-HgiWnpU4L8TJKCVSM84ng2jho8H1f/view?usp=sharing).
 
 <div>Current Testing Criteria</div>
 
@@ -21,7 +21,7 @@ ________________________________________________________________________________
 
 ### Current Development
 
-[![](https://i.imgur.com/d8J5TNX.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
+[![](https://i.imgur.com/8fMcLAb.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:---------------------:|:----------------------:|
@@ -35,12 +35,13 @@ ________________________________________________________________________________
 | 23/10/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Adjust ButterflyHistory decay parameter](https://github.com/official-stockfish/Stockfish/commit/2c86ae196df8b2a1197e0de1853a6458e404a976) | [+17.87](https://tests.stockfishchess.org/tests/view/6175c320af70c2be1788fa2b) | [+10.27](https://tests.stockfishchess.org/tests/view/6175c334af70c2be1788fa2d) |
 | 28/10/21 | [Stockfish 14.1](https://github.com/official-stockfish/Stockfish/commit/7262fd5d14810b7b495b5038e348a448fda1bcc3) <a href="https://stockfishchess.org/blog/2021/stockfish-14-1/"><img title="Release Notes" alt="Stockfish Logo" src="https://stockfishchess.org/images/logo/icon_128x128.png" height="20" width="20" align="absmiddle"></a> |
 | 05/11/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Tweak initial aspiration window](https://github.com/official-stockfish/Stockfish/commit/a0259d8ab9661b7f625474d2cbe18481ef69bbf2) | [+18.71](https://tests.stockfishchess.org/tests/view/6185b066d7a085ad008eefdf) |
+| 23/11/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Less futility pruning](https://github.com/official-stockfish/Stockfish/commit/092b27a6d0174f619fff9a53099ac9fdc5c2cb4e) | [+19.35](https://tests.stockfishchess.org/tests/view/619d4e89c0a4ea18ba95a3b8) | [+13.28](https://tests.stockfishchess.org/tests/view/619d4ea9c0a4ea18ba95a3ba) |
 
 __________________________________________________________________________________________________________
 
 ### Development Progress Since Stockfish 7
 
-[![](https://i.imgur.com/Ebx5wda.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
+[![](https://i.imgur.com/WyIV9FJ.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
 
 __________________________________________________________________________________________________________
 
@@ -48,7 +49,7 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/YuqROYb.png)](https://drive.google.com/uc?export=view&id=10ZS54UeiPq4rYJUv0KUE3ijDikW85-Ve) | [![](https://i.imgur.com/6Ih7KJZ.png)](https://drive.google.com/uc?export=view&id=12aiFQ6-aY_OXugGzb9epyOiRscxWT9i2) |
+| [![](https://i.imgur.com/ywtCydc.png)](https://drive.google.com/uc?export=view&id=10ZS54UeiPq4rYJUv0KUE3ijDikW85-Ve) | [![](https://i.imgur.com/T83JYQP.png)](https://drive.google.com/uc?export=view&id=12aiFQ6-aY_OXugGzb9epyOiRscxWT9i2) |
 
 __________________________________________________________________________________________________________
 
@@ -56,23 +57,23 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/WLS38Oj.png)](https://drive.google.com/uc?export=view&id=10akXpEiaFi5ZEx87zfBslxdI5I5WN5Lp) | [![](https://i.imgur.com/7NVddbX.png)](https://drive.google.com/uc?export=view&id=12a9aMWN_CW6DQwIOmSYtJrAisso95UOY) |
+| [![](https://i.imgur.com/fi888Of.png)](https://drive.google.com/uc?export=view&id=10akXpEiaFi5ZEx87zfBslxdI5I5WN5Lp) | [![](https://i.imgur.com/4uJbG08.png)](https://drive.google.com/uc?export=view&id=12a9aMWN_CW6DQwIOmSYtJrAisso95UOY) |
 
 __________________________________________________________________________________________________________
 
 ### Draw Percentage vs Elo
 
-Current Development
+* Current Development
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/gy1Hnbp.png)](https://drive.google.com/uc?export=view&id=16sG0LVkwMLYU5QaDqPTmsNuSNvfF946i) | [![](https://i.imgur.com/3GfwmJa.png)](https://drive.google.com/uc?export=view&id=16w2lsyr-FdXTG1ieBOxCRw829GXOUI61) |
+| [![](https://i.imgur.com/FliCar9.png)](https://drive.google.com/uc?export=view&id=16sG0LVkwMLYU5QaDqPTmsNuSNvfF946i) | [![](https://i.imgur.com/Ai2POET.png)](https://drive.google.com/uc?export=view&id=16w2lsyr-FdXTG1ieBOxCRw829GXOUI61) |
 
-All Versions
+* All Versions
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/RYxde4w.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/pKuGEwg.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
+| [![](https://i.imgur.com/Eax0sjK.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/eEVVb8d.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
 
 __________________________________________________________________________________________________________
 
@@ -421,12 +422,13 @@ ________________________________________________________________________________
 There are several pages on the web run by chess engine fans. Some collect progress of Stockfish over previous stable versions and development builds. Some compare Stockfish progress to other chess engines. Here is a collection of some useful links in that regard.
 
 [Next Chess Move](https://nextchessmove.com/dev-builds)<br />
-[SF Versions CCRL Blitz](http://ccrl.chessdom.com/ccrl/404/)<br />
-[SF Versions CCRL 40/2 FRC](http://ccrl.chessdom.com/ccrl/404FRC/)<br />
-[SF Versions CCRL 40/15](http://ccrl.chessdom.com/ccrl/4040/)<br />
+[CCRL Blitz](http://ccrl.chessdom.com/ccrl/404/)<br />
+[CCRL 40/2 FRC](http://ccrl.chessdom.com/ccrl/404FRC/)<br />
+[CCRL 40/15](http://ccrl.chessdom.com/ccrl/4040/)<br />
 [Ipman Chess](http://ipmanchess.yolasite.com)<br />
-[SPCC Stockfish Testing](http://www.sp-cc.de/index.htm)<br />
-[SPCC Stockfish Regression Testing](https://www.sp-cc.de/stockfish-regression.htm)<br />
+[Ipman Chess - Stockfish Bench Results](http://ipmanchess.yolasite.com/amd--intel-chess-bench-stockfish.php)<br />
+[SPCC - Stockfish Testing](http://www.sp-cc.de)<br />
+[SPCC - Stockfish Regression Testing](https://www.sp-cc.de/stockfish-regression.htm)<br />
 [FastGMs Rating Lists (FGRL)](http://www.fastgm.de/60-0.60.html)
 
 __________________________________________________________________________________________________________
