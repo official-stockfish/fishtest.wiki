@@ -167,7 +167,7 @@ server {
         proxy_temp_file_write_size  64k;
         proxy_redirect              off;
 
-        location ~ ^/api/(active_runs|download_pgn|download_pgn_100|request_version|upload_pgn) {
+        location ~ ^/api/(active_runs|download_pgn|download_pgn_100|request_version) {
             proxy_pass http://backend_all;
         }
 
