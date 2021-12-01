@@ -1,4 +1,4 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/18bPwQbSTmk-Vy442uJrxyJGPXQdZRrjY/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/18vlPPaDiUiQTvKOGqHKrsG03_djjUELe/view?usp=sharing).
 
 <div>Current Testing Criteria</div>
 
@@ -37,6 +37,35 @@ ________________________________________________________________________________
 | 05/11/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Tweak initial aspiration window](https://github.com/official-stockfish/Stockfish/commit/a0259d8ab9661b7f625474d2cbe18481ef69bbf2) | [+18.71](https://tests.stockfishchess.org/tests/view/6185b066d7a085ad008eefdf) |
 | 23/11/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Less futility pruning](https://github.com/official-stockfish/Stockfish/commit/092b27a6d0174f619fff9a53099ac9fdc5c2cb4e) | [+19.35](https://tests.stockfishchess.org/tests/view/619d4e89c0a4ea18ba95a3b8) | [+13.28](https://tests.stockfishchess.org/tests/view/619d4ea9c0a4ea18ba95a3ba) |
 | 28/11/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) vs [Refine futility pruning for parent nodes](https://github.com/official-stockfish/Stockfish/commit/af050e5eed43f2d360bc6d38a9d9ef64b6ce6ad8) | [+24.44](https://tests.stockfishchess.org/tests/view/61a385323ce29cae572b920f) |
+
+__________________________________________________________________________________________________________
+
+### Pentanomial Statistics
+
+* Normalized Elo
+
+| `1 Thread` | `8 Threads` |
+|:----------:|:-----------:|
+| [![](https://i.imgur.com/JXB4y6a.png)](https://drive.google.com/uc?export=view&id=18jNQywJ0Acp-z3O2gZ5ZCY_7cxPNRYGA) | [![](https://i.imgur.com/eoajEjd.png)](https://drive.google.com/uc?export=view&id=18qQmJS1qxMTAKlgGsxNmx7EaoYmukTYe) |
+
+* Game Pair Ratio - (WD+WW) / (LD+LL)
+
+| `1 Thread` | `8 Threads` |
+|:----------:|:-----------:|
+| [![](https://i.imgur.com/9xYKsq4.png)](https://drive.google.com/uc?export=view&id=18qy0A2VkHKWrSlSZATCQ6LbclO0ufHr9) | [![](https://i.imgur.com/CsJfmk5.png)](https://drive.google.com/uc?export=view&id=18rVKr2qjzPs6G73X9F5a0Qg2oHVyTmU8) |
+
+| `Date` | `Normalized Elo`<br />`1 Thread` | `Game Pair Ratio`<br />`1 Thread` | `Normalized Elo`<br />`8 Threads` | `Game Pair Ratio`<br />`8 Threads` |
+|:------:|:--------------------------------:|:---------------------------------:|:---------------------------------:|:----------------------------------:|
+| 26/07/21 | [+9.85](https://tests.stockfishchess.org/tests/stats/60fe4fa2d8a6b65b2f3a7a59) | [1.24](https://tests.stockfishchess.org/tests/stats/60fe4fa2d8a6b65b2f3a7a59) |
+| 15/08/21 | [+29.61](https://tests.stockfishchess.org/tests/stats/6118e9ae4977aa1525c9c746) | [1.75](https://tests.stockfishchess.org/tests/stats/6118e9ae4977aa1525c9c746) | [+22.66](https://tests.stockfishchess.org/tests/stats/6118e9f04977aa1525c9c748) | [1.64](https://tests.stockfishchess.org/tests/stats/6118e9f04977aa1525c9c748) |
+| 31/08/21 | [+47.86](https://tests.stockfishchess.org/tests/stats/612e0b9fbb4956d8b78eb635) | [2.54](https://tests.stockfishchess.org/tests/stats/612e0b9fbb4956d8b78eb635) |
+| 15/09/21 | [+49.53](https://tests.stockfishchess.org/tests/stats/6142172c7315e7c73204a614) | [2.45](https://tests.stockfishchess.org/tests/stats/6142172c7315e7c73204a614) | [+45.59](https://tests.stockfishchess.org/tests/stats/614217467315e7c73204a616) | [2.80](https://tests.stockfishchess.org/tests/stats/614217467315e7c73204a616) |
+| 06/10/21 | [+57.70](https://tests.stockfishchess.org/tests/stats/615dcb711a32f4036ac7fc47) | [3.05](https://tests.stockfishchess.org/tests/stats/615dcb711a32f4036ac7fc47) | [+43.60](https://tests.stockfishchess.org/tests/stats/615dcb871a32f4036ac7fc49) | [2.70](https://tests.stockfishchess.org/tests/stats/615dcb871a32f4036ac7fc49) |
+| 18/10/21 | [+54.78](https://tests.stockfishchess.org/tests/stats/616ddbf44f95b438f7a860af) | [2.84](https://tests.stockfishchess.org/tests/stats/616ddbf44f95b438f7a860af) |
+| 23/10/21 | [+57.35](https://tests.stockfishchess.org/tests/stats/6175c320af70c2be1788fa2b) | [3.15](https://tests.stockfishchess.org/tests/stats/6175c320af70c2be1788fa2b) | [+40.55](https://tests.stockfishchess.org/tests/stats/6175c334af70c2be1788fa2d) | [2.67](https://tests.stockfishchess.org/tests/stats/6175c334af70c2be1788fa2d) |
+| 05/11/21 | [+60.14](https://tests.stockfishchess.org/tests/stats/6185b066d7a085ad008eefdf) | [3.39](https://tests.stockfishchess.org/tests/stats/6185b066d7a085ad008eefdf) |
+| 23/11/21 | [+60.39](https://tests.stockfishchess.org/tests/stats/619d4e89c0a4ea18ba95a3b8) | [3.27](https://tests.stockfishchess.org/tests/stats/619d4e89c0a4ea18ba95a3b8) | [+49.26](https://tests.stockfishchess.org/tests/stats/619d4ea9c0a4ea18ba95a3ba) | [3.13](https://tests.stockfishchess.org/tests/stats/619d4ea9c0a4ea18ba95a3ba) |
+| 28/11/21 | [+76.95](https://tests.stockfishchess.org/tests/stats/61a385323ce29cae572b920f) | [4.86](https://tests.stockfishchess.org/tests/stats/61a385323ce29cae572b920f) |
 
 __________________________________________________________________________________________________________
 
@@ -380,6 +409,32 @@ ________________________________________________________________________________
 </details>
 
 <details>
+  <summary><code>Stockfish 12 Pentanomial Statistics</code></summary><br />
+
+| `Date` | `Normalized Elo`<br />`1 Thread` | `Game Pair Ratio`<br />`1 Thread` | `Normalized Elo`<br />`8 Threads` | `Game Pair Ratio`<br />`8 Threads` |
+|:------:|:--------------------------------:|:---------------------------------:|:---------------------------------:|:----------------------------------:|
+| 28/01/20 | [-5.21](https://tests.stockfishchess.org/tests/stats/5e307251ab2d69d58394fdb9) | [0.93](https://tests.stockfishchess.org/tests/stats/5e307251ab2d69d58394fdb9) |
+| 31/01/20 | [+1.80](https://tests.stockfishchess.org/tests/stats/5e334851708b13464ceea33c) | [1.02](https://tests.stockfishchess.org/tests/stats/5e334851708b13464ceea33c) |
+| 27/02/20 | [+2.80](https://tests.stockfishchess.org/tests/stats/5e5801a584a82b4acd414a28) | [1.04](https://tests.stockfishchess.org/tests/stats/5e5801a584a82b4acd414a28) | [+1.21](https://tests.stockfishchess.org/tests/stats/5e58020384a82b4acd414a2a) | [1.02](https://tests.stockfishchess.org/tests/stats/5e58020384a82b4acd414a2a) |
+| 20/03/20 | [+6.21](https://tests.stockfishchess.org/tests/stats/5e790d12e42a5c3b3ca2e9b7) | [1.10](https://tests.stockfishchess.org/tests/stats/5e790d12e42a5c3b3ca2e9b7) |
+| 07/04/20 | [+12.11](https://tests.stockfishchess.org/tests/stats/5e8ca31b0ffd2be7f15e54b3) | [1.16](https://tests.stockfishchess.org/tests/stats/5e8ca31b0ffd2be7f15e54b3) | [+15.05](https://tests.stockfishchess.org/tests/stats/5e8ca37e0ffd2be7f15e54b5) | [1.23](https://tests.stockfishchess.org/tests/stats/5e8ca37e0ffd2be7f15e54b5) |
+| 16/04/20 | [+23.65](https://tests.stockfishchess.org/tests/stats/5e98b9e130be947a14e9db1b) | [1.36](https://tests.stockfishchess.org/tests/stats/5e98b9e130be947a14e9db1b) |
+| 02/05/20 | [+32.08](https://tests.stockfishchess.org/tests/stats/5eadc1526ffeed51f6e3277e) | [1.52](https://tests.stockfishchess.org/tests/stats/5eadc1526ffeed51f6e3277e) | [+37.85](https://tests.stockfishchess.org/tests/stats/5eadc2156ffeed51f6e32781) | [1.69](https://tests.stockfishchess.org/tests/stats/5eadc2156ffeed51f6e32781) |
+| 21/05/20 | [+33.08](https://tests.stockfishchess.org/tests/stats/5ec6c48ec23f5b0710632b04) | [1.52](https://tests.stockfishchess.org/tests/stats/5ec6c48ec23f5b0710632b04) |
+| 06/06/20 | [+39.70](https://tests.stockfishchess.org/tests/stats/5edf5ffdf29b40b0fc95ad62) | [1.65](https://tests.stockfishchess.org/tests/stats/5edf5ffdf29b40b0fc95ad62) | [+53.99](https://tests.stockfishchess.org/tests/stats/5edf6220f29b40b0fc95ad6e) | [2.14](https://tests.stockfishchess.org/tests/stats/5edf6220f29b40b0fc95ad6e) |
+| 13/06/20 | [+43.14](https://tests.stockfishchess.org/tests/stats/5ee5b14dca6c451633a9a06f) | [1.72](https://tests.stockfishchess.org/tests/stats/5ee5b14dca6c451633a9a06f) | [+56.58](https://tests.stockfishchess.org/tests/stats/5ee5b1c3ca6c451633a9a075) | [2.22](https://tests.stockfishchess.org/tests/stats/5ee5b1c3ca6c451633a9a075) |
+| 29/06/20 | [+53.10](https://tests.stockfishchess.org/tests/stats/5efa336b020eec13834a975d) | [1.98](https://tests.stockfishchess.org/tests/stats/5efa336b020eec13834a975d) |
+| 17/07/20 | [+54.75](https://tests.stockfishchess.org/tests/stats/5f14adebda64229ef7dc1788) | [2.02](https://tests.stockfishchess.org/tests/stats/5f14adebda64229ef7dc1788) | [+69.50](https://tests.stockfishchess.org/tests/stats/5f14ae36da64229ef7dc178a) | [2.65](https://tests.stockfishchess.org/tests/stats/5f14ae36da64229ef7dc178a) |
+| 31/07/20 | [+52.38](https://tests.stockfishchess.org/tests/stats/5f29002aa5abc164f05e4c4f) | [1.95](https://tests.stockfishchess.org/tests/stats/5f29002aa5abc164f05e4c4f) | [+73.03](https://tests.stockfishchess.org/tests/stats/5f291999a5abc164f05e4c67) | [2.80](https://tests.stockfishchess.org/tests/stats/5f291999a5abc164f05e4c67) |
+| 06/08/20 | [+144.72](https://tests.stockfishchess.org/tests/stats/5f2c5a25b3ebe5cbfee85b8e) | [5.11](https://tests.stockfishchess.org/tests/stats/5f2c5a25b3ebe5cbfee85b8e) | [+163.20](https://tests.stockfishchess.org/tests/stats/5f2c5a52b3ebe5cbfee85b91) | [7.68](https://tests.stockfishchess.org/tests/stats/5f2c5a52b3ebe5cbfee85b91) |
+| 08/08/20 | [+189.91](https://tests.stockfishchess.org/tests/stats/5f2f0ff49081672066536b29) | [9.17](https://tests.stockfishchess.org/tests/stats/5f2f0ff49081672066536b29) |
+| 11/08/20 | [+224.82](https://tests.stockfishchess.org/tests/stats/5f32844966a893ef3a025dde) | [14.05](https://tests.stockfishchess.org/tests/stats/5f32844966a893ef3a025dde) | [+217.93](https://tests.stockfishchess.org/tests/stats/5f32846e66a893ef3a025de0) | [18.46](https://tests.stockfishchess.org/tests/stats/5f32846e66a893ef3a025de0) |
+| 18/08/20 | [+215.22](https://tests.stockfishchess.org/tests/stats/5f3b7ff8b38d442594aabebc) | [12.38](https://tests.stockfishchess.org/tests/stats/5f3b7ff8b38d442594aabebc) | [+213.20](https://tests.stockfishchess.org/tests/stats/5f3b8008b38d442594aabebe) | [15.49](https://tests.stockfishchess.org/tests/stats/5f3b8008b38d442594aabebe) |
+| 30/08/20 | [+232.58](https://tests.stockfishchess.org/tests/stats/5f4b9b24ba100690c5cc5c7f) | [15.34](https://tests.stockfishchess.org/tests/stats/5f4b9b24ba100690c5cc5c7f) |
+| 02/09/20 | [+238.67](https://tests.stockfishchess.org/tests/stats/5f4faef2ba100690c5cc5e79) | [16.72](https://tests.stockfishchess.org/tests/stats/5f4faef2ba100690c5cc5e79) | [+224.93](https://tests.stockfishchess.org/tests/stats/5f4faf0eba100690c5cc5e7b) | [19.95](https://tests.stockfishchess.org/tests/stats/5f4faf0eba100690c5cc5e7b) |
+</details>
+
+<details>
   <summary><code>Stockfish 13 Development 02/09/20 - 18/02/21</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
@@ -400,6 +455,24 @@ ________________________________________________________________________________
 </details>
 
 <details>
+  <summary><code>Stockfish 13 Pentanomial Statistics</code></summary><br />
+
+| `Date` | `Normalized Elo`<br />`1 Thread` | `Game Pair Ratio`<br />`1 Thread` | `Normalized Elo`<br />`8 Threads` | `Game Pair Ratio`<br />`8 Threads` |
+|:------:|:--------------------------------:|:---------------------------------:|:---------------------------------:|:----------------------------------:|
+| 08/09/20 | [+17.26](https://tests.stockfishchess.org/tests/stats/5f57f1762f5ee9c2a401eb7c) | [1.32](https://tests.stockfishchess.org/tests/stats/5f57f1762f5ee9c2a401eb7c) |
+| 21/09/20 | [+37.07](https://tests.stockfishchess.org/tests/stats/5f684d23ded68c240be72173) | [1.80](https://tests.stockfishchess.org/tests/stats/5f684d23ded68c240be72173) | [+27.99](https://tests.stockfishchess.org/tests/stats/5f684d42ded68c240be7217c) | [1.67](https://tests.stockfishchess.org/tests/stats/5f684d42ded68c240be7217c) |
+| 28/09/20 | [+63.29](https://tests.stockfishchess.org/tests/stats/5f724c7fc96941256e85618f) | [2.92](https://tests.stockfishchess.org/tests/stats/5f724c7fc96941256e85618f) |
+| 18/10/20 | [+64.60](https://tests.stockfishchess.org/tests/stats/5f8c3442e669321c019e509f) | [2.93](https://tests.stockfishchess.org/tests/stats/5f8c3442e669321c019e509f) | [+65.43](https://tests.stockfishchess.org/tests/stats/5f8c346ae669321c019e50a1) | [3.58](https://tests.stockfishchess.org/tests/stats/5f8c346ae669321c019e50a1) |
+| 01/11/20 | [+71.59](https://tests.stockfishchess.org/tests/stats/5f9e7c786a2c112b60691e39) | [3.15](https://tests.stockfishchess.org/tests/stats/5f9e7c786a2c112b60691e39) |
+| 15/11/20 | [+80.38](https://tests.stockfishchess.org/tests/stats/5fb11f8467cbf42301d6ab62) | [3.91](https://tests.stockfishchess.org/tests/stats/5fb11f8467cbf42301d6ab62) | [+77.27](https://tests.stockfishchess.org/tests/stats/5fb11fac67cbf42301d6ab64) | [4.52](https://tests.stockfishchess.org/tests/stats/5fb11fac67cbf42301d6ab64) |
+| 29/11/20 | [+82.09](https://tests.stockfishchess.org/tests/stats/5fc3ca3442a050a89f02c9bf) | [4.02](https://tests.stockfishchess.org/tests/stats/5fc3ca3442a050a89f02c9bf) |
+| 14/12/20 | [+85.57](https://tests.stockfishchess.org/tests/stats/5fd70ce51ac1691201888628) | [4.28](https://tests.stockfishchess.org/tests/stats/5fd70ce51ac1691201888628) | [+83.75](https://tests.stockfishchess.org/tests/stats/5fd70d211ac169120188862d) | [5.31](https://tests.stockfishchess.org/tests/stats/5fd70d211ac169120188862d) |
+| 31/12/20 | [+90.01](https://tests.stockfishchess.org/tests/stats/5fee0bee6019e097de3eea80) | [4.69](https://tests.stockfishchess.org/tests/stats/5fee0bee6019e097de3eea80) |
+| 13/01/21 | [+87.55](https://tests.stockfishchess.org/tests/stats/6000a2616019e097de3ef77d) | [4.54](https://tests.stockfishchess.org/tests/stats/6000a2616019e097de3ef77d) | [+86.06](https://tests.stockfishchess.org/tests/stats/6000a2796019e097de3ef77f) | [5.65](https://tests.stockfishchess.org/tests/stats/6000a2796019e097de3ef77f) |
+| 15/02/21 | [+95.63](https://tests.stockfishchess.org/tests/stats/602bcccf7f517a561bc49b11) | [5.17](https://tests.stockfishchess.org/tests/stats/602bcccf7f517a561bc49b11) | [+89.08](https://tests.stockfishchess.org/tests/stats/602bd7b27f517a561bc49b1e) | [6.16](https://tests.stockfishchess.org/tests/stats/602bd7b27f517a561bc49b1e) |
+</details>
+
+<details>
   <summary><code>Stockfish 14 Development 18/02/21 - 02/07/21</code></summary><br />
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
@@ -415,6 +488,19 @@ ________________________________________________________________________________
 | 02/07/21 | [Stockfish 14](https://github.com/official-stockfish/Stockfish/commit/773dff020968f7a6f590cfd53e8fd89f12e15e36) <a href="https://stockfishchess.org/blog/2021/stockfish-14/"><img title="Release Notes" alt="Stockfish Logo" src="https://stockfishchess.org/images/logo/icon_128x128.png" height="20" width="20" align="absmiddle"></a> <a href="https://drive.google.com/uc?export=view&id=13AK4Hp4ttWByGMoi87rODDCUJN4wCqH7"><img title="Development Progress" alt="Chart" src="https://github.githubassets.com/images/icons/emoji/unicode/1f4c8.png" height="20" width="20" align="absmiddle"></a> |
 </details>
 
+<details>
+  <summary><code>Stockfish 14 Pentanomial Statistics</code></summary><br />
+
+| `Date` | `Normalized Elo`<br />`1 Thread` | `Game Pair Ratio`<br />`1 Thread` | `Normalized Elo`<br />`8 Threads` | `Game Pair Ratio`<br />`8 Threads` |
+|:------:|:--------------------------------:|:---------------------------------:|:---------------------------------:|:----------------------------------:|
+| 26/02/21 | [+4.55](https://tests.stockfishchess.org/tests/stats/603c9ed1e8971688486fff85) | [1.10](https://tests.stockfishchess.org/tests/stats/603c9ed1e8971688486fff85) |
+| 24/03/21 | [+2.09](https://tests.stockfishchess.org/tests/stats/605c304bfa3cc97981cfaab7) | [1.05](https://tests.stockfishchess.org/tests/stats/605c304bfa3cc97981cfaab7) |
+| 15/04/21 | [+4.93](https://tests.stockfishchess.org/tests/stats/60795147162adf76afa5b7a1) | [1.11](https://tests.stockfishchess.org/tests/stats/60795147162adf76afa5b7a1) | [+3.38](https://tests.stockfishchess.org/tests/stats/607951a5162adf76afa5b7a6) | [1.08](https://tests.stockfishchess.org/tests/stats/607951a5162adf76afa5b7a6) |
+| 22/05/21 | [+29.34](https://tests.stockfishchess.org/tests/stats/60a959adce8ea25a3ef04161) | [1.67](https://tests.stockfishchess.org/tests/stats/60a959adce8ea25a3ef04161) |
+| 14/06/21 | [+57.47](https://tests.stockfishchess.org/tests/stats/60c70ba5457376eb8bcaaede) | [2.57](https://tests.stockfishchess.org/tests/stats/60c70ba5457376eb8bcaaede) | [+52.38](https://tests.stockfishchess.org/tests/stats/60c711ab457376eb8bcaaef5) | [2.71](https://tests.stockfishchess.org/tests/stats/60c711ab457376eb8bcaaef5) |
+| 18/06/21 | [+69.95](https://tests.stockfishchess.org/tests/stats/60cd9589457376eb8bcab62d) | [3.29](https://tests.stockfishchess.org/tests/stats/60cd9589457376eb8bcab62d) |
+| 29/06/21 | [+83.66](https://tests.stockfishchess.org/tests/stats/60dae5363beab81350aca077) | [4.40](https://tests.stockfishchess.org/tests/stats/60dae5363beab81350aca077) | [+71.15](https://tests.stockfishchess.org/tests/stats/60dae6033beab81350aca07b) | [4.28](https://tests.stockfishchess.org/tests/stats/60dae6033beab81350aca07b) |
+</details>
 
 __________________________________________________________________________________________________________
 
