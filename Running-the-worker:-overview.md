@@ -6,18 +6,6 @@ https://tests.stockfishchess.org/signup
 
 Please mind that after the registration you will be automatically redirected to the [login page](https://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
 
-## Run the worker on Google Colaboratory
-
-You can test how the fishtest worker works using a free 2 cores instance for max 6 hours on [Google Colaboratory](https://colab.research.google.com/):
-- signup for a free account
-- create a new notebook
-- paste this text writing your fishtest account/password:
-```
-!git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
-!python3 fishtest/worker/worker.py <username> <password> --use_all_cores True
-```
-- start the notebook
-- you can save the notebook on your Google Drive
 
 ## Install the worker
 
@@ -77,6 +65,16 @@ Currently, the game-playing program (cutechess-cli) used by the worker will flag
 
 workers with very many threads (e.g. 100) might exceed some of the defaults limits on a linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
 
+### Running the worker on CPUs with different core types
+
+Some CPUs (e.g. Alder Lake) feature cores of different strength (named P and E cores in the latter case). To avoid playing matches between engines running on different hardware one has to restrict the fishtest worker to a subset of identical cores. Under Linux this is achieved with the taskset command:
+
+```
+(for an 8 P + 8 E setup like i9-12900K)
+taskset -c 0-15 python3 fishtest/worker/worker.py foo bar --concurrency 16
+taskset -c 16-23 python3 fishtest/worker/worker.py foo bar --concurrency 8 (or 7)
+```
+
 ## Stop the worker
 
 To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
@@ -109,3 +107,16 @@ login <your_github_username>
 password <personal-access-token>
 ```
 * on Windows be sure to delete the `.txt` extension (`_netrc`, not `_netrc.txt`)
+
+## Run the worker on Google Colaboratory
+
+You can test how the fishtest worker works using a free 2 cores instance for max 6 hours on [Google Colaboratory](https://colab.research.google.com/):
+- signup for a free account
+- create a new notebook
+- paste this text writing your fishtest account/password:
+```
+!git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+!python3 fishtest/worker/worker.py <username> <password> --use_all_cores True
+```
+- start the notebook
+- you can save the notebook on your Google Drive
