@@ -88,7 +88,7 @@ python3 -m venv \${VENV}
 \${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 \${VENV}/bin/python3 -m pip install requests
 
-\${VENV}/bin/python3 \${HOME}/fishtest/worker/worker.py --concurrency ${n_cores} ${usr_name} ${usr_pwd} --only_config True && echo "concurrency successfully set" || echo "Restart the script using a proper concurrency value"
+\${VENV}/bin/python3 \${HOME}/fishtest/worker/worker.py ${usr_name} ${usr_pwd} --concurrency ${n_cores} --only_config --no_validation && echo "concurrency successfully set" || echo "Restart the script using a proper concurrency value"
 EOF
 
 # write a script to start the worker from a cli with the option to change the number of cores
