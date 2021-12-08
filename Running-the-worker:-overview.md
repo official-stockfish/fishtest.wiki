@@ -48,10 +48,10 @@ python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-
 <username>          : your username on fishtest, first argument
 <password>          : your password on fishtest, second argument
 -h / --help         : show the help message and exit
--P / --protocol       PROTOCOL     : protocol of the fishtest server URL (string, default: https)
+-P / --protocol       PROTOCOL     : protocol of the fishtest server URL (string {https; http}, default: https)
 -n / --host           HOST         : address of fishtest server URL (string, default: tests.stockfishchess.org)
 -p / --port           PORT         : port of fishtest server URL (number, default: 443)
--c / --concurrency    CONCURRENCY  : the number of core allocated to the worker (number, default: 3)
+-c / --concurrency    CONCURRENCY  : the number of core allocated to the worker (number or string {max}, default: 3, max to use all cores)
 -m / --max_memory     MAX_MEMORY   : memory used by the worker (number, default: system memory/2 expressed in MB)
 -t / --min_threads    MIN_THREADS  : minimum number of thread that a test must have to be assigned to the worker (number, default: 1)
 -f / --fleet          FLEET        : stop the worker when fishtest has no task to do (boolean, default: False)
