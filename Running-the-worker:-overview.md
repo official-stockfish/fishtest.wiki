@@ -43,20 +43,20 @@ nohup python3 worker.py &
 
 ### Worker parameters
 ```
-python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-t <test min thread number>] [-f <fleet flag>] [-a <all cores flag>] [-w <write config flag>]
+python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-t <test min thread number>] [-f <fleet flag>] [-w <write config flag>] [-v <skip validation flag>]
 
-<username>         : your username on fishtest, first argument
-<password>         : your password on fishtest, second argument
--h / --help        : show the help message and exit
--P / --protocol      PROTOCOL      : protocol of the fishtest server URL (string, default: https)
--n / --host          HOST          : address of fishtest server URL (string, default: tests.stockfishchess.org)
--p / --port          PORT          : port of fishtest server URL (number, default: 443)
--c / --concurrency   CONCURRENCY   : the number of core allocated to the worker (number, default: 3)
--m / --max_memory    MAX_MEMORY    : memory used by the worker (number, default: system memory/2 expressed in MB)
--t / --min_threads   MIN_THREADS   : minimum number of thread that a test must have to be assigned to the worker (number, default: 1)
--f / --fleet         FLEET         : stop the worker when fishtest has no task to do (boolean, default: False)
--a / --use_all_cores USE_ALL_CORES : use all the CPU online cores (boolean, default: False)
--w / --only_config   ONLY_CONFIG   : write the config file and exit (boolean, default: False)
+<username>          : your username on fishtest, first argument
+<password>          : your password on fishtest, second argument
+-h / --help         : show the help message and exit
+-P / --protocol       PROTOCOL     : protocol of the fishtest server URL (string, default: https)
+-n / --host           HOST         : address of fishtest server URL (string, default: tests.stockfishchess.org)
+-p / --port           PORT         : port of fishtest server URL (number, default: 443)
+-c / --concurrency    CONCURRENCY  : the number of core allocated to the worker (number, default: 3)
+-m / --max_memory     MAX_MEMORY   : memory used by the worker (number, default: system memory/2 expressed in MB)
+-t / --min_threads    MIN_THREADS  : minimum number of thread that a test must have to be assigned to the worker (number, default: 1)
+-f / --fleet          FLEET        : stop the worker when fishtest has no task to do (boolean, default: False)
+-w / --only_config                 : write the config file and exit (no parameter)
+-v / --no_validation               : skip the username/password validation with the server (no parameter)
 ```
 
 ### Worker limitations for systems with a large number of cores
