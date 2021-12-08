@@ -116,7 +116,7 @@ You can test how the fishtest worker works using a free 2 cores instance for max
 - paste this text writing your fishtest account/password:
 ```
 !git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
-!python3 fishtest/worker/worker.py <username> <password> --use_all_cores True
+!python3 fishtest/worker/worker.py <username> <password> --concurrency max
 ```
 - start the notebook
 - you can save the notebook on your Google Drive
