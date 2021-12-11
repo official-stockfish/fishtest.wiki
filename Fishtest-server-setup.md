@@ -34,7 +34,7 @@
   sudo systemctl stop fishtest_dbg.service
   ```
 
-#### setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
+#### fishtest server setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
 
 <details><summary>click to view</summary>
 
