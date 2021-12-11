@@ -35,6 +35,7 @@
   ```
 
 #### setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
+
 <details><summary>click to view</summary>
 
 ```bash
@@ -495,8 +496,12 @@ connect a browser to:
 http://${server_name}
 EOF
 ```
+</details>
 
 #### Let's Encrypt setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
+
+<details><summary>click to view</summary>
+
 ```bash
 # sudo bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
 # install certbot to setup let's encrypt
@@ -512,9 +517,12 @@ to configure let's encrypt run:
 sudo certbot --nginx
 EOF
 ```
+</details>
 
 #### fishtest server script to test a PR/branch
 Use this script to test a PR/branch
+
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -571,6 +579,7 @@ EOF
 </details>
 
 #### fishtest worker script to test a PR/branch
+
 <details><summary>click to view</summary>
 
 ```bash
