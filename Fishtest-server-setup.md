@@ -615,6 +615,7 @@ ${virtual_env}/bin/python3 -m pip install requests
 
 ${virtual_env}/bin/python3 worker.py user00 user00 --protocol http --host <ip-address> --port 80 --concurrency 3 
 ```
+</details>
 
 #### fishtest mongodb: backup and restore
 Use the mongodb tools in a temporary folder, e.g.
@@ -626,7 +627,6 @@ Stop fishtest and cron services before a mongodb restore:
 sudo systemctl stop fishtest@{6543..6544}
 sudo systemctl stop cron
 ```
-</details>
 
 ----------------------------
 
