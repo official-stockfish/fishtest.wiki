@@ -16,6 +16,8 @@ In case you have not installed the worker on your computer yet, follow the insta
 * [[Running the worker on Macintosh]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
 
+The worker can't be installed in a folder/directory that contains non-ascii characters (e.g. cyrillic).
+
 ## Launch the worker
 
 To launch the worker using the default parameters (e.g. using 3 CPU cores) simply open a console window in *worker* directory and run the following command providing your fishtest username and password:
