@@ -113,7 +113,7 @@ password <personal-access-token>
 You can test how the fishtest worker works using a free 2 cores instance for max 6 hours on [Google Colaboratory](https://colab.research.google.com/):
 - signup for a free account
 - create a new notebook
-- paste this text writing your fishtest account/password:
+- paste this text writing your fishtest username/password:
 ```
 !git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
 !python3 fishtest/worker/worker.py <username> <password> --concurrency max
