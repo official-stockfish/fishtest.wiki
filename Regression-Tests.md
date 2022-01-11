@@ -1,4 +1,4 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/1-88VTLQEPmHtMZdfr6B43q58M9eoAURv/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/1-ADMUSVPWFB6hkJIf8Zlq4AyUO0x8TYI/view?usp=sharing).
 
 <div>Current Testing Criteria</div>
 
@@ -21,7 +21,7 @@ ________________________________________________________________________________
 
 ### Current Development
 
-[![](https://i.imgur.com/xkRAwjZ.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
+[![](https://i.imgur.com/ow1tOQ8.png)](https://drive.google.com/uc?export=view&id=15FnUISyU62StghZbZROZa6791tfhRN_l)
 
 | `Date` | `Version` | `Elo`<br />`1 Thread` | `Elo`<br />`8 Threads` |
 |:------:|-----------|:---------------------:|:----------------------:|
@@ -50,13 +50,13 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/Qwd7z9g.png)](https://drive.google.com/uc?export=view&id=18jNQywJ0Acp-z3O2gZ5ZCY_7cxPNRYGA) | [![](https://i.imgur.com/ORHDK6K.png)](https://drive.google.com/uc?export=view&id=18qQmJS1qxMTAKlgGsxNmx7EaoYmukTYe) |
+| [![](https://i.imgur.com/VYPrOaf.png)](https://drive.google.com/uc?export=view&id=18jNQywJ0Acp-z3O2gZ5ZCY_7cxPNRYGA) | [![](https://i.imgur.com/REyd9GZ.png)](https://drive.google.com/uc?export=view&id=18qQmJS1qxMTAKlgGsxNmx7EaoYmukTYe) |
 
 * Game Pair Ratio - (WD+WW) / (LD+LL)
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/derNOP5.png)](https://drive.google.com/uc?export=view&id=18qy0A2VkHKWrSlSZATCQ6LbclO0ufHr9) | [![](https://i.imgur.com/6k2jZus.png)](https://drive.google.com/uc?export=view&id=18rVKr2qjzPs6G73X9F5a0Qg2oHVyTmU8) |
+| [![](https://i.imgur.com/vQrKFq6.png)](https://drive.google.com/uc?export=view&id=18qy0A2VkHKWrSlSZATCQ6LbclO0ufHr9) | [![](https://i.imgur.com/Z4ZpFoj.png)](https://drive.google.com/uc?export=view&id=18rVKr2qjzPs6G73X9F5a0Qg2oHVyTmU8) |
 
 | `Date` | `Normalized Elo`<br />`1 Thread` | `Game Pair Ratio`<br />`1 Thread` | `Normalized Elo`<br />`8 Threads` | `Game Pair Ratio`<br />`8 Threads` |
 |:------:|:--------------------------------:|:---------------------------------:|:---------------------------------:|:----------------------------------:|
@@ -79,7 +79,7 @@ ________________________________________________________________________________
 
 ### Development Progress Since Stockfish 7
 
-[![](https://i.imgur.com/NTvhDlh.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
+[![](https://i.imgur.com/eFH4jjB.png)](https://drive.google.com/uc?export=view&id=113a2h3gZRsKP0I-JYg8s4h6JZRrdLR6s)
 
 __________________________________________________________________________________________________________
 
@@ -87,7 +87,7 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/2tqEdhj.png)](https://drive.google.com/uc?export=view&id=10ZS54UeiPq4rYJUv0KUE3ijDikW85-Ve) | [![](https://i.imgur.com/4OcDj2R.png)](https://drive.google.com/uc?export=view&id=12aiFQ6-aY_OXugGzb9epyOiRscxWT9i2) |
+| [![](https://i.imgur.com/reYGTWt.png)](https://drive.google.com/uc?export=view&id=10ZS54UeiPq4rYJUv0KUE3ijDikW85-Ve) | [![](https://i.imgur.com/5Gr4Fsu.png)](https://drive.google.com/uc?export=view&id=12aiFQ6-aY_OXugGzb9epyOiRscxWT9i2) |
 
 __________________________________________________________________________________________________________
 
@@ -95,7 +95,7 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/jTGLfgg.png)](https://drive.google.com/uc?export=view&id=10akXpEiaFi5ZEx87zfBslxdI5I5WN5Lp) | [![](https://i.imgur.com/iPmF14d.png)](https://drive.google.com/uc?export=view&id=12a9aMWN_CW6DQwIOmSYtJrAisso95UOY) |
+| [![](https://i.imgur.com/Auk8MQc.png)](https://drive.google.com/uc?export=view&id=10akXpEiaFi5ZEx87zfBslxdI5I5WN5Lp) | [![](https://i.imgur.com/MIG9K8B.png)](https://drive.google.com/uc?export=view&id=12a9aMWN_CW6DQwIOmSYtJrAisso95UOY) |
 
 __________________________________________________________________________________________________________
 
@@ -105,13 +105,13 @@ ________________________________________________________________________________
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/WqWX7GV.png)](https://drive.google.com/uc?export=view&id=16sG0LVkwMLYU5QaDqPTmsNuSNvfF946i) | [![](https://i.imgur.com/P9RDpG6.png)](https://drive.google.com/uc?export=view&id=16w2lsyr-FdXTG1ieBOxCRw829GXOUI61) |
+| [![](https://i.imgur.com/20iyPas.png)](https://drive.google.com/uc?export=view&id=16sG0LVkwMLYU5QaDqPTmsNuSNvfF946i) | [![](https://i.imgur.com/onyZYWD.png)](https://drive.google.com/uc?export=view&id=16w2lsyr-FdXTG1ieBOxCRw829GXOUI61) |
 
 * All Versions
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![](https://i.imgur.com/zmqUZUi.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/jGzSeqD.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
+| [![](https://i.imgur.com/WOTAMFz.png)](https://drive.google.com/uc?export=view&id=10ftN7b-YIwgWyjMwAIUsp2JMgG7VlKkj) | [![](https://i.imgur.com/S7qaqKn.png)](https://drive.google.com/uc?export=view&id=10iu0woU24ujkpt-ldNvWk3IkOtJY6w53) |
 
 __________________________________________________________________________________________________________
 
