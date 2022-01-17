@@ -203,6 +203,8 @@ Then start this script:
 ```bash
 #!/bin/sh
 
+n_jobs=6
+
 # build Qt5 static
 git clone https://code.qt.io/qt/qt5.git
 cd qt5
@@ -210,15 +212,15 @@ git checkout 5.15
 ./init-repository --module-subset=default,-qtwebengine
 mkdir ../qt5-static
 ./configure -static -release -opensource -confirm-license -prefix ../qt5-static -nomake examples -nomake tests -nomake tools -skip qtwebengine -no-icu
-make
-make install
+make -j ${n_jobs}
+make -j ${n_jobs} install
 
 # build cutechess-cli and cutechess
 cd ..
 git clone https://github.com/cutechess/cutechess.git
 cd cutechess
 ../qt5-static/bin/qmake -config release
-make
+make -j ${n_jobs}
 zip -j9 ../cutechess-cli-macos-64bit.zip COPYING projects/cli/cutechess-cli
 
 # cleanup
