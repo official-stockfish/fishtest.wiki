@@ -191,3 +191,38 @@ _test_cute ubuntu:18.04/i386 32
 _test_cute images:centos/7/i386 32
 ```
 </details>
+
+## MacOs
+Install Xcode (or any other toolset that contains a C++-compiler) and git (e.g. via [Homebrew](https://brew.sh/index_de): `brew install git`).
+
+Then start this script:
+<details><summary>click to view</summary>
+
+```bash
+#!/bin/sh
+
+# build Qt5 static
+git clone https://code.qt.io/qt/qt5.git
+cd qt5
+git checkout 5.15
+./init-repository --module-subset=default,-qtwebengine
+mkdir ../qt5-static
+./configure -static -release -opensource -confirm-license -prefix ../qt5-static -nomake examples -nomake tests -nomake tools -skip qtwebengine -no-icu
+make
+make install
+
+# build cutechess-cli and cutechess
+cd ..
+git clone https://github.com/cutechess/cutechess.git
+cd cutechess
+../qt5-static/bin/qmake -config release
+make
+zip -j9 ../cutechess-cli-macos-64bit.zip projects/cli/cutechess-cli
+
+# cleanup
+cd ..
+rm -rf qt5
+rm -rf qt5-static
+rm -rf cutechess
+```
+</details>
