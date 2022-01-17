@@ -193,7 +193,9 @@ _test_cute images:centos/7/i386 32
 </details>
 
 ## MacOs
-Install [Xcode](https://developer.apple.com/xcode/) (or any other toolset that contains a C++-compiler) and git (e.g. via [Homebrew](https://brew.sh/index_de): `brew install git`).
+Install [Xcode](https://developer.apple.com/xcode/) or 
+1. any other toolset that contains a C++-compiler and 
+2. git (e.g. via [Homebrew](https://brew.sh/index_de): `brew install git`).
 
 Then start this script:
 <details><summary>click to view</summary>
