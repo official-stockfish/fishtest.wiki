@@ -219,7 +219,7 @@ git clone https://github.com/cutechess/cutechess.git
 cd cutechess
 ../qt5-static/bin/qmake -config release
 make
-zip -j9 ../cutechess-cli-macos-64bit.zip projects/cli/cutechess-cli
+zip -j9 ../cutechess-cli-macos-64bit.zip COPYING projects/cli/cutechess-cli
 
 # cleanup
 cd ..
