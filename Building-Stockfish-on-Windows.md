@@ -350,17 +350,17 @@ Write and run this script.
 #!/bin/bash
 # functions to build Stockfish
 _build_sf () {
-make build ARCH=x86-64$1 COMP=mingw -j                                      
-strip stockfish.exe                                                                                                     
-mv stockfish.exe ../../stockfish-x64${1}.exe                                                                                
-make clean                                                                                                              
+make build ARCH=x86-64$1 COMP=mingw -j
+make strip COMP=mingw
+mv stockfish.exe ../../stockfish-x64${1}.exe
+make clean COMP=mingw
 }
 
 _build_sf_pgo () {
-make profile-build ARCH=x86-64$1 COMP=mingw PGOBENCH="wine ./stockfish.exe bench" -j                                      
-strip stockfish.exe                                                                                                     
-mv stockfish.exe ../../stockfish-x64${1}-pgo.exe                                                                                
-make clean                                                                                                              
+make profile-build ARCH=x86-64$1 COMP=mingw PGOBENCH="wine ./stockfish.exe bench" -j
+make strip COMP=mingw
+mv stockfish.exe ../../stockfish-x64${1}-pgo.exe
+make clean COMP=mingw
 }
 
 # full-upgrade and install required packages
