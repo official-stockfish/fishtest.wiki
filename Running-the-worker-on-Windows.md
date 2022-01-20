@@ -24,9 +24,10 @@ Instructions:
  3. double click on `02_install_worker.cmd` and write when asked: your fishtest username, your fishtest password, the number of CPU cores to be contributed
  4. enter the newly created "worker" folder and double click on `fishtest.cmd` to start the fishtest worker. You can move the "worker" folder in your preferred place, you can rename the folder e.g. "worker_3_cores" and redo the point 3 to setup a new worker with a different number of cores
  5. from time to time (suggested monthly) update Chocolatey and the MSYS2 packages:
-    1. stop the worker
-    2. right click on `04_update_msys2_choco_admin.cmd`, select `Run as administrator`, approve if asked for. This requires a couple of minutes in a system updated regularly
-    3. start the worker
+    1. download the up to date [worker setup archive](https://github.com/ppigazzini/worker-setup/archive/master.zip)
+    2. stop the worker
+    3. right click on `04_update_msys2_choco_admin.cmd`, select `Run as administrator`, approve if asked for. This requires a couple of minutes in a system updated regularly
+    4. start the worker
 
 [This video](https://www.youtube.com/watch?v=VwtGiVcfWQ4&feature=youtu.be) is a tutorial of how to setup the worker on Windows 10.
 
