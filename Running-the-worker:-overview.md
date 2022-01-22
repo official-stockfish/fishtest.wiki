@@ -43,7 +43,7 @@ nohup python3 worker.py &
 
 ### Worker parameters
 ```
-python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-t <test min thread number>] [-f <fleet flag>] [-w <write config flag>] [-v <skip validation flag>]
+python3 worker.py <username> <password> [-h] [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-t <test min thread number>] [-f <fleet flag>] [-c <compiler>] [-w] [-v]
 
 <username>          : your username on fishtest, first argument
 <password>          : your password on fishtest, second argument
