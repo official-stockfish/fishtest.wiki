@@ -55,6 +55,7 @@ python3 worker.py <username> <password> [-P <URL protocol>] [-n <URL domain>] [-
 -m / --max_memory     MAX_MEMORY   : memory used by the worker (number, default: system memory/2 expressed in MB)
 -t / --min_threads    MIN_THREADS  : minimum number of thread that a test must have to be assigned to the worker (number, default: 1)
 -f / --fleet          FLEET        : stop the worker when fishtest has no task to do (boolean, default: False)
+-C / --compiler       COMPILER     : compiler used to build binaries (string {g++; clang++}, default: g++)
 -w / --only_config                 : write the config file and exit (no parameter)
 -v / --no_validation               : skip the username/password validation with the server (no parameter)
 ```
