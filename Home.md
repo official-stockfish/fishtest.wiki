@@ -35,5 +35,5 @@ Even if you do not know programming yet, you can help the Stockfish developers t
 * [[Running the worker: overview]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
-* [[Running the worker on Macintosh]]
+* [[Running the worker on macOS]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
