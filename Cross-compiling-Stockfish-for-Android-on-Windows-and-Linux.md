@@ -149,7 +149,7 @@ $ make help
 ```
 
 Next we download the NNUE neural network that powers Stockfish's evaluation. By default, it will be embedded into the
-compiled Stockfish executable.
+compiled `stockfish` executable.
 
 ```bash
 $ make net
@@ -175,7 +175,7 @@ aarch64-linux-android21-clang++ -o stockfish benchmark.o bitbase.o bitboard.o en
 make[1]: Leaving directory '/home/johndoe/repos/official-stockfish/Stockfish/src'
 ```
 
-You will now have a binary file called stockfish in your current directory. Check with the file command that
+You will now have a binary file called `stockfish` in your current directory. Check with the file command that
 it is indeed an ARM binary for Android:
 
 ```bash
@@ -216,7 +216,7 @@ create a Windows network share, copy the Stockfish binary into that share direct
 device use the File Manager app to connect to that network share and copy the Stockfish binary over to the
 Droidfish uci (engines) directory.
 
-In Droidfish, open the left menu, find the Engines management submenu, pick the stockfish_DEV_armv8 binary,
+In Droidfish, open the left menu, find the Engines management submenu, pick the `stockfish_DEV_armv8` binary,
 and in the configuration menu adjust its UCI parameter settings. Depending on the CPU power of your device
 and the available memory, you should probably give it more than the default one Thread, and more than the default
 16 MB of Hash memory. A good start would be to try 2 Threads, and 512 MB for the Hash tables, and see if you can beat it ;-)
