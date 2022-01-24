@@ -26,6 +26,7 @@ Or you could contribute to improve the server itself ([Fishtest](https://github.
 * [[Fishtest FAQ]]
 * [[Creating my first test]]
 * [[Building stockfish on Windows]]
+* [[Cross compiling Stockfish for Android on Windows and Linux]]
 * [[Fishtest server setup]]
 * [[Build cutechess with Qt5 static]]
 
