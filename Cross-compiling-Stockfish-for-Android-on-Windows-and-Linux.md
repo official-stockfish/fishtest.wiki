@@ -1,6 +1,3 @@
-# Cross-compiling Stockfish for Android on Windows and Linux
-
-
 You can easily build Stockfish for your ARM CPU based mobile Android device,
 using the Stockfish supplied Makefile.
 
