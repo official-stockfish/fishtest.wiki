@@ -27,8 +27,8 @@ To build Stockfish, you need:
 1. The Android Native Development Kit (NDK), which contains a C/C++ compiler toolchain
    and all required headers and libraries to build native software for Android.
 
-2. POSIX compatible build enviroment with GNU coreutils, fileutils and the make, git,
-   expect (if you want to run the testsuite) and either wget or curl utilities.
+2. POSIX compatible build enviroment with GNU `coreutils`, `fileutils`and the `make`, `git`,
+   `expect` (if you want to run the testsuite) and either `wget` or `curl` utilities.
 
    On Linux, install those tools using the package manager of your Linux distribution.
 
@@ -38,8 +38,11 @@ To build Stockfish, you need:
 
    Please see https://github.com/glinscott/fishtest/wiki/Building-Stockfish-on-Windows
    for more details about MSYS2, but _**please note**_ that you ONLY need to install the basic
-   MSYS enviroment and the package groups base-devel, expect and git. You do NOT need any
-   of the MINGW64, MINGW32 nor the CLANG64 compiler toolchain for an Android build.
+   MSYS environment and the package groups `base-devel`, `expect` and `git` with this command:
+   ```bash
+   pacman -S --noconfirm --needed base-devel expect git wget curl
+   ```
+   You do NOT need any of the MINGW64, MINGW32 nor the CLANG64 compiler toolchain for an Android build.
    We will use the Android NDK compiler toolchain instead.
 
 
@@ -81,16 +84,16 @@ On Linux, the path might look like:
 On Linux, we are now almost ready to go. On Windows however, to simplify its use with MSYS2, we will
 now create a symbolic link to that directory inside the MSYS2 installation directory.
 To do that, open a CMD.EXE command prompt with Administrator privileges, and use the Windows command MKLINK as follows:
-
-    mklink /D "C:\msys64\Android" "C:\Android\Sdk\ndk\23.1.7779620\toolchains\llvm\prebuilt\windows-x86_64"
-
+```cmd
+mklink /D "C:\msys64\Android" "C:\Android\Sdk\ndk\23.1.7779620\toolchains\llvm\prebuilt\windows-x86_64"
+```
 Now the Android NDK compiler toolchain is available from inside an MSYS environment terminal session
 in the same way as the MINGW64 toolchain would be, and we don't have to type such long path names anymore.
 
-On Windows, you should now start the MSYS enviroment launcher. This will give you a terminal session
-with the Bash (1) shell. The PATH enviroment variable DOES NOT include a compiler toochain yet. Verify this by entering:
+On Windows, you should now start the MSYS environment launcher. This will give you a terminal session
+with the Bash (1) shell. The PATH environment variable DOES NOT include a compiler toolchain yet. Verify this by entering:
 
-```
+```bash
 $ echo $PATH
 /usr/local/bin:/usr/bin:/bin:/opt/bin:/c/Windows/System32:/c/Windows:/c/Windows/System32/Wbem:/c/Windows/System32/WindowsPowerShell/v1.0/:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl
 ```
@@ -100,20 +103,21 @@ On Linux, you can just open a plain terminal session.
 Now we prepend the NDK compiler toolchain bin/ subdirectory to our PATH:
 
 On Windows:
-
-`$ export PATH=/Android/bin:$PATH`
+```bash
+$ export PATH=/Android/bin:$PATH
+```
 
 On Linux:
-
-`$ export PATH=/home/johndoe/Android/Sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH`
+```bash
+$ export PATH=/home/johndoe/Android/Sdk/ndk/23.1.7779620/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH
+```
 
 _**Please note:**_ these PATH settings are in effect only for your current session.
-
 
 Now you should be able to call the compiler we will use from the command line.
 Let's check which version we have, this example output is from Windows, the Linux output should be quite similar.
 
-```
+```bash
 $ aarch64-linux-android21-clang++ --version
 Android (7019983 based on r365631c3) clang version 9.0.9 (https://android.googlesource.com/toolchain/llvm-project a2a1e703c0edb03ba29944e529ccbf457742737b) (based on LLVM 9.0.9svn)
 Target: aarch64-unknown-linux-android21
@@ -128,7 +132,7 @@ and check that you have got all the path names correct in the above steps.
 Now we will checkout the Stockfish source code with git, and start the build. The steps for Windows in the MSYS environment
 session and for Linux are now basically the same. In your home directory, make subdirectories for the git checkout:
 
-```
+```bash
 $ mkdir -p ~/repos/official-stockfish
 $ cd ~/repos/official-stockfish
 $ git clone https://github.com/official-stockfish/Stockfish.git
@@ -140,31 +144,31 @@ $ cd Stockfish/src
 
 Now lets start the build. First we can display a help page with all the supported make targets (and ignore them :-)
 
-```
+```bash
 $ make help
 ```
 
 Next we download the NNUE neural network that powers Stockfish's evaluation. By default, it will be embedded into the
-compiled stockfish executable.
+compiled Stockfish executable.
 
-```
+```bash
 $ make net
 ```
 
-This should download `<some hex hash code...>.nnue` file. If you get an error message that neither curl
-nor wget are installed, then please install one of these tools and repeat.
+This should download `<some hex hash code...>.nnue` file. If you get an error message that neither `curl`
+nor `wget` are installed, then please install one of these tools and repeat.
 
 Now we are ready to build. You now need to know your architecture (see the start of this documentation).
 We will use armv8 as an example here. Issue the command:
 
-```
+```bash
 $ make -j build ARCH=armv8 COMP=ndk
 ```
 
 After a short amount of time (or a minute, or two, depending on the speed of your machine) the compilation and
 linking should complete with messages like this:
 
-```
+```bash
 .
 .
 aarch64-linux-android21-clang++ -o stockfish benchmark.o bitbase.o bitboard.o endgame.o evaluate.o main.o material.o misc.o movegen.o movepick.o pawns.o position.o psqt.o search.o thread.o timeman.o tt.o uci.o ucioption.o tune.o tbprobe.o evaluate_nnue.o half_ka_v2_hm.o  -static-libstdc++ -pie -lm -latomic -Wall -Wcast-qual -fno-exceptions -std=c++17  -stdlib=libc++ -fPIE -DUSE_PTHREADS -DNDEBUG -O3 -fexperimental-new-pass-manager -DIS_64BIT -DUSE_POPCNT -DUSE_NEON=8 -flto
@@ -174,7 +178,7 @@ make[1]: Leaving directory '/home/johndoe/repos/official-stockfish/Stockfish/src
 You will now have a binary file called stockfish in your current directory. Check with the file command that
 it is indeed an ARM binary for Android:
 
-```
+```bash
 $ file stockfish
 stockfish: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, with debug_info, not stripped
 ```
@@ -182,28 +186,28 @@ stockfish: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamica
 To make it smaller and run faster, we should strip the symbol table from the executable; this is not needed for running it, only for debugging.
 Issue the command:
 
-```
+```bash
 $ make strip ARCH=armv8 COMP=ndk
 aarch64-linux-android-strip stockfish
 ```
 
 Issuing the file command again shows that it has been stripped:
 
-```
+```bash
 $ file stockfish
 stockfish: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, stripped
 ```
 
 It is a good idea to rename the binary:
 
-```
+```bash
 $ mv stockfish stockfish_DEV_armv8
 ```
 
 So in Droidfish you will be able to see that you are running your self compiled DEVelopment version of Stockfish, and not the built-in
 version, which is substantially older.
 
-Voila: you have your Android build of Stockfish. What is now left to do is to copy it over to your smartphone or tablet,
+Voilà: you have your Android build of Stockfish. What is now left to do is to copy it over to your smartphone or tablet,
 to the "uci" subdirectory of your Droidfish installation. You can find the Droidfish documentation here:
 https://github.com/peterosterlund2/droidfish/tree/master/doc
 
