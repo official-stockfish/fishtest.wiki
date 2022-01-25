@@ -6,7 +6,7 @@ Instructions on how to connect your computer on the fishtest network are given t
 * [[Running the worker: overview]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
-* [[Running the worker on Macintosh]]
+* [[Running the worker on macOS]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
 
 #### Can I take my computer off at anytime without wasting work? ####
