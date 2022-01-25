@@ -299,22 +299,7 @@ cat sf_temp0.txt | awk '{sum1 += $1 ; sumq1 += $1**2 ;sum2 += $2 ; sumq2 += $2**
 rm -f sf_base0.txt sf_test0.txt sf_temp0.txt sf_base1.txt sf_test1.txt
 ```
 </details>
- 
-### Building Stockfish with Link Time Optimization (LTO)
-It is possible to build Stockfish with Link Time Optimization: on Haswell and newer CPU this gave a speedup of 2%, on Ivy Bridge and older CPU at the moment the speedup is very little (0.3% on Ivy Bridge). Without editing the Makefile, the simple way is to use the Linux compile directive *COMP=gcc*, e.g. for Haswell CPU and newer:
 
-```
-make profile-build ARCH=x86-64-bmi2 COMP=gcc
-```
-
-Due to a bug in MinGW for Windows, it not possible to have at the moment a static LTO build, so copy, along stockfish.exe, these three dll:
-  * *libgcc_s_seh-1.dll*
-  * *libstdc++-6.dll*
-  * *libwinpthread-1.dll*
-
-You find them in:
-  * for MSYS: *C:\MinGW\mingw64\x86_64-w64-mingw32\lib*
-  * for MSYS2: *C:\msys64\mingw64\bin*
 
 ### Lower the compile time using make with the flag *-j \<n_jobs\>*
 It is possible to lower the compile time on cpu multi core using make with the flag *-j \<n_jobs\>*, where \<n_jobs\> is the number of jobs (commands) to run simultaneously. The flag *-j* enables one job for each logical CPU core. 
