@@ -218,10 +218,11 @@ And use that to launch the worker.
 
 Launch the following script to have several versions of GCC on Ubuntu alongside the default one: install some GCC versions using the [Ubuntu Toolchain Uploads repository](https://launchpad.net/~ubuntu-toolchain-r/+archive/ubuntu/test?field.series_filter=xenial) and manage the different GCC versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
 This works also for Windows Subsystem for Linux.
+<details><summary>click to view</summary>
 
 ```bash
 #!/bin/bash
-# add gcc 10 to Ubuntu 20.04
+# add gcc 10 and gcc 11 to Ubuntu 20.04
 # launch this script using "sudo"
 
 # install the default building tools
@@ -244,3 +245,4 @@ update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 70 --slave /usr/b
 # check or change the alternatives configuration
 update-alternatives --config gcc
 ```
+</details>
