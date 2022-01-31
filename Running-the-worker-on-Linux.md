@@ -213,36 +213,3 @@ EOF
 fi
 ```
 And use that to launch the worker.
-
-### Install several GCC versions on Ubuntu
-
-Launch the following script to have several versions of GCC on Ubuntu alongside the default one: install some GCC versions using the [Ubuntu Toolchain Uploads repository](https://launchpad.net/~ubuntu-toolchain-r/+archive/ubuntu/test?field.series_filter=xenial) and manage the different GCC versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
-This works also for Windows Subsystem for Linux.
-<details><summary>click to view</summary>
-
-```bash
-#!/bin/bash
-# add gcc 10 and gcc 11 to Ubuntu 20.04
-# launch this script using "sudo"
-
-# install the default building tools
-apt update
-apt install -y build-essential software-properties-common
-
-# add the repository "ubuntu-toolchain-r/test"
-apt update
-add-apt-repository -y ppa:ubuntu-toolchain-r/test
-apt update
-
-# install other GCC versions
-apt install -y gcc-10 g++-10 gcc-11 g++-11
-
-# configure the alternatives for gcc and g++, setting a higher priority to a newer version (ymmv)
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 50 --slave /usr/bin/g++ g++ /usr/bin/g++-9
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60 --slave /usr/bin/g++ g++ /usr/bin/g++-10
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 70 --slave /usr/bin/g++ g++ /usr/bin/g++-11
-
-# check or change the alternatives configuration
-update-alternatives --config gcc
-```
-</details>
