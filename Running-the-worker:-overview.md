@@ -59,7 +59,7 @@ python3 worker.py <username> <password> [-h] [-P <URL protocol>] [-n <URL domain
 -w / --only_config                 : write the config file and exit (no parameter)
 -v / --no_validation               : skip the username/password validation with the server (no parameter)
 
-CONCURRENCY and MAX_MEMORY can be set with expressions on max, eg:  --concurrency max/2-1  --max_memory max*2/3 
+CONCURRENCY and MAX_MEMORY can be set with expressions involving max, eg:  --concurrency "min(3, max/2-1)"  --max_memory "max*2/3" 
 ```
 
 ### Worker limitations for systems with a large number of cores
