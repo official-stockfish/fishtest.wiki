@@ -27,7 +27,7 @@ python3 worker.py username password
 Add the option *concurrency* to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS. On a PC dedicated only to fishtest it's possible to set *concurrency* to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
 
 ```
-python3 worker.py username password --concurrency 7
+python3 worker.py username password --concurrency MAX-1
 ```
 
 At the start the workers writes the parameters into the configuration file *fishtest.cfg*, so next time you can start the worker with the simple:
