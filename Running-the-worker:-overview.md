@@ -29,7 +29,9 @@ the command line:
 ```
 python3 worker.py username password
 ```
-Add the option *concurrency* to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS. On a PC dedicated only to fishtest it's possible to set *concurrency* to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
+Add the option *concurrency* to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS.
+
+On a PC dedicated only to fishtest it's possible to set *concurrency* to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
 
 ```
 python3 worker.py --concurrency MAX-1
