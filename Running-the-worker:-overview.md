@@ -23,13 +23,14 @@ To launch the worker using the default parameters (e.g. using 3 CPU cores) simpl
 ```
 python3 worker.py username password
 ```
+Specifying username and password on the command line is not strictly necessary. If you don't do it then the worker will ask for them.
 
 Add the option *concurrency* to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS. On a PC dedicated only to fishtest it's possible to set *concurrency* to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
 
 ```
 python3 worker.py username password --concurrency MAX-1
 ```
-If you don't set the concurrency parameter then the worker will use 3 cores. Specifying username and password on the command line is optional. If you don't do it then the worker will ask for them.
+If you don't set the concurrency parameter then the worker will use 3 cores.
 
 At the start the workers writes the parameters into the configuration file *fishtest.cfg*, so next time you can start the worker with the simple:
 ```
