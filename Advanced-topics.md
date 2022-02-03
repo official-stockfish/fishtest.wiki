@@ -186,7 +186,7 @@ clang -E - -march=native -###
   * *-mtune*: determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
 
 ## Cross compilation for Windows with Ubuntu
-For a bug in Ubuntu packages this works with Ubuntu 18.04 and Ubuntu 21.10.
+This works with Ubuntu 18.04, Ubuntu 21.10 and Ubuntu 22.04 daily, other versions could still have a packaging bug.
 
 Write and run this script:
 <details><summary>click to view</summary>
