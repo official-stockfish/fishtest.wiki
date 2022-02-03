@@ -29,7 +29,7 @@ Add the option *concurrency* to control the number of CPU cores allocated to the
 ```
 python3 worker.py username password --concurrency MAX-1
 ```
-If you don't set the concurrency parameter then the worker will use 3 cores.
+If you don't set the concurrency parameter then the worker will use 3 cores. Specifying username password on the command line is optional. If you don't do it then the worker will ask for them.
 
 At the start the workers writes the parameters into the configuration file *fishtest.cfg*, so next time you can start the worker with the simple:
 ```
