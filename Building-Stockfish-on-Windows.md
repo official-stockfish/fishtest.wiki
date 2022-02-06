@@ -158,7 +158,7 @@ With Windows version older than Windows 10 you could need to install the Microso
 # makefish.sh
 
 # install packages if not already installed
-pacman -S --noconfirm --needed unzip make mingw-w64-clang-x86_64-gcc
+pacman -S --noconfirm --needed unzip make mingw-w64-clang-x86_64-clang
 
 # download the Stockfish source code
 wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
