@@ -172,9 +172,9 @@ arch_cpu="x86-64-modern"
 
 # build the fastest Stockfish executable
 make -j profile-build ARCH=${arch_cpu} COMP=clang
-make strip
+make strip COMP=clang
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
-make clean
+make clean COMP=clang
 cd
 ```
 </details>
