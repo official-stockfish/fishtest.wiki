@@ -171,7 +171,7 @@ ls *.nnue | grep -v ${file_nnue} | xargs -d '\n' -r rm --
 arch_cpu="x86-64-modern"
 
 # build the fastest Stockfish executable
-make -j profile-build ARCH=${arch_cpu} COMP=mingw
+make -j profile-build ARCH=${arch_cpu} COMP=clang
 make strip
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean
