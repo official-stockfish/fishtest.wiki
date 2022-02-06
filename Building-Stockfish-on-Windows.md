@@ -1,20 +1,21 @@
 ## About MSYS2 & MinGW-w64
 
-MSYS2 is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
+MSYS2 is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with either the GCC compiler or the Clang/LLVM compiler and using the Microsoft Visual C++ Runtime (mvscrt, shipped with all Windows versions) or the newer Microsoft Universal C Runtime (ucrt, shipped by default starting with Windows 10).
 
-MSYS2 consists of three subsystems, `msys2`, `mingw32`, and `mingw64`:
-* The `mingw32` and `mingw64` subsystems are native Windows applications that use Win32 API.
+MSYS2 consists of several subsystems, `msys2`, `mingw32`, and `mingw64`:
+* The `mingw32` and `mingw64` subsystems are native Windows applications that use either the mvscrt or the ucrt.
 * The `msys2` subsystem provides an emulated mostly-POSIX-compliant environment based on Cygwin.
 
 Each subsystem has an associated "terminal/shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly:
-* `MSYS2 MinGW 64-bit`, used to build Windows-native 64-bit applications.
-* `MSYS2 MinGW 32-bit`, used to build Windows-native 32-bit applications.
-* `MSYS2 MSYS`, used to build POSIX applications.
+* `MSYS2 MinGW x64`, to build Windows-native 64-bit applications with GCC compiler using mvscrt.
+* `MSYS2 MinGW x86`, to build Windows-native 32-bit applications using GCC compiler using mvscrt.
+* `MSYS2 MSYS`, to build POSIX applications using the Cygwin compatibility layer.
+* `MSYS2 MinGW UCRT x64`, to build Windows-native 64-bit applications with GCC compiler using ucrt.
+* `MSYS2 MinGW Clang x86`, to build Windows-native 64-bit applications with Clang/LLVM compiler using ucrt.
 
 Refer to the [MSYS2 homepage](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and terminals/shells.
 
 ## Installing MSYS2
-Run `Control Panel` and look under `System`to check whether you have a 32-bit or a 64-bit version of Windows and chose your preferred way to install MSYS2.
 
 ### Install MSYS2 with Chocolatey
 [Chocolatey](https://chocolatey.org/) is a command line package manager for Windows, always run Chocolatey commands in a powershell/cmd with administrator rights (right click on `Start` menu, select `Windows Powershell (Admin)` or `Command Prompt (Admin)`):
@@ -49,7 +50,8 @@ With MSYS2 installed to `C:\tools\msys64` your home directory will be `C:\tools\
 
 Note that you can also use `ls` to list the files and folders in a directory, similar to how you would use `dir` in Windows.
 
-## Building Stockfish
+## Building Stockfish with GCC
+This works with all the Windows versions.
 
 1. Using your favorite text editor, copy and paste the following bash script, calling it `makefish.sh`:
 
@@ -94,7 +96,7 @@ fi
 
 # build the fastest Stockfish executable
 make -j profile-build ARCH=${arch_cpu} COMP=mingw
-strip stockfish.exe
+make strip
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean
 cd
@@ -132,15 +134,53 @@ fi
 
 # build the fastest Stockfish executable
 make -j profile-build ARCH=${arch_cpu} COMP=mingw
-strip stockfish.exe
+make strip
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean
 cd
 ```
 </details>
 
-2. Start a `MSYS2 MinGW 64-bit` shell (not a `MSYS2 MSYS` one), `C:\tools\msys64\mingw64.exe`, or start a `MSYS2 MinGW 32-bit` shell , `C:\tools\msys64\mingw32.exe`, to build a 32 bit application.
-3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`.)
+2. Start a `MSYS2 MinGW x64` shell (not a `MSYS2 MSYS` one), `C:\tools\msys64\mingw64.exe`, or start a `MSYS2 MinGW x86` shell, `C:\tools\msys64\mingw32.exe`, to build a 32 bit application.
+3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`).
+4. Run the script by typing and executing `bash makefish.sh`.
+
+## Building Stockfish with Clang/LLVM
+With Windows version older than Windows 10 you could need to install the Microsoft Windows Universal C Runtime.
+
+1. Using your favorite text editor, copy and paste the following bash script, calling it `makefish.sh`:
+
+* 64-bit Windows
+<details><summary>click to view</summary>
+
+```bash
+#!/bin/bash
+# makefish.sh
+
+# install packages if not already installed
+pacman -S --noconfirm --needed unzip make mingw-w64-clang-x86_64-gcc
+
+# download the Stockfish source code
+wget -O master.zip https://github.com/official-stockfish/Stockfish/archive/master.zip
+unzip -o master.zip
+cd Stockfish-master/src
+file_nnue=$(grep 'define.*EvalFileDefaultName' evaluate.h | grep -Ewo 'nn-[a-z0-9]{12}.nnue')
+ls *.nnue | grep -v ${file_nnue} | xargs -d '\n' -r rm --
+
+# write here your CPU architecture
+arch_cpu="x86-64-modern"
+
+# build the fastest Stockfish executable
+make -j profile-build ARCH=${arch_cpu} COMP=mingw
+make strip
+mv stockfish.exe ../../stockfish_${arch_cpu}.exe
+make clean
+cd
+```
+</details>
+
+2. Start a `MSYS2 MinGW Clang x64` shell, `C:\tools\msys64\clang64.exe`.
+3. Navigate to wherever you saved the script (e.g. type and execute `cd '/d/Program Files/Stockfish'` to navigate to `D:\Program Files\Stockfish`).
 4. Run the script by typing and executing `bash makefish.sh`.
 
 ## Troubleshooting
@@ -191,7 +231,7 @@ fi
 
 # build the Stockfish executable
 make profile-build ARCH=${arch_cpu} COMP=mingw
-strip stockfish.exe
+make strip
 mv stockfish.exe ../../stockfish_${arch_cpu}.exe
 make clean 
 cd
