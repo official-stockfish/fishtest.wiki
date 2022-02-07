@@ -269,8 +269,8 @@ git clone https://github.com/official-stockfish/Stockfish.git
 cd Stockfish/src
 make -j build ARCH=armv8 CXX="zig c++ -target aarch64-linux-musl"
 
-# test with qemu
-qemu-aarch64 stockfish compiler
-qemu-aarch64 stockfish bench
+# test: qemu's magic at work
+stockfish compiler
+stockfish bench
 ```
 </details>
