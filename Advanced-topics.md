@@ -257,7 +257,7 @@ Here is a script to cross compile from a clean Ubuntu a static build of Stockfis
 
 ```bash
 # Use a clean Ubuntu to cross compile
-# a static build for aarch64 on Linux/Android
+# a static build for armv8 and armv7 on Linux/Android
 
 # one time configuration
 sudo apt update && sudo apt install -y make git
