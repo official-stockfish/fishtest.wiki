@@ -251,7 +251,7 @@ You can use Zig:
 * installing Zig with a [package manager](https://github.com/ziglang/zig/wiki/Install-Zig-from-a-Package-Manager) for your OS, or
 * unzipping the [Zig archive](https://ziglang.org/download/) (~50 Mbi) and setting the PATH for the shell with `export PATH=/home/username/zig:$PATH`
 
-Here is a script to cross compile a static build of Stockfish from a clean Ubuntu for an aarch64 CPU running on Linux or Android:
+Here is a script to cross compile from a clean Ubuntu a static build of Stockfish for an armv8 or armv7 CPU running on Linux or Android:
 
 <details><summary>click to view</summary>
 
@@ -264,13 +264,23 @@ sudo apt update && sudo apt install -y make git
 sudo snap install zig --classic --edge
 sudo apt install -y qemu-user
 
-# static build with musl libc
+# armv8 static build with musl libc
 git clone https://github.com/official-stockfish/Stockfish.git
 cd Stockfish/src
-make -j build ARCH=armv8 CXX="zig c++ -target aarch64-linux-musl"
+make -j build ARCH=armv8 COMP=gcc CXX="zig c++ -target aarch64-linux-musl"
 
 # test: qemu's magic at work
-stockfish compiler
-stockfish bench
+qemu-aarch64 stockfish compiler
+qemu-aarch64 stockfish bench
+
+# armv7 static build with musl libc
+# comment out "-latomic" flag in Makefile
+make clean
+make -j build ARCH=armv7 COMP=gcc CXX="zig c++ -target arm-linux--musleabihf"
+
+# test: qemu's magic at work
+qemu-arm stockfish compiler
+qemu-arm stockfish bench
+
 ```
 </details>
