@@ -77,7 +77,7 @@ ________________________________________________________________________________
 | 22/12/21 | [+85.61](https://tests.stockfishchess.org/tests/stats/61c2f921a66b89b0007fff35) | [5.52](https://tests.stockfishchess.org/tests/stats/61c2f921a66b89b0007fff35) | [+64.60](https://tests.stockfishchess.org/tests/stats/61c2f986a66b89b0007fff54) | [4.79](https://tests.stockfishchess.org/tests/stats/61c2f986a66b89b0007fff54) |
 | 10/01/22 | [+89.03](https://tests.stockfishchess.org/tests/stats/61dc7d27aad48d052737b7a4) | [5.67](https://tests.stockfishchess.org/tests/stats/61dc7d27aad48d052737b7a4) |
 | 29/01/22 | [+93.05](https://tests.stockfishchess.org/tests/stats/61f4f474f7fba9f1a4f17837) | [6.18](https://tests.stockfishchess.org/tests/stats/61f4f474f7fba9f1a4f17837) | [+76.78](https://tests.stockfishchess.org/tests/stats/61f4f485f7fba9f1a4f1783c) | [6.02](https://tests.stockfishchess.org/tests/stats/61f4f485f7fba9f1a4f1783c) |
-| 10/02/22 | [+100.85](https://tests.stockfishchess.org/tests/stats/620562ffd71106ed12a449a6) | [7.44](https://tests.stockfishchess.org/tests/stats/620562ffd71106ed12a449a6) |
+| 10/02/22 | [+100.85](https://tests.stockfishchess.org/tests/stats/620562ffd71106ed12a449a6) | [7.44](https://tests.stockfishchess.org/tests/stats/620562ffd71106ed12a449a6) | [+83.29](https://tests.stockfishchess.org/tests/stats/620822bed71106ed12a4af70) | [7.51](https://tests.stockfishchess.org/tests/stats/620822bed71106ed12a4af70)
 
 __________________________________________________________________________________________________________
 
