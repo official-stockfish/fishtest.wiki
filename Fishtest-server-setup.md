@@ -40,7 +40,7 @@
 
 ```bash
 #!/bin/bash
-# 220214
+# 220215
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -266,7 +266,7 @@ EOF
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
-${VENV}/bin/python3 -m pip install --upgrade pip setuptools~=60.8.2 wheel
+${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 cd ${HOME}/fishtest/server
 ${VENV}/bin/python3 -m pip install -e .
 EOF
@@ -562,7 +562,7 @@ git config user.name 'your_name'
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
-${VENV}/bin/python3 -m pip install --upgrade pip setuptools~=60.8.2 wheel
+${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 cd ${HOME}/fishtest/server
 ${VENV}/bin/python3 -m pip install -e .
 EOF
