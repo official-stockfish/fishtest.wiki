@@ -1,4 +1,4 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/1-uvfmYnGsZJK-dtsVwg46v0FXADKwwZm/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/1-x78wFM1SOyNfUnoT65zqGSmeXmV0ULm/view?usp=sharing).
 
 <div>Current Testing Criteria</div>
 
@@ -48,7 +48,7 @@ ________________________________________________________________________________
 
 ## Fishtest Progression
 
-[![Total](https://user-images.githubusercontent.com/64992190/155450227-c7171587-cc8a-418c-8748-f2acc5300289.png)](https://user-images.githubusercontent.com/64992190/155450227-c7171587-cc8a-418c-8748-f2acc5300289.png)
+[![Total](https://user-images.githubusercontent.com/64992190/155460008-f3308ba9-9a08-40b5-a216-d17cff9db608.png)](https://user-images.githubusercontent.com/64992190/155460008-f3308ba9-9a08-40b5-a216-d17cff9db608.png)
 __________________________________________________________________________________________________________
 Version Progression
 
