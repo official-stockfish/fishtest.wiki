@@ -1,19 +1,19 @@
-All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/104f11F8SQMf2G1KF08gY2-TmhL6ovaw4/view?usp=sharing).
+All of the information below has been generated from the results of tests performed on the [Fishtest](https://tests.stockfishchess.org/tests) framework. All data and graphs can be downloaded [here](https://drive.google.com/file/d/1064FOpwC5zS0YdZNZs-iZDmD9uXKNS9v/view?usp=sharing).
 
 <div>Current Testing Criteria</div>
 
-* `1 Thread` 60 seconds + 0.6 seconds for 60,000 games `21/11/2019 - current`
-* `8 Threads` 30 seconds + 0.3 seconds for 40,000 games `13/12/2018 - current`
-* [8moves_v3.pgn](https://github.com/official-stockfish/books/blob/master/8moves_v3.pgn.zip) opening book `09/11/2013 - current`
+* `1 Thread` 60 seconds + 0.6 seconds for 60,000 games `(21/11/2019 - current)`
+* `8 Threads` 30 seconds + 0.3 seconds for 40,000 games `(13/12/2018 - current)`
+* [8moves_v3.pgn](https://github.com/official-stockfish/books/blob/master/8moves_v3.pgn.zip) opening book `(09/11/2013 - current)`
 
 <details>
   <summary>Past Testing Criteria</summary>
 
-* `1 Thread` 60 seconds + 0.6 seconds for 40,000 games `02/01/2016 - 21/11/2019`
-* `1 Thread` 60 seconds + 0.5 seconds for 40,000 games `13/10/2013 - 02/01/2016`
-* `1 Thread` 60 seconds + 0.5 seconds for 20,000 games `04/03/2013 - 13/10/2013`
-* 8moves_GM.pgn opening book `10/04/13 - 01/11/13`
-* varied.bin opening book `04/03/13 - 07/04/13`
+* `1 Thread` 60 seconds + 0.6 seconds for 40,000 games `(02/01/2016 - 21/11/2019)`
+* `1 Thread` 60 seconds + 0.5 seconds for 40,000 games `(13/10/2013 - 02/01/2016)`
+* `1 Thread` 60 seconds + 0.5 seconds for 20,000 games `(04/03/2013 - 13/10/2013)`
+* 8moves_GM.pgn opening book `(10/04/13 - 01/11/13)`
+* varied.bin opening book `(04/03/13 - 07/04/13)`
 
 </details>
 
@@ -48,21 +48,24 @@ ________________________________________________________________________________
 
 ## Fishtest Progression
 
-[![Total](https://user-images.githubusercontent.com/64992190/155460008-f3308ba9-9a08-40b5-a216-d17cff9db608.png)](https://user-images.githubusercontent.com/64992190/155460008-f3308ba9-9a08-40b5-a216-d17cff9db608.png)
+[![Total](https://user-images.githubusercontent.com/64992190/156096901-f9bb1eff-9726-4b2c-919f-5489e5692f3a.png)](https://user-images.githubusercontent.com/64992190/156096901-f9bb1eff-9726-4b2c-919f-5489e5692f3a.png)
 __________________________________________________________________________________________________________
-Version Progression
+
+### Version Progression
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![Dailly1](https://user-images.githubusercontent.com/64992190/155398402-7a6736ec-9c5e-4580-b242-79368b8624b1.png)](https://user-images.githubusercontent.com/64992190/155398402-7a6736ec-9c5e-4580-b242-79368b8624b1.png) | [![Daily8](https://user-images.githubusercontent.com/64992190/155398492-992188c8-7891-479c-87cb-5e2363c62d98.png)](https://user-images.githubusercontent.com/64992190/155398492-992188c8-7891-479c-87cb-5e2363c62d98.png) |
+| [![Dailly1](https://user-images.githubusercontent.com/64992190/156107441-cd804e5e-2890-430f-a42a-e3a90d4b5349.png)](https://user-images.githubusercontent.com/64992190/156107441-cd804e5e-2890-430f-a42a-e3a90d4b5349.png) | [![Daily8](https://user-images.githubusercontent.com/64992190/156107480-cf424b23-83b4-4c37-826d-2be3ef690cd8.png)](https://user-images.githubusercontent.com/64992190/156107480-cf424b23-83b4-4c37-826d-2be3ef690cd8.png) |
 __________________________________________________________________________________________________________
-30 Day Average Progression
+
+### 30 Day Average
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
 | [![Thirty1](https://user-images.githubusercontent.com/64992190/155477024-66324b52-1e89-478b-83c0-f97fc98b3fef.png)](https://user-images.githubusercontent.com/64992190/155477024-66324b52-1e89-478b-83c0-f97fc98b3fef.png) | [![Thirty8](https://user-images.githubusercontent.com/64992190/155398614-b1bbe0fe-1c47-4a56-bcef-8d1725aaa7a7.png)](https://user-images.githubusercontent.com/64992190/155398614-b1bbe0fe-1c47-4a56-bcef-8d1725aaa7a7.png) |
 __________________________________________________________________________________________________________
-Draw Percentage vs Elo
+
+### Draw Percentage vs Elo
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
@@ -72,7 +75,7 @@ ________________________________________________________________________________
 ## Fishtest History
 
 <details>
-  <summary><code>Stockfish 3 Development 01/03/13 - 30/04/13</code></summary><br />
+  <summary><code>Stockfish 3 Development (01/03/13 - 30/04/13)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -94,7 +97,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 4 Development 30/04/13 - 20/08/13</code></summary><br />
+  <summary><code>Stockfish 4 Development (30/04/13 - 20/08/13)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -113,7 +116,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish DD Development 20/08/13 - 29/11/13</code></summary><br />
+  <summary><code>Stockfish DD Development (20/08/13 - 29/11/13)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -148,7 +151,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 5 Development 29/11/13 - 31/05/14</code></summary><br />
+  <summary><code>Stockfish 5 Development (29/11/13 - 31/05/14)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -179,7 +182,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 6 Development 31/05/14 - 27/01/15</code></summary><br />
+  <summary><code>Stockfish 6 Development (31/05/14 - 27/01/15)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -203,7 +206,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 7 Development 27/01/15 - 02/01/16</code></summary><br />
+  <summary><code>Stockfish 7 Development (27/01/15 - 02/01/16)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -223,7 +226,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 8 Development 02/01/16 - 01/11/16</code></summary><br />
+  <summary><code>Stockfish 8 Development (02/01/16 - 01/11/16)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -241,7 +244,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 9 Development 01/11/16 - 31/01/18</code></summary><br />
+  <summary><code>Stockfish 9 Development (01/11/16 - 31/01/18)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -261,7 +264,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 10 Development 31/01/18 - 29/11/18</code></summary><br />
+  <summary><code>Stockfish 10 Development (31/01/18 - 29/11/18)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` |
 |:------:|-----------|------------|
@@ -303,7 +306,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 11 Development 29/11/18 - 17/01/20</code></summary><br />
+  <summary><code>Stockfish 11 Development (29/11/18 - 17/01/20)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` | `8 Threads` |
 |:------:|-----------|------------|-------------|
@@ -343,7 +346,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 12 Development 17/01/20 - 02/09/20</code></summary><br />
+  <summary><code>Stockfish 12 Development (17/01/20 - 02/09/20)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` | `8 Threads` |
 |:------:|-----------|------------|-------------|
@@ -371,7 +374,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 13 Development 02/09/20 - 18/02/21</code></summary><br />
+  <summary><code>Stockfish 13 Development (02/09/20 - 18/02/21)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` | `8 Threads` |
 |:------:|-----------|------------|-------------|
@@ -391,7 +394,7 @@ ________________________________________________________________________________
 </details>
 
 <details>
-  <summary><code>Stockfish 14 Development 18/02/21 - 02/07/21</code></summary><br />
+  <summary><code>Stockfish 14 Development (18/02/21 - 02/07/21)</code></summary><br />
 
 | `Date` | `Version` | `1 Thread` | `8 Threads` |
 |:------:|-----------|------------|-------------|
@@ -412,13 +415,11 @@ ________________________________________________________________________________
 
 There are several pages on the web run by chess engine fans. Some collect progress of Stockfish over previous stable versions and development builds. Some compare Stockfish progress to other chess engines. Here is a collection of some useful links in that regard.
 
-[Next Chess Move](https://nextchessmove.com/dev-builds)<br />
-[CCRL Blitz](http://ccrl.chessdom.com/ccrl/404/)<br />
-[CCRL 40/2 FRC](http://ccrl.chessdom.com/ccrl/404FRC/)<br />
-[CCRL 40/15](http://ccrl.chessdom.com/ccrl/4040/)<br />
-[Ipman Chess](http://ipmanchess.yolasite.com)<br />
-[Ipman Chess - Stockfish Bench Results](http://ipmanchess.yolasite.com/amd--intel-chess-bench-stockfish.php)<br />
-[SPCC - Stockfish Testing](http://www.sp-cc.de)<br />
-[SPCC - Stockfish Regression Testing](https://www.sp-cc.de/stockfish-regression.htm)<br />
-[FastGMs Rating Lists (FGRL)](http://www.fastgm.de/60-0.60.html)
+* [Next Chess Move (NCM)](https://nextchessmove.com/dev-builds)<br />
+* [Computer Chess Rating Lists (CCRL)](https://ccrl.chessdom.com/)<br />
+* [FastGMs Rating Lists (FGRL)](http://www.fastgm.de/)<br />
+* [Ipman Chess](http://ipmanchess.yolasite.com/)<br />
+* [Ipman Chess - Stockfish Bench](http://ipmanchess.yolasite.com/amd--intel-chess-bench-stockfish.php)<br />
+* [Stefan Pohl Computer Chess (SPCC)](https://www.sp-cc.de/)<br />
+* [Stefan Pohl Computer Chess (SPCC) - Stockfish Regression Testing](https://www.sp-cc.de/stockfish-regression.htm)
 __________________________________________________________________________________________________________
