@@ -5,9 +5,10 @@ Read [[Running the worker: overview]] before installing the worker.
 ## Minimal worker setup
 
 To run the worker on Ubuntu 20.04 install the required packages and clone fishtest with git:
+
 ```
 sudo apt update
-sudo apt install -y python3 python3-pip python3-requests git build-essential && pip3 install updater
+sudo apt install --yes python3 python3-pip python3-requests git build-essential && pip3 install updater
 git clone https://github.com/glinscott/fishtest.git
 ```
 Run the worker with:
