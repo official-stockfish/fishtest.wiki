@@ -73,15 +73,6 @@ ________________________________________________________________________________
 | [![DvE1](https://user-images.githubusercontent.com/64992190/159162758-1f124d33-69fe-42b4-8399-60f0f6228020.png)](https://user-images.githubusercontent.com/64992190/159162758-1f124d33-69fe-42b4-8399-60f0f6228020.png) | [![DvE8](https://user-images.githubusercontent.com/64992190/159162770-3b594db5-0eef-4aee-8820-8049766846ab.png)](https://user-images.githubusercontent.com/64992190/159162770-3b594db5-0eef-4aee-8820-8049766846ab.png) |
 __________________________________________________________________________________________________________
 
-## Mate Finding Effectiveness
-
-These results are based on 6566 mate problems in [ChestUCI_23102018.epd](https://drive.google.com/file/d/10Vjl_iWoXBlbofRNV0gl3NFr1mHnqQ4Y/view?usp=sharing). This captures Stockfish's ability to effectively find mate given 1 million nodes per position. Additional information can be found at [matetrack](https://github.com/vondele/matetrack).
-
-| `Recent` | `Total` |
-|:----------:|:-----------:|
-| [![MatesRecent](https://user-images.githubusercontent.com/64992190/159202755-ad94a2f3-4de0-46f9-ab1a-39893b1a2d5c.png)](https://user-images.githubusercontent.com/64992190/159202755-ad94a2f3-4de0-46f9-ab1a-39893b1a2d5c.png) | [![MatesTotal](https://user-images.githubusercontent.com/64992190/159201808-97673beb-1202-4745-8656-282440a21327.png)](https://user-images.githubusercontent.com/64992190/159201808-97673beb-1202-4745-8656-282440a21327.png) |
-__________________________________________________________________________________________________________
-
 ## Fishtest History
 
 <details>
@@ -432,4 +423,5 @@ There are several pages on the web run by chess engine fans. Some collect progre
 * [FastGMs Rating Lists (FGRL)](http://www.fastgm.de)<br />
 * [Ipman Chess](http://ipmanchess.yolasite.com)<br />
 * [Stefan Pohl Computer Chess (SPCC)](https://www.sp-cc.de)
+* [Stockfish Mate Finding Effectiveness](https://github.com/vondele/matetrack)
 __________________________________________________________________________________________________________
