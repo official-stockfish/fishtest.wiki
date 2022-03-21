@@ -418,10 +418,10 @@ ________________________________________________________________________________
 
 There are several pages on the web run by chess engine fans. Some collect progress of Stockfish over previous stable versions and development builds. Some compare Stockfish progress to other chess engines. Here is a collection of some useful links in that regard.
 
-* [Next Chess Move (NCM)](https://nextchessmove.com/dev-builds)<br />
-* [Computer Chess Rating Lists (CCRL)](https://ccrl.chessdom.com)<br />
-* [FastGMs Rating Lists (FGRL)](http://www.fastgm.de)<br />
-* [Ipman Chess](http://ipmanchess.yolasite.com)<br />
+* [Computer Chess Rating Lists (CCRL)](https://ccrl.chessdom.com)
+* [FastGMs Rating Lists (FGRL)](http://www.fastgm.de)
+* [Ipman Chess](http://ipmanchess.yolasite.com)
+* [Next Chess Move (NCM)](https://nextchessmove.com/dev-builds)
 * [Stefan Pohl Computer Chess (SPCC)](https://www.sp-cc.de)
 * [Stockfish Mate Finding Effectiveness](https://github.com/vondele/matetrack)
 __________________________________________________________________________________________________________
