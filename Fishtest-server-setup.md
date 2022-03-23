@@ -40,7 +40,7 @@
 
 ```bash
 #!/bin/bash
-# 220215
+# 220322
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -215,7 +215,7 @@ EOF0
 EOF
 
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.8.12"
+python_ver="3.8.13"
 git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
@@ -231,9 +231,11 @@ apt install -y mongodb-org
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 1.50
+#      cacheSizeGB: 1.25
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.50/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.25/' /etc/mongod.conf
+# set the free cloud monitoring
+sed -i 's/^#sharding:/#sharding:\n\ncloud:\n  monitoring:\n    free:\n      state: on/' /etc/mongod.conf
 
 # setup logrotate for mongodb
 sed -i '/^  logAppend: true/a\  logRotate: reopen' /etc/mongod.conf
