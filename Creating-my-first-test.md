@@ -96,6 +96,13 @@ Enjoy the power of fishtest for making progress!
 
 ### Tuning with SPSA
 
+The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm used in fishtest can be (extremely) simplified in these two steps:
+ - **evaluation step**: playing a mini match using 2 values of the parameter to be optimized:
+   - `parameter_value + ck`
+   - `parameter_value - ck`
+ - **update step**: updating the parameter according to the mini match result:
+   - `parameter_value = parameter_value + ck * rk * (wins - losses)`
+
 1. In terminal, browse to the Stockfish folder
 2. Create a branch for your work `git checkout -b my_tuning_branch`
 3. Remove `const` qualifiers from the variables in the source code that you want to tune.
