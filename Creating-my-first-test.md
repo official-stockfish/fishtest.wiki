@@ -96,10 +96,10 @@ Enjoy the power of fishtest for making progress!
 
 ### Tuning with SPSA
 The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm implementation in fishtest can be (extremely) simplified in these two steps:
- - **evaluation step**: playing a mini match using 2 different values of the parameter to be optimized:
+ - **evaluation step**: play a mini match using 2 different values of the parameter to be optimized:
    - `parameter_value + ck`
    - `parameter_value - ck`
- - **update step**: updating the parameter according to the mini match result:
+ - **update step**: update the parameter according to the mini match result:
    - `parameter_value = parameter_value + (ck * rk) * (wins - losses)`
 
 The coefficients have these meanings:
