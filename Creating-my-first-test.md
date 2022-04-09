@@ -95,13 +95,27 @@ Elo measurements will be done as part of the usual progression/regression tests,
 Enjoy the power of fishtest for making progress!
 
 ### Tuning with SPSA
-
+#### SPSA algorithm
 The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm used in fishtest can be (extremely) simplified in these two steps:
  - **evaluation step**: playing a mini match using 2 values of the parameter to be optimized:
    - `parameter_value + ck`
    - `parameter_value - ck`
  - **update step**: updating the parameter according to the mini match result:
    - `parameter_value = parameter_value + ck * rk * (wins - losses)`
+
+The coefficients have these meaning:
+ - `ck`: variation applied to the `parameter_value` to detect the right direction of the update
+ - `ck * rk`: fraction of `ck` used to update the `parameter_value`
+
+The coefficients values decrease with the number of iterations (1 iteration = 2 games) in order to have bigger updates of the parameter_value at the start of the SPSA tuning and to settle to a final value at the end of the tuning: 
+```
+ck = c0 / (1 + k)**gamma
+ak = a0 / (A + 1 + k)**alpha
+rk = ak / ck**2
+```
+Please mind that the fishtest new SPSA test page asks for the **final values** of `ck` and `rk` (i.e. when `k=total_games/2`)
+
+#### Coding for SPSA
 
 1. In terminal, browse to the Stockfish folder
 2. Create a branch for your work `git checkout -b my_tuning_branch`
@@ -185,7 +199,7 @@ The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_ap
 1. Go to https://tests.stockfishchess.org/tests/run
 1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. For search parameters, normal TC tuning is usually preferred.
 1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using nodestimes, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The nodestime games will usually finish long before the time is up.
-1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter, initial value, minimum, maximum, ck value, rk value` in that order. Here you can also make manual changes to min and max values for parameters. 
+1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter name, initial value, minimum, maximum, ck final value, rk final value` in that order. Here you can also make manual changes to min and max values for parameters. 
 1. **A good tune run exhibits a significant change in the tuned values while minimizing random change.** As a general rule, tuning many values at once (like a PSQT table) generates random change; while values which are only rarely used to score a position can have a hard time moving at all. Tweaking the ck value often helps to get a better result, with a higher ck forcing value change and a lower one reducing random change.
 
  Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0 and empty intervals are not tuned.
