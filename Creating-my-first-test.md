@@ -103,7 +103,7 @@ The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_ap
  - **update step**: updating the parameter according to the mini match result:
    - `parameter_value = parameter_value + ck * rk * (wins - losses)`
 
-The coefficients have these meaning:
+The coefficients have these meanings:
  - `ck`: variation applied to the `parameter_value` to detect the right direction of the update
  - `ck * rk`: fraction of `ck` used to update the `parameter_value`
 
