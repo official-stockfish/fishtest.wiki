@@ -115,7 +115,7 @@ rk = ak / ck**2
 ```
 Please mind that the fishtest page for a new SPSA test asks for the **final values** of `ck` and `rk` (i.e. when `k=total_games/2`).
 
-#### Coding for SPSA
+#### Prepare the code for SPSA
 
 1. In terminal, browse to the Stockfish folder
 2. Create a branch for your work `git checkout -b my_tuning_branch`
