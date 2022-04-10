@@ -95,6 +95,7 @@ Elo measurements will be done as part of the usual progression/regression tests,
 Enjoy the power of fishtest for making progress!
 
 ### Tuning with SPSA
+#### SPSA implementation in fishtest
 The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm implementation in fishtest can be (extremely) simplified in these two steps:
  - **evaluation step**: play a mini match using 2 different values of the parameter to be optimized:
    - `parameter_value + ck`
@@ -104,7 +105,7 @@ The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_ap
 
 The coefficients have these meanings:
  - `ck`: variation applied to the `parameter_value` to detect the right direction of the update
- - `ck * rk`: fraction of `ck` used to update the `parameter_value`
+ - `rk`: fraction of `ck` used to update the `parameter_value`
 
 The coefficients values decrease with the number of iterations (1 iteration = 2 games played) in order to have bigger updates of the `parameter_value` at the start of the tuning and to settle to a final value at the end of the tuning: 
 ```
