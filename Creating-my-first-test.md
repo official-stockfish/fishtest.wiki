@@ -106,13 +106,13 @@ The coefficients have these meanings:
  - `ck`: variation applied to the `parameter_value` to detect the right direction of the update
  - `ck * rk`: fraction of `ck` used to update the `parameter_value`
 
-The coefficients values decrease with the number of iterations (1 iteration = 2 games) in order to have bigger updates of the parameter_value at the start of the tuning and to settle to a final value at the end of the tuning: 
+The coefficients values decrease with the number of iterations (1 iteration = 2 games played) in order to have bigger updates of the `parameter_value` at the start of the tuning and to settle to a final value at the end of the tuning: 
 ```
 ck = c0 / (1 + k)**gamma
 ak = a0 / (A + 1 + k)**alpha
 rk = ak / ck**2
 ```
-Please mind that the fishtest page for a new SPSA test asks for the **final values** of `ck` and `rk` (i.e. when `k=total_games/2`).
+Please mind that the fishtest page for a new SPSA test asks for the **final values** of `ck` and `rk` (i.e. when `k=total_games/2-1`).
 
 #### Prepare the code for SPSA
 
