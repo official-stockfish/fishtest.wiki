@@ -96,24 +96,32 @@ Enjoy the power of fishtest for making progress!
 
 ### Tuning with SPSA
 #### SPSA algorithm in fishtest
-The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm implementation in fishtest can be (extremely) simplified in these two steps:
+The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm implementation in fishtest can be (extremely) simplified in a loop based on these two steps:
  - **evaluation step**: play a mini match using 2 different values of the parameter to be optimized:
-   - `parameter_value + ck`
    - `parameter_value - ck`
+   - `parameter_value + ck`
  - **update step**: update the parameter according to the mini match result:
    - `parameter_value = parameter_value + (ck * rk) * (wins - losses)`
 
-The coefficients have these meanings:
- - `ck`: variation applied to the `parameter_value` to detect the right direction of the update
- - `rk`: fraction of `ck` used to update the `parameter_value`
+Where:
+ - `ck`: is the variation applied to the `parameter_value` to detect the right direction of the update from the mini match result. The value must be large enough to have a measurable Elo difference during the mini match
+ - `rk`: is the fraction of `ck` used to update the `parameter_value`
 
-The coefficients values decrease with the number of iterations (1 iteration = 2 games played) in order to have bigger updates of the `parameter_value` at the start of the tuning and to settle to a final value at the end of the tuning: 
+`ck` and `rk` decrease with the number of iterations (1 iteration = 2 games played) in order to have bigger updates of the `parameter_value` at the start of the tuning and to settle to a final value at the end of the tuning: 
 ```
 ck = c0 / (1 + k)**gamma
 ak = a0 / (A + 1 + k)**alpha
 rk = ak / ck**2
 ```
-Please mind that the fishtest page for a new SPSA test asks for the **final values** of `ck` and `rk` (i.e. when `k=total_games/2-1`).
+The fishtest page for a new SPSA test requires for each parameter:
+- the starting value of `parameter_value`
+- the clipping `min` value of `parameter_value` and `parameter_value - ck`
+- the clipping `max` value of `parameter_value` and `parameter_value + ck`
+- the final value of `ck` (i.e. when `k = total_games / 2 - 1`)
+- the final value of `rk` (i.e. when `k = total_games / 2 - 1`)
+
+The clipping `min` and `max` must create the largest possible range of values in which the parameter makes sense. It's just a safety net, because the clipping reduces the Elo sensitivity during the mini match.
+Set a smaller `rk` value to limit the evolution range for a parameter. 
 
 #### Prepare the code for SPSA
 
