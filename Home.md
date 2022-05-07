@@ -25,6 +25,7 @@ Or you could contribute to improve the server itself ([Fishtest](https://github.
 
 * [[Fishtest FAQ]]
 * [[Creating my first test]]
+* [[Stockfish: the missing menu]]
 * [[Building stockfish on Windows]]
 * [[Advanced topics]]
 * [[Cross compiling Stockfish for Android on Windows and Linux]]
