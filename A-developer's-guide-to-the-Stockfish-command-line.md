@@ -1,3 +1,4 @@
+Copy and paste from the PR [official-stockfish/Stockfish#4009](https://github.com/official-stockfish/Stockfish/pull/4009) by [@jrosengarden](https://github.com/jrosengarden).
 ```
 ./stockfish --dont-panic
 
