@@ -1,5 +1,5 @@
 ```
-./stockfish --help
+./stockfish --dont-panic
 
 -----UCI COMMANDS-----
 quit            exit stockfish
@@ -24,7 +24,7 @@ See the following for a full UCI protocol discussion:
 
 
 ```
-./stockfish --help <uci_cmd>
+./stockfish --dont-panic <uci_cmd>
 
 [quit]
 quit the program as soon as possible
