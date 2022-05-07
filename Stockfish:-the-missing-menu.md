@@ -84,7 +84,6 @@ not influence the search.
 
 The following are the parameters and their associated values
 
-
 [go parameters]
 
 * searchmoves <move1> .... <movei>
