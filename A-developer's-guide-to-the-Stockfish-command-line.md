@@ -1,4 +1,7 @@
 Copy and paste from the PR [official-stockfish/Stockfish#4009](https://github.com/official-stockfish/Stockfish/pull/4009) by [@jrosengarden](https://github.com/jrosengarden).
+Full UCI protocol description at http://wbec-ridderkerk.nl/html/UCIProtocol.html
+
+### List of UCI commands supported by Stockfish
 ```
 ./stockfish --dont-panic
 
@@ -18,12 +21,9 @@ eval            display current NNUE evaluation
 compiler        display info re:compiler used for this installation of stockfish
 export_net      save current stockfish neural network to file
 position        set up position in festering or use startups
-
-See the following for a full UCI protocol discussion:
-   http://wbec-ridderkerk.nl/html/UCIProtocol.html
 ```
 
-
+### Description of UCI commands supported by Stockfish
 ```
 ./stockfish --dont-panic <uci_cmd>
 
