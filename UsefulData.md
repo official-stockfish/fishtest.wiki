@@ -12,11 +12,13 @@ Upper and lower bounds represent value with maximum error.
 Full data with values https://docs.google.com/spreadsheets/d/1R_eopD8_ujlBbt_Q0ygZMvuMsP1sc4UyO3Md4qL1z5M/edit#gid=1878521689
 
 ## Depth vs. TC
+
+2022 results:
+<img src="https://user-images.githubusercontent.com/4202567/168147914-080ed9f6-2ee2-4d5d-88d5-64ee7174d10a.png" width="800">
+
+2018 results:
 <img src="https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png" width="800">
 
-roughly speaking completedDepth is ~16 at STC, and ~21 at LTC around move 25.
-
-Obviously, this depends a bit on hardware, and the variance is pretty large (sigma=+-3)
 
 ## Elo change with respect to TC
 
