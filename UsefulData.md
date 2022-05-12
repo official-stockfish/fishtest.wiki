@@ -13,8 +13,7 @@ Full data with values https://docs.google.com/spreadsheets/d/1R_eopD8_ujlBbt_Q0y
 
 ## Depth vs. TC
 newer and older results showing the average depth for games at fishtest conditions
-
-<img src="https://user-images.githubusercontent.com/4202567/168147914-080ed9f6-2ee2-4d5d-88d5-64ee7174d10a.png" width="800">
+<img src="https://user-images.githubusercontent.com/4202567/168156802-aafbe691-d1ad-4b7b-90c1-2a971e59f9df.png" width="800">
 
 <img src="https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png" width="800">
 
