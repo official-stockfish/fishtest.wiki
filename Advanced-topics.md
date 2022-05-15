@@ -306,12 +306,6 @@ git clone https://github.com/official-stockfish/Stockfish.git
 cd Stockfish/src
 make -j build ARCH=armv8 COMP=gcc CXX="zig c++ -target aarch64-linux-musl"
 mv stockfish.exe stockfish_armv8
-
-# armv7 static build with musl libc
-# comment out "-latomic" flag in Makefile
-make clean
-make -j build ARCH=armv7 COMP=gcc CXX="zig c++ -target arm-linux-musleabihf"
-mv stockfish.exe stockfish_armv7
 ```
 </details>
 
