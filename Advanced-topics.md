@@ -286,3 +286,34 @@ qemu-arm stockfish bench
 
 ```
 </details>
+
+Here is a script to cross compile from a msys2 a static build of Stockfish for an armv8 or armv7 CPU running on Linux or Android:
+
+<details><summary>click to view</summary>
+
+```bash
+# Use msys2 to cross compile
+# a static build for armv8 and armv7 on Linux/Android
+
+# one time configuration
+pacman -S --noconfirm --needed unzip make git wget
+wget https://ziglang.org/builds/zig-windows-x86_64-0.10.0-dev.2220+802f22073.zip
+unzip zig-windows-x86_64-0.10.0-dev.2220+802f22073.zip
+PATH=${HOME}/zig-windows-x86_64-0.10.0-dev.2220+802f22073:${PATH}
+
+# armv8 static build with musl libc
+git clone https://github.com/official-stockfish/Stockfish.git
+cd Stockfish/src
+make -j build ARCH=armv8 COMP=gcc CXX="zig c++ -target aarch64-linux-musl"
+mv stockfish.exe stockfish_armv8
+
+# armv7 static build with musl libc
+# comment out "-latomic" flag in Makefile
+make clean
+make -j build ARCH=armv7 COMP=gcc CXX="zig c++ -target arm-linux-musleabihf"
+mv stockfish.exe stockfish_armv7
+```
+</details>
+
+
+
