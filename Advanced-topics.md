@@ -253,7 +253,7 @@ You can use Zig:
 
 Note: `snap` does not work on WSL, download the archive. 
 
-Here is a script to cross compile from a clean Ubuntu a static build of Stockfish for an armv8 or armv7 CPU running on Linux or Android:
+Here is a script to cross compile from a clean Ubuntu a static build of Stockfish targeting an armv8 or armv7 CPU running on Linux or Android:
 
 <details><summary>click to view</summary>
 
@@ -287,7 +287,7 @@ qemu-arm stockfish bench
 ```
 </details>
 
-Here is a script to cross compile from a msys2 a static build of Stockfish for an armv8 or armv7 CPU running on Linux or Android:
+Here is a script to cross compile from a msys2 msys/mingw-w64 shell a static build of Stockfish targeting an armv8 or armv7 CPU running on Linux or Android:
 
 <details><summary>click to view</summary>
 
@@ -296,10 +296,10 @@ Here is a script to cross compile from a msys2 a static build of Stockfish for a
 # a static build for armv8 and armv7 on Linux/Android
 
 # one time configuration
-pacman -S --noconfirm --needed unzip make git wget
+pacman -S --noconfirm --needed git make unzip
 wget https://ziglang.org/builds/zig-windows-x86_64-0.10.0-dev.2220+802f22073.zip
 unzip zig-windows-x86_64-0.10.0-dev.2220+802f22073.zip
-PATH=${HOME}/zig-windows-x86_64-0.10.0-dev.2220+802f22073:${PATH}
+PATH=$(pwd)/zig-windows-x86_64-0.10.0-dev.2220+802f22073:${PATH}
 
 # armv8 static build with musl libc
 git clone https://github.com/official-stockfish/Stockfish.git
@@ -308,6 +308,3 @@ make -j build ARCH=armv8 COMP=gcc CXX="zig c++ -target aarch64-linux-musl"
 mv stockfish.exe stockfish_armv8
 ```
 </details>
-
-
-
