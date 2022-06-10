@@ -61,7 +61,7 @@ python3 worker.py [<username> <password>] [-h] [-P <URL protocol>] [-n <URL doma
 -p / --port           PORT         : port of fishtest server URL (number, default: 443)
 -c / --concurrency    CONCURRENCY  : the number of core allocated to the worker (number or string {MAX; expression}, default: 3, MAX to use all cores)
 -m / --max_memory     MAX_MEMORY   : memory used by the worker (number or string {MAX; expression}, default: system memory/2 expressed in MB)
--u / --uuid_prefix    UUID_PREFIX  : initial part of the UUID of the worker (alphanumeric string with length>1, default: _hw to use internal algorithm)
+-u / --uuid_prefix    UUID_PREFIX  : first part of the worker UUID (string {_hw; alphanumeric with length>1), default: _hw, _hw to use internal algorithm)
 -t / --min_threads    MIN_THREADS  : minimum number of thread that a test must have to be assigned to the worker (number, default: 1)
 -f / --fleet          FLEET        : stop the worker when fishtest has no task to do (boolean, default: False)
 -C / --compiler       COMPILER     : compiler used to build binaries (string {g++; clang++}, default: g++)
