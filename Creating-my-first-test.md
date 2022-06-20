@@ -300,8 +300,8 @@ Among parameter tweaks a special sub-case is the so called **union patch** or **
 
 These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
 
-1. STC: SPRT<-2.5, 0.5>
-1. LTC: SPRT<-2.5, 0.5>
+1. STC: SPRT<-2.25, 0.25>
+1. LTC: SPRT<-2.25, 0.25>
 
 
 ### Non-functional changes
@@ -318,7 +318,7 @@ Code refactoring and non-functional simplifications are a very wide family of pa
 
 Anything not fitting the above small cleanup category should typically be tested on fishtest, unless the code is not really exercised on fishtest (e.g. syzygy) and doesn't change bench. This approach verifies code correctness (no crashes), and makes sure there are no unexpected side effects or slowdowns.
 
-* Regression tests will be SPRT<-2.5, 0.5> for STC and LTC or exceptionally other SPRT bounds according to maintainer judgement.
+* Regression tests will be SPRT<-2.25, 0.25> for STC and LTC or exceptionally other SPRT bounds according to maintainer judgement.
 * Rejects are always possible if the patch is worse than the original
 
 These kind of patches, although very important for long term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgement by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo winning idea.
