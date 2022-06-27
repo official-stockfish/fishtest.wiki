@@ -1,4 +1,4 @@
-Fishtest uses [cutechess-cli](https://github.com/cutechess/cutechess), a command-line chess game manager. To maximize the compatibility with the workers running fishtest, use these instructions to build `cutechess-cli.exe` static on Windows and `cutechess-cli` with Qt5 static on Linux. The building process requires some time.
+Fishtest uses [cutechess-cli](https://github.com/cutechess/cutechess), a command-line chess game manager. To maximize the compatibility with the workers running fishtest, use these instructions to build a static `cutechess-cli` binary for Windows and Linux. The building process requires some time, specially on Linux.
 
 ## Running cutechess 
 
@@ -85,54 +85,75 @@ zip -j9 ../cutechess-cli-win-64bit.zip COPYING projects/cli/cutechess-cli.exe
 </details>
 
 ## Linux
-Use Ubuntu 14.04 (32 bit and 64 bit) to build cutechess-cli for fishtest, in order to link the older versions of shared libraries. cutechess-cli tested working with several Linux distro (Ubuntu, CentOS, Debian, Fedora, OpenSuse, Arch, Gentoo, Clear Linux) and Windows Subsystem for Linux (Ubuntu, Debian, OpenSuse).
+Use Alpine (tested with version 3.16) to build `cutechess-cli` for fishtest, at example with a `lxd/lxc` container on Ubuntu:
+```bash
+sudo lxd init    # run once, accept all defaults
+lxc launch images:alpine/3.16 alp
+lxc file push make_cute.sh alp/root/make_cute.sh
+lxc exec alp -- sh -ic "sh make_cute.sh > out &"
+lxc exec alp -- tail -f out
+lxc file pull alp/root/cutechess-cli-linux-64bit.zip cutechess-cli-linux-64bit.zip
+lxc delete -f alp
+# for 32 bit use:
+# lxc launch images:alpine/3.16/i386 alp
+# lxc file pull alp/root/cutechess-cli-linux-32bit.zip cutechess-cli-linux-32bit.zip
+```
 
 Write and start this script:
 <details><summary>click to view</summary>
 
 ```bash
-#!/bin/bash
-# sudo bash make_cute.sh
+#!/bin/sh
+# sudo sh make_cute.sh
+# https://wiki.qt.io/Building_Qt_6_from_Git
 # https://wiki.qt.io/Building_Qt_5_from_Git
 # http://doc.qt.io/qt-5/linux-deployment.html
+# https://github.com/qt/qt5
 
 n_jobs=6
+base_path=${PWD}
+qt_source=${base_path}/qt5
+qt_build=${base_path}/qt5-build
+qt_install=/opt/qt5-static
+cute_source=${base_path}/cutechess
 
-# update and install packages
-apt update && apt full-upgrade -y
-sudo apt-get -y build-dep qt5-default
-apt install -y '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev
-apt install -y build-essential perl python git zip
+mkdir -p ${qt_source}
+mkdir -p ${qt_build}
+mkdir -p ${qt_install}
+mkdir -p ${cute_source}
 
-# build Qt5 static
-git clone https://code.qt.io/qt/qt5.git
-cd qt5
-git checkout 5.10
+apk add --update perl python3 git zip make g++ linux-headers mesa-dev
+
+# build Qt static
+git clone https://code.qt.io/qt/qt5.git ${qt_source}
+cd ${qt_source}
+git checkout v5.15.5-lts-lgpl
 perl init-repository --module-subset=default,-qtwebengine
-mkdir /opt/qt5-static
-./configure -static -release -opensource -confirm-license -prefix /opt/qt5-static -nomake examples -nomake tests -nomake tools -skip qtwebengine -no-icu
+cd ${qt_build}
+${qt_source}/configure -static -release -opensource -confirm-license -prefix ${qt_install} -nomake examples -nomake tests -nomake tools
+
 make -j ${n_jobs}
 make -j ${n_jobs} install
 
-# build cutechess-cli and cutechess
-cd
-git clone https://github.com/cutechess/cutechess.git
-cd cutechess
+# build cutechess-cli
+git clone https://github.com/cutechess/cutechess.git ${cute_source}
+cd ${cute_source}
 
 # checkout the latest tag
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git checkout $tag -b latest
-
-# comment out the Qt version check
-sed -i '1,4{s/^/##/}' cutechess.pro
-
+git checkout ${tag} -b latest
 git log --oneline -n 5 > ../cutechess.git.log
-/opt/qt5-static/bin/qmake -config release
+
+# skip gui build
+sed -i "/SUBDIRS =/c\SUBDIRS = lib cli" projects/projects.pro
+sed -i "/gui.depends/d" projects/projects.pro
+
+${qt_install}/bin/qmake "QMAKE_LFLAGS += -static"
+
 make -j ${n_jobs}
 strip projects/cli/cutechess-cli
-strip projects/gui/cutechess
-zip -j9 ../cutechess-cli-linux-$(getconf LONG_BIT)bit.zip COPYING projects/cli/cutechess-cli
+zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip COPYING projects/cli/cutechess-cli
 ```
 </details>
 
@@ -151,44 +172,68 @@ _test_cute () {
 echo ${1} ${2}
 lxc launch ${1} c000
 lxc file push ${2}/cutechess-cli c000/root/cutechess-cli
-[[ -z ${3} ]] || lxc exec c000 -- bash -c "${3}"
+[[ -z ${3} ]] || lxc exec c000 -- sh -ic "${3}"
 lxc exec c000 -- ldd cutechess-cli
 lxc exec c000 -- ./cutechess-cli --version
 lxc delete -f c000
 }
 
+_test_cute images:almalinux/8 64
+_test_cute images:almalinux/9 64
+
+_test_cute images:alpine/3.13 64
+_test_cute images:alpine/3.14 64
+_test_cute images:alpine/3.15 64
+_test_cute images:alpine/3.16 64
+_test_cute images:alpine/edge 64
+
+_test_cute images:archlinux 64
+
+_test_cute images:centos/8-Stream 64
+_test_cute images:centos/9-Stream 64
+
+_test_cute images:debian/9 64
+_test_cute images:debian/10 64
+_test_cute images:debian/11 64
+_test_cute images:debian/12 64
+_test_cute images:debian/sid 64
+
+_test_cute images:fedora/34 64
+_test_cute images:fedora/35 64
+_test_cute images:fedora/36 64
+
+_test_cute images:gentoo/systemd 64
+
+_test_cute images:opensuse/15.3 64
+_test_cute images:opensuse/15.4 64
+_test_cute images:opensuse/tumbleweed 64
+
 _test_cute ubuntu:14.04 64
 _test_cute ubuntu:16.04 64
 _test_cute ubuntu:18.04 64
 _test_cute ubuntu:20.04 64
+_test_cute ubuntu:22.04 64
 
-_test_cute images:centos/6 64
-_test_cute images:centos/7 64
-_test_cute images:centos/8 64
+_test_cute images:voidlinux 64
+_test_cute images:voidlinux/musl 64
 
-_test_cute images:archlinux 64
+_test_cute images:alpine/3.13/i386 32
+_test_cute images:alpine/3.14/i386 32
+_test_cute images:alpine/3.15/i386 32
+_test_cute images:alpine/3.16/i386 32
+_test_cute images:alpine/edge/i386 32
 
-_test_cute images:opensuse/15.1 64
-_test_cute images:opensuse/15.2 64
+_test_cute images:debian/9/i386 32
+_test_cute images:debian/10/i386 32
+_test_cute images:debian/11/i386 32
+_test_cute images:debian/12/i386 32
+_test_cute images:debian/sid/i386 32
 
-# debian requires libglib2.0-dev
-cmd_str="apt update && apt install -y libglib2.0-dev"
-_test_cute images:debian/9 64 "${cmd_str}"
-_test_cute images:debian/10 64 "${cmd_str}"
-_test_cute images:debian/11 64 "${cmd_str}"
-
-# gentoo requires libglib2.0-dev
-cmd_str="emerge dev-libs/glib"
-_test_cute images:gentoo 64 "${cmd_str}"
-
-_test_cute images:fedora/31 64
-_test_cute images:fedora/32 64
+_test_cute images:opensuse/tumbleweed/i386 32
 
 _test_cute ubuntu:14.04/i386 32
 _test_cute ubuntu:16.04/i386 32
 _test_cute ubuntu:18.04/i386 32
-
-_test_cute images:centos/7/i386 32
 ```
 </details>
 
