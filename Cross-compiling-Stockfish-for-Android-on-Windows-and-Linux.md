@@ -19,7 +19,7 @@ displays the chess board, takes your moves etc. on the one hand, and on the othe
 and calculates its moves or variations, and gives that back to the GUI for display.
 
 The Chess GUI which is probably used most often on Android is Droidfish, so we will
-cover this here. You can get it from the Google Play Store.
+cover this here. You can get it from the [F-Droid](https://f-droid.org/repository/browse/?fdid=org.petero.droidfish) alternative app store.
 
 
 To build Stockfish, you need:
