@@ -21,7 +21,7 @@ ________________________________________________________________________________
 
 ## Current Development
 
-[![Current](https://user-images.githubusercontent.com/64992190/184559418-f20f9405-4c85-4b61-bb82-33aebe98a204.png)](https://user-images.githubusercontent.com/64992190/184559418-f20f9405-4c85-4b61-bb82-33aebe98a204.png)
+[![Current](https://user-images.githubusercontent.com/64992190/184559864-8b8b7185-2713-4178-a11e-83e371ee82d2.png)](https://user-images.githubusercontent.com/64992190/184559864-8b8b7185-2713-4178-a11e-83e371ee82d2.png)
 
 | `Date` | `Version` | `1 Thread` | `8 Threads` |
 |:------:|:---------:|:----------:|:-----------:|
@@ -34,28 +34,28 @@ ________________________________________________________________________________
 
 ## Fishtest Progression
 
-[![Total](https://user-images.githubusercontent.com/64992190/184559463-1c37ec98-db4b-4eda-8b83-0f32fac409bc.png)](https://user-images.githubusercontent.com/64992190/184559463-1c37ec98-db4b-4eda-8b83-0f32fac409bc.png)
+[![Total](https://user-images.githubusercontent.com/64992190/184559883-403dbef3-e2ec-45ce-900c-eec0b62a4378.png)](https://user-images.githubusercontent.com/64992190/184559883-403dbef3-e2ec-45ce-900c-eec0b62a4378.png)
 __________________________________________________________________________________________________________
 
 ### Version Progression
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![Dailly1](https://user-images.githubusercontent.com/64992190/184559549-b91f4fc0-ddc9-4663-a0c1-9c2971aeadfa.png)](https://user-images.githubusercontent.com/64992190/184559549-b91f4fc0-ddc9-4663-a0c1-9c2971aeadfa.png) | [![Daily8](https://user-images.githubusercontent.com/64992190/184559551-52ccaa99-683c-4dda-b3b4-23f2920fbdbb.png)](https://user-images.githubusercontent.com/64992190/184559551-52ccaa99-683c-4dda-b3b4-23f2920fbdbb.png) |
+| [![Dailly1](https://user-images.githubusercontent.com/64992190/184559926-f91576d8-e8d9-4b45-8099-50746279fdfc.png)](https://user-images.githubusercontent.com/64992190/184559926-f91576d8-e8d9-4b45-8099-50746279fdfc.png) | [![Daily8](https://user-images.githubusercontent.com/64992190/184559932-47c5a7b5-0ed5-4ac7-9258-6c079e113497.png)](https://user-images.githubusercontent.com/64992190/184559932-47c5a7b5-0ed5-4ac7-9258-6c079e113497.png) |
 __________________________________________________________________________________________________________
 
 ### 30 Day Average
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![Thirty1](https://user-images.githubusercontent.com/64992190/184559627-9fbeccfe-8187-48d0-9315-0ecc5bf19625.png)](https://user-images.githubusercontent.com/64992190/184559627-9fbeccfe-8187-48d0-9315-0ecc5bf19625.png) | [![Thirty8](https://user-images.githubusercontent.com/64992190/184559630-f71f6229-93eb-4ae7-acd2-5528fdfca6f8.png)](https://user-images.githubusercontent.com/64992190/184559630-f71f6229-93eb-4ae7-acd2-5528fdfca6f8.png) |
+| [![Thirty1](https://user-images.githubusercontent.com/64992190/184559969-426348f7-dc87-4dd6-8925-1f4683ce7bff.png)](https://user-images.githubusercontent.com/64992190/184559969-426348f7-dc87-4dd6-8925-1f4683ce7bff.png) | [![Thirty8](https://user-images.githubusercontent.com/64992190/184559971-d2d96ee1-15c1-464c-b709-79ae085aa024.png)](https://user-images.githubusercontent.com/64992190/184559971-d2d96ee1-15c1-464c-b709-79ae085aa024.png) |
 __________________________________________________________________________________________________________
 
 ### Draw Percentage vs Elo
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![DvE1](https://user-images.githubusercontent.com/64992190/184559648-58c62509-5b00-4cd5-bb4c-2bde5b216225.png)](https://user-images.githubusercontent.com/64992190/184559648-58c62509-5b00-4cd5-bb4c-2bde5b216225.png) | [![DvE8](https://user-images.githubusercontent.com/64992190/184559649-d827c491-28d8-4a49-9020-ac22633fe796.png)](https://user-images.githubusercontent.com/64992190/184559649-d827c491-28d8-4a49-9020-ac22633fe796.png) |
+| [![DvE1](https://user-images.githubusercontent.com/64992190/184560025-16f8ba03-3ab7-44c9-afa8-5a00f51081f8.png)](https://user-images.githubusercontent.com/64992190/184560025-16f8ba03-3ab7-44c9-afa8-5a00f51081f8.png) | [![DvE8](https://user-images.githubusercontent.com/64992190/184560027-acef1772-888c-4a49-82d8-2e8acc13c4dc.png)](https://user-images.githubusercontent.com/64992190/184560027-acef1772-888c-4a49-82d8-2e8acc13c4dc.png) |
 __________________________________________________________________________________________________________
 
 ## Fishtest History
