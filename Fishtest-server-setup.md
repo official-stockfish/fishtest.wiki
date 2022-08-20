@@ -1,41 +1,71 @@
+## Server setup
 1. Use a clean install of Ubuntu 18.04 (bionic) or 20.04 (focal) on a virtual machine, cloud instance etc.
-2. Copy the script *setup-fishtest.sh*:
-   1. write your password in the variable `usr_pwd`
-   2. (optional to use https) write your fully qualified domain name in the variable `server_name` 
+2. Copy the script [setup-fishtest.sh](#server-setup-1):
+   1. Write your password in the variable `usr_pwd`
+   2. *(Optional to use https)* Write your fully qualified domain name in the variable `server_name` 
 3. Run the setup script with:
-  ```
-  sudo bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
-  ```
-4. Setup the nets workflow:
-   1. download the nets required by the tests (e.g. the default one) from the official fishtest server [NN Stats page](https://tests.stockfishchess.org/nns)  
-   2. open a web browser using the ip_address of the fishtest server (http://ip_address/login), login as user01 (with password user01), select the "NN Upload page" (http://ip_address/upload) and upload the net. The net is written in `/home/fishtest/post-server/nn`
-   3. (optional) use the script `/home/fishtest/post-server/set_netserver.sh` to set the server (the official server or the local development server) from which to download the nets during the tests
-5. Create some tests with these users:
-   * user00 (with password user00), to approve test
-   * user01 (with password user01), to create test
-6. Connect a worker using the ip_address of the fishtest server, to have multiple workers make some copies of the *worker* folder.
-  ```
-  python3 worker.py <username> <password> --protocol <http/https> --host <ip_address> --port <80/443/custom> --concurrency <n_cores> 
-  ```
-7. Stop/start the fishtest services with:
-  ```
-  # start the services
+   ```bash
+   sudo bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
+   ```
+
+## Nets workflow setup
+1. Download the nets required by the tests (e.g. the default one) from the official fishtest server [NN Stats page](https://tests.stockfishchess.org/nns)  
+2. Open a web browser using the ip_address of the fishtest server (http://ip_address/login)
+3. Login as `user01` (with password `user01`)
+4. Select the "NN Upload page" (http://ip_address/upload)
+5. Upload the net. The net is written in `/home/fishtest/post-server/nn`
+6. *(Optional)* Use the script `/home/fishtest/post-server/set_netserver.sh` to set the server (the official server or the local development server) from which to download the nets during the tests
+
+## Create tests
+Use these users
+* To approve test:
+  * User: `user00`
+  * Password: `user00`
+* To create test:
+  * User: `user01`
+  * Password: `user01`
+
+## Connect a worker
+Use the ip_address of the fishtest server<br />
+To have multiple workers make some copies of the *worker* folder.
+```
+python3 worker.py <username> <password> --protocol <http/https> --host <ip_address> --port <80/443/custom> --concurrency <n_cores> 
+```
+
+## Start/stop fishtest services
+* Start the services
+  ```bash
   sudo systemctl start fishtest@{6543..6544}.service
-  
-  # stop the services
+  ```
+* Stop the services
+  ```bash
   sudo systemctl stop fishtest@{6543..6544}.service
   ```
-8. To debug the server with the Pyramid Debug Toolbar, login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`, and open a browser using the port 6542 (http://ip_address:6542).
-  ```
-  # start the debug session
-  sudo systemctl start fishtest_dbg.service
-  
-  # stop the debug session
-  sudo systemctl stop fishtest_dbg.service
+* Restart the services
+  ```bash
+  sudo systemctl restart fishtest@{6543..6544}.service
   ```
 
-#### fishtest server setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
+## Debug the server
+1. Using the Pyramid Debug Toolbar
+2. Login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`
+   * Start the debug session
+     ```bash
+     sudo systemctl start fishtest_dbg.service
+     ```
+   * Stop the debug session
+     ```bash
+     sudo systemctl stop fishtest_dbg.service
+     ```
+3. Open a browser using the port 6542 (http://ip_address:6542).
 
+---
+
+## Scripts
+
+### Server setup
+
+For Ubuntu 18.04 (bionic) or 20.04 (focal)
 <details><summary>click to view</summary>
 
 ```bash
@@ -500,8 +530,9 @@ EOF
 ```
 </details>
 
-#### Let's Encrypt setup script for Ubuntu 18.04 (bionic) or 20.04 (focal)
+### Let's Encrypt setup
 
+For Ubuntu 18.04 (bionic) or 20.04 (focal)
 <details><summary>click to view</summary>
 
 ```bash
@@ -521,10 +552,8 @@ EOF
 ```
 </details>
 
-#### fishtest server script to test a PR/branch
-Use this script to test a PR/branch
-
-<details><summary>click to view</summary>
+### Test a PR/branch
+<details><summary>Server</summary>
 
 ```bash
 #!/bin/bash
@@ -580,9 +609,7 @@ EOF
 ```
 </details>
 
-#### fishtest worker script to test a PR/branch
-
-<details><summary>click to view</summary>
+<details><summary>Worker</summary>
 
 ```bash
 #!/bin/bash
@@ -619,36 +646,46 @@ ${virtual_env}/bin/python3 worker.py user00 user00 --protocol http --host <ip-ad
 ```
 </details>
 
-#### fishtest mongodb: backup and restore
+### Mongodb: backup and restore
+<details><summary>click to view</summary>
+
 Use the mongodb tools in a temporary folder, e.g.
-* backup: `mongodump --gzip && tar -cv dump | gzip -1 > dump.tar.gz && rm -rf dump`
-* restore: `tar -xzvf dump.tgz && mongorestore --gzip --drop && rm -rf dump`
+* Backup
+  ```
+  mongodump --gzip && tar -cv dump | gzip -1 > dump.tar.gz && rm -rf dump
+  ```
+* Restore
+  ```
+  tar -xzvf dump.tgz && mongorestore --gzip --drop && rm -rf dump
+  ```
 
 Stop fishtest and cron services before a mongodb restore:
 ```
 sudo systemctl stop fishtest@{6543..6544}
 sudo systemctl stop cron
 ```
+</details>
 
-----------------------------
+---
 
-## FAQ (server maintenance, etc.) ##
+## FAQ
 
-#### How to react if there is a bad worker? ####
+### Bad worker
 
-Sometime a badly configured worker client may post lots of losses on time during tests, or cause some tests to stop. The best policy to follow in these cases would be:
+Sometime a badly configured worker client may post lots of losses on time during tests, or cause some tests to stop<br />
+The best policy to follow in these cases would be:
 
-1. open a thread in the [fishcooking forum](https://groups.google.com/forum/?fromgroups=#!forum/fishcooking), reporting about the worker anomalous behavior.
-2. write an email to the user asking to control the worker and to write some info in the fishcooking thread.
-3. in case of failure of previous steps: block the user.
+1. Open a thread in the [fishcooking forum](https://groups.google.com/forum/?fromgroups=#!forum/fishcooking), reporting about the worker anomalous behavior
+2. Write an email to the user asking to control the worker and to write some info in the fishcooking thread
+3. In case of failure of previous steps: block the user
 
-#### How to block a malicious user? ####
+### Block a user
 
 Approvers (and only approvers) can now block malicious users on fishtest:
 
-1. login with your own approver username/password
-2. click on a run to see the test page
-3. all the workers' names are now a hyperlink for the approvers
-4. click on a worker name (field "username")
-5. you view some info about the user: e.g. the email
-6. you can block/unblock the user. If blocked, the user cannot login in fishtest (e.g. submitting a test) and the workers cannot join the framework
+1. Login with your own approver username/password
+2. Click on a run to see the test page
+3. All the workers names are now a hyperlink for the approvers
+4. Click on a worker name (field "username")
+5. You view some info about the user (e.g. the email)
+6. You can block/unblock the user. If blocked, the user cannot login in fishtest (e.g. submitting a test) and the workers cannot join the framework
