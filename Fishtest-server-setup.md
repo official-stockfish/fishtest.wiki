@@ -47,8 +47,9 @@ python3 worker.py <username> <password> --protocol <http/https> --host <ip_addre
   ```
 
 ## Debug the server
-1. Using the Pyramid Debug Toolbar
-2. Login on Ubuntu, use the following commands to start/stop the `fishtest_dbg.service`
+Using the Pyramid Debug Toolbar
+1. Login on Ubuntu
+2. Use the following commands to start/stop the `fishtest_dbg.service`
    * Start the debug session
      ```bash
      sudo systemctl start fishtest_dbg.service
@@ -57,7 +58,7 @@ python3 worker.py <username> <password> --protocol <http/https> --host <ip_addre
      ```bash
      sudo systemctl stop fishtest_dbg.service
      ```
-3. Open a browser using the port 6542 (http://ip_address:6542).
+2. Open a browser using the port 6542 (http://ip_address:6542).
 
 ---
 
