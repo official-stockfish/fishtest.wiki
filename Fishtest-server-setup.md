@@ -1,11 +1,11 @@
 ## Server setup
 1. Use a clean install of Ubuntu 18.04 (bionic) or 20.04 (focal) on a virtual machine, cloud instance etc.
-2. Copy the script [setup-fishtest.sh](#server-setup-1):
+2. Copy the script [setup_fishtest.sh](#server-setup-1):
    1. Write your password in the variable `usr_pwd`
    2. *(Optional to use https)* Write your fully qualified domain name in the variable `server_name` 
 3. Run the setup script with:
    ```bash
-   sudo bash setup-fishtest.sh 2>&1 | tee setup-fishtest.sh.log
+   sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
    ```
 
 ## Nets workflow setup
