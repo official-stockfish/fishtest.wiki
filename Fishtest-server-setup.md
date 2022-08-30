@@ -542,10 +542,11 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 # https://certbot.eff.org/
 # requires a DNS and a fully qualified domain name as servername
 
-apt update && apt install -y software-properties-common
-add-apt-repository -y universe
-add-apt-repository -y ppa:certbot/certbot
-apt update && apt install -y certbot python-certbot-nginx
+snap install core
+snap refresh core
+snap install --classic certbot
+ln -s /snap/bin/certbot /usr/bin/certbot
+
 cat << EOF
 to configure let's encrypt run:
 sudo certbot --nginx
