@@ -21,7 +21,7 @@ ________________________________________________________________________________
 
 ## Current Development
 
-[![Current](https://user-images.githubusercontent.com/64992190/184559864-8b8b7185-2713-4178-a11e-83e371ee82d2.png)](https://user-images.githubusercontent.com/64992190/184559864-8b8b7185-2713-4178-a11e-83e371ee82d2.png)
+[![Current](https://user-images.githubusercontent.com/64992190/189040522-9384c0ad-fb8a-40ad-945b-c5060b2f7ba9.png)](https://user-images.githubusercontent.com/64992190/189040522-9384c0ad-fb8a-40ad-945b-c5060b2f7ba9.png)
 
 | `Date` | `Version` | `1 Thread` | `8 Threads` |
 |:------:|:---------:|:----------:|:-----------:|
@@ -30,32 +30,33 @@ ________________________________________________________________________________
 | 16/06/22 | [master](https://github.com/official-stockfish/Stockfish/commit/6edc29d720b43383a04bd2208e9666a6f3173a64) vs [Stockfish 15](https://github.com/official-stockfish/Stockfish/commit/e6e324eb28fd49c1fc44b3b65784f85a773ec61c)<br><sub>`Bench: 5845802`</sub><br><sub>Simplify away condition in ttSave in probCut</sub><br><sub>[\[differences\]](https://github.com/official-stockfish/Stockfish/compare/e6e324eb28...6edc29d720) `25`</sub> | Elo: [5.72](https://tests.stockfishchess.org/tests/view/62aac16750949cfc241b0f15) ±0.8<br><sub>[0-2]: [31, 1838, 25288, 2799, 44]</sub><br><sub>nElo: 19.99 ±2.8 &nbsp; PairsRatio: 1.52</sub><br><sub>[\[raw statistics\]](https://tests.stockfishchess.org/tests/stats/62aac16750949cfc241b0f15)</sub> |
 | 13/07/22 | [master](https://github.com/official-stockfish/Stockfish/commit/4b4b7d1209259811537634c68555d2a8f4af197c) vs [Stockfish 15](https://github.com/official-stockfish/Stockfish/commit/e6e324eb28fd49c1fc44b3b65784f85a773ec61c)<br><sub>`Bench: 5905619`</sub><br><sub>Update default net to nn-ad9b42354671.nnue</sub><br><sub>[\[differences\]](https://github.com/official-stockfish/Stockfish/compare/e6e324eb28...4b4b7d1209) `34`</sub> | Elo: [5.70](https://tests.stockfishchess.org/tests/view/62ceecfc877d5077fe6e4714) ±0.8<br><sub>[0-2]: [42, 1867, 25207, 2832, 52]</sub><br><sub>nElo: 19.67 ±2.8 &nbsp; PairsRatio: 1.51</sub><br><sub>[\[raw statistics\]](https://tests.stockfishchess.org/tests/stats/62ceecfc877d5077fe6e4714)</sub> | Elo: [4.86](https://tests.stockfishchess.org/tests/view/62ceed0e877d5077fe6e4718) ±0.8<br><sub>[0-2]: [3, 734, 17975, 1276, 12]</sub><br><sub>nElo: 21.46 ±3.3 &nbsp; PairsRatio: 1.75</sub><br><sub>[\[raw statistics\]](https://tests.stockfishchess.org/tests/stats/62ceed0e877d5077fe6e4718)</sub> |
 | 12/08/22 | [master](https://github.com/official-stockfish/Stockfish/commit/1054a483ca0c560d30fb61617c0192cb4cd31528) vs [Stockfish 15](https://github.com/official-stockfish/Stockfish/commit/e6e324eb28fd49c1fc44b3b65784f85a773ec61c)<br><sub>`Bench: 5868987`</sub><br><sub>Remove an unneeded randomization of evals</sub><br><sub>[\[differences\]](https://github.com/official-stockfish/Stockfish/compare/e6e324eb28...1054a483ca) `43`</sub> | Elo: [7.18](https://tests.stockfishchess.org/tests/view/62f64a886f0a08af9f7767aa) ±0.8<br><sub>[0-2]: [48, 1784, 25112, 2993, 63]</sub><br><sub>nElo: 24.44 ±2.8 &nbsp; PairsRatio: 1.67</sub><br><sub>[\[raw statistics\]](https://tests.stockfishchess.org/tests/stats/62f64a886f0a08af9f7767aa)</sub> | Elo: [4.60](https://tests.stockfishchess.org/tests/view/62f64a9c6f0a08af9f7767ae) ±0.8<br><sub>[0-2]: [5, 737, 17987, 1265, 6]</sub><br><sub>nElo: 20.43 ±3.4 &nbsp; PairsRatio: 1.71</sub><br><sub>[\[raw statistics\]](https://tests.stockfishchess.org/tests/stats/62f64a9c6f0a08af9f7767ae)</sub> |
+| 07/09/22 | [master](https://github.com/official-stockfish/Stockfish/commit/5eeb96d0e7d54686376305029c477c42478aa1d5) vs [Stockfish 15](https://github.com/official-stockfish/Stockfish/commit/e6e324eb28fd49c1fc44b3b65784f85a773ec61c)<br><sub>`Bench: 5609606`</sub><br><sub>VLTC tuning</sub><br><sub>[\[differences\]](https://github.com/official-stockfish/Stockfish/compare/e6e324eb28...5eeb96d0e7) `52`</sub> | Elo: [6.87](https://tests.stockfishchess.org/tests/view/631835ed37f41b13973d7d81) ±0.8<br><sub>[0-2]: [40, 1796, 25154, 2958, 52]</sub><br><sub>nElo: 23.61 ±2.8 &nbsp; PairsRatio: 1.64</sub><br><sub>[\[raw statistics\]](https://tests.stockfishchess.org/tests/stats/631835ed37f41b13973d7d81)</sub> | Elo: [5.45](https://tests.stockfishchess.org/tests/view/6318361537f41b13973d7d8a) ±0.8<br><sub>[0-2]: [3, 732, 17913, 1339, 13]</sub><br><sub>nElo: 23.68 ±3.3 &nbsp; PairsRatio: 1.84</sub><br><sub>[\[raw statistics\]](https://tests.stockfishchess.org/tests/stats/6318361537f41b13973d7d8a)</sub> |
 __________________________________________________________________________________________________________
 
 ## Fishtest Progression
 
-[![Total](https://user-images.githubusercontent.com/64992190/184559883-403dbef3-e2ec-45ce-900c-eec0b62a4378.png)](https://user-images.githubusercontent.com/64992190/184559883-403dbef3-e2ec-45ce-900c-eec0b62a4378.png)
+[![Total](https://user-images.githubusercontent.com/64992190/189040556-78b1d992-1364-4a1d-9799-44aa1207b0d8.png)](https://user-images.githubusercontent.com/64992190/189040556-78b1d992-1364-4a1d-9799-44aa1207b0d8.png)
 __________________________________________________________________________________________________________
 
 ### Version Progression
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![Dailly1](https://user-images.githubusercontent.com/64992190/184559926-f91576d8-e8d9-4b45-8099-50746279fdfc.png)](https://user-images.githubusercontent.com/64992190/184559926-f91576d8-e8d9-4b45-8099-50746279fdfc.png) | [![Daily8](https://user-images.githubusercontent.com/64992190/184559932-47c5a7b5-0ed5-4ac7-9258-6c079e113497.png)](https://user-images.githubusercontent.com/64992190/184559932-47c5a7b5-0ed5-4ac7-9258-6c079e113497.png) |
+| [![Dailly1](https://user-images.githubusercontent.com/64992190/189040604-5ff00c00-57bb-479e-bc48-4d6ce93ab406.png)](https://user-images.githubusercontent.com/64992190/189040604-5ff00c00-57bb-479e-bc48-4d6ce93ab406.png) | [![Daily8](https://user-images.githubusercontent.com/64992190/189040615-525099fb-4d4e-4d0f-a1f7-2f2d36558cd3.png)](https://user-images.githubusercontent.com/64992190/189040615-525099fb-4d4e-4d0f-a1f7-2f2d36558cd3.png) |
 __________________________________________________________________________________________________________
 
 ### 30 Day Average
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![Thirty1](https://user-images.githubusercontent.com/64992190/184559969-426348f7-dc87-4dd6-8925-1f4683ce7bff.png)](https://user-images.githubusercontent.com/64992190/184559969-426348f7-dc87-4dd6-8925-1f4683ce7bff.png) | [![Thirty8](https://user-images.githubusercontent.com/64992190/184559971-d2d96ee1-15c1-464c-b709-79ae085aa024.png)](https://user-images.githubusercontent.com/64992190/184559971-d2d96ee1-15c1-464c-b709-79ae085aa024.png) |
+| [![Thirty1](https://user-images.githubusercontent.com/64992190/189040686-33a1a12b-f2d0-41b8-84ea-6e3bc361ba7b.png)](https://user-images.githubusercontent.com/64992190/189040686-33a1a12b-f2d0-41b8-84ea-6e3bc361ba7b.png) | [![Thirty8](https://user-images.githubusercontent.com/64992190/189040695-575988e4-9ad0-46b5-b98c-8d0419fb7da2.png)](https://user-images.githubusercontent.com/64992190/189040695-575988e4-9ad0-46b5-b98c-8d0419fb7da2.png) |
 __________________________________________________________________________________________________________
 
 ### Draw Percentage vs Elo
 
 | `1 Thread` | `8 Threads` |
 |:----------:|:-----------:|
-| [![DvE1](https://user-images.githubusercontent.com/64992190/184560025-16f8ba03-3ab7-44c9-afa8-5a00f51081f8.png)](https://user-images.githubusercontent.com/64992190/184560025-16f8ba03-3ab7-44c9-afa8-5a00f51081f8.png) | [![DvE8](https://user-images.githubusercontent.com/64992190/184560027-acef1772-888c-4a49-82d8-2e8acc13c4dc.png)](https://user-images.githubusercontent.com/64992190/184560027-acef1772-888c-4a49-82d8-2e8acc13c4dc.png) |
+| [![DvE1](https://user-images.githubusercontent.com/64992190/189040736-a8e9e9d1-5c43-41af-a9ef-c9c0ffa6efd9.png)](https://user-images.githubusercontent.com/64992190/189040736-a8e9e9d1-5c43-41af-a9ef-c9c0ffa6efd9.png) | [![DvE8](https://user-images.githubusercontent.com/64992190/189040751-cc446468-3b79-427b-a485-69e554e4fa91.png)](https://user-images.githubusercontent.com/64992190/189040751-cc446468-3b79-427b-a485-69e554e4fa91.png) |
 __________________________________________________________________________________________________________
 
 ## Fishtest History
