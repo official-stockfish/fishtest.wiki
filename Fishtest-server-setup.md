@@ -662,11 +662,11 @@ ${virtual_env}/bin/python3 worker.py user00 user00 --protocol http --host <ip-ad
 Use the mongodb tools in a temporary folder, e.g.
 * Backup
   ```
-  mongodump --gzip && tar -cv dump | gzip -1 > dump.tar.gz && rm -rf dump
+  mongodump --gzip && tar -cvf dump.tar && rm -rf dump
   ```
 * Restore
   ```
-  tar -xzvf dump.tgz && mongorestore --gzip --drop && rm -rf dump
+  tar -xvf dump.tar && mongorestore --gzip --drop && rm -rf dump
   ```
 
 Stop fishtest and cron services before a mongodb restore:
