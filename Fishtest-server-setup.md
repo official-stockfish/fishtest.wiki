@@ -71,7 +71,7 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 
 ```bash
 #!/bin/bash
-# 220830
+# 220831
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -199,7 +199,7 @@ server {
         proxy_temp_file_write_size  64k;
         proxy_redirect              off;
 
-        location ~ ^/api/(active_runs|download_pgn|download_pgn_100|request_version|upload_pgn) {
+        location ~ ^/api/(active_runs|download_pgn|download_pgn_100|request_version) {
             proxy_pass http://backend_all;
         }
 
