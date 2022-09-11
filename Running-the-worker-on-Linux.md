@@ -28,7 +28,7 @@ Use this script:
 
 Run the script with:
 ```bash
-sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log`
+sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
 ```
 <details><summary>click to view</summary>
 
