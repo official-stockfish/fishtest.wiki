@@ -129,7 +129,7 @@ You can test how the fishtest worker works using a free 2 cores instance for max
 - create a new notebook
 - paste this text writing your fishtest username/password:
 ```
-!git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+!git clone --depth=1 --single-branch --branch master https://github.com/glinscott/fishtest.git
 !python3 fishtest/worker/worker.py <username> <password> --concurrency MAX
 ```
 - start the notebook
