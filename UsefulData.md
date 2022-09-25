@@ -164,3 +164,55 @@ Presents nodes per second (nps) measurements for all SF version between the firs
 
 <img src="https://user-images.githubusercontent.com/4202567/126898745-599895e6-08b3-4a3f-8e73-bb5e354ede19.png" width="800">
 
+## Round-robin tournament with SF releases, impact of book and time odds
+
+measured playing games of 5+0.05s, with SF 7 - 15, using the three different books. Each version plays once with the base TC, and once with 20% time odds.
+
+<img src="https://user-images.githubusercontent.com/4202567/192138711-5f93a117-795a-4479-b7ad-a6da718537f2.png" width="800">
+
+<details>
+  <summary><code>Raw data for the above graph</code></summary><br>
+
+### UHO 
+
+|   SF |        Elo |   20%-odds |    Elo-err |   Odds-err |
+|-----:|-----------:|-----------:|-----------:|-----------:|
+|  sf7 |        0.0 |       38.1 |        0.0 |        4.1 |
+|  sf8 |       95.8 |       40.3 |        4.2 |        5.9 |
+|  sf9 |      142.3 |       38.8 |        3.9 |        5.5 |
+| sf10 |      199.5 |       38.2 |        4.0 |        5.7 |
+| sf11 |      231.2 |       40.5 |        4.3 |        5.7 |
+| sf12 |      405.6 |       37.5 |        4.0 |        5.9 |
+| sf13 |      476.5 |       28.4 |        4.2 |        6.0 |
+| sf14 |      553.4 |       27.8 |        4.5 |        6.3 |
+| sf15 |      627.6 |       24.5 |        4.6 |        6.7 |
+
+### noob 
+
+|   SF |        Elo |   20%-odds |    Elo-err |   Odds-err |
+|-----:|-----------:|-----------:|-----------:|-----------:|
+|  sf7 |        0.0 |       37.8 |        0.0 |        3.8 |
+|  sf8 |       97.2 |       39.8 |        4.3 |        5.9 |
+|  sf9 |      146.8 |       40.5 |        3.9 |        5.9 |
+| sf10 |      211.1 |       39.3 |        4.3 |        6.2 |
+| sf11 |      241.8 |       43.0 |        4.4 |        6.0 |
+| sf12 |      458.4 |       32.1 |        4.3 |        6.2 |
+| sf13 |      536.2 |       31.9 |        4.2 |        6.3 |
+| sf14 |      611.3 |       29.1 |        4.5 |        6.5 |
+| sf15 |      660.9 |       24.8 |        4.3 |        6.2 |
+
+### 8moves 
+
+|   SF |        Elo |   20%-odds |    Elo-err |   Odds-err |
+|-----:|-----------:|-----------:|-----------:|-----------:|
+|  sf7 |        0.0 |       33.0 |        0.0 |        4.2 |
+|  sf8 |       86.7 |       32.2 |        4.2 |        5.8 |
+|  sf9 |      126.7 |       37.3 |        4.0 |        5.6 |
+| sf10 |      182.3 |       33.7 |        4.3 |        5.6 |
+| sf11 |      206.5 |       42.6 |        4.0 |        5.4 |
+| sf12 |      380.7 |       31.6 |        4.1 |        5.6 |
+| sf13 |      445.8 |       25.0 |        4.0 |        5.7 |
+| sf14 |      512.4 |       23.8 |        4.1 |        5.9 |
+| sf15 |      554.5 |       26.4 |        4.1 |        5.9 |
+
+</details>
