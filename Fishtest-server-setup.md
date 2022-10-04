@@ -71,7 +71,7 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 
 ```bash
 #!/bin/bash
-# 220831
+# 221004
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -274,8 +274,9 @@ apt install -y mongodb-org
 cp /etc/mongod.conf mongod.conf.bkp
 sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.25/' /etc/mongod.conf
 # set the free cloud monitoring
-sed -i 's/^#sharding:/#sharding:\n\ncloud:\n  monitoring:\n    free:\n      state: on/' /etc/mongod.conf
-
+sed -i '/^## Enterprise-Only Options:/i\cloud:\n  monitoring:\n    free:\n      state: on\n' /etc/mongod.conf
+# set the memory decommit
+sed -i '/^## Enterprise-Only Options:/i\setParameter:\n  tcmallocAggressiveMemoryDecommit: 1\n' /etc/mongod.conf
 # setup logrotate for mongodb
 sed -i '/^  logAppend: true/a\  logRotate: reopen' /etc/mongod.conf
 
@@ -368,17 +369,16 @@ sudo -i -u ${user_name} << 'EOF'
 ${VENV}/bin/python3 << EOF0
 from fishtest.rundb import RunDb
 rdb = RunDb()
-rdb.userdb.create_user("user00", "user00", "user00@user00.user00")
-rdb.userdb.add_user_group("user00", "group:approvers")
-user = rdb.userdb.get_user("user00")
-user["blocked"] = False
-user["machine_limit"] = 100
-rdb.userdb.save_user(user)
-rdb.userdb.create_user("user01", "user01", "user01@user01.user01")
-user = rdb.userdb.get_user("user01")
-user["blocked"] = False
-user["machine_limit"] = 100
-rdb.userdb.save_user(user)
+for i in range(10):
+    user_name = "user{:02d}".format(i)
+    user_mail = "{0}@{0}.{0}".format(user_name)
+    rdb.userdb.create_user(user_name, user_name, user_mail)
+    if i == 0:
+        rdb.userdb.add_user_group(user_name, 'group:approvers')
+    user = rdb.userdb.get_user(user_name)
+    user['blocked'] = False
+    user['machine_limit'] = 100
+    rdb.userdb.save_user(user)
 EOF0
 EOF
 
