@@ -62,6 +62,13 @@ A union is the bundling of patches that failed SPRT but with positive or near po
 
 If your branch name is `passed_pawn`, you can enter `passed_pawn^`, `passed_pawn^^`, ... in the branch field of the test submission page at https://tests.stockfishchess.org/tests/run .
 
+#### The diff of my test seems wrong? ####
+
+This may happen for instance in the (exceptional) cases when you are not testing your patch against the latest master. In that cases, it helps a lot to have a clean git history for your two branches, because there are two semantics for diff as seen in the Github website. The two distinct semantics appears when you use two dots or three dots as commit separators in the URL of the diff.
+
+- Three dotted diff: diff between one commit and a common anchestor (useful to see the effects of a merge).
+- Two dotted diff: full diff between two commits (useful to check a fishtest test).
+
 #### How to disable NUMA? ####
 
 Note for patch authors: it is necessary, when testing patches with more than 8 threads, to disable "thread binding" in thread.cpp. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores, due to the parallelization of our tests scripts for fishtest. This would bias the statistical value of the test.
