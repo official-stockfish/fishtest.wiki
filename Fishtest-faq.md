@@ -80,6 +80,7 @@ The conflict can be avoided by maintaining a clean `git` history. If a test's ne
 In graphical form, if we want to run a test with new tag `B` against base tag `A`, then this is the correct history format:
 
 ```
+Good ✓
 master --> A --> B
 ```
 
@@ -88,6 +89,7 @@ Both the new tag `B` and `A` share the common code `master+A`, and both tags get
 This is a format that can cause problems:
 
 ```
+Bad ❌
        ___ A
      / 
 master
