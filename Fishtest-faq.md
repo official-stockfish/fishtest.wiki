@@ -64,10 +64,37 @@ If your branch name is `passed_pawn`, you can enter `passed_pawn^`, `passed_pawn
 
 #### The diff of my test seems wrong? ####
 
-This may happen for instance in the (exceptional) cases when you are not testing your patch against the latest master. In that cases, it helps a lot to have a clean git history for your two branches, because there are two semantics for diff as seen in the Github website. The two distinct semantics appears when you use two dots or three dots as commit separators in the URL of the diff.
+This may happen with complicated git commit histories, most commonly with tests against a base other than `master`. This is generally caused by the new tag and base tag sharing common code which was introduced in uncommon parent commits.
 
-- Three dotted diff: diff between one commit and a common anchestor (useful to see the effects of a merge).
-- Two dotted diff: full diff between two commits (useful to check a fishtest test).
+This has to do with the fact that `git` has two different ways of comparing commit ranges, "double dot" and "triple dot": See also https://stackoverflow.com/questions/462974/what-are-the-differences-between-double-dot-and-triple-dot-in-git-com
+
+- Three dotted diff: diff between one commit and a common ancestor (useful to see the effects of a merge).
+- Two dotted diff: full diff between two commits (usually what is intended for a fishtest test).
+
+Github defaults to the former display, whereas the latter is more typically useful for fishtesters.
+
+The conflict can be avoided by maintaining a clean `git` history. If a test's new tag and base tag share common code, both tags should inherit that common code from a common parent commit. If this holds in your commit history, then you shouldn't have a problem with this "dotted diff" business.
+
+In graphical form, if we want to run a test with new tag `B` against base tag `A`:
+
+```
+master --> A --> B
+```
+
+^ This is the correct format. Both the new tag `B` and `A` share the common code `master+A`, and both tags get that common code from a common commit (`A`).
+
+This is a format that can cause problems:
+
+```
+       ___ A
+     / 
+master
+     \ ___ A' ___ B
+```
+
+In this case, commits `A` and `A'` contain the same code, but in different commit IDs. If you try to run a fishtest with new tag `B` and base tag `A`, they share common code from an uncommon ancestor commit, and when Github defaults to the "triple dot" ancestry-diff format described above, it will show the diff between the two tags as `A`+`B`, even tho the "double dot" literal-diff `B` is what the tester intended. This can be avoided by ensuring the new tag `B` includes the base tag `A` in its own history, not in a separate branch.
+
+
 
 #### How to disable NUMA? ####
 
