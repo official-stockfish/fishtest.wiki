@@ -135,21 +135,22 @@ This works also for Windows Subsystem for Linux.
 
 ```bash
 #!/bin/bash
-# add Clang 12 and Clang 13 to a clean Ubuntu
+# add Clang 13 and Clang 15 to a clean Ubuntu
+# Ubuntu 18.04 (used by Colab) needs "sudo add-apt-repository ppa:ubuntu-toolchain-r/test"
 wget https://apt.llvm.org/llvm.sh
 sudo apt update
-sudo bash llvm.sh 12
 sudo bash llvm.sh 13
+sudo bash llvm.sh 15
 
 # configure the alternatives for clang and llvm-profdata, setting a higher priority to a newer version (ymmv)
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-12 30 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-12 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-12
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-13 50 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-13 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-13
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-15 50 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-15 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-15
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-13 30 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-13 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-13
 
 # check or change the alternatives configuration
 update-alternatives --config clang
 
 # to uninstall a Clang version
-# LLVM_VERSION=12
+# LLVM_VERSION=13
 # sudo purge -y clang-$LLVM_VERSION lldb-$LLVM_VERSION lld-$LLVM_VERSION clangd-$LLVM_VERSION && sudo apt autoremove -y
 ```
 </details>
@@ -186,7 +187,7 @@ clang -E - -march=native -###
   * *-mtune*: determines the cost model that is used when generating code. The cost model describes how long it takes the cpu to do operations. This information is used by the scheduler to decide what operations to use and in what order.
 
 ## Cross compilation for Windows with Ubuntu
-The script works with Ubuntu 18.04, Ubuntu 21.10 and Ubuntu 22.04 daily, other versions could still have a packaging bug.
+The script works with Ubuntu 18.04, Ubuntu 21.10 and Ubuntu 22.04, other versions could still have a packaging bug.
 
 Write and run this script:
 <details><summary>click to view</summary>
