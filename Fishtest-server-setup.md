@@ -71,7 +71,7 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 
 ```bash
 #!/bin/bash
-# 221004
+# 221020
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -254,7 +254,7 @@ EOF
 # consider to install a newer GCC (https://stackoverflow.com/questions/67298443/when-gcc-11-will-appear-in-ubuntu-repositories)
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.10.7"
+python_ver="3.10.8"
 git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
@@ -270,9 +270,9 @@ apt install -y mongodb-org
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 1.25
+#      cacheSizeGB: 1.75
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.25/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.75/' /etc/mongod.conf
 # set the free cloud monitoring
 sed -i '/^## Enterprise-Only Options:/i\cloud:\n  monitoring:\n    free:\n      state: on\n' /etc/mongod.conf
 # set the memory decommit
