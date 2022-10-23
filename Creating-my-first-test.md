@@ -402,5 +402,8 @@ Thanks for reading, have fun :-)
 
 ### Advanced options
 
-The section advanced options in the test creation page contain options which should be toggled on/off only by advanced users. Currently, the only advanced option is: 
+The section advanced options in the test creation page contain options which should be toggled on/off only by advanced users. Currently, the advanced options are: 
 * Auto-purge: toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manner.
+* Time odds
+* Custom book: use a custom opening book for tests.
+* Disable adjudication: disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
