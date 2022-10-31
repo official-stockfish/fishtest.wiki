@@ -8,6 +8,9 @@ Current Testing Criteria
 * `8 Threads` 30 seconds + 0.3 seconds for 40,000 games `(13/12/2018 - current)`
 * [8moves_v3.pgn](https://github.com/official-stockfish/books/blob/master/8moves_v3.pgn.zip) opening book `(09/11/2013 - current)`
 
+Current Experimental Testing Criteria 
+* [UHO_XXL_+0.90_+1.19.epd](https://github.com/official-stockfish/books/blob/master/UHO_XXL_%2B0.90_%2B1.19.epd.zip) opening book `(17/04/22 - current)`
+
 <details>
   <summary>Previous Testing Criteria</summary><br>
 
@@ -27,7 +30,7 @@ ________________________________________________________________________________
 
 [![][graph-current]][graph-current]
 
-| `Date` | `Version` | `1 Thread` | `8 Threads` | `1 Thread (UHO tests)` |
+| `Date` | `Version` | `1 Thread` | `8 Threads` | `1 Thread (UHO)` |
 |:------:|:---------:|:----------:|:-----------:|:----------------------:|
 | 14/05/22 | [master][140522-master] vs [Stockfish 15]<br><sub>`Bench: 6481017`<br>SE depth scaling using the previous depth<br>[\[differences\]][140522-dif] `9`</sub> | Elo: [4.54][140522-elo1] ±0.8<br><sub>[0-2]: [18, 1850, 25507, 2580, 45]<br>nElo: 16.29 ±2.8 &nbsp; PairsRatio: 1.41<br>[\[raw statistics\]][140522-raw1]</sub> | Elo: [3.12][140522-elo8] ±0.8<br><sub>[0-2]: [5, 803, 18029, 1154, 9]<br>nElo: 13.92 ±3.4 &nbsp; PairsRatio: 1.44<br>[\[raw statistics\]][140522-raw8]</sub> |
 | 16/06/22 | [master][160622-master] vs [Stockfish 15]<br><sub>`Bench: 5845802`<br>Simplify away condition in ttSave in probCut<br>[\[differences\]][160622-dif] `25`</sub> | Elo: [5.72][160622-elo1] ±0.8<br><sub>[0-2]: [31, 1838, 25288, 2799, 44]<br>nElo: 19.99 ±2.8 &nbsp; PairsRatio: 1.52<br>[\[raw statistics\]][160622-raw1]</sub> |
@@ -410,7 +413,7 @@ ________________________________________________________________________________
 <details>
   <summary><code>Stockfish 15 Development (02/07/21 - 18/04/22)</code></summary><br>
 
-| `Date` | `Version` | `1 Thread` | `8 Threads` | `1 Thread (UHO tests)` |
+| `Date` | `Version` | `1 Thread` | `8 Threads` | `1 Thread (UHO)` |
 |:------:|:---------:|:----------:|:-----------:|:----------------------:|
 | 26/07/21 | [master][260721-master] vs [Stockfish 14]<br><sub>`Bench: 5124774`<br>Update default net to nn-26abeed38351.nnue<br>[\[differences\]][260721-dif] `17`</sub> | Elo: [2.74][260721-elo1] ±0.8<br><sub>[0-2]: [24, 2000, 25476, 2478, 22]<br>nElo: 9.85 ±2.8 &nbsp; PairsRatio: 1.24<br>[\[raw statistics\]][260721-raw1]</sub> |
 | 15/08/21 | [master][150821-master] vs [Stockfish 14]<br><sub>`Bench: 5189338`<br>New NNUE architecture and net<br>[\[differences\]][150821-dif] `26`</sub> | Elo: [9.31][150821-elo1] ±0.9<br><sub>[0-2]: [24, 2044, 24321, 3522, 89]<br>nElo: 29.61 ±2.7 &nbsp; PairsRatio: 1.75<br>[\[raw statistics\]][150821-raw1]</sub> | Elo: [6.08][150821-elo8] ±0.9<br><sub>[0-2]: [5, 1063, 17183, 1725, 24]<br>nElo: 22.66 ±3.4 &nbsp; PairsRatio: 1.64<br>[\[raw statistics\]][150821-raw8]</sub> |
