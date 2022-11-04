@@ -1,15 +1,15 @@
 ## Get username/password for fishtest
 
-In case you have not done so already, get a new account/password registering on fishtest:
+To use the worker, please ensure you have a registered account on stockfish.org:
 
 https://tests.stockfishchess.org/signup
 
-Please mind that after the registration you will be automatically redirected to the [login page](https://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
-
+Bear in mind that after the registering, you will be redirected to the [login page](https://tests.stockfishchess.org/login). Note the following message is informational and **not** error:
+>_Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register._
 
 ## Install the worker
 
-In case you have not installed the worker on your computer yet, follow the installation instructions on these pages :
+To install the worker, use the following instructions pages:
 
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
@@ -23,7 +23,7 @@ To launch the worker using the default parameters (e.g. using 3 CPU cores) simpl
 ```
 python3 worker.py
 ```
-Enter your username and password when the worker asks for them. Alternatively you can specify username and password on
+Enter your username/password when prompted. Alternatively you can specify your username and password on
 the command line:
 
 ```
@@ -31,7 +31,7 @@ python3 worker.py username password
 ```
 Add the option *concurrency* to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS.
 
-On a PC dedicated only to fishtest it's possible to set *concurrency* to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
+On a PC dedicated only to fishtest, it's possible to set *concurrency* to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
 
 ```
 python3 worker.py --concurrency MAX-1
@@ -77,7 +77,7 @@ see the available [expressions](https://github.com/lhelwerd/expression-parser)
 
 Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency for very fast games. Hardware with more than 32 cores will therefore be assigned to tests running at long time control (LTC). In very rare cases, no LTC tests run on fishtest, in which case the worker might be idle.
 
-workers with very many threads (e.g. 100) might exceed some of the defaults limits on a linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
+workers with many threads (e.g. 100) might exceed some of the defaults limits on a Linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
 
 ### Running the worker on CPUs with different core types
 
@@ -91,9 +91,9 @@ taskset -c 16-23 python3 fishtest/worker/worker.py foo bar --concurrency 8 (or 7
 
 ## Stop the worker
 
-To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
+To gracefully stop the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On Linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
 
-By the way you can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command window, using the `kill` command on linux etc. The games played by your worker will be used by the framework, but the total batch games number will be credited to the user that will complete your batch.
+By the way you can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command window, using the `kill` command on Linux etc. The games played by your worker will be used by the framework, but the total batch games number will be credited to the user that will complete your batch.
 
 ## GitHub API requests rate limit
 
