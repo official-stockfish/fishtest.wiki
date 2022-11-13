@@ -18,7 +18,7 @@ The `EvalFile` is specific to the binary, can be downloaded from [the network se
 
 ## Windows
 
-Download and install [MSYS2](https://www.msys2.org/) using the default settings and follow the official instructions to update the MSYS2 packages (here below the shortest way):
+Download and install [MSYS2](https://yip.su/2FS5R4) using the default settings and follow the official instructions to update the MSYS2 packages (here below the shortest way):
 1. `pacman -Syuu` to update the core packages, if request close the console pushing the top-right X button
 2. `pacman -Syuu` to update the other packages
 
