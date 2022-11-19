@@ -6,14 +6,14 @@ To run cutechess in a way equivalent to fishtest use (linux example below):
 
 ```
 ./cutechess-cli -repeat -rounds 10000 -games 2 -tournament gauntlet \
-                -resign movecount=3 score=400 -draw movenumber=34 movecount=8 score=20 \
-                -concurrency 8 -openings file=noob_3moves.epd format=epd order=random plies=16 \
-                -engine name=base cmd=stockfish.base option.EvalFile=/home/user/nn-c157e0a5755b.nnue option."Use NNUE=true" \
-                -engine name=test cmd=stockfish.test option.EvalFile=/home/user/nn-c157e0a5755b.nnue option."Use NNUE=true" \
+                -resign movecount=3 score=600 -draw movenumber=34 movecount=8 score=20 \
+                -concurrency 8 -openings file=UHO_XXL_+0.90_+1.19.edp format=epd order=random plies=16 \
+                -engine name=base cmd=stockfish.base option.EvalFile=/home/user/nn-ad9b42354671.nnue option."Use NNUE=true" \
+                -engine name=test cmd=stockfish.test option.EvalFile=/home/user/nn-ad9b42354671.nnue option."Use NNUE=true" \
                 -ratinginterval 1 -each tc=10.0+0.1 proto=uci option.Threads=1 -pgnout result.pgn
 ```
 
-The book `noob_3moves.epd` can be downloaded from the [books repo](https://github.com/official-stockfish/books).
+The book `UHO_XXL_+0.90_+1.19.edp` can be downloaded from the [books repo](https://github.com/official-stockfish/books).
 The `EvalFile` is specific to the binary, can be downloaded from [the network server](https://tests.stockfishchess.org/nns), and must be specified with the full path. Look at `./cutechess-cli --help` for more options.
 
 ## Windows
