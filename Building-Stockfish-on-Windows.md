@@ -13,7 +13,7 @@ Each subsystem has an associated "terminal/shell", which is essentially a set of
 * `MSYS2 MinGW UCRT x64`, to build Windows-native 64-bit applications with GCC compiler using ucrt.
 * `MSYS2 MinGW Clang x86`, to build Windows-native 64-bit applications with Clang/LLVM compiler using ucrt.
 
-Refer to the [MSYS2 homepage](https://iplogger.com/2Fm5R4) for more detailed information on the MSYS2 subsystems and terminals/shells.
+Refer to the [MSYS2 homepage](https://www.msys2.org/) for more detailed information on the MSYS2 subsystems and terminals/shells.
 
 ## Installing MSYS2
 
@@ -38,7 +38,7 @@ choco install msys2 -y
 </details>
 
 ### Install MSYS2 with the official installer
-1. Download and start the [one-click installer for MSYS2](https://iplogger.com/2Fm5R4). It's suggested to choose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer support an installer for Windows 32-bit, the [latest provided](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17) is not able to install packages.
+1. Download and start the [one-click installer for MSYS2](https://www.msys2.org/). It's suggested to choose `C:\tools\msys64` as installation folder to be compatible with fishtest framework. MSYS2 no longer support an installer for Windows 32-bit, the [latest provided](https://github.com/msys2/msys2-installer/releases/tag/2020-05-17) is not able to install packages.
 2. The installer runs a `MSYS2 MSYS` shell as a last step. Update the core packages by typing and executing `pacman -Syuu`. When finished, close the `MSYS2 MSYS` shell.
 
 With MSYS2 installed to `C:\tools\msys64` your home directory will be `C:\tools\msys64\home\<your_username>`. Note that within the MSYS2 shell, paths are written in Unix-like way:
@@ -191,7 +191,7 @@ If this tutorial will not work on your pc, you may try to change the `Windows Se
 
 ## Using other MinGW-w64 with MSYS2
 To use with MSYS2 a MinGW-w64 built by other projects, simply follow these instructions (Windows 64 bit):
-1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 8.1.0](https://iplogger.com/2Fm5R4), extract the *mingw64* folder renaming it to *mingw64-810*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-810\bin*
+1. download another version of MinGW-w64, e.g. [MinGW-w64 (64-bit) GCC 8.1.0](https://www.msys2.org/), extract the *mingw64* folder renaming it to *mingw64-810*, copy the folder into *C:\msys64*, check to have the directory *C:\msys64\mingw64-810\bin*
 
 2. build Stockfish writing and executing this bash script
 <details><summary>click to view</summary>
