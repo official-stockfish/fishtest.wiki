@@ -245,12 +245,12 @@ fi
 </details>
 
 ## Cross compilation for all platform using Zig toolchain
-[Zig](https://yip.su/2Fp9R4) is a programming language in early development stage that is binary compatible with C.
+[Zig](https://ziglang.org/) is a programming language in early development stage that is binary compatible with C.
 The Zig toolchain, based on LLVM, ships the source code of all the required libraries to easily cross compile Zig/C/C++ code for several CPU Architecture and OS combinations. All the work required is to set as target the proper supported [triple \<arch-os-abi\>](https://github.com/ziglang/zig-bootstrap#supported-triples) (eg `x86_64-windows-gnu`, `aarch64-linux-musl`).
 
 You can use Zig:
-* installing Zig with a [package manager](https://yip.su/2Fp9R4) for your OS, or
-* unzipping the [Zig archive](https://yip.su/2Fp9R4) (~50 Mbi) and setting the PATH for the shell with `export PATH=/home/username/zig:$PATH`
+* installing Zig with a [package manager](https://github.com/ziglang/zig/wiki/Install-Zig-from-a-Package-Manager) for your OS, or
+* unzipping the [Zig archive](https://ziglang.org/download/) (~50 Mbi) and setting the PATH for the shell with `export PATH=/home/username/zig:$PATH`
 
 Note: `snap` does not work on WSL, download the archive. 
 
