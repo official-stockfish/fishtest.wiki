@@ -58,9 +58,39 @@ Tested at 60+0.6, with all syzygy WDL files on tmpfs (i.e. RAM), testing using n
 Score of syzygy6 vs syzygy0: 4084 - 3298 - 18510  [0.515] 25892
 Elo difference: 10.55 +/- 2.25
 
-## Elo from threading
+## Threading efficiency and Elo gain.
 
-### LTC
+### Efficiency
+
+Here we look at the threading efficiency of the lazySMP parallelization scheme. To focus on the algorithm we play games with a given budget of nodes rather than at a given TC. In principle, lazySMP has excellent scaling of the nps with cores, but practical measurement is influenced by e.g. frequency adjustments, SMT/hyperthreading, and sometimes hardware limitation. 
+
+#### Equivalent nodestime
+
+In these tests, matches are played at a fixed nodes budget (using the nodestime feature of SF), and equivalence in strength between the serial player and the threaded player (for x threads in the graph below) is found by adjusting the number of nodes given to the threaded player (e.g. with 16 threads, the threaded player might need 200% of the nodes of the serial player to match the strength of the serial player). This 'equivalent nodestime' is determined for various number of threads and various nodes budgets (60+0.6Mnodes/game is somewhat similar to our usual LTC at 60+0.6s/game, if we assume 1Mnps).
+
+<img src="https://user-images.githubusercontent.com/4202567/202908179-38d2440e-8344-4a3f-ab61-93b68ed7df7a.png" width="800">
+
+The interesting observation one can make immediately is that this 'equivalent nodestime' grows with the number of threads, but not too steeply, and further more that the 'equivalent nodestime' decreases with increasing nodes budget. The data shows that with 64 threads, the equivalent nodestime is about 200% for a node budget of 240+2.4Mn, i.e. despite such games being much faster than STC (10+0.1s), efficiency is still around 50%.
+
+The curves are sufficiently smooth to be fitted with a model having 1 parameter that is different between the curves (`f(x)`, parameter `a`, see caption). A smaller value of `a` means a higher efficiency.
+
+#### a fit for the `a` parameter, and extrapolation to long TCs.
+
+The above parameter `a` from the model, can be fit as a function of nodes budget, this allows for extrapolating the parameter, and to arrive at and estimate for the 'equivalent nodestime' at large TC / nodes budgets:
+
+<img src="https://user-images.githubusercontent.com/4202567/202909097-701cb0cc-b162-4c11-81c5-5f222086a908.png" width="800">
+
+The fit is again fairly good. Taking a leap of faith, these measurements at up to 240+2.4Mn can be extrapolated to node budgets typical of TCEC or CCC (up to 500Gn). This allows us to predict speedup and/or efficiency.
+
+| Speedup                      | Efficiency                      |
+|--------------------------|--------------------------|
+| <img src="https://user-images.githubusercontent.com/4202567/202909354-b5684563-ee5e-4d22-8f7f-c664271bc05e.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/202909324-0d9739a7-d24e-4985-acad-ddde5c23c319.png" width="400"> |
+
+These extrapolations suggest that even at thread counts of >300, at TCEC TCs efficiency could be 80% or higher, provided the nps scales with the number of threads.
+
+
+### Elo results (older)
+#### LTC
 Playing 8 threads vs 1 thread at LTC (60+0.6, 8moves_v3.pgn):
 
 ```
@@ -78,7 +108,7 @@ Elo difference: 217.9 +/- 15.8, LOS: 100.0 %, DrawRatio: 43.4 %
 
 Which is roughly 82% efficiency (178/218).
 
-### STC
+#### STC
 Playing 8 threads vs 1 thread at STC (10+0.1):
 
 
