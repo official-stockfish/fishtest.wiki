@@ -49,7 +49,7 @@ Consistent measurement of Elo gain (syzygy 6men vs none) for various SF versions
 
 <img src="https://user-images.githubusercontent.com/4202567/204077584-aa99d324-4a35-4a88-92fb-567ec00b6551.png" width="800">
 
-TB are in RAM (so fast access), TC is 10+0.1s (STC), book UHO_XXL_+0.90_+1.19.epd. The introduction of NNUE (with SF12) is clearly visible. With SF15, there is just 2.7 Elo gain.
+TB are in RAM (so fast access), TC is 10+0.1s (STC), book UHO_XXL_+0.90_+1.19.epd. No adjudication. The introduction of NNUE (with SF12) is clearly visible. With SF15, there is just 2.7 Elo gain.
 
 <details>
   <summary><code>Raw data for the above graph</code></summary><br>
