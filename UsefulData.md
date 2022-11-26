@@ -43,7 +43,34 @@ See spreadsheet at: https://github.com/official-stockfish/Stockfish/files/382873
 *The estimated elo worth for various features might be outdated, or might get outdated soon.
 
 ## Elo gain using syzygy
+### TB6 testing for various versions of SF 
 
+Consistent measurement of Elo gain (syzygy 6men vs none) for various SF versions:
+
+<img src="https://user-images.githubusercontent.com/4202567/204077584-aa99d324-4a35-4a88-92fb-567ec00b6551.png" width="800">
+
+TB are in RAM (so fast access), TC is 10+0.1s (STC), book UHO_XXL_+0.90_+1.19.epd. The introduction of NNUE (with SF12) is clearly visible. With SF15, there is just 2.7 Elo gain.
+
+<details>
+  <summary><code>Raw data for the above graph</code></summary><br>
+
+|   SF |        Elo |    Elo-err |
+|-----:|-----------:|-----------:|
+|  6 |  14.5 |   1.4 |
+|  7 |  15.6 |   1.3 |
+|  8 |  15.8 |   1.3 |
+|  9 |  16.5 |   1.5 |
+| 10 |  16.2 |   1.5 |
+| 11 |  15.8 |   1.5 |
+| 12 |   7.2 |   1.4 |
+| 13 |  11.1 |   1.4 |
+| 14 |   7.3 |   1.4 |
+| 15 |   2.7 |   1.4 |
+
+</details>
+
+
+### testing depending on number of pieces and TC
 Tested at 10+0.1, with all syzygy WDL files on tmpfs (i.e. RAM), testing using none(0), 4, 5, and 6 man TB in a round-robin tournament (SF10dev).
 
 |Rank | Name          |                Elo   |  +/- |  Games |  Score |  Draws |
