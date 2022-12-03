@@ -214,3 +214,37 @@ EOF
 fi
 ```
 And use that to launch the worker.
+
+
+### Running the worker on Alpine Linux
+
+Type the following commands to create a dedicated user, configure fishtest and install all the required machinery.
+
+```
+apk add g++ git make python3
+adduser -S fishtest
+su fishtest -s /bin/sh
+cd
+git clone https://github.com/glinscott/fishtest.git
+python3 fishtest/worker/worker.py
+^c
+```
+
+Then create a `/etc/init.d/fishtest` file with the following content:
+
+```bash
+#!/sbin/openrc-run
+
+name="fishtest"
+command="python3"
+command_args="/home/fishtest/fishtest/worker/worker.py"
+command_background=true
+command_user="fishtest"
+pidfile="/run/${RC_SVCNAME}.pid"
+
+depend() {
+        need net
+}
+```
+
+Mark it as executable, and `rc-update add fishtest` to enable it at startup
