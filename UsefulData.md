@@ -1,49 +1,62 @@
-# Collection of useful data concerning SF
 ## Contempt measurements
+
 Data that shows dependance of elo difference between SFdev of october 2018 and older versions of Stockfish depending on contempt value (The SFdev used is approx. 40Elo above SF9).
 Upper and lower bounds represent value with maximum error.
 
-| opponent  | STC                      | LTC                      |
-|-----------|--------------------------|--------------------------|
-| 7         | <img src="https://i.imgur.com/hnckGJO.png" width="400"> | <img src="https://i.imgur.com/0zRWEEF.png" width="400"> |
-| 8         | <img src="https://i.imgur.com/O7krCsC.png" width="400"> | <img src="https://i.imgur.com/IjAUWDc.png" width="400"> |
-| 9         | <img src="https://i.imgur.com/B1w9N05.png" width="400"> | <img src="https://i.imgur.com/pdYUcP0.png" width="400"> |
+| Opponent |                           STC                           |                           LTC                           |
+|:--------:|:-------------------------------------------------------:|:-------------------------------------------------------:|
+|     7    | <img src="https://i.imgur.com/hnckGJO.png" width="400"> | <img src="https://i.imgur.com/0zRWEEF.png" width="400"> |
+|     8    | <img src="https://i.imgur.com/O7krCsC.png" width="400"> | <img src="https://i.imgur.com/IjAUWDc.png" width="400"> |
+|     9    | <img src="https://i.imgur.com/B1w9N05.png" width="400"> | <img src="https://i.imgur.com/pdYUcP0.png" width="400"> |
 
 Full data with values https://docs.google.com/spreadsheets/d/1R_eopD8_ujlBbt_Q0ygZMvuMsP1sc4UyO3Md4qL1z5M/edit#gid=1878521689
 
+---
+
 ## Depth vs. TC
-newer and older results showing the average depth for games at fishtest conditions
-<img src="https://user-images.githubusercontent.com/4202567/168158280-898935eb-8213-4ef5-9474-3cc590af23bf.png" width="800">
 
-<img src="https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png" width="800">
+Newer and older results showing the average depth for games at fishtest conditions
 
+|                                                              New                                                             |                                                             Old                                                             |
+|:----------------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------:|
+| <img src="https://user-images.githubusercontent.com/4202567/168158280-898935eb-8213-4ef5-9474-3cc590af23bf.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/47263897-1d6f7380-d50b-11e8-871a-ff21d83e3f6c.png" width="400"> |
+
+---
 
 ## Elo change with respect to TC
 
 Here is the result of some scaling tests with the 2moves book. 40000 games each (STC=10+0.1, LTC=60+0.6)
 
-|	 | sf7->sf8      | sf8->s9 	 | sf9->sf10   |
-|--------|---------------|---------------|-------------|
-|elo STC |  95.91 +-2.3  | 58.28 +-2.3 	 | 71.03 +-2.4 |
-|elo LTC | 100.40 +-2.1  | 68.55 +-2.1 	 | 65.55 +-2.2 |
+|         |  SF7 -> SF8  |  SF8 -> SF9 | SF9 -> SF10 |
+|:-------:|:------------:|:-----------:|:-----------:|
+| Elo STC |  95.91 +-2.3 | 58.28 +-2.3 | 71.03 +-2.4 |
+| Elo LTC | 100.40 +-2.1 | 68.55 +-2.1 | 65.55 +-2.2 |
 
 So we see that the common wisdom that increased TC causes elo compression is not always true.
 
-see https://github.com/official-stockfish/Stockfish/issues/1859#issuecomment-449624976
+See https://github.com/official-stockfish/Stockfish/issues/1859#issuecomment-449624976
+
+---
 
 ## TC dependence of certain terms in search
 
-discussed here https://github.com/official-stockfish/Stockfish/pull/2401#issuecomment-552768526
+Discussed here https://github.com/official-stockfish/Stockfish/pull/2401#issuecomment-552768526
 
 <img src="https://user-images.githubusercontent.com/4202567/68650355-17d53900-0525-11ea-9d5d-b2482e7e73cf.png" width="800">
 
+---
+
 ## Elo contributions from various evaluation terms
+
 See spreadsheet at: https://github.com/official-stockfish/Stockfish/files/3828738/Stockfish.Feature.s.Estimated.Elo.worth.1.xlsx
 
-*The estimated elo worth for various features might be outdated, or might get outdated soon.
+_Note: The estimated elo worth for various features might be outdated, or might get outdated soon._
+
+---
 
 ## Elo gain using syzygy
-### TB6 testing for various versions of SF 
+
+### TB6 testing for various versions of SF
 
 Consistent measurement of Elo gain (syzygy 6men vs none) for various SF versions:
 
@@ -54,42 +67,44 @@ TB are in RAM (so fast access), TC is 10+0.1s (STC), book UHO_XXL_+0.90_+1.19.ep
 <details>
   <summary><code>Raw data for the above graph</code></summary><br>
 
-|   SF |        Elo |    Elo-err |
-|-----:|-----------:|-----------:|
-|  6 |  14.5 |   1.4 |
-|  7 |  15.6 |   1.3 |
-|  8 |  15.8 |   1.3 |
-|  9 |  16.5 |   1.5 |
-| 10 |  16.2 |   1.5 |
-| 11 |  15.8 |   1.5 |
-| 12 |   7.2 |   1.4 |
-| 13 |  11.1 |   1.4 |
-| 14 |   7.3 |   1.4 |
-| 15 |   2.7 |   1.4 |
+| SF |  Elo | Elo-err |
+|---:|-----:|--------:|
+|  6 | 14.5 |     1.4 |
+|  7 | 15.6 |     1.3 |
+|  8 | 15.8 |     1.3 |
+|  9 | 16.5 |     1.5 |
+| 10 | 16.2 |     1.5 |
+| 11 | 15.8 |     1.5 |
+| 12 |  7.2 |     1.4 |
+| 13 | 11.1 |     1.4 |
+| 14 |  7.3 |     1.4 |
+| 15 |  2.7 |     1.4 |
 
 </details>
 
+### Testing depending on number of pieces and TC
 
-### testing depending on number of pieces and TC
 Tested at 10+0.1, with all syzygy WDL files on tmpfs (i.e. RAM), testing using none(0), 4, 5, and 6 man TB in a round-robin tournament (SF10dev).
 
-|Rank | Name          |                Elo   |  +/- |  Games |  Score |  Draws |
-|-----|---------------|----------------------|------|--------|--------|--------|
-|   1 | syzygy6       |                 13   |    2 |  82591 |  51.8% |  59.5% |
-|   2 | syzygy5       |                  2   |    2 |  82590 |  50.3% |  59.4% |
-|   3 | syzygy4       |                 -7   |    2 |  82591 |  49.0% |  59.3% |
-|   4 | syzygy0       |                 -7   |    2 |  82592 |  48.9% |  59.4% |
+| Rank | Name    | Elo | +/- | Games | Score | Draws |
+|-----:|---------|----:|:---:|:-----:|:-----:|:-----:|
+|    1 | syzygy6 |  13 |  2  | 82591 | 51.8% | 59.5% |
+|    2 | syzygy5 |   2 |  2  | 82590 | 50.3% | 59.4% |
+|    3 | syzygy4 |  -7 |  2  | 82591 | 49.0% | 59.3% |
+|    4 | syzygy0 |  -7 |  2  | 82592 | 48.9% | 59.4% |
 
 Tested at 60+0.6, with all syzygy WDL files on tmpfs (i.e. RAM), testing using none(0) against 6 man TB:
 
 Score of syzygy6 vs syzygy0: 4084 - 3298 - 18510  [0.515] 25892
 Elo difference: 10.55 +/- 2.25
 
+---
+
 ## Threading efficiency and Elo gain.
 
 ### Efficiency
 
-Here we look at the threading efficiency of the lazySMP parallelization scheme. To focus on the algorithm we play games with a given budget of nodes rather than at a given TC. In principle, lazySMP has excellent scaling of the nps with cores, but practical measurement is influenced by e.g. frequency adjustments, SMT/hyperthreading, and sometimes hardware limitation. 
+Here we look at the threading efficiency of the lazySMP parallelization scheme. To focus on the algorithm we play games with a given budget of nodes rather than at a given TC. In principle, lazySMP has excellent scaling of the nps with cores, but practical measurement is influenced by e.g. frequency adjustments, SMT/hyperthreading, and sometimes hardware limitation.
 
 #### Equivalent nodestime
 
@@ -101,7 +116,7 @@ The interesting observation one can make immediately is that this 'equivalent no
 
 The curves are sufficiently smooth to be fitted with a model having 1 parameter that is different between the curves (`f(x)`, parameter `a`, see caption). A smaller value of `a` means a higher efficiency.
 
-#### a fit for the `a` parameter, and extrapolation to long TCs.
+#### A fit for the `a` parameter, and extrapolation to long TCs.
 
 The above parameter `a` from the model, can be fit as a function of nodes budget, this allows for extrapolating the parameter, and to arrive at and estimate for the 'equivalent nodestime' at large TC / nodes budgets:
 
@@ -109,14 +124,14 @@ The above parameter `a` from the model, can be fit as a function of nodes budget
 
 The fit is again fairly good. Taking a leap of faith, these measurements at up to 240+2.4Mn can be extrapolated to node budgets typical of TCEC or CCC (up to 500Gn). This allows us to predict speedup and/or efficiency.
 
-| Speedup                      | Efficiency                      |
-|--------------------------|--------------------------|
+|                                                            Speedup                                                           |                                                          Efficiency                                                          |
+|:----------------------------------------------------------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------------------------------------------:|
 | <img src="https://user-images.githubusercontent.com/4202567/202909354-b5684563-ee5e-4d22-8f7f-c664271bc05e.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/202909324-0d9739a7-d24e-4985-acad-ddde5c23c319.png" width="400"> |
 
 These extrapolations suggest that even at thread counts of >300, at TCEC TCs efficiency could be 80% or higher, provided the nps scales with the number of threads.
 
-
 ### Elo results (older)
+
 #### LTC
 Playing 8 threads vs 1 thread at LTC (60+0.6, 8moves_v3.pgn):
 
@@ -130,7 +145,6 @@ Playing 1 thread at 8xLTC (480+4.8) vs (60+0.6) (8moves_v3.pgn):
 ```
 Score of seq8 vs seq: 561 - 5 - 434  [0.778] 1000
 Elo difference: 217.9 +/- 15.8, LOS: 100.0 %, DrawRatio: 43.4 %
-
 ```
 
 Which is roughly 82% efficiency (178/218).
@@ -138,13 +152,10 @@ Which is roughly 82% efficiency (178/218).
 #### STC
 Playing 8 threads vs 1 thread at STC (10+0.1):
 
-
 ```
 Score of threads vs serial: 1606 - 15 - 540  [0.868] 2161
 Elo difference: 327.36 +/- 14.59
 ```
-
-
 
 Playing 8 threads @ 10+0.1 vs 1 thread @ 80+0.8:
 
@@ -155,20 +166,22 @@ Elo difference: -66.00 +/- 7.15
 
 So, 1 -> 8 threads has about 83% scaling efficiency (327 / (327 + 66)) using this test.
 
+---
+
 ## Elo from speedups
 
 <img src="https://user-images.githubusercontent.com/4202567/77511220-ea07e580-6e70-11ea-9c25-1c3bfeca7b31.png" width="800">
 
-for small speedups (<~5%) the linear estimate can be used that gives Elo gain as a function of speedup percentage (x) as:
+For small speedups (<~5%) the linear estimate can be used that gives Elo gain as a function of speedup percentage (x) as:
 
 ```
 Elo_stc(x) = 2.10 x
 Elo_ltc(x) = 1.43 x
 ```
 
-To have 50% passing chance at STC{-0.5,1.5}, we need a 0.24% speedup, while at LTC{0.25,1.75} we need 0.70% speedup. A 1% speedup has nearly 85% passing chance at LTC.
+To have 50% passing chance at STC<-0.5,1.5>, we need a 0.24% speedup, while at LTC<0.25,1.75> we need 0.70% speedup. A 1% speedup has nearly 85% passing chance at LTC.
 
-and raw data:
+Raw data:
 ```
 tc 10+0.1:
 16   32.42  3.06
@@ -181,39 +194,49 @@ tc 60+0.6:
  8   12.20  2.57
  4    4.67  2.57
 ```
-note that numbers will depend on the precise hardware. The model was verified quite accurately on fishtest see https://github.com/locutus2/Stockfish/commit/82958c97214b6d418e5bc95e3bf1961060cd6113#commitcomment-38646654
+
+_Note: Numbers will depend on the precise hardware. The model was verified quite accurately on fishtest see https://github.com/locutus2/Stockfish/commit/82958c97214b6d418e5bc95e3bf1961060cd6113#commitcomment-38646654_
+
+---
 
 ## Distribution of lengths of games at LTC (60+0.6) on fishtest
 
+In a collection of a few million games, the longest was [902 plies](https://github.com/protonspring/Stockfish/files/4532568/long.pgn.txt).
+
 <img src="https://user-images.githubusercontent.com/4202567/80273698-ed42fb00-86d4-11ea-8a69-ac1803cff7a3.png" width="800">
 
-in a collection of a few million games, the longest was [902 plies](https://github.com/protonspring/Stockfish/files/4532568/long.pgn.txt). 
+---
 
 ## Win-Loss-Draw statistics of LTC games on fishtest
 
 The following graphs give information on the Win-Loss-Draw (WLD) statistics, relating them to score, move number, and material count. They answer the question 'What fraction of positions that have a given score + (move number/ material) in fishtest LTC, have a Win a Loss or a Draw ?'.
 
-### for all positions 
+### All positions
 <img src="https://user-images.githubusercontent.com/4202567/84799497-a0a4dd80-affc-11ea-9556-68ddd94a5967.png" width="800">
 
-### for positions grouped by move number
-|Win  | Draw          |
-|-----|---------------|
-|   <img src="https://user-images.githubusercontent.com/4202567/84799570-bca87f00-affc-11ea-91cd-587f22097638.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/84799555-b6b29e00-affc-11ea-85c5-14dcbf829025.png" width="400">       |
+### Positions grouped by move number
 
+|                                                             Win                                                             |   |                                                             Draw                                                            |
+|:---------------------------------------------------------------------------------------------------------------------------:|---|:---------------------------------------------------------------------------------------------------------------------------:|
+| <img src="https://user-images.githubusercontent.com/4202567/84799570-bca87f00-affc-11ea-91cd-587f22097638.png" width="400"> |   | <img src="https://user-images.githubusercontent.com/4202567/84799555-b6b29e00-affc-11ea-85c5-14dcbf829025.png" width="400"> |
 
-### for positions grouped by material value (summing pieces using values 1, 3, 3, 5, 9)
+### Positions grouped by material value (summing pieces using values 1, 3, 3, 5, 9)
 
-|Win  | Draw          |
-|-----|---------------|
-|   <img src="https://user-images.githubusercontent.com/4202567/84799518-a8fd1880-affc-11ea-8304-2988c4240b53.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/84799537-aef2f980-affc-11ea-8c17-68b877e438a5.png" width="400">       |
+|                                                             Win                                                             |                                                             Draw                                                            |
+|:---------------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------:|
+| <img src="https://user-images.githubusercontent.com/4202567/84799518-a8fd1880-affc-11ea-8304-2988c4240b53.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/84799537-aef2f980-affc-11ea-8c17-68b877e438a5.png" width="400"> |
+
+---
 
 ## Elo gain with time odds
 
-<img src="https://user-images.githubusercontent.com/4202567/111422950-d5f76c80-86ef-11eb-8aed-29b4a0e842b2.png" width="800">
-<img src="https://user-images.githubusercontent.com/98367568/178650687-10cf2d3b-9e5d-4385-b622-b33aaf8a163d.png" width"200">
+See also: https://github.com/official-stockfish/Stockfish/discussions/3402
 
-see also https://github.com/official-stockfish/Stockfish/discussions/3402
+|                                                              New                                                              |                                                              Old                                                             |
+|:-----------------------------------------------------------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------------------------------------------:|
+| <img src="https://user-images.githubusercontent.com/98367568/178650687-10cf2d3b-9e5d-4385-b622-b33aaf8a163d.png" width="400"> | <img src="https://user-images.githubusercontent.com/4202567/111422950-d5f76c80-86ef-11eb-8aed-29b4a0e842b2.png" width="400"> |
+
+---
 
 ## One year of NNUE speed improvements
 
@@ -221,55 +244,57 @@ Presents nodes per second (nps) measurements for all SF version between the firs
 
 <img src="https://user-images.githubusercontent.com/4202567/126898745-599895e6-08b3-4a3f-8e73-bb5e354ede19.png" width="800">
 
+---
+
 ## Round-robin tournament with SF releases, impact of book and time odds
 
-measured playing games of 5+0.05s, with SF 7 - 15, using the three different books. Each version plays once with the base TC, and once with 20% time odds.
+Measured playing games of 5+0.05s, with SF 7 - 15, using the three different books. Each version plays once with the base TC, and once with 20% time odds.
 
 <img src="https://user-images.githubusercontent.com/4202567/192138711-5f93a117-795a-4479-b7ad-a6da718537f2.png" width="800">
 
 <details>
   <summary><code>Raw data for the above graph</code></summary><br>
 
-### UHO 
+### UHO
 
-|   SF |        Elo |   20%-odds |    Elo-err |   Odds-err |
-|-----:|-----------:|-----------:|-----------:|-----------:|
-|  sf7 |        0.0 |       38.1 |        0.0 |        4.1 |
-|  sf8 |       95.8 |       40.3 |        4.2 |        5.9 |
-|  sf9 |      142.3 |       38.8 |        3.9 |        5.5 |
-| sf10 |      199.5 |       38.2 |        4.0 |        5.7 |
-| sf11 |      231.2 |       40.5 |        4.3 |        5.7 |
-| sf12 |      405.6 |       37.5 |        4.0 |        5.9 |
-| sf13 |      476.5 |       28.4 |        4.2 |        6.0 |
-| sf14 |      553.4 |       27.8 |        4.5 |        6.3 |
-| sf15 |      627.6 |       24.5 |        4.6 |        6.7 |
+|   SF |   Elo | 20%-odds | Elo-err | Odds-err |
+|-----:|------:|---------:|--------:|---------:|
+|  SF7 |   0.0 |     38.1 |     0.0 |      4.1 |
+|  SF8 |  95.8 |     40.3 |     4.2 |      5.9 |
+|  SF9 | 142.3 |     38.8 |     3.9 |      5.5 |
+| SF10 | 199.5 |     38.2 |     4.0 |      5.7 |
+| SF11 | 231.2 |     40.5 |     4.3 |      5.7 |
+| SF12 | 405.6 |     37.5 |     4.0 |      5.9 |
+| SF13 | 476.5 |     28.4 |     4.2 |      6.0 |
+| SF14 | 553.4 |     27.8 |     4.5 |      6.3 |
+| SF15 | 627.6 |     24.5 |     4.6 |      6.7 |
 
-### noob 
+### noob
 
-|   SF |        Elo |   20%-odds |    Elo-err |   Odds-err |
-|-----:|-----------:|-----------:|-----------:|-----------:|
-|  sf7 |        0.0 |       37.8 |        0.0 |        3.8 |
-|  sf8 |       97.2 |       39.8 |        4.3 |        5.9 |
-|  sf9 |      146.8 |       40.5 |        3.9 |        5.9 |
-| sf10 |      211.1 |       39.3 |        4.3 |        6.2 |
-| sf11 |      241.8 |       43.0 |        4.4 |        6.0 |
-| sf12 |      458.4 |       32.1 |        4.3 |        6.2 |
-| sf13 |      536.2 |       31.9 |        4.2 |        6.3 |
-| sf14 |      611.3 |       29.1 |        4.5 |        6.5 |
-| sf15 |      660.9 |       24.8 |        4.3 |        6.2 |
+|   SF |   Elo | 20%-odds | Elo-err | Odds-err |
+|-----:|------:|---------:|--------:|---------:|
+|  SF7 |   0.0 |     37.8 |     0.0 |      3.8 |
+|  SF8 |  97.2 |     39.8 |     4.3 |      5.9 |
+|  SF9 | 146.8 |     40.5 |     3.9 |      5.9 |
+| SF10 | 211.1 |     39.3 |     4.3 |      6.2 |
+| SF11 | 241.8 |     43.0 |     4.4 |      6.0 |
+| SF12 | 458.4 |     32.1 |     4.3 |      6.2 |
+| SF13 | 536.2 |     31.9 |     4.2 |      6.3 |
+| SF14 | 611.3 |     29.1 |     4.5 |      6.5 |
+| SF15 | 660.9 |     24.8 |     4.3 |      6.2 |
 
-### 8moves 
+### 8moves
 
-|   SF |        Elo |   20%-odds |    Elo-err |   Odds-err |
-|-----:|-----------:|-----------:|-----------:|-----------:|
-|  sf7 |        0.0 |       33.0 |        0.0 |        4.2 |
-|  sf8 |       86.7 |       32.2 |        4.2 |        5.8 |
-|  sf9 |      126.7 |       37.3 |        4.0 |        5.6 |
-| sf10 |      182.3 |       33.7 |        4.3 |        5.6 |
-| sf11 |      206.5 |       42.6 |        4.0 |        5.4 |
-| sf12 |      380.7 |       31.6 |        4.1 |        5.6 |
-| sf13 |      445.8 |       25.0 |        4.0 |        5.7 |
-| sf14 |      512.4 |       23.8 |        4.1 |        5.9 |
-| sf15 |      554.5 |       26.4 |        4.1 |        5.9 |
+|   SF |   Elo | 20%-odds | Elo-err | Odds-err |
+|-----:|------:|---------:|--------:|---------:|
+|  SF7 |   0.0 |     33.0 |     0.0 |      4.2 |
+|  SF8 |  86.7 |     32.2 |     4.2 |      5.8 |
+|  SF9 | 126.7 |     37.3 |     4.0 |      5.6 |
+| SF10 | 182.3 |     33.7 |     4.3 |      5.6 |
+| SF11 | 206.5 |     42.6 |     4.0 |      5.4 |
+| SF12 | 380.7 |     31.6 |     4.1 |      5.6 |
+| SF13 | 445.8 |     25.0 |     4.0 |      5.7 |
+| SF14 | 512.4 |     23.8 |     4.1 |      5.9 |
+| SF15 | 554.5 |     26.4 |     4.1 |      5.9 |
 
 </details>
