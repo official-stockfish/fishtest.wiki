@@ -98,8 +98,6 @@ master
 
 In this case, commits `A` and `A'` contain identical code, but in separate commits with no common ancestry. If you try to run a fishtest with new tag `B` and base tag `A`, they share common code from an uncommon ancestor commit, and when Github defaults to the "triple dot" ancestry-diff format, it will show the diff between the two tags as `A`+`B`, even tho the "double dot" literal-diff of merely `B` is what the tester intends to test. This can be avoided by ensuring the new tag `B` includes the base tag `A` in its own history, not in a separate branch.
 
-
-
 #### How to disable NUMA? ####
 
 Note for patch authors: it is necessary, when testing patches with more than 8 threads, to disable "thread binding" in thread.cpp. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores, due to the parallelization of our tests scripts for fishtest. This would bias the statistical value of the test.
@@ -110,33 +108,6 @@ if (Options["Threads"] > 8)
     WinProcGroup::bindThisThread(idx);
 ```
 See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff9211544195f7621091ffbcbb459
-
-#### Why does SF crash on incorrect fen, or fens of illegal positions? ####
-
-Stockfish simply is not supposed to be fed incorrect fens, or fens with illegal positions. Full validation code is complex to write, and there is no established mechanism to communicate such an error back to the GUI.
-
-On the other hand, the GUI must carefully check fens. If you find a GUI through which you can crash Stockfish or any other engine, then by all means report it to that GUI's developers.
-
-#### Is there a cluster version of Stockfish? ####
-
-Yes, there is a branch developed with a MPI cluster implementation of Stockfish, allowing stockfish to run on clusters of compute nodes connected with a high-speed network. See https://github.com/official-stockfish/Stockfish/pull/1571 for some discussion of the initial implementation and https://github.com/official-stockfish/Stockfish/pull/1931 for some early performance results.
-
-Feedback on this branch is welcome! Here are some git commands for people interested to test this MPI/Cluster idea:
-
-1. If you don't have the cluster branch yet on your local git repository, you can download the latest state of the `official-stockfish/cluster` branch (See also https://github.com/official-stockfish/Stockfish/tree/cluster), then switch to it with the following commands:
-
-```bash
-git fetch official cluster:cluster
-git checkout -f cluster
-```
-
-2. After switching to the cluster branch as above, see the README.md for detailed instructions on how to compile and run the branch. TL;DR:
-
-```bash
-make clean
-make -j ARCH=x86-64-modern COMPILER=mpic++ build
-mpirun -np 4 ./stockfish bench
-```
 
 #### Why is the regression test bad? ####
 
