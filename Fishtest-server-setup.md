@@ -194,7 +194,7 @@ server {
         client_body_buffer_size     128k;
         proxy_connect_timeout       60s;
         proxy_send_timeout          90s;
-        proxy_read_timeout          90s;
+        proxy_read_timeout          300s;
         proxy_buffering             off;
         proxy_temp_file_write_size  64k;
         proxy_redirect              off;
