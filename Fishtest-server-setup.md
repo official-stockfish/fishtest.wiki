@@ -192,6 +192,7 @@ server {
 
         client_max_body_size        120m;
         client_body_buffer_size     128k;
+        client_body_timeout         300s;
         proxy_connect_timeout       60s;
         proxy_send_timeout          90s;
         proxy_read_timeout          300s;
