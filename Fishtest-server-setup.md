@@ -71,7 +71,7 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 
 ```bash
 #!/bin/bash
-# 221221
+# 230114
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -115,7 +115,7 @@ export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export VENV="$HOME/fishtest/server/env"
-export PSVENV="$HOME/post-server/env"
+export PSVENV="$HOME/net-server/env"
 EOF0
 EOF
 
@@ -123,7 +123,7 @@ EOF
 sudo -i -u ${user_name} << EOF
 echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
-echo 'http://127.0.0.1/upload_net' > fishtest.upload
+echo 'http://127.0.0.1/upload_net/' > fishtest.upload
 
 cat << EOF0 > .netrc
 # GitHub authentication to raise API rate limit
@@ -160,7 +160,7 @@ upstream backend_all {
 }
 
 upstream upload_server {
-    server 127.0.0.1:8080;
+    server 127.0.0.1:8000;
 }
 
 server {
@@ -177,7 +177,7 @@ server {
     }
 
 	location /nn/ {
-        root         ${user_home}/post-server;
+        root         ${user_home}/net-server;
         gzip_static  always;
         gunzip       on;
     }
@@ -405,83 +405,47 @@ EOF0
 ) | crontab -
 EOF
 
-# setup post-server
+# setup net-server
 sudo -i -u ${user_name} << 'EOF'
-mkdir -p ${HOME}/post-server/nn
+mkdir -p ${HOME}/net-server/nn
 python3 -m venv ${PSVENV}
 ${PSVENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
+${PSVENV}/bin/python3 -m pip install --upgrade fastapi uvicorn[standard] gunicorn python-multipart
 
-cat << EOF0 > ${HOME}/post-server/server.py
-#!/usr/bin/env python3
-
-# From https://gist.github.com/mdonkers/63e115cc0c79b4f6b8b3a6b797e485c7
-
+cat << EOF0 > ${HOME}/net-server/net_server.py
 import gzip
-import logging
-from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-class S(BaseHTTPRequestHandler):
-    def _set_response(self):
-        self.send_response(200)
-        self.send_header("Content-type", "text/html")
-        self.end_headers()
+from fastapi import FastAPI, HTTPException, UploadFile
 
-    def do_GET(self):
-        logging.info(
-            "GET request,\nPath: {}\nHeaders:\n{}\n".format(
-                str(self.path), str(self.headers)
-            )
-        )
-        self._set_response()
-        self.wfile.write("GET request for {}".format(self.path).encode("utf-8"))
+app = FastAPI()
 
-    def do_POST(self):
-        # Gets the size of data
-        content_length = int(self.headers["Content-Length"])
-        # Gets the data itself
-        post_data = self.rfile.read(content_length)
-        logging.info(
-            "POST request,\nPath: {}\nHeaders:\n{}\n\nBody length:\n{}\n".format(
-                str(self.path), str(self.headers), len(post_data)
-            )
-        )
-        self._set_response()
-        self.wfile.write("POST request for {}".format(self.path).encode("utf-8"))
 
-        file_name = Path("${HOME}/post-server/nn/") / Path(self.path).name
-        file_name = file_name.with_suffix(file_name.suffix + ".gz")
-        try:
-            with gzip.open(file_name, "wb") as f:
-                f.write(post_data)
-        except Exception as e:
-            self.wfile.write(str(e))
-
-def run(server_class=HTTPServer, handler_class=S, port=8080):
-    logging.basicConfig(level=logging.INFO)
-    server_address = ("", port)
-    httpd = server_class(server_address, handler_class)
-    logging.info("Starting httpd...\n")
+@app.post("/upload_net/", status_code=201)
+async def create_upload_net(upload: UploadFile) -> None:
+    net_file = upload.filename
+    net_file_gz = Path("${HOME}/net-server/nn/") / (net_file + ".gz")
     try:
-        httpd.serve_forever()
-    except KeyboardInterrupt:
-        pass
-    httpd.server_close()
-    logging.info("Stopping httpd...\n")
-
-if __name__ == "__main__":
-    from sys import argv
-
-    if len(argv) == 2:
-        run(port=int(argv[1]))
-    else:
-        run()
+        with gzip.open(net_file_gz, "xb") as f:
+            f.write(await upload.read())
+    except FileExistsError as e:
+        print(e)
+        raise HTTPException(
+            status_code=409,
+            detail=f"File {net_file} already uploaded",
+        )
+    except Exception as e:
+        print(e)
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to write file {net_file}",
+        )
 EOF0
 EOF
 
-# script to set the server to download the nets from
+# script to set the server from which to download the nets
 sudo -i -u ${user_name} << EOF
-cat << EOF0 > \${HOME}/post-server/set_netserver.sh
+cat << EOF0 > \${HOME}/net-server/set_net_server.sh
 #!/bin/bash
 
 _usage () {
@@ -511,111 +475,31 @@ sudo systemctl restart fishtest@{6543..6544}
 EOF0
 EOF
 
-### install post-server as systemd service
-cat << EOF > /etc/systemd/system/post-server.service
+### install net-server as systemd service
+cat << EOF > /etc/systemd/system/net-server.service
 [Unit]
-Description=simple HTTP server in python
+Description=fastapi server for chess engine networks
 After=network.target
 
 [Service]
 Type=simple
-ExecStart=${user_home}/post-server/env/bin/python3 ${user_home}/post-server/server.py
+ExecStart=${user_home}/net-server/env/bin/gunicorn net_server:app --workers 4 --worker-class uvicorn.workers.UvicornWorker
 Restart=on-failure
 RestartSec=3
 User=${user_name}
-WorkingDirectory=${user_home}/post-server
+WorkingDirectory=${user_home}/net-server
 
 [Install]
 WantedBy=multi-user.target
 EOF
 
 systemctl daemon-reload
-systemctl enable post-server.service
-systemctl start post-server.service
+systemctl enable net-server.service
+systemctl start net-server.service
 
 cat << EOF
 connect a browser to:
 http://${server_name}
-EOF
-```
-</details>
-
-### Let's Encrypt setup
-
-For Ubuntu 18.04 (bionic) or 20.04 (focal)
-<details><summary>click to view</summary>
-
-```bash
-# sudo bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
-# install certbot to setup let's encrypt
-# https://certbot.eff.org/
-# requires a DNS and a fully qualified domain name as servername
-
-snap install core
-snap refresh core
-snap install --classic certbot
-ln -s /snap/bin/certbot /usr/bin/certbot
-
-cat << EOF
-to configure let's encrypt run:
-sudo certbot --nginx
-EOF
-```
-</details>
-
-### Test a PR/branch
-<details><summary>Server</summary>
-
-```bash
-#!/bin/bash
-# to update a fishtest server simply run:
-# sudo bash update_fishtest.sh 2>&1 | tee update_fishtest.sh.log
-#
-# to use fishtest connect a browser to:
-# http://<ip_address>
-
-user_name='fishtest'
-
-# backup
-sudo -i -u ${user_name} << EOF
-tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
-EOF
-
-systemctl stop cron
-systemctl stop fishtest@{6543..6544}
-sleep 5
-
-# download and prepare fishtest
-sudo -i -u ${user_name} << EOF
-rm -rf fishtest
-git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
-cd fishtest
-git config user.email 'you@example.com'
-git config user.name 'your_name'
-
-# add here the upstream branch to be tested
-#git remote add <your_upstream> https://github.com/<your_username>/fishtest
-#git pull --no-edit <your_upstream> <your_branch>
-
-# add here the PR/PRs to be tested
-#git pull --no-edit origin pull/<PR_number>/head
-#git pull --no-edit origin pull/<PR_number>/head
-
-# setup fishtest
-sudo -i -u ${user_name} << 'EOF'
-python3 -m venv ${VENV}
-${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
-cd ${HOME}/fishtest/server
-${VENV}/bin/python3 -m pip install -e .
-EOF
-
-# start fishtest
-systemctl start cron
-systemctl start fishtest@{6543..6544}
-
-cat << EOF
-connect a browser to:
-http://$(hostname --all-ip-addresses)
 EOF
 ```
 </details>
