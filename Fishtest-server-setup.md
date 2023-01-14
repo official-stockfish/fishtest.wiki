@@ -13,8 +13,8 @@
 2. Open a web browser using the ip_address of the fishtest server (http://ip_address/login)
 3. Login as `user01` (with password `user01`)
 4. Select the "NN Upload page" (http://ip_address/upload)
-5. Upload the net. The net is written in `/home/fishtest/post-server/nn`
-6. *(Optional)* Use the script `/home/fishtest/post-server/set_netserver.sh` to set the server (the official server or the local development server) from which to download the nets during the tests
+5. Upload the net. The net is written in `/home/fishtest/net-server/nn`
+6. *(Optional)* Use the script `/home/fishtest/net-server/set_net_server.sh` to set the server (the official server or the local development server) from which to download the nets during the tests
 
 ## Create tests
 Use these users
