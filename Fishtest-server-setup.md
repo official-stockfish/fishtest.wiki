@@ -503,6 +503,75 @@ EOF
 ```
 </details>
 
+### Let's Encrypt setup
+
+For Ubuntu 18.04 (bionic) or 20.04 (focal)
+<details><summary>click to view</summary>
+
+```bash
+# sudo bash setup-certbot.sh 2>&1 | tee setup-certbot.sh.log
+# install certbot to setup let's encrypt
+# https://certbot.eff.org/
+# requires a DNS and a fully qualified domain name as servername
+snap install core
+snap refresh core
+snap install --classic certbot
+ln -s /snap/bin/certbot /usr/bin/certbot
+cat << EOF
+to configure let's encrypt run:
+sudo certbot --nginx
+EOF
+```
+</details>
+
+### Test a PR/branch
+<details><summary>Server</summary>
+
+```bash
+#!/bin/bash
+# to update a fishtest server simply run:
+# sudo bash update_fishtest.sh 2>&1 | tee update_fishtest.sh.log
+#
+# to use fishtest connect a browser to:
+# http://<ip_address>
+user_name='fishtest'
+# backup
+sudo -i -u ${user_name} << EOF
+tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
+EOF
+systemctl stop cron
+systemctl stop fishtest@{6543..6544}
+sleep 5
+# download and prepare fishtest
+sudo -i -u ${user_name} << EOF
+rm -rf fishtest
+git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+cd fishtest
+git config user.email 'you@example.com'
+git config user.name 'your_name'
+# add here the upstream branch to be tested
+#git remote add <your_upstream> https://github.com/<your_username>/fishtest
+#git pull --no-edit <your_upstream> <your_branch>
+# add here the PR/PRs to be tested
+#git pull --no-edit origin pull/<PR_number>/head
+#git pull --no-edit origin pull/<PR_number>/head
+# setup fishtest
+sudo -i -u ${user_name} << 'EOF'
+python3 -m venv ${VENV}
+${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
+cd ${HOME}/fishtest/server
+${VENV}/bin/python3 -m pip install -e .
+EOF
+# start fishtest
+systemctl start cron
+systemctl start fishtest@{6543..6544}
+cat << EOF
+connect a browser to:
+http://$(hostname --all-ip-addresses)
+EOF
+```
+</details>
+
 <details><summary>Worker</summary>
 
 ```bash
