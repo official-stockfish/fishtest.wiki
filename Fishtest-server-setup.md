@@ -70,7 +70,6 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 <details><summary>click to view</summary>
 
 ```bash
-#!/bin/bash
 # 230114
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
@@ -115,7 +114,7 @@ export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export VENV="$HOME/fishtest/server/env"
-export PSVENV="$HOME/net-server/env"
+export NSVENV="$HOME/net-server/env"
 EOF0
 EOF
 
@@ -231,7 +230,7 @@ systemctl restart nginx.service
 # setup pyenv and install the latest python version
 # https://github.com/pyenv/pyenv
 apt update
-apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+apt install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 
 sudo -i -u ${user_name} << 'EOF'
 cat << 'EOF0' >> ${HOME}/.profile
@@ -408,9 +407,9 @@ EOF
 # setup net-server
 sudo -i -u ${user_name} << 'EOF'
 mkdir -p ${HOME}/net-server/nn
-python3 -m venv ${PSVENV}
-${PSVENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
-${PSVENV}/bin/python3 -m pip install --upgrade fastapi uvicorn[standard] gunicorn python-multipart
+python3 -m venv ${NSVENV}
+${NSVENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
+${NSVENV}/bin/python3 -m pip install --upgrade fastapi uvicorn[standard] gunicorn python-multipart
 
 cat << EOF0 > ${HOME}/net-server/net_server.py
 import gzip
