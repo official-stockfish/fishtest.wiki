@@ -5,7 +5,7 @@ Read [[Running the worker: overview]] before installing the worker.
 ## Windows Subsystem for Linux
 
 If you are a Linux user with a supported Windows platform, you can run the worker by:
-* enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) (suggested Ubuntu 20.04), and
+* enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) (suggested Ubuntu 22.04), and
 * simply following the [[Running the worker on Linux]]
 
 ## MSYS2
@@ -13,7 +13,7 @@ If you are a Linux user with a supported Windows platform, you can run the worke
 [MSYS2](https://www.msys2.org/) is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
 The first setup may take between 8-20 minutes depending on your download bandwidth.
 
-### Windows 10 and Windows 8 instructions
+### Windows 11/10/8 instructions
 
 The setup installs [Chocolatey](https://chocolatey.org/), a Windows package manager, and MSYS2 using Chocolatey.
 If you have already installed MSYS2, please uninstall it: the fishtest worker is expecting to have MSYS2 installed in `C:\tools\msys64`
