@@ -125,7 +125,7 @@ But still... what if the Elo outcome of a regression test is disappointingly low
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
 
-- Regression tests are run with a book based on human games (8moves_v3.pgn) whereas for testing patches, a book is used that maximizes Elo resolution (currently UHO_XXL_+0.90_+1.19.epd). So the results of regression tests are compressed, relative to what would be obtained with the testing book.
+- Regression tests are run with a book based on human games (8moves_v3.pgn) whereas for testing patches, a book is used that maximizes Elo resolution (currently UHO_XXL_+0.90_+1.19.epd). So the results of regression tests are compressed, currently by a factor of around 2.6, relative to what would be obtained with the testing book.
 
 - Another book related effect is _selection bias_. Patches are more likely to be selected if they perform well with the testing book. When they are retested with a different book their Elo score may be adversely affected. 
 
