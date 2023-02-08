@@ -70,7 +70,7 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 <details><summary>click to view</summary>
 
 ```bash
-# 230114
+# 230208
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -254,7 +254,7 @@ EOF
 # consider to install a newer GCC (https://stackoverflow.com/questions/67298443/when-gcc-11-will-appear-in-ubuntu-repositories)
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.11.1"
+python_ver="3.11.2"
 git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
