@@ -1,8 +1,8 @@
-## Install several GCC versions on Ubuntu
+# Install several GCC versions on Ubuntu
 
 Launch the following script to have several versions of GCC on Ubuntu alongside the default one: install some GCC versions using the [Ubuntu Toolchain Uploads repository](https://launchpad.net/~ubuntu-toolchain-r/+archive/ubuntu/test?field.series_filter=xenial) and manage the different GCC versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
 This works also for Windows Subsystem for Linux.
-<details><summary>click to view</summary>
+<details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -31,12 +31,12 @@ update-alternatives --config gcc
 ```
 </details>
 
-## Install several Clang versions on Ubuntu
+# Install several Clang versions on Ubuntu
 
 Launch the following script to have several versions of Clang on Ubuntu alongside the default one: install some Clang versions using the [LLVM Ubuntu/Debian packages](https://apt.llvm.org/) and manage the different Clang versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
 This works also for Windows Subsystem for Linux.
 
-<details><summary>click to view</summary>
+<details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
