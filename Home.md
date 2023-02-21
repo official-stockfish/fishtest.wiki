@@ -1,9 +1,9 @@
-## Welcome to Fishtest
+# Welcome to Fishtest
 
 Fishtest is a distributed task queue for testing chess engines through self playing. The main instance
 for testing the chess engine [Stockfish](https://github.com/official-stockfish/Stockfish) is at this web page: https://tests.stockfishchess.org
 
-#### How does Fishtest work? ####
+## How does Fishtest work?
 
 Developers submit patches with new ideas and improvements, CPU contributors install a fishtest worker on their computers to play some chess games in the background to help the developers testing the patches.
 
@@ -18,7 +18,7 @@ The fishtest server:
 - updates and publishes the results of ongoing tests.
 - knows how to stop tests when they are statistically significant and publishes the final tests results.
 
-#### How to contribute to Stockfish/Fishtest ? ####
+## How to contribute to Stockfish/Fishtest ?
 
 If you are a developer interested in chess, fork [Stockfish](https://github.com/official-stockfish/Stockfish) and write some patches, following the instructions in [[Creating my first test]] to submit tests.
 Or you could contribute to improve the server itself ([Fishtest](https://github.com/glinscott/fishtest)) -- to test a patch locally on your computer simply follow [[Fishtest server setup]]. Developers should read these pages:
