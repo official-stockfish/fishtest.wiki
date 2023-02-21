@@ -1,4 +1,4 @@
-#### I am a Stockfish fan. How can I give computer time to the Stockfish community? ####
+# How can I give computer time to the Stockfish community?
 
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the fishnet. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
 qh
@@ -9,60 +9,59 @@ Instructions on how to connect your computer on the fishtest network are given t
 * [[Running the worker on macOS]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
 
-#### Can I take my computer off at anytime without wasting work? ####
+# Can I take my computer off at anytime without wasting work?
 
 For SPRT tests, which are by far the most common type, the worker will send an update to fishtest every eight games. So on average you can expect to lose four games when quitting the worker. Four STC games for a 1 core worker represents about 2 minutes of work. Four LTC games (which are less common) represents about 12 minutes of work.
 
-#### What is a "residual"? ####
+# What is a "residual"?
 
 The statistical models that Fishtest uses are based on the assumption that the pentanomial probalities (a variation on the win, loss, draw probabilities) are the same for each worker. Therefore for each worker a "residual" is shown on the overview page of every test.  It is a measure of how far the worker deviates from the average. Small deviations are normally just due to statistical fluctuations and these will be colored green. However if the deviation is exceptionally large then the residual will be colored yellow or even red. If this happens on a regular basis for a particular worker then this may be some cause for concern.
 
-
-----------------------------------
+---
 
 _The following questions are more technical and aimed at potential Stockfish developers:_
 
-#### Can I program or run any test I want? ####
+# Can I program or run any test I want?
 
 You should first check if the test has not been run previously. You can look at tests history, follow the corresponding link on the left of fishtest main view.
 
-#### What time-control/method should I use for my test? ####
+# What time-control/method should I use for my test?
 
 Most tests should use the two-stage approach, starting with stage 1, and if that passes, using
 the reschedule button to create the stage 2 test.
   1. Stage 1 - TC 10+0.1, stop rule SPRT - fast button
   2. Stage 2 - TC 60+0.6, stop rule SPRT - slow button
 
-#### What is SPRT? ####
+# What is SPRT?
 
 SPRT stands for sequential probability ratio test. In SPRT, we have a null hypothesis that the two engines are equal in strength, while an alternative hypothesis that one of the engine is stronger. With SPRT, we can test the hypothesis with the least expected number of games, that is, we don't attempt to fix the number of games to be played. The parameters to the test control the Type 1 and Type 2 errors. Essentially, we run matches sequentially, for each match we update a value from a likelihood function. The test is terminated when the value is below a lower-bound threshold or above an upper-bound threshold. The threshold is calculated based on the two parameters given to the test (please read the paragraph "_Testing methodology_" in the page [[Creating my first test]] for details).
 
-#### What if my test is tuning parameters? ####
+# What if my test is tuning parameters?
 
 You can use the NumGames stop rule, with 20000 games TC 10+0.1, and schedule a few tests around the
 direction you want to tune in.  If you find a tuning that looks good, you can then schedule a two stage SPRT test.
 
-#### How many tries on an idea is too many? ####
+# How many tries on an idea is too many?
 
 Generally, four or five tries is the limit.  It's a good balance between exploring the change and not
 giving lucky tries too much of a chance to pass.
 
-#### Can I test a fork of SF? ####
+# Can I test a fork of SF?
 
 No.  For various reasons, please base your tests off current SF master.
 
-#### What is an union patch? ####
+# What is an union patch?
 
 A union is the bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
 
   1. Maximum 2 patches per union
   2. Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
 
-#### How can I test commits N-1, N-2, ... of a branch? ####
+# How can I test commits N-1, N-2, ... of a branch?
 
 If your branch name is `passed_pawn`, you can enter `passed_pawn^`, `passed_pawn^^`, ... in the branch field of the test submission page at https://tests.stockfishchess.org/tests/run .
 
-#### The diff of my test seems wrong? ####
+# The diff of my test seems wrong?
 
 This may happen with complicated git commit histories, most commonly with tests against a base other than `master`. This is generally caused by the new tag and base tag sharing common code which was introduced in uncommon ancestor commits.
 
@@ -98,7 +97,7 @@ master
 
 In this case, commits `A` and `A'` contain identical code, but in separate commits with no common ancestry. If you try to run a fishtest with new tag `B` and base tag `A`, they share common code from an uncommon ancestor commit, and when Github defaults to the "triple dot" ancestry-diff format, it will show the diff between the two tags as `A`+`B`, even tho the "double dot" literal-diff of merely `B` is what the tester intends to test. This can be avoided by ensuring the new tag `B` includes the base tag `A` in its own history, not in a separate branch.
 
-#### How to disable NUMA? ####
+# How to disable NUMA?
 
 Note for patch authors: it is necessary, when testing patches with more than 8 threads, to disable "thread binding" in thread.cpp. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores, due to the parallelization of our tests scripts for fishtest. This would bias the statistical value of the test.
 
@@ -109,7 +108,7 @@ if (Options["Threads"] > 8)
 ```
 See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff9211544195f7621091ffbcbb459
 
-#### Why is the regression test bad? ####
+# Why is the regression test bad?
 
 First note that regression tests are not actually run to detect regressions. SF quality control is very stringent and regressive patches are very unlikely to make it into master. No, they are run to get an idea of SF's progress over time, which is impressive. See
 
@@ -131,11 +130,11 @@ But still... what if the Elo outcome of a regression test is disappointingly low
 
 - Elo estimates of single patches (SPRT runs) typically come with large error bars. Take this into account when adding Elo estimates. Furthermore, Elo estimates of passing patches are biased. The SPRT Elo estimates are only unbiased if one takes _all_ patches into account, both passed and non-passed ones. As a result, the Elo gain measured by a regression test will typically be less than the sum of the estimated Elo gains of the individual patches since the previous regression test.  
 
-### How to re-enable Travis-CI results in pull requests? ###
+# How to re-enable Travis-CI results in pull requests?
 
 If the Travis-CI results do not show up in pull requests, the maintainers can try the points 1 and 3 suggested by user "javeme" in this post comment (revoking access and authorizing it again): https://travis-ci.community/t/github-pr-is-being-built-but-result-is-not-shown/7025/2 .
 
-### How to compare opening books ###
+# How to compare opening books
 
 If a book is new, first make a PR against the Stockfish book repo https://github.com/official-stockfish/books and wait for a maintainer to commit it.
 
@@ -145,5 +144,4 @@ Then use the books to run time odds tests of master vs itself with a fixed numbe
 
 * Do not run tests of master vs an earlier version. This may give misleading results as it favors the current book. This effect (selection bias) has been shown to exist several times.
 
-* This procedure can also be used to evaluate other testing changes (e.g. contempt). For changes that affect the amount of resources used (e.g. TC) one should take the resources into account (the amount of resources used by a test is ~ (game duration)/(normalized Elo)^2). 
- 
+* This procedure can also be used to evaluate other testing changes (e.g. contempt). For changes that affect the amount of resources used (e.g. TC) one should take the resources into account (the amount of resources used by a test is ~ (game duration)/(normalized Elo)^2).
