@@ -1,6 +1,6 @@
 Fishtest uses [cutechess-cli](https://github.com/cutechess/cutechess), a command-line chess game manager. To maximize the compatibility with the workers running fishtest, use these instructions to build a static `cutechess-cli` binary for Windows and Linux. The building process requires some time, especially on Linux.
 
-## Running cutechess 
+# Running Cutechess
 
 To run cutechess in a way equivalent to fishtest use (linux example below):
 
@@ -16,17 +16,17 @@ To run cutechess in a way equivalent to fishtest use (linux example below):
 The book `UHO_XXL_+0.90_+1.19.edp` can be downloaded from the [books repo](https://github.com/official-stockfish/books).
 The `EvalFile` is specific to the binary, can be downloaded from [the network server](https://tests.stockfishchess.org/nns), and must be specified with the full path. Look at `./cutechess-cli --help` for more options.
 
-## Windows
+# Windows
 
 Download and install [MSYS2](https://www.msys2.org/) using the default settings and follow the official instructions to update the MSYS2 packages (here below the shortest way):
 1. `pacman -Syuu` to update the core packages, if request close the console pushing the top-right X button
 2. `pacman -Syuu` to update the other packages
 
-### 32 bit version (use this for fishtest)
+## 32 bit version (use this for fishtest)
 
 1. start a *MSYS2 MinGW 32-bit* console
 2. write and start this script:
-<details><summary>click to view</summary>
+<details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -53,11 +53,11 @@ zip -j9 ../cutechess-cli-win.zip COPYING projects/cli/cutechess-cli.exe
 ```
 </details>
 
-### 64 bit version
+## 64 bit version
 
 1. start a *MSYS2 MinGW 64-bit* console
 2. write and start this script:
-<details><summary>click to view</summary>
+<details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -84,7 +84,7 @@ zip -j9 ../cutechess-cli-win-64bit.zip COPYING projects/cli/cutechess-cli.exe
 ```
 </details>
 
-## Linux
+# Linux
 Use Alpine (tested with version 3.16) to build `cutechess-cli` for fishtest, at example with a `lxd/lxc` container on Ubuntu:
 ```bash
 sudo lxd init    # run once, accept all defaults
@@ -100,7 +100,7 @@ lxc delete -f alp
 ```
 
 Write and start this script:
-<details><summary>click to view</summary>
+<details><summary>Click to view</summary>
 
 ```bash
 #!/bin/sh
@@ -158,7 +158,7 @@ zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip COPYING proj
 </details>
 
 Use this script to test the linux `cutechess-cli` binaries with some major linux distributions:
-<details><summary>click to view</summary>
+<details><summary>Click to view</summary>
 
 ```
 #!/bin/bash
@@ -237,13 +237,13 @@ _test_cute ubuntu:18.04/i386 32
 ```
 </details>
 
-## MacOs
+# MacOs
 Install [Xcode](https://developer.apple.com/xcode/) or 
 1. any other toolset that contains a C++-compiler and 
 2. git (e.g. via [Homebrew](https://brew.sh/index_de): `brew install git`).
 
 Then start this script:
-<details><summary>click to view</summary>
+<details><summary>Click to view</summary>
 
 ```bash
 #!/bin/sh
