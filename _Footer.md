@@ -1,0 +1,1 @@
+[Fishtest](https://tests.stockfishchess.org/)
