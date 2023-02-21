@@ -3,7 +3,7 @@
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the fishnet. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
 qh
 Instructions on how to connect your computer on the fishtest network are given there:
-* [[Running the worker: overview]]
+* [[Running the worker]]
 * [[Running the worker on Windows]]
 * [[Running the worker on Linux]]
 * [[Running the worker on macOS]]
