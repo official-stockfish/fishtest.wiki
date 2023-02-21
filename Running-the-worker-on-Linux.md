@@ -1,8 +1,8 @@
-## Propedeutical steps
+# Propedeutical steps
 
 Read [[Running the worker: overview]] before installing the worker.
 
-## Minimal worker setup
+# Minimal worker setup
 
 To run the worker on Ubuntu 20.04 install the required packages and clone fishtest with git:
 
@@ -17,7 +17,7 @@ python3 fishtest/worker/worker.py YOUR_USERNAME YOUR_PASSWORD --concurrency NUMB
 ```
 Use single quotes wrapping your username and password if your username or password has special characters.
 
-## Worker setup script for Ubuntu
+# Worker setup script for Ubuntu
 
 Use this script:
 * to create a separate user to run the worker for security reasons
@@ -30,7 +30,7 @@ Run the script with:
 ```bash
 sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
 ```
-<details><summary>click to view</summary>
+<details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
@@ -176,7 +176,7 @@ systemctl enable fishtest-worker.service
 ```
 </details>
 
-## How to choose the number of cores
+# How to choose the number of cores
 
 Option *--concurrency* refers to the number of cores dedicated to the worker. The safest max setting is to use the number of physical cores, leaving one core for the OS. If you do not know the number of physical cores on your system, execute:
 ```bash
@@ -187,7 +187,7 @@ if lscpu is not installed a portable way to report the total (physical + hyperth
 getconf _NPROCESSORS_ONLN
 ```
 
-### Running the worker on RHEL/CentOS
+## Running the worker on RHEL/CentOS
 If the default version of GCC should not support C++11, you can install the developer toolset, which adds a newer version of GCC. It installs side-by-side seamlessly, simply follow the instruction for your OS:
 
 https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/
@@ -216,7 +216,7 @@ fi
 And use that to launch the worker.
 
 
-### Running the worker on Alpine Linux
+## Running the worker on Alpine Linux
 
 Type the following commands to create a dedicated user, configure fishtest and install all the required machinery.
 
