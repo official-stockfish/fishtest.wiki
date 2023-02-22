@@ -9,10 +9,10 @@
 # Requirements
 
 To write patches for Stockfish and test them in the framework, you will need:
-* a recent C++ compiler
-* a working git on your system
-* a GitHub account
-* a git client on your computer (we recommend GitHub Desktop, for its simplicity)
+* A recent C++ compiler
+* A working git on your system
+* A GitHub account
+* A git client on your computer (we recommend GitHub Desktop, for its simplicity)
 
 # Initial setup
 
@@ -80,16 +80,16 @@ echo "Done."
 ## NNUE net tests
 
 To test new nets, first, upload these nets to [fishtest](https://tests.stockfishchess.org/upload) (account needed).
-By uploading you license your network under a [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license. 
+By uploading you license your network under a [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license.
 The networks must follow the naming convention
 ```
 nn-SHA.nnue
 ```
-where SHA are the first 12 digits of the `sha256sum` (`shasum -a 256`) of the nn.nnue data file (`sha256sum nn.nnue | cut -c1-12`).
+Where SHA are the first 12 digits of the `sha256sum` (`shasum -a 256`) of the nn.nnue data file (`sha256sum nn.nnue | cut -c1-12`).
 
-On a Stockfish git branch, change the default value of `EvalFileDefaultName` (see evaluate.h) to the name of this net and proceed as usual with  STC and LTC SPRT tests of this branch. Do not add an `EvalFile` test option, this is not supported on fishtest, i.e. only the default net will be visible to the engine. Nets that require different features or are of different size can be tested as well, obviously with the needed changes made to the sources in the testing branch. 
+On a Stockfish git branch, change the default value of `EvalFileDefaultName` (see evaluate.h) to the name of this net and proceed as usual with  STC and LTC SPRT tests of this branch. Do not add an `EvalFile` test option, this is not supported on fishtest, i.e. only the default net will be visible to the engine. Nets that require different features or are of different size can be tested as well, obviously with the needed changes made to the sources in the testing branch.
 
-Elo measurements will be done as part of the usual progression/regression tests, which will probably be more frequent. 
+Elo measurements will be done as part of the usual progression/regression tests, which will probably be more frequent.
 
 Enjoy the power of fishtest for making progress!
 
@@ -106,7 +106,7 @@ Where:
  - `ck`: is the variation applied to the `parameter_value` to detect the right direction of the update from the mini match result. The value must be large enough to have a measurable Elo difference during the mini match
  - `rk`: is the fraction of `ck` used to update the `parameter_value`
 
-`ck` and `rk` decrease with the number of iterations (1 iteration = 2 games played) in order to have bigger updates of the `parameter_value` at the start of the tuning and to settle to a final value at the end of the tuning: 
+`ck` and `rk` decrease with the number of iterations (1 iteration = 2 games played) in order to have bigger updates of the `parameter_value` at the start of the tuning and to settle to a final value at the end of the tuning:
 ```
 ck = c0 / (1 + k)**gamma
 ak = a0 / (A + 1 + k)**alpha
@@ -120,72 +120,76 @@ The fishtest page for a new SPSA test requires for each parameter:
 - the final value of `rk` (i.e. when `k = total_games / 2 - 1`)
 
 The clipping `min` and `max` must create the largest possible range of values in which the parameter makes sense. It's just a safety net, because the clipping reduces the Elo sensitivity during the mini match.
-Set a smaller `rk` value to limit the evolution range for a parameter. 
+Set a smaller `rk` value to limit the evolution range for a parameter.
 
 ### Prepare the code for SPSA
 
 1. In terminal, browse to the Stockfish folder
-2. Create a branch for your work `git checkout -b my_tuning_branch`
-3. Remove `const` qualifiers from the variables in the source code that you want to tune.
-4. Flag the variables you want to tune with the `TUNE` macro. For example, if you have: 
+1. Create a branch for your work `git checkout -b my_tuning_branch`
+1. Remove `const` qualifiers from the variables in the source code that you want to tune.
+1. Flag the variables you want to tune with the `TUNE` macro. For example, if you have:
+    ```c++
+    int myKing = 10, myQueen = 20;
+    Score myBonus = S(5, 15);
+    Value myValue[][2] = { { V(100), V(20) }, { V(7), V(78) } };
+    ```
 
- ```c++
- int myKing = 10, myQueen = 20; 
- Score myBonus = S(5, 15); 
- Value myValue[][2] = { { V(100), V(20) }, { V(7), V(78) } }; 
- ``` 
- simply add the following line somewhere after it
- ```c++
- TUNE(myKing, myBonus, myValue);
- ```
- Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. Note that the variables will only be allowed to vary in the range[0, 2*v], where v is the initial value. See also point 7.
+    Simply add the following line somewhere after it
+    ```c++
+    TUNE(myKing, myBonus, myValue);
+    ```
 
- You can have multiple invocations of `TUNE` in different places. For example, the code below is equivalent to the one above:
+    Type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. Note that the variables will only be allowed to vary in the range[0, 2*v], where v is the initial value. See also point 6.
 
- ```c++
- TUNE(myKing);
- ...
- TUNE(myQueen, myValue); 
- ```
+    You can have multiple invocations of `TUNE` in different places. For example, the code below is equivalent to the one above:
+    ```c++
+    TUNE(myKing);
+    ...
+    TUNE(myQueen, myValue);
+    ```
 
- Even more flexibility can be obtained with a custom range function. For example, use a range that is +- 20 for each variable, except those that are zero.
- ```c++
- auto myfunc = [](int m){return m == 0 ? std::pair<int, int>(0, 0) : std::pair<int, int>(m - 20, m + 20);};
- TUNE(SetRange(myfunc), QuadraticOurs);
- ```
+    Even more flexibility can be obtained with a custom range function. For example, use a range that is +- 20 for each variable, except those that are zero.
+    ```c++
+    auto myfunc = [](int m){return m == 0 ? std::pair<int, int>(0, 0) : std::pair<int, int>(m - 20, m + 20);};
+    TUNE(SetRange(myfunc), QuadraticOurs);
+    ```
 
-6. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
- 
- ```c++
- TUNE(myKing, myBonus, myValue, my_post_update);
- ```
- You can add multiple functions and they will be called in the order you add them.
+1. If you have a function that needs to be called after variables are updated, for example `void my_post_update() {}` simply add its name to the `TUNE` arguments.
 
-7. By default, a variable `v` is tuned in the range `0` and `2 * v`, and only that range is allowed for the parameter. You can change that by adding a custom range as another argument to `TUNE` as follows:
- 
- ```c++
- TUNE(SetRange(-100, 100), myKing, myQueen); 
- ```
- This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables.
+    ```c++
+    TUNE(myKing, myBonus, myValue, my_post_update);
+    ```
 
- ```c++
- TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen); 
- ```
- Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
+    You can add multiple functions and they will be called in the order you add them.
 
- To return to range to default use `SetDefaultRange` 
- ```c++
- TUNE(SetRange(-100, 100), myKing, SetDefaultRange, myQueen);
- ```
- so that the range for `myQueen` is default.
+1. By default, a variable `v` is tuned in the range `0` and `2 * v`, and only that range is allowed for the parameter. You can change that by adding a custom range as another argument to `TUNE` as follows:
+    ```c++
+    TUNE(SetRange(-100, 100), myKing, myQueen);
+    ```
 
- Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below. However, that range must be within the allowed range for the parameter (so reduced from what stockfish prints out).
+    This will change the default range for all the variables. To customize it further, you can set another range for the remaining variables.
 
-8. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
-9. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
-10. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature. 
-11. Commit your changes locally by running the command `git commit -am "My commit message"`
-12. Push your changes to Github with `git push origin my_tuning_branch`
+    ```c++
+    TUNE(SetRange(-100, 100), myKing, SetRange(-20, 20), myQueen);
+    ```
+
+    Here `myKing` is tuned in [-100, 100] while `myQueen` is tuned in [-20, 20].
+
+    To return to range to default use `SetDefaultRange`
+
+    ```c++
+    TUNE(SetRange(-100, 100), myKing, SetDefaultRange, myQueen);
+    ```
+
+    So that the range for `myQueen` is default.
+
+    _Note: you can also change the range of each parameter manually as you input them to fishtest, as will be shown below. However, that range must be within the allowed range for the parameter (so reduced from what stockfish prints out)._
+
+1. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
+1. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
+1. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature.
+1. Commit your changes locally by running the command `git commit -am "My commit message"`
+1. Push your changes to Github with `git push origin my_tuning_branch`
 
 # Run your test
 
@@ -206,17 +210,17 @@ Set a smaller `rk` value to limit the evolution range for a parameter.
 1. Go to https://tests.stockfishchess.org/tests/run
 1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. For search parameters, normal TC tuning is usually preferred.
 1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using nodestimes, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The nodestime games will usually finish long before the time is up.
-1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter name, initial value, minimum, maximum, ck final value, rk final value` in that order. Here you can also make manual changes to min and max values for parameters. 
+1. Paste the list that you copied into the `SPSA Parameters` list. This is comma separated data for `parameter name, initial value, minimum, maximum, ck final value, rk final value` in that order. Here you can also make manual changes to min and max values for parameters.
 1. **A good tune run exhibits a significant change in the tuned values while minimizing random change.** As a general rule, tuning many values at once (like a PSQT table) generates random change; while values which are only rarely used to score a position can have a hard time moving at all. Tweaking the ck value often helps to get a better result, with a higher ck forcing value change and a lower one reducing random change.
 
- Note: if you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0 and empty intervals are not tuned.
+    _Note: If you use default range with initial value 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0 and empty intervals are not tuned._
 
 1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
 1. Fill in the notes describing your change
 1. Click run test.
 1. If after a few thousands games the values are barely changing at all, the tuning run is useless and should be stopped. This usually happens when the ck value is too low for the parameters changes to influence the tuning games result more than random noise.
 
- Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm. 
+    _Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm._
 
 # Testing methodology (or when should I change the standard parameters for tests?)
 
@@ -242,7 +246,7 @@ We use these for almost all our tests. It is our workhorse, designed to commit o
 
 **Pass-rate and expected cost**
 
-Note that Fishtest SPRT bounds are expressed in _normalized Elo_ https://hardy.uhasselt.be/Fishtest/normalized_elo_practical.pdf. This ensures that resource consumption is independent of the draw ratio and the opening book. Currently all tests have a peak expected duration of 116K games.
+_Note: Fishtest SPRT bounds are expressed in _normalized Elo_ https://hardy.uhasselt.be/Fishtest/normalized_elo_practical.pdf. This ensures that resource consumption is independent of the draw ratio and the opening book. Currently all tests have a peak expected duration of 116K games._
 
 **STC assumptions**
 
@@ -313,7 +317,7 @@ Usually there is an open PR to collect small cleanups. They are trivial, don't c
 
 ### Code refactoring and non-functional simplifications
 
-Code refactoring and non-functional simplifications are a very wide family of patches and, by their nature, more subjective than other kind of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience and sensibility. 
+Code refactoring and non-functional simplifications are a very wide family of patches and, by their nature, more subjective than other kind of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience and sensibility.
 
 Anything not fitting the above small cleanup category should typically be tested on fishtest, unless the code is not really exercised on fishtest (e.g. syzygy) and doesn't change bench. This approach verifies code correctness (no crashes), and makes sure there are no unexpected side effects or slowdowns.
 
@@ -362,13 +366,13 @@ Guidelines for a great pull request:
 * **Can I improve the quality of my commit message?** Very important for the community: your _git commit message_ should have a high-level description of the patch, explaining the reasoning behind the patch and why it improves on the current code — please describe your algorithm on an example, provide chess data or console output if relevant, etc. Note that it is often informative if a discussion of the potential weaknesses is also included. Use the same comment for the _pull request comment_, by copy-pasting the commit message to the pull request message on GitHub.
 * **Do I provide easy ways to check my data?** All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](https://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
 ````
-STC: 
+STC:
 LLR: 2.94 (-2.94,2.94) {-0.50,1.50}
 Total: 6672 W: 1052 L: 898 D: 4722
 Ptnml(0-2): 63, 600, 1868, 730, 75
 https://tests.stockfishchess.org/tests/view/5f2d00b461e3b6af64881f21
 
-LTC: 
+LTC:
 LLR: 2.96 (-2.94,2.94) {0.25,1.75}
 Total: 7576 W: 573 L: 463 D: 6540
 Ptnml(0-2): 8, 392, 2889, 480, 19
@@ -381,13 +385,13 @@ https://tests.stockfishchess.org/tests/view/5f2d052a61e3b6af64881f29
 
 Here is a sample of a standard pull request:
 ````
-STC: 
+STC:
 LLR: 2.94 (-2.94,2.94) {-0.50,1.50}
 Total: 6672 W: 1052 L: 898 D: 4722
 Ptnml(0-2): 63, 600, 1868, 730, 75
 https://tests.stockfishchess.org/tests/view/5f2d00b461e3b6af64881f21
 
-LTC: 
+LTC:
 LLR: 2.96 (-2.94,2.94) {0.25,1.75}
 Total: 7576 W: 573 L: 463 D: 6540
 Ptnml(0-2): 8, 392, 2889, 480, 19
@@ -401,7 +405,7 @@ Thanks for reading, have fun :-)
 
 ## Advanced options
 
-The section advanced options in the test creation page contain options which should be toggled on/off only by advanced users. Currently, the advanced options are: 
+The section advanced options in the test creation page contain options which should be toggled on/off only by advanced users. Currently, the advanced options are:
 * Auto-purge: toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manner.
 * Time odds
 * Custom book: use a custom opening book for tests.
