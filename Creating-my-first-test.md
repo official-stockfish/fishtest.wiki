@@ -1,10 +1,10 @@
 # Contributor Guidelines
 
-1. Always be polite, respectful, and kind: https://css-tricks.com/open-source-etiquette-guidebook/
-1. Keep your final change as small and neat as possible: https://tirania.org/blog/archive/2010/Dec-31.html
-1. Even if a change passes the fishtest tests, it is not a guarantee that it will be merged. Patches that add significant complexity will need to show a big benefit to be considered.
-1. Never submit a test that is a bundle of multiple ideas. Submit each idea individually as its own test.
-1. Participate in the [fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and the [Stockfish Discord channel](https://discord.gg/nv8gDtt). These are the places to communicate with moderators and other developers. If your patch is complex, prior to making a pull request, please create a new thread on fishcooking and explain to others how your patch works. You will probably get valuable feedback.
+1. Always **be polite**, respectful, and kind: https://css-tricks.com/open-source-etiquette-guidebook/
+1. Keep your final change as **small and neat** as possible: https://tirania.org/blog/archive/2010/Dec-31.html
+1. **Even if a change passes** the fishtest tests, **it is not a guarantee that it will be merged**. Patches that add significant complexity will need to show a big benefit to be considered.
+1. **Never submit** a test that is **a bundle of multiple ideas**. Submit each idea individually as its own test.
+2. **Participate in the [Stockfish Discord server][discord]**. These are the places to communicate with moderators and other developers.
 
 # Requirements
 
@@ -21,6 +21,8 @@ Create a fork of the official Stockfish repository at https://github.com/officia
 # Synchronize your master branch with the official master branch
 
 Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the official Stockfish master branch. You can use the following script to ensure this (this script should be used each time the official master branch changes). Save the script in a file named "sync-with-official.sh", then type the following command in a terminal: `sh sync-with-official.sh`
+
+<details><summary>Click to view</summary>
 
 ```bash
 #!/bin/sh
@@ -64,6 +66,7 @@ make net
 echo
 echo "Done."
 ```
+</details>
 
 # Create your test
 
@@ -96,28 +99,28 @@ Enjoy the power of fishtest for making progress!
 ## Tuning with SPSA
 ### SPSA algorithm in fishtest
 The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm implementation in fishtest can be (extremely) simplified in a loop based on these two steps:
- - **evaluation step**: play a mini match using 2 different values of the parameter to be optimized:
-   - `parameter_value - ck`
-   - `parameter_value + ck`
- - **update step**: update the parameter according to the mini match result:
-   - `parameter_value = parameter_value + (ck * rk) * (wins - losses)`
+ * **Evaluation step**: play a mini match using 2 different values of the parameter to be optimized:
+   * `parameter_value - ck`
+   * `parameter_value + ck`
+ * **Update step**: update the parameter according to the mini match result:
+   * `parameter_value = parameter_value + (ck * rk) * (wins - losses)`
 
 Where:
- - `ck`: is the variation applied to the `parameter_value` to detect the right direction of the update from the mini match result. The value must be large enough to have a measurable Elo difference during the mini match
- - `rk`: is the fraction of `ck` used to update the `parameter_value`
+* `ck`: is the variation applied to the `parameter_value` to detect the right direction of the update from the mini match result. The value must be large enough to have a measurable Elo difference during the mini match
+* `rk`: is the fraction of `ck` used to update the `parameter_value`
 
-`ck` and `rk` decrease with the number of iterations (1 iteration = 2 games played) in order to have bigger updates of the `parameter_value` at the start of the tuning and to settle to a final value at the end of the tuning:
-```
-ck = c0 / (1 + k)**gamma
-ak = a0 / (A + 1 + k)**alpha
-rk = ak / ck**2
-```
+    `ck` and `rk` decrease with the number of iterations (1 iteration = 2 games played) in order to have bigger updates of the `parameter_value` at the start of the tuning and to settle to a final value at the end of the tuning:
+    ```
+    ck = c0 / (1 + k)**gamma
+    ak = a0 / (A + 1 + k)**alpha
+    rk = ak / ck**2
+    ```
 The fishtest page for a new SPSA test requires for each parameter:
-- the starting value of `parameter_value`
-- the clipping `min` value of `parameter_value` and `parameter_value - ck`
-- the clipping `max` value of `parameter_value` and `parameter_value + ck`
-- the final value of `ck` (i.e. when `k = total_games / 2 - 1`)
-- the final value of `rk` (i.e. when `k = total_games / 2 - 1`)
+* The starting value of `parameter_value`
+* The clipping `min` value of `parameter_value` and `parameter_value - ck`
+* The clipping `max` value of `parameter_value` and `parameter_value + ck`
+* The final value of `ck` (i.e. when `k = total_games / 2 - 1`)
+* The final value of `rk` (i.e. when `k = total_games / 2 - 1`)
 
 The clipping `min` and `max` must create the largest possible range of values in which the parameter makes sense. It's just a safety net, because the clipping reduces the Elo sensitivity during the mini match.
 Set a smaller `rk` value to limit the evolution range for a parameter.
@@ -207,11 +210,11 @@ Set a smaller `rk` value to limit the evolution range for a parameter.
 
 Please follow the [testing methodology](#testing-methodology) below, unless you have a good reason to do differently.
 
-* **If your STC test passes**, you can move on to a **LTC test** (see below for parameters).
+* **If your STC test passes**, you can move on to a **LTC test**.
 
     <img src="https://user-images.githubusercontent.com/63931154/220874235-c695cd70-b182-4bc7-a513-2cf8af0952b8.png" width="400">
 
-* **If your LTC test passes**, congratulations! Now, please **create a pull request** against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
+* **If your LTC test passes**, congratulations! Now, please [**create a pull request**](#im-ready-for-my-pull-request) against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
 
 ## SPSA tests
 1. Go to https://tests.stockfishchess.org/tests/run
@@ -237,7 +240,7 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 * *hippopotamus* = a patch which adds at least 10 lines of code. Please avoid them if possible, it is often better to make a minimal version of your idea.
 * *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same complexity (aiming at the same number of processor instructions).
 * *simplification* = a way to make the code and the algorithms clearer. Most of the time, a necessary condition is that the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down -- but this is by no means a sufficient condition, because it is of course unfortunately possible to lower the number of lines in the code while obfuscating it.
-* *bug* = a bug which has been discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) or as an issue in github and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
+* *bug* = a bug which has been discussed in [Discord][discord] or as an issue in github and confirmed as such by the maintainers. Potential bug fix solutions shall be first discussed in the forum, then tested in the framework.
 * *STC* = Short time control (10+0.1)
 * *LTC* = Long time control (60+0.6)
 * *TC* = time control, should almost always be STC or LTC, but exceptionally (e.g. testing time management) can be 40/10 or 40/10+0.1 (40 moves in 10s or 10s + increment), or 10+0 (sudden death).
@@ -250,22 +253,22 @@ The following recommendations to choose the right parameters can be best underst
 
 We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
 
-1. STC: SPRT<0.0, 2.0>
-1. LTC: SPRT<0.5, 2.5>
+* STC: SPRT<0.0, 2.0>
+* LTC: SPRT<0.5, 2.5>
 
 ## Parameter tweaks tests
 
 Among parameter tweaks a special sub-case is the so called **union patch** or **combo patch**, that is a bundling of patches that failed SPRT but with positive or near positive score. Sometime retesting the union as a whole passes SPRT. Due to the nature of the approach and because of each individual patch failed already, a union has some constraints:
 
-   - Maximum 2 patches per union
-   - Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
+* Maximum 2 patches per union
+* Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
 
 ## Non-regression functional changing tests
 
 These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless, because the code under test is simpler/smaller than original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed [in the fishcooking forum](https://groups.google.com/forum/#!forum/fishcooking) and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
 
-1. STC: SPRT<-1.75, 0.25>
-1. LTC: SPRT<-1.75, 0.25>
+* STC: SPRT<-1.75, 0.25>
+* LTC: SPRT<-1.75, 0.25>
 
 ## Non-functional changes
 
@@ -320,53 +323,46 @@ Once you are ready, once the tests with your nice idea have passed and/or you ha
 
 Guidelines for a great pull request:
 
-* **Is my pull request up-to-date with current master?** The first thing to do before opening a pull request is to synchronize your master branch with the official master branch (see the script at the top of this page to do that).
-* **Does my pull request consist of a single commit?** Consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
-* **Is my code really really clean?** Employ a coding style that is similar to surrounding Stockfish code, remove all spaces on empty lines and trailing spaces everywhere, etc.
-* **Can I improve the quality of my commit message?** Very important for the community: your _git commit message_ should have a high-level description of the patch, explaining the reasoning behind the patch and why it improves on the current code — please describe your algorithm on an example, provide chess data or console output if relevant, etc. Note that it is often informative if a discussion of the potential weaknesses is also included. Use the same comment for the _pull request comment_, by copy-pasting the commit message to the pull request message on GitHub.
-* **Do I provide easy ways to check my data?** All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](https://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages. e.g.
-````
-STC:
-LLR: 2.94 (-2.94,2.94) {-0.50,1.50}
-Total: 6672 W: 1052 L: 898 D: 4722
-Ptnml(0-2): 63, 600, 1868, 730, 75
-https://tests.stockfishchess.org/tests/view/5f2d00b461e3b6af64881f21
-
-LTC:
-LLR: 2.96 (-2.94,2.94) {0.25,1.75}
-Total: 7576 W: 573 L: 463 D: 6540
-Ptnml(0-2): 8, 392, 2889, 480, 19
-https://tests.stockfishchess.org/tests/view/5f2d052a61e3b6af64881f29
-````
-* **How could we continue after the patch?** Write a few words in the commit message to offer perspectives for future work. This is often a nice way to get momentum for continuing research on this subject in Stockfish, and maybe somebody else in the community will pick-up the challenge.
-* **What will be the next signature of Stockfish if my patch is accepted?** Both the commit message and the pull request comment on GitHub must mention if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
-* **Is my patch portable?** We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which will check for standard conformance and reproducibility of search using various compilers.
-* **Closes what pull request?** Add a line containing the pull request number for easy checking of the original PR.
+* **Is my pull request up-to-date with current master?**
+  * The first thing to do before opening a pull request is to synchronize your master branch with the official master branch (see the script at the top of this page to do that).
+* **Does my pull request consist of a single commit?**
+  * Consider creating a new branch where you squash your changes together if your development branch has a long history, then open the pull request from this new branch.
+* **Is my code really really clean?**
+  * Employ a coding style that is similar to surrounding Stockfish code, remove all spaces on empty lines and trailing spaces everywhere, etc.
+* **Can I improve the quality of my commit message?**
+  * Very important for the community: your _git commit message_ should have a high-level description of the patch, explaining the reasoning behind the patch and why it improves on the current code — please describe your algorithm on an example, provide chess data or console output if relevant, etc. Note that it is often informative if a discussion of the potential weaknesses is also included. Use the same comment for the _pull request comment_, by copy-pasting the commit message to the pull request message on GitHub.
+* **Do I provide easy ways to check my data?**
+  * All patches that required testing (this applies to 99% of the patches for Stockfish) should also report the results obtained in [fishtest](https://tests.stockfishchess.org/tests) at STC and LTC with links to the test pages.
+* **How could we continue after the patch?**
+  * Write a few words in the commit message to offer perspectives for future work. This is often a nice way to get momentum for continuing research on this subject in Stockfish, and maybe somebody else in the community will pick-up the challenge.
+* **What will be the next signature of Stockfish if my patch is accepted?**
+  * Both the commit message and the pull request comment on GitHub must mention if the patch is 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
+* **Is my patch portable?**
+  * We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/blob/master/.travis.yml), which will check for standard conformance and reproducibility of search using various compilers.
 
 Here is a sample of a standard pull request:
-````
+```
 STC:
-LLR: 2.94 (-2.94,2.94) {-0.50,1.50}
-Total: 6672 W: 1052 L: 898 D: 4722
-Ptnml(0-2): 63, 600, 1868, 730, 75
-https://tests.stockfishchess.org/tests/view/5f2d00b461e3b6af64881f21
+https://tests.stockfishchess.org/tests/view/63dfeefc73223e7f52ad769f
+LLR: 2.95 (-2.94,2.94) <0.00,2.00>
+Total: 219744 W: 58572 L: 58002 D: 103170
+Ptnml(0-2): 609, 24446, 59284, 24832, 701
 
 LTC:
-LLR: 2.96 (-2.94,2.94) {0.25,1.75}
-Total: 7576 W: 573 L: 463 D: 6540
-Ptnml(0-2): 8, 392, 2889, 480, 19
-https://tests.stockfishchess.org/tests/view/5f2d052a61e3b6af64881f29
+https://tests.stockfishchess.org/tests/view/63e268fc73223e7f52ade7b6
+LLR: 2.94 (-2.94,2.94) <0.50,2.50>
+Total: 91256 W: 24528 L: 24121 D: 42607
+Ptnml(0-2): 48, 8863, 27390, 9288, 39
 
-Closes https://github.com/official-stockfish/Stockfish/pull/2923
-
-Bench: 4390086
-````
-Thanks for reading, have fun :-)
+bench 3841998
+```
 
 ## Advanced options
 
 The section advanced options in the test creation page contain options which should be toggled on/off only by advanced users. Currently, the advanced options are:
-* Auto-purge: toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manner.
-* Time odds
-* Custom book: use a custom opening book for tests.
-* Disable adjudication: disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
+* **Auto-purge**: Toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manner.
+* **Time odds**: Use different time controls for the test and the base.
+* **Custom book**: Use a custom opening book for tests.
+* **Disable adjudication**: Disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
+
+[discord]: https://discord.gg/GWDRS3kU6R
