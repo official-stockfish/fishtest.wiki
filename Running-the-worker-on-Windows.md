@@ -1,5 +1,3 @@
-# Propaedeutical steps
-
 Read [[Running the worker]] before installing the worker.
 
 # Windows Subsystem for Linux
