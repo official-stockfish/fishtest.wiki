@@ -638,8 +638,8 @@ sudo systemctl stop cron
 Sometime a badly configured worker client may post lots of losses on time during tests, or cause some tests to stop<br />
 The best policy to follow in these cases would be:
 
-1. Open a thread in the [fishcooking forum](https://groups.google.com/forum/?fromgroups=#!forum/fishcooking), reporting about the worker anomalous behavior
-2. Write an email to the user asking to control the worker and to write some info in the fishcooking thread
+1. Raise your concerns about the worker anomalous behavior in the appropiate channel inside the Discord server
+2. Write an email to the user asking to control the worker
 3. In case of failure of previous steps: block the user
 
 ## Block a user
