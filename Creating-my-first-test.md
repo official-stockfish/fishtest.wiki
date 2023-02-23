@@ -248,9 +248,9 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 * **STC**: Short time control (10+0.1)
 * **LTC**: Long time control (60+0.6)
 * **SPRT(x,y)**: SPRT test with elo0 = x and elo1 = y
+</details>
 
 The following recommendations to choose the right parameters can be best understood with the [graphical SPRT calculator](https://tests.stockfishchess.org/sprt_calc?elo-model=Normalized&elo-0=0.0&elo-1=2.0&draw-ratio=0.49&rms-bias=191), which draws nice curves displaying the pass-rate and the average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard test parameters.
-</details>
 
 ## Standard tests
 
