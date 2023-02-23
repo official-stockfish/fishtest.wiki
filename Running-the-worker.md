@@ -1,4 +1,4 @@
-## Get username/password for fishtest
+# Get username/password for fishtest
 
 In case you have not done so already, get a new account/password registering on fishtest:
 
@@ -6,8 +6,7 @@ https://tests.stockfishchess.org/signup
 
 Please mind that after the registration you will be automatically redirected to the [login page](https://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
 
-
-## Install the worker
+# Install the worker
 
 In case you have not installed the worker on your computer yet, follow the installation instructions on these pages :
 
@@ -16,7 +15,7 @@ In case you have not installed the worker on your computer yet, follow the insta
 * [[Running the worker on macOS]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
 
-## Launch the worker
+# Launch the worker
 
 To launch the worker using the default parameters (e.g. using 3 CPU cores) simply open a console window in *worker* directory and run the following command:
 
@@ -49,7 +48,7 @@ On Linux and Macintosh, you can use the `nohup` command to run the worker as a b
 nohup python3 worker.py &
 ```
 
-### Worker parameters
+## Worker parameters
 ```
 python3 worker.py [<username> <password>] [-h] [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-u <uuid>] [-t <test min thread number>] [-f <fleet flag>] [-c <compiler>] [-w] [-v]
 
@@ -71,15 +70,15 @@ python3 worker.py [<username> <password>] [-h] [-P <URL protocol>] [-n <URL doma
 CONCURRENCY and MAX_MEMORY can be set with an expression, also involving MAX, eg:
 --concurrency "min(max(8, MAX/3-1), MAX/2)"  --max_memory "MAX/2 if MAX>16384 else MAX*3/5" 
 ```
-see the available [expressions](https://github.com/lhelwerd/expression-parser)
+See the available [expressions](https://github.com/lhelwerd/expression-parser).
 
-### Worker limitations for systems with a large number of cores
+## Worker limitations for systems with a large number of cores
 
 Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency for very fast games. Hardware with more than 32 cores will therefore be assigned to tests running at long time control (LTC). In very rare cases, no LTC tests run on fishtest, in which case the worker might be idle.
 
 workers with very many threads (e.g. 100) might exceed some of the defaults limits on a linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
 
-### Running the worker on CPUs with different core types
+## Running the worker on CPUs with different core types
 
 Some CPUs (e.g. Alder Lake) feature cores of different strength (named P and E cores in the latter case). To avoid playing matches between engines running on different hardware one has to restrict the fishtest worker to a subset of identical cores. Under Linux this is achieved with the taskset command:
 
@@ -89,48 +88,47 @@ taskset -c 0-15 python3 fishtest/worker/worker.py foo bar --concurrency 16
 taskset -c 16-23 python3 fishtest/worker/worker.py foo bar --concurrency 8 (or 7)
 ```
 
-## Stop the worker
+# Stop the worker
 
 To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On linux simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
 
 By the way you can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command window, using the `kill` command on linux etc. The games played by your worker will be used by the framework, but the total batch games number will be credited to the user that will complete your batch.
 
-## GitHub API requests rate limit
+# GitHub API requests rate limit
 
 The worker makes some GitHub API requests.
 GitHub sets these [rate limits](https://docs.github.com/en/rest/overview/resources-in-the-rest-api#rate-limiting):
-* 60 requests/hour for single IP address for unauthenticated requests
-* 5000 requests/hour for authenticated requests
+* **60 requests/hour** for single IP address for **unauthenticated** requests
+* **5000 requests/hour** for **authenticated** requests
 
 The lower rate is perfectly fine for the majority of CPU contributors, to switch to the higher rate:
-* login on your GitHub account (sign up for a free account on [GitHub](https://github.com))
-* from the [token creation page](https://github.com/settings/tokens) create a new authorization token enabling the "public_repo" scope, copy the `<personal-access-token>` number
-* create a text file:
-  * Linux and Windows Subsystem for Linux: `touch ${HOME}/.netrc && chmod 600 ${HOME}/.netrc`
-  * Windows: `C:\Users\<Your_Username>\.netrc` or `C:\Users\<Your_Username>\_netrc` (check your $HOME)
-* write this content:
-```
-machine api.github.com
-login <personal-access-token>
-password x-oauth-basic
-```
-or
-```
-machine api.github.com
-login <your_github_username>
-password <personal-access-token>
-```
-* on Windows be sure to delete the `.txt` extension (`_netrc`, not `_netrc.txt`)
+1. **Login** on your GitHub account (sign up for a free account on [GitHub](https://github.com))
+1. From the [token creation page](https://github.com/settings/tokens) **create** a new **authorization token** enabling the "**public_repo**" scope and **copy** the `<personal-access-token>` number
+1. **Create** a **text file**:
+  * **Linux** and **Windows Subsystem for Linux**: `touch ${HOME}/.netrc && chmod 600 ${HOME}/.netrc`
+  * **Windows**: `C:\Users\<Your_Username>\.netrc` or `C:\Users\<Your_Username>\_netrc` (check your $HOME). Make sure to delete the `.txt` extension (`_netrc`, not `_netrc.txt`)
+* Write this content:
+  ```
+  machine api.github.com
+  login <personal-access-token>
+  password x-oauth-basic
+  ```
+  or
+  ```
+  machine api.github.com
+  login <your_github_username>
+  password <personal-access-token>
+  ```
 
-## Run the worker on Google Colaboratory
+# Run the worker on Google Colaboratory
 
 You can test how the fishtest worker works using a free 2 cores instance for max 6 hours on [Google Colaboratory](https://colab.research.google.com/):
-- signup for a free account
-- create a new notebook
-- paste this text writing your fishtest username/password:
-```
-!git clone --depth=1 --single-branch --branch master https://github.com/glinscott/fishtest.git
-!python3 fishtest/worker/worker.py <username> <password> --concurrency MAX --max_memory MAX
-```
-- start the notebook
-- you can save the notebook on your Google Drive
+* **Signup** for a free account
+* **Create** a new notebook
+* **Paste** this text writing your fishtest username/password:
+  ```
+  !git clone --depth=1 --single-branch --branch master https://github.com/glinscott/fishtest.git
+  !python3 fishtest/worker/worker.py <username> <password> --concurrency MAX --max_memory MAX
+  ```
+* Start the notebook
+* You can save the notebook on your Google Drive
