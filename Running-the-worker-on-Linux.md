@@ -1,5 +1,3 @@
-# Propedeutical steps
-
 Read [[Running the worker]] before installing the worker.
 
 # Minimal worker setup
@@ -20,11 +18,11 @@ Use single quotes wrapping your username and password if your username or passwo
 # Worker setup script for Ubuntu
 
 Use this script:
-* to create a separate user to run the worker for security reasons
-* to setup a python virtual environment
-* to clone fishtest with git
-* to write a bash script to start the worker in the cli
-* (optional) to configure a systemd unit to run the worker as a service; write a bash script to configure the worker concurrency; to enable the auto startup
+* To create a separate user to run the worker for security reasons
+* To setup a python virtual environment
+* To clone fishtest with git
+* To write a bash script to start the worker in the cli
+* _(Optional)_ To configure a systemd unit to run the worker as a service; write a bash script to configure the worker concurrency; to enable the auto startup
 
 Run the script with:
 ```bash
