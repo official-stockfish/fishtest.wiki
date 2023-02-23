@@ -203,7 +203,7 @@ Set a smaller `rk` value to limit the evolution range for a parameter.
 1. Fill in the "**Info**" field describing your change, keep it short but exhaustive.
 1. Click "**Submit test**".
 
-    <img src="https://user-images.githubusercontent.com/63931154/220877640-5b432ad6-2d6e-4319-95fc-e57ea84a2779.png" width="400">
+    <img src="https://user-images.githubusercontent.com/63931154/220879106-e0de31c2-1ddf-4ef4-a45d-bbc85935bac8.png" width="400">
 
 Please follow the [testing methodology](#testing-methodology) below, unless you have a good reason to do differently.
 
