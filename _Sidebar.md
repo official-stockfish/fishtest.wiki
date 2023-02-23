@@ -4,15 +4,16 @@
 
 ## [Creating a Test](Creating-my-first-test)
 
+* [Create your test](Creating-my-first-test#create-your-test)
+* [Run your test](Creating-my-first-test#run-your-test)
+* [Create a pull request](Creating-my-first-test#im-ready-for-my-pull-request)
+
 ## [Running the Worker](Running-the-worker)
 
-### [Linux](Running-the-worker-on-Linux)
-
-### [Windows](Running-the-worker-on-Windows)
-
-### [macOS](Running-the-worker-on-macOS)
-
-### [Amazon AWS EC2 Cloud](Running-the-worker-in-the-Amazon-AWS-EC2-cloud)
+* [Linux](Running-the-worker-on-Linux)
+* [Windows](Running-the-worker-on-Windows)
+* [macOS](Running-the-worker-on-macOS)
+* [Amazon AWS EC2 Cloud](Running-the-worker-in-the-Amazon-AWS-EC2-cloud)
 
 ## [Server Setup](Fishtest-server-setup)
 
