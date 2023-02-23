@@ -1,5 +1,3 @@
-# Propedeutical steps
-
 Read [[Running the worker]] before installing the worker.
 
 # Install the developer tools from Apple
@@ -10,11 +8,9 @@ https://mac-how-to.gadgethacks.com/how-to/install-command-line-developer-tools-w
 
 # Minimal worker setup
 
-You can download fishtest directly from Github:
+You can download fishtest directly from Github at: https://github.com/glinscott/fishtest/archive/master.zip
 
-https://github.com/glinscott/fishtest/archive/master.zip
-
-or, in case you have a git installation, you can clone it from the command line.
+Or, in case you have a git installation, you can clone it from the command line.
 
 ```
 git clone https://github.com/glinscott/fishtest.git
