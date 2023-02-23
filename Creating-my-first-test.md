@@ -70,6 +70,8 @@ echo "Done."
 
 # Create your test
 
+For instructions on **how to create your test in Fishtest** go to [run your test](#run-your-test).
+
 ## Standard tests
 
 1. In terminal, browse to the Stockfish folder
@@ -97,7 +99,9 @@ Elo measurements will be done as part of the usual progression/regression tests,
 Enjoy the power of fishtest for making progress!
 
 ## Tuning with SPSA
+
 ### SPSA algorithm in fishtest
+
 The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm implementation in fishtest can be (extremely) simplified in a loop based on these two steps:
  * **Evaluation step**: play a mini match using 2 different values of the parameter to be optimized:
    * `parameter_value - ck`
@@ -217,6 +221,7 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 * **If your LTC test passes**, congratulations! Now, please [**create a pull request**](#im-ready-for-my-pull-request) against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
 
 ## SPSA tests
+
 1. Go to https://tests.stockfishchess.org/tests/run
 1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. For search parameters, normal TC tuning is usually preferred.
 1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using nodestimes, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The nodestime games will usually finish long before the time is up.
