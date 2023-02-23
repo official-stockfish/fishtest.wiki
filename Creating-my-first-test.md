@@ -196,15 +196,22 @@ Set a smaller `rk` value to limit the evolution range for a parameter.
 ## Standard tests
 
 1. Go to https://tests.stockfishchess.org/tests/run
-1. Fill in the "Test branch" field with the name of your branch, e.g. `my_branch`. This *MUST* exactly match the actual name of the branch on github! (It will not be deduced from your test repo link.)
-1. Fill in the "Test signature" field with the bench output of your patch, e.g. `4190940`. If you added a line containing "Bench: [the bench of the patch]" to the commit message, you don't need to insert this information.
-1. Do the same for "Base branch" and "Base signature". (The base branch is usually `master`, and the base signature defaults to the bench output for the official repository's current master branch.)
-1. Fill in the "Test repo" field with the link to the *BASE* github repo of your fork of Stockfish, with no trailing slash, e.g. `https://github.com/yourname/Stockfish`. This is *NOT* a link to the repo of the test branch itself. Your "test repo" will remain constant for all of your tests across all of your branches.
-1. Fill in the "Info" field describing your change, keep it short but exhaustive.
-1. Please follow the testing methodology below, unless you have a good reason to do differently.
-1. Click run test.
-1. If your STC test passes, you can move on to a LTC test (see below for parameters).
-1. If your LTC test passes, congratulations!  Now, please create a pull request against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
+1. Fill in the "**Test repo**" field with the link to the *BASE* github repo of your fork of Stockfish, with no trailing slash, e.g. `https://github.com/yourname/Stockfish`. This is *NOT* a link to the repo of the test branch itself. Your "test repo" will remain constant for all of your tests across all of your branches.
+1. Fill in the "**Test branch**" field with the name of your branch, e.g. `my_branch`. This *MUST* exactly match the actual name of the branch on github! It will not be deduced from your test repo link.
+1. Fill in the "**Test signature**" field with the bench output of your patch, e.g. `4190940`. If you added a line containing "Bench: [the bench of the patch]" to the commit message, you don't need to insert this information.
+1. Do the same for "Base branch" and "Base signature". The base branch is usually `master`, and the base signature defaults to the bench output for the official repository's current master branch.
+1. Fill in the "**Info**" field describing your change, keep it short but exhaustive.
+1. Click "**Submit test**".
+
+    <img src="https://user-images.githubusercontent.com/63931154/220877640-5b432ad6-2d6e-4319-95fc-e57ea84a2779.png" width="400">
+
+Please follow the [testing methodology](#testing-methodology) below, unless you have a good reason to do differently.
+
+* **If your STC test passes**, you can move on to a **LTC test** (see below for parameters).
+
+    <img src="https://user-images.githubusercontent.com/63931154/220874235-c695cd70-b182-4bc7-a513-2cf8af0952b8.png" width="400">
+
+* **If your LTC test passes**, congratulations! Now, please **create a pull request** against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
 
 ## SPSA tests
 1. Go to https://tests.stockfishchess.org/tests/run
@@ -222,9 +229,10 @@ Set a smaller `rk` value to limit the evolution range for a parameter.
 
     _Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm._
 
-# Testing methodology (or when should I change the standard parameters for tests?)
+# Testing methodology
 
-Definitions:
+<details>
+<summary>Definitions</summary>
 
 * *hippopotamus* = a patch which adds at least 10 lines of code. Please avoid them if possible, it is often better to make a minimal version of your idea.
 * *parameters tweak* = changing the value of some constants in the code. The generated machine code is the same complexity (aiming at the same number of processor instructions).
@@ -236,61 +244,14 @@ Definitions:
 * *SPRT(x,y)* = SPRT test with elo0 = x and elo1 = y
 
 The following recommendations to choose the right parameters can be best understood with the [graphical SPRT calculator](https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-0.5&elo-1=2.5&draw-ratio=0.82&rms-bias=30), which draws nice curves displaying pass-rate and average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard tests parameters.
+</details>
 
 ## Standard tests
 
 We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce at minimum possibility of regression and to avoid adding unnecessary complexity.
 
-1. STC: SPRT<-0.5, 2.5>
-1. LTC: SPRT<0.5, 3.5>
-
-**Pass-rate and expected cost**
-
-_Note: Fishtest SPRT bounds are expressed in _normalized Elo_ https://hardy.uhasselt.be/Fishtest/normalized_elo_practical.pdf. This ensures that resource consumption is independent of the draw ratio and the opening book. Currently all tests have a peak expected duration of 116K games._
-
-**STC assumptions**
-
-Bounds: [-0.5,2.5]; draw ratio: 0.82; bias: 30; TC: 10+0.1; duration: 68 moves; time consumed: 92%.
-
-**Table**
-
-https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=-0.5&elo-1=2.5&draw-ratio=0.82&rms-bias=30
-
-|Elo|%Pass|Kgames|CPUdays|
-|---:|---:|---:|---:|
-|-4.0|0.0%|11.1|4.0|
-|-3.0|0.0%|14.4|5.2|
-|-2.0|0.0%|20.4|7.3|
-|-1.0|0.1%|34.7|12.4|
-|0.0|12.3%|89.3|31.9|
-|0.5|59.9%|114.8|41.1|
-|1.0|94.1%|74.2|26.5|
-|1.5|99.4%|44.8|16.0|
-|2.0|99.9%|31.0|11.1|
-|3.0|100.0%|19.0|6.8|
-|4.0|100.0%|13.7|4.9|
-
-**LTC assumptions**
-
-Bounds: [0.5,3.5]; draw ratio: 0.924; bias: 23; TC: 60+0.6; duration: 68 moves; time consumed: 92%.
-
-**Table**
-
-https://tests.stockfishchess.org/html/SPRTcalculator.html?elo-0=0.5&elo-1=3.5&draw-ratio=0.924&rms-bias=23
-
-|Elo|%Pass|Kgames|CPUdays|
-|---:|---:|---:|---:|
-|-4.0|0.0%|7.0|15.0|
-|-3.0|0.0%|9.0|19.3|
-|-2.0|0.0%|12.5|26.8|
-|-1.0|0.0%|20.7|44.3|
-|0.0|1.9%|56.9|122.2|
-|0.5|43.6%|115.6|248.2|
-|1.0|96.8%|63.9|137.1|
-|1.5|99.9%|32.8|70.4|
-|2.0|100.0%|21.6|46.5|
-|3.0|100.0%|12.9|27.6|
-|4.0|100.0%|9.2|19.6|
+1. STC: SPRT<0.0, 2.0>
+1. LTC: SPRT<0.5, 2.5>
 
 ## Parameter tweaks tests
 
@@ -305,7 +266,6 @@ These must be used for all **functional changing** simplifications, even one-lin
 
 1. STC: SPRT<-1.75, 0.25>
 1. LTC: SPRT<-1.75, 0.25>
-
 
 ## Non-functional changes
 
