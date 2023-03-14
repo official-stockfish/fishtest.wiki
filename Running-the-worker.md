@@ -74,19 +74,23 @@ See the available [expressions](https://github.com/lhelwerd/expression-parser).
 
 ## Worker limitations for systems with a large number of cores
 
-Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency for very fast games. Hardware with more than 32 cores will therefore be assigned to tests running at long time control (LTC). In very rare cases, no LTC tests run on fishtest, in which case the worker might be idle.
+Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency for very fast games. Hardware with more than 32 cores will therefore be assigned to tests running at long time control (LTC). In very rare cases, no LTC tests run on Fishtest, in which case the worker might be idle.
 
-workers with very many threads (e.g. 100) might exceed some of the defaults limits on a linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
+workers with very many threads (e.g. 100) might exceed some of the defaults limits on a Linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
+
+The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (Fishtest) is configured so that machines with less than 8 cores do not run the SMP test; machines with more than 32 cores do not run the STC test; machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](https://github.com/glinscott/fishtest/wiki/Creating-my-first-test#testing-methodology) for definitions.
 
 ## Running the worker on CPUs with different core types
 
-Some CPUs (e.g. Alder Lake) feature cores of different strength (named P and E cores in the latter case). To avoid playing matches between engines running on different hardware one has to restrict the fishtest worker to a subset of identical cores. Under Linux this is achieved with the taskset command:
+Some CPUs (e.g. Alder Lake) feature cores of different strength (named P and E cores in the latter case). To avoid playing matches between engines running on different hardware one has to restrict the Fishtest worker to a subset of identical cores. Under Linux this is achieved with the taskset command:
 
 ```
 (for an 8 P + 8 E setup like i9-12900K)
 taskset -c 0-15 python3 fishtest/worker/worker.py foo bar --concurrency 16
 taskset -c 16-23 python3 fishtest/worker/worker.py foo bar --concurrency 8 (or 7)
 ```
+
+The same requirement applies for Apple M1 CPUs with fast and slow cores: just set the `--concurrency` parameter to not exceed the number of fast cores not let the worker run on slow cores which would lead to inconsistent results.
 
 # Stop the worker
 
