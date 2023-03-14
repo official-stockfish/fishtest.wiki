@@ -247,10 +247,13 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 * **TC**: Time control, should almost always be STC or LTC, but exceptionally (e.g. testing time management) can be 40/10 or 40/10+0.1 (40 moves in 10s or 10s + increment), or 10+0 (sudden death).
 * **STC**: Short time control (10+0.1)
 * **LTC**: Long time control (60+0.6)
+* **SMP**: Multi-threaded tests
 * **SPRT(x,y)**: SPRT test with elo0 = x and elo1 = y
 </details>
 
 The following recommendations to choose the right parameters can be best understood with the [graphical SPRT calculator](https://tests.stockfishchess.org/sprt_calc?elo-model=Normalized&elo-0=0.0&elo-1=2.0&draw-ratio=0.49&rms-bias=191), which draws nice curves displaying the pass-rate and the average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard test parameters.
+
+There are single-threaded tests (eg STC, LTC) and multi-threaded ("SMP") tests (eg STC SMP, LTC SMP) that run exactly on 8 threads. SMP testing is performed monthly as part of [regression testing](https://github.com/official-stockfish/Stockfish/wiki/Regression-Tests) or pre-release testing of Stockfish.
 
 ## Standard tests
 
