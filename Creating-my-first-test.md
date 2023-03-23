@@ -77,8 +77,8 @@ For instructions on **how to create your test in Fishtest** go to [run your test
 1. In terminal, **browse** to the Stockfish folder
 1. **Create a branch** for your work `git checkout -b my_branch`
 1. **Edit** the Stockfish source to make your changes
-1. **Compile** the source with `make build ARCH=x86-64`
-1. Get the **branch signature** from `./stockfish bench`, which will look like `Nodes searched  : 4190940`
+1. To **compile** the source, refer to https://github.com/official-stockfish/Stockfish/wiki/Compiling-from-source but note that code changes are required as the code provided there is for compiling from the Stockfish source on github.
+1. Get the **branch signature** from `./(binary name) bench`, which will look like `Nodes searched  : 4190940`.
 1. **Commit** your changes locally with `git commit -am "My commit message"`
 1. **Push** your branch to Github: `git push origin my_branch`
 
