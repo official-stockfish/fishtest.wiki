@@ -40,22 +40,22 @@ This works also for Windows Subsystem for Linux.
 
 ```bash
 #!/bin/bash
-# add Clang 13 and Clang 15 to a clean Ubuntu
+# add Clang 14 and Clang 16 to a clean Ubuntu
 # Ubuntu 18.04 (used by Colab) needs "sudo add-apt-repository ppa:ubuntu-toolchain-r/test"
 wget https://apt.llvm.org/llvm.sh
 sudo apt update
-sudo bash llvm.sh 13
-sudo bash llvm.sh 15
+sudo bash llvm.sh 14
+sudo bash llvm.sh 16
 
 # configure the alternatives for clang and llvm-profdata, setting a higher priority to a newer version (ymmv)
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-15 50 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-15 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-15
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-13 30 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-13 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-13
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-16 60 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-16 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-16
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-14 40 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-14 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-14
 
 # check or change the alternatives configuration
 update-alternatives --config clang
 
 # to uninstall a Clang version
-# LLVM_VERSION=13
-# sudo purge -y clang-$LLVM_VERSION lldb-$LLVM_VERSION lld-$LLVM_VERSION clangd-$LLVM_VERSION && sudo apt autoremove -y
+# LLVM_VERSION=14
+# sudo apt purge -y clang-$LLVM_VERSION lldb-$LLVM_VERSION lld-$LLVM_VERSION clangd-$LLVM_VERSION && sudo apt autoremove -y
 ```
 </details>
