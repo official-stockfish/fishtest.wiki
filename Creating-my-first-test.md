@@ -70,7 +70,7 @@ echo "Done."
 
 # Create your test
 
-For instructions on **how to create your test in Fishtest** go to [run your test](#run-your-test).
+For instructions on **how to create your test in fishtest** go to [run your test](#run-your-test).
 
 ## Standard tests
 
