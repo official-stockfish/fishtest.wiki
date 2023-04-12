@@ -92,7 +92,7 @@ nn-SHA.nnue
 ```
 Where SHA are the first 12 digits of the `sha256sum` (`shasum -a 256`) of the nn.nnue data file (`sha256sum nn.nnue | cut -c1-12`).
 
-On a Stockfish git branch, change the default value of `EvalFileDefaultName` (see evaluate.h) to the name of this net and proceed as usual with short [time control](https://github.com/official-stockfish/Stockfish/wiki/Terminology#time-control) (STC) and long time control (LTC) SPRT tests of this branch. Do not add an `EvalFile` test option, this is not supported on fishtest, i.e. only the default net will be visible to the engine. Nets that require different features or are of different sizes can be tested as well, obviously with the needed changes made to the sources in the testing branch.
+On a Stockfish git branch, change the default value of `EvalFileDefaultName` (see evaluate.h) to the name of this net and proceed as usual with short [time control](https://github.com/official-stockfish/Stockfish/wiki/Terminology#time-control) (STC) and long time control (LTC) [Sequential probability ratio test](https://en.wikipedia.org/wiki/Sequential_probability_ratio_test) (SPRT) tests of this branch. Do not add an `EvalFile` test option, this is not supported on fishtest, i.e. only the default net will be visible to the engine. Nets that require different features or are of different sizes can be tested as well, obviously with the needed changes made to the sources in the testing branch.
 
 Elo measurements will be done as part of the usual progression/regression tests, which will probably be more frequent.
 
@@ -248,7 +248,7 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 * **STC**: Short time control (10+0.1)
 * **LTC**: Long time control (60+0.6)
 * **SMP**: Multi-threaded (symmetric multiprocessing) tests
-* **SPRT(x,y)**: SPRT test with elo0 = x and elo1 = y
+* **SPRT(x,y)**: [Sequential probability ratio test](https://en.wikipedia.org/wiki/Sequential_probability_ratio_test) (SPRT) test with elo0 = x and elo1 = y
 </details>
 
 The following recommendations to choose the right parameters can be best understood with the [graphical SPRT calculator](https://tests.stockfishchess.org/sprt_calc?elo-model=Normalized&elo-0=0.0&elo-1=2.0&draw-ratio=0.49&rms-bias=191), which draws nice curves displaying the pass-rate and the average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard test parameters.
