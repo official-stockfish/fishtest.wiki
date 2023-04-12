@@ -100,7 +100,7 @@ Elo measurements will be done as part of the usual progression/regression tests,
 
 ### SPSA algorithm in fishtest
 
-The [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm implementation in fishtest can be (extremely) simplified in a loop based on these two steps:
+The simultaneous perturbation stochastic approximation ([SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation)) algorithm implementation in fishtest can be (extremely) simplified in a loop based on these two steps:
  * **Evaluation step**: play a mini match using 2 different values of the parameter to be optimized:
    * `parameter_value - ck`
    * `parameter_value + ck`
