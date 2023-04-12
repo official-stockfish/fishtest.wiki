@@ -92,7 +92,7 @@ nn-SHA.nnue
 ```
 Where SHA are the first 12 digits of the `sha256sum` (`shasum -a 256`) of the nn.nnue data file (`sha256sum nn.nnue | cut -c1-12`).
 
-On a Stockfish git branch, change the default value of `EvalFileDefaultName` (see evaluate.h) to the name of this net and proceed as usual with  STC and LTC SPRT tests of this branch. Do not add an `EvalFile` test option, this is not supported on fishtest, i.e. only the default net will be visible to the engine. Nets that require different features or are of different sizes can be tested as well, obviously with the needed changes made to the sources in the testing branch.
+On a Stockfish git branch, change the default value of `EvalFileDefaultName` (see evaluate.h) to the name of this net and proceed as usual with short [time control](https://github.com/official-stockfish/Stockfish/wiki/Terminology#time-control) (STC) and long time control (LTC) SPRT tests of this branch. Do not add an `EvalFile` test option, this is not supported on fishtest, i.e. only the default net will be visible to the engine. Nets that require different features or are of different sizes can be tested as well, obviously with the needed changes made to the sources in the testing branch.
 
 Elo measurements will be done as part of the usual progression/regression tests, which will probably be more frequent.
 
