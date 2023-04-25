@@ -33,3 +33,8 @@ python3 worker.py
 Option *concurrency* refers to the number of available cores in your system (not
 including Hyperthreaded cores!), leaving one core for the OS.  For example,
 on my 4 cores machine, I use `--concurrency 3`.
+
+On CPUs with different core types, such as Apple M1 with high-performance "Firestorm" cores and energy-efficient but slower "Icestorm" cores, you should additionally implement the requirements about [running the worker on CPUs with different core types](https://github.com/glinscott/fishtest/wiki/Running-the-worker#running-the-worker-on-cpus-with-different-core-types)
+
+
+
