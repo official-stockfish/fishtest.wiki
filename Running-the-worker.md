@@ -91,9 +91,9 @@ The exact requirement applies for Apple M1 CPUs with fast and slow cores: given 
 
 # Stop the worker
 
-To stop gracefully the worker write a file named *fish.exit* near the *worker.py* script, the worker will stop after finishing the batch games. On Linux, simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start or the worker will exit immediately.
+To stop the worker gracefully, create a file named *fish.exit* near the *worker.py* script. In this case, the worker will stop after finishing the current batch of games; however, it will still start new games from the current batch until all games are finished. On Linux, simply run the command `touch fish.exit`. Remember to delete the *fish.exit* before the next start, or the worker will exit immediately.
 
-By the way you can stop as soon as possible the worker simply killing the process, e.g. CRTL+C in the command window, using the `kill` command on Linux etc. The games played by your worker will still be used by the framework.
+By the way, you can stop as soon as possible the worker by simply killing the process. If you kill it gracefully, i.e., using the CRTL+C in the command window or using the `kill` command on Linux to send the "SIGTERM" signal, etc., the framework will still use the results of the completed games played by your worker.
 
 # GitHub API requests rate limit
 
