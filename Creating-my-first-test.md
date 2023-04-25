@@ -196,6 +196,8 @@ Set a smaller `rk` value to limit the evolution range for a parameter.
 1. Commit your changes locally by running the command `git commit -am "My commit message"`
 1. Push your changes to Github with `git push origin my_tuning_branch`
 
+You can read more about SPSA in fishtest at the [Issue #535](https://github.com/glinscott/fishtest/issues/535).
+
 # Run your test
 
 ## Standard tests
