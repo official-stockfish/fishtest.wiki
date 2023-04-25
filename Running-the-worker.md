@@ -82,12 +82,12 @@ The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests)
 
 ## Running the worker on CPUs with different core types
 
-Some CPUs (e.g., Alder Lake) feature cores of different strengths (named P and E cores in the latter case). To avoid playing matches between engines running on different hardware, one has to restrict the fishtest worker to a subset of identical cores. Under Linux, this is achieved with the `taskset` command (for an 8 P + 8 E setup like i9-12900K):
+Some CPUs (e.g., Apple M1 or those based on Intel Alder Lake microarchitecture) feature cores of different strengths (named P and E cores in case of Intel). To avoid playing matches between engines running on different hardware, one has to restrict the fishtest worker to a subset of identical cores. Under Linux, this is achieved with the `taskset` command (for an 8 P + 8 E setup like i9-12900K):
 ```
 taskset -c 0-15 python3 fishtest/worker/worker.py foo bar --concurrency 16
 taskset -c 16-23 python3 fishtest/worker/worker.py foo bar --concurrency 8 (or 7)
 ```
-The exact requirement applies for Apple M1 CPUs with fast and slow cores: just set the `--concurrency` parameter to not exceed the number of fast cores to not allow the worker to run on slow cores, which would lead to inconsistent results.
+The exact requirement applies for Apple M1 CPUs with fast and slow cores: given that there is no `taskset` command on Mac, just set the `--concurrency` parameter to not exceed the number of fast cores to not allow the worker to run on slow cores, which would lead to inconsistent results.
 
 # Stop the worker
 
