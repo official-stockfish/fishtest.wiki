@@ -4,11 +4,11 @@
 only on the bounds and not on the draw ratio or the opening book. See this [document](https://hardy.uhasselt.be/Fishtest/normalized_elo_practical.pdf).
 * For parameter tuning Fishtest uses the [SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm.
 * To calculate Elo estimates from the results of GSPRT tests, Fishtest uses the formula (6.1) in this [document](https://hardy.uhasselt.be/Fishtest/brownian_approximation.pdf). To model a GSPRT as a random walk, we use the formula (2.1) of this [document](https://hardy.uhasselt.be/Fishtest/GSPRT_approximation.pdf) which essentially shows that a GSPRT may be approximated by an SPRT for the drift of a Brownian motion where the infinitesimal variance is estimated from the sample.
-* The [SPRT calculator](https://tests.stockfishchess.org/sprt_calc?elo-model=Normalized&elo-0=0.0&elo-1=2.0&draw-ratio=0.49&rms-bias=191) and the resource consumption tables are based on the formulas in this [document](https://hardy.uhasselt.be/Fishtest/sprta.pdf).
+* The [SPRT calculator](https://tests.stockfishchess.org/sprt_calc) and the resource consumption tables are based on the formulas in this [document](https://hardy.uhasselt.be/Fishtest/sprta.pdf).
 * Fishtest uses a [&chi;<sup>2</sup>-test](https://en.wikipedia.org/wiki/Chi-squared_test) to detect anomalous workers.
 
 Fishtest calculates some interesting meta information about tests.
 *  The difference between the pentanomial and the trinomial model yields an estimate for the Root Mean Square value of the biases in the opening book by the [accounting identity](https://hardy.uhasselt.be/Fishtest/accounting_identity.pdf).
 
 Many formulas used in Fishtest were validated by simulation. See here: [simul](https://github.com/vdbergh/simul) and
-here: [pentanomial](https://github.com/vdbergh/pentanomial). 
+here: [pentanomial](https://github.com/vdbergh/pentanomial).
