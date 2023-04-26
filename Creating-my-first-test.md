@@ -273,7 +273,7 @@ Among parameter tweaks, a special sub-case is the so-called **union patch** or *
 
 ## Non-regression functional changing tests
 
-These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish's strength. We try to reject an ELO loss and even a neutral patch can fail -- nevertheless because the code under test is simpler/smaller than the original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed in [Discord][discord] and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
+These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish's strength. We try to reject an Elo loss and even a neutral patch can fail -- nevertheless because the code under test is simpler/smaller than the original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed in [Discord][discord] and approved in advance to avoid people testing with no-regression mode becoming their preferred toy, instead of using the stricter standard mode.
 
 * STC: SPRT<-1.75, 0.25>
 * LTC: SPRT<-1.75, 0.25>
