@@ -222,8 +222,9 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 ## SPSA tests
 
 1. Go to https://tests.stockfishchess.org/tests/run
-1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. For search parameters, normal TC tuning is usually preferred.
-1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using nodestimes, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The nodestime games will usually finish long before the time is up.
+1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. With `nodestime` set to 600 the workers should be able to search at least 600 nodes per milliseconds (that is 0.6 Mnps) per thread which is above the fishtest minimum (540 nodes per millisecond per thread) for a node to be considered too slow. 
+1. For search parameters, normal TC tuning is usually preferred.
+1. Choose the appropriate TC. A short TC is appropriate to get faster approximations or for checking the tune's correctness and parameters. A long TC (`60+0.6`) is best to get better scaling values. If using regular time control, set the appropriate TC and hash (`Hash=16` for `20+0.2`, `Hash=64` for `60+0.6`). If using `nodestime`, set the time control to `160+1.6` to get the equivalent of `60+0.6` with normal TM. The `nodestime` games will usually finish long before the time is up, provided that the workers are able to search more nodes per milliseconds than specified in the `nodestime` parameter; otherwise your games will end on time.
 1. Paste the list that you copied into the `SPSA Parameters` list. This is comma-separated data for `parameter name, initial value, minimum, maximum, ck final value, rk final value` in that order. Here you can also make manual changes to min and max values for parameters.
 
     <img src="https://user-images.githubusercontent.com/63931154/234561353-4d1244b4-48cb-4881-b5ec-e87442170b72.png" width="400">
@@ -232,7 +233,7 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 
     _Note: If you use the default range with an initial value of 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0, and empty intervals are not tuned._
 
-1. Make sure your test repo is correct (eg. https://github.com/yourname/Stockfish)
+1. Make sure your test repo is correct (e.g., https://github.com/yourname/Stockfish)
 1. Fill in the info describing your change
 1. Click "Submit test".
 1. If after a few thousand games the values are barely changing at all, the tuning run is useless and should be stopped. This usually happens when the ck value is too low for the parameter changes to influence the tuning result more than random noise.
@@ -244,11 +245,11 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 <details>
 <summary>Definitions</summary>
 
-* **Hippopotamus**: A patch that adds at least 10 lines of code. Please avoid them if possible, it is often better to make a minimal version of your idea.
+* **Hippopotamus**: A patch that adds at least 10 lines of code. Please avoid them, if possible, it is often better to make a minimal version of your idea.
 * **Parameters tweak**: Changing the value of some constants in the code. The generated machine code is the same complexity (aiming at the same number of processor instructions).
 * **Simplification**: A way to make the code and the algorithms clearer. Most of the time, a necessary condition is that the number of lines in the source code of Stockfish goes down, or the number of processor instructions in the generated code goes down -- but this is by no means a sufficient condition because it is of course unfortunately possible to lower the number of lines in the code while obfuscating it.
-* **Bug**: A bug that has been discussed in [Discord][discord] or as an issue in Github and confirmed as such by the maintainers. Potential bug-fix solutions shall be first discussed in the server, then tested in the framework.
-* **TC**: Time control, should almost always be STC or LTC, but exceptionally (e.g. testing time management) can be 40/10 or 40/10+0.1 (40 moves in 10s or 10s + increment), or 10+0 (sudden death).
+* **Bug**: A bug that has been discussed in [Discord][discord] or as an issue in GitHub and confirmed as such by the maintainers. Potential bug-fix solutions shall be first discussed in the server, then tested in the framework.
+* **TC**: Time control, should almost always be STC or LTC, but exceptionally (e.g., testing time management) can be 40/10 or 40/10+0.1 (40 moves in 10s or 10s + increment), or 10+0 (sudden death).
 * **STC**: Short time control (10+0.1)
 * **LTC**: Long time control (60+0.6)
 * **SMP**: Multi-threaded (symmetric multiprocessing) tests
@@ -257,7 +258,7 @@ Please follow the [testing methodology](#testing-methodology) below, unless you 
 
 The following recommendations to choose the right parameters can be best understood with the [graphical SPRT calculator](https://tests.stockfishchess.org/sprt_calc), which draws nice curves displaying the pass-rate and the average length of runs for various values of SPRT(x,y). When in doubt, stick with the standard test parameters.
 
-There are single-threaded tests (eg STC, LTC) and multi-threaded (symmetric multiprocessing, "SMP") tests (eg STC SMP, LTC SMP) that run exactly on 8 threads. SMP testing is performed monthly as part of [regression testing](https://github.com/official-stockfish/Stockfish/wiki/Regression-Tests) or pre-release testing of Stockfish.
+There are single-threaded tests (e.g., STC, LTC) and multi-threaded (symmetric multiprocessing, "SMP") tests (e.g., STC SMP, LTC SMP) that run exactly on 8 threads. SMP testing is performed monthly as part of [regression testing](https://github.com/official-stockfish/Stockfish/wiki/Regression-Tests) or pre-release testing of Stockfish.
 
 ## Standard tests
 
