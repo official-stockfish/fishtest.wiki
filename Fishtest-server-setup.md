@@ -71,7 +71,7 @@ For Ubuntu 18.04 (bionic) or 20.04 (focal)
 
 ```bash
 #!/bin/bash
-# 230411
+# 230506
 # to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -151,20 +151,38 @@ ufw status verbose
 # configure nginx
 # check connections: netstat -anp | grep python3 | grep ESTAB | wc -l
 cat << EOF > /etc/nginx/sites-available/fishtest.conf
-
-upstream backend_tests {
+upstream backend_6543 {
     server 127.0.0.1:6543;
     keepalive 64;
 }
 
-upstream backend_all {
+upstream backend_6544 {
     server 127.0.0.1:6544;
     keepalive 64;
 }
 
-upstream upload_server {
+upstream backend_6545 {
+    server 127.0.0.1:6545;
+    keepalive 64;
+}
+
+upstream backend_8000 {
     server 127.0.0.1:8000;
 }
+
+map \$uri \$backends {
+    /upload_net/                             backend_8000;
+    /tests                                   backend_6544;
+    ~^/api/(download_pgn|download_pgn_100)/  backend_6545;
+    ~^/tests/(finished|user/)                backend_6545;
+    ~^/(users|actions)/                      backend_6545;
+    ~^/api/(actions|active_runs)/            backend_6545;
+    ~^/tasks/                                backend_6545;
+    ~^/tests/view/                           backend_6543;
+    ~^/(api|tests)/                          backend_6543;
+    default                                  backend_6544;
+}
+
 
 server {
     listen 80;
@@ -172,7 +190,11 @@ server {
 
     server_name ${server_name};
 
-    location ~ ^/(css|html|img|js|favicon.ico|robots.txt) {
+    location = / {
+        return 301 http://\$host/tests;
+    }
+
+    location ~ ^/(css/|html/|img/|js/|favicon.ico\$|robots.txt\$) {
         root        ${user_home}/fishtest/server/fishtest/static;
         expires     1y;
         add_header  Cache-Control public;
@@ -186,8 +208,6 @@ server {
     }
 
     location / {
-        proxy_pass http://backend_all;
-
         proxy_set_header Connection "";
         proxy_set_header X-Forwarded-Proto  \$scheme;
         proxy_set_header X-Forwarded-For    \$proxy_add_x_forwarded_for;
@@ -205,25 +225,7 @@ server {
         proxy_redirect              off;
         proxy_http_version          1.1;
 
-        location ~ ^/api/(active_runs|download_pgn|download_pgn_100|request_version) {
-            proxy_pass http://backend_all;
-        }
-
-        location /api/ {
-            proxy_pass http://backend_tests;
-        }
-
-        location ~ ^/tests/(finished|user/) {
-            proxy_pass http://backend_all;
-        }
-
-        location /tests {
-            proxy_pass http://backend_tests;
-        }
-
-        location /upload_net/ {
-            proxy_pass http://upload_server;
-        }
+        proxy_pass http://\$backends;
     }
 }
 EOF
@@ -357,11 +359,11 @@ EOF
 # check the log with: sudo journalctl -u fishtest@6543.service --since "2 days ago"
 systemctl daemon-reload
 systemctl enable mongod.service
-systemctl enable fishtest@{6543..6544}.service
+systemctl enable fishtest@{6543..6545}.service
 
 # start fishtest server
 systemctl start mongod.service
-systemctl start fishtest@{6543..6544}.service
+systemctl start fishtest@{6543..6545}.service
 
 # add mongodb indexes
 sudo -i -u ${user_name} << 'EOF'
@@ -395,16 +397,16 @@ UPATH=${HOME}/fishtest/server/utils
 
 # Backup mongodb database and upload to s3
 # keep disabled on dev server
-# 3 */6 * * * /usr/bin/cpulimit -l 50 -f -m -- sh \${UPATH}/backup.sh
+# 3 */6 * * * /usr/bin/nice -n 10 /usr/bin/cpulimit -l 50 -f -m -- sh \${UPATH}/backup.sh
 
 # Update the users table
-1,16,31,46 * * * * \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
+1,16,31,46 * * * * /usr/bin/nice -n 10 /usr/bin/cpulimit -l 10 -f -m -- \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
 
 # Purge old pgn files
-33 3 * * * \${VENV}/bin/python3 \${UPATH}/purge_pgn.py
+33 3 * * *  /usr/bin/nice -n 10 /usr/bin/cpulimit -l 10 -f -m -- \${VENV}/bin/python3 \${UPATH}/purge_pgn.py
 
 # Clean up old mail (more than 9 days old)
-33 5 * * * screen -D -m mutt -e 'push D~d>9d<enter>qy<enter>'
+33 5 * * * /usr/bin/nice -n 10 screen -D -m mutt -e 'push D~d>9d<enter>qy<enter>'
 
 EOF0
 ) | crontab -
@@ -476,7 +478,7 @@ else
 fi
 
 echo 'fishtest restart to apply the new setting:'
-sudo systemctl restart fishtest@{6543..6544}
+sudo systemctl restart fishtest@{6543..6545}
 EOF0
 EOF
 
@@ -504,7 +506,7 @@ systemctl start net-server.service
 
 cat << EOF
 connect a browser to:
-http://${server_name}
+http://${server_name}/tests
 EOF
 ```
 </details>
@@ -546,7 +548,7 @@ sudo -i -u ${user_name} << EOF
 tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
 EOF
 systemctl stop cron
-systemctl stop fishtest@{6543..6544}
+systemctl stop fishtest@{6543..6545}
 sleep 5
 # download and prepare fishtest
 sudo -i -u ${user_name} << EOF
@@ -570,10 +572,10 @@ ${VENV}/bin/python3 -m pip install -e .
 EOF
 # start fishtest
 systemctl start cron
-systemctl start fishtest@{6543..6544}
+systemctl start fishtest@{6543..6545}
 cat << EOF
 connect a browser to:
-http://$(hostname --all-ip-addresses)
+http://$(hostname --all-ip-addresses)/tests
 EOF
 ```
 </details>
