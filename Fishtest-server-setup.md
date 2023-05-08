@@ -1,5 +1,5 @@
 # Server setup
-1. Use a clean install of Ubuntu 18.04 (bionic) or 20.04 (focal) on a virtual machine, cloud instance etc.
+1. Use a clean install of Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), on a virtual machine, cloud instance etc.
 2. Copy the script [setup_fishtest.sh](#server-setup-1):
    1. Write your password in the variable `usr_pwd`
    2. *(Optional to use https)* Write your fully qualified domain name in the variable `server_name` 
@@ -66,13 +66,13 @@ Using the Pyramid Debug Toolbar
 
 ## Server setup
 
-For Ubuntu 18.04 (bionic) or 20.04 (focal)
+For Ubuntu 18.04 (bionic), 20.04 (focal), 22.04 (jammy)
 <details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
-# 230506
-# to setup a fishtest server on Ubuntu 18.04 (bionic) or 20.04 (focal), simply run:
+# 230507
+# to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
 # to use fishtest connect a browser to:
@@ -232,6 +232,7 @@ EOF
 
 unlink /etc/nginx/sites-enabled/default
 ln -sf /etc/nginx/sites-available/fishtest.conf /etc/nginx/sites-enabled/fishtest.conf
+usermod -aG ${user_name} www-data
 systemctl enable nginx.service
 systemctl restart nginx.service
 
@@ -268,7 +269,7 @@ pyenv install ${python_ver}
 pyenv global ${python_ver}
 EOF
 
-# install mongodb community edition for Ubuntu 18.04 (bionic) or 20.04 (focal)
+# install mongodb community edition for Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -
 ubuntu_release=$(lsb_release -c | awk '{print $2}')
 echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list
@@ -513,7 +514,7 @@ EOF
 
 ## Let's Encrypt setup
 
-For Ubuntu 18.04 (bionic) or 20.04 (focal)
+For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 <details><summary>Click to view</summary>
 
 ```bash
