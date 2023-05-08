@@ -66,7 +66,7 @@ Using the Pyramid Debug Toolbar
 
 ## Server setup
 
-For Ubuntu 18.04 (bionic), 20.04 (focal), 22.04 (jammy)
+For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 <details><summary>Click to view</summary>
 
 ```bash
@@ -182,7 +182,6 @@ map \$uri \$backends {
     ~^/(api|tests)/                          backend_6543;
     default                                  backend_6544;
 }
-
 
 server {
     listen 80;
