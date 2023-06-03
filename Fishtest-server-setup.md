@@ -71,7 +71,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 230507
+# 230603
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -400,10 +400,10 @@ UPATH=${HOME}/fishtest/server/utils
 # 3 */6 * * * /usr/bin/nice -n 10 /usr/bin/cpulimit -l 50 -f -m -- sh \${UPATH}/backup.sh
 
 # Update the users table
-1,16,31,46 * * * * /usr/bin/nice -n 10 /usr/bin/cpulimit -l 10 -f -m -- \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
+1,16,31,46 * * * * /usr/bin/nice -n 10 /usr/bin/cpulimit -l 50 -f -m -- \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
 
 # Purge old pgn files
-33 3 * * *  /usr/bin/nice -n 10 /usr/bin/cpulimit -l 10 -f -m -- \${VENV}/bin/python3 \${UPATH}/purge_pgn.py
+33 3 * * *  /usr/bin/nice -n 10 /usr/bin/cpulimit -l 20 -f -m -- \${VENV}/bin/python3 \${UPATH}/purge_pgn.py
 
 # Clean up old mail (more than 9 days old)
 33 5 * * * /usr/bin/nice -n 10 screen -D -m mutt -e 'push D~d>9d<enter>qy<enter>'
@@ -421,6 +421,7 @@ ${NSVENV}/bin/python3 -m pip install --upgrade fastapi uvicorn[standard] gunicor
 
 cat << EOF0 > ${HOME}/net-server/net_server.py
 import gzip
+import hashlib
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, UploadFile
@@ -436,16 +437,40 @@ async def create_upload_net(upload: UploadFile) -> None:
         with gzip.open(net_file_gz, "xb") as f:
             f.write(await upload.read())
     except FileExistsError as e:
-        print(e)
+        detail = f"File {net_file} already uploaded"
+        print(detail, e, flush=True)
         raise HTTPException(
             status_code=409,
-            detail=f"File {net_file} already uploaded",
+            detail=detail,
         )
     except Exception as e:
-        print(e)
+        net_file_gz.unlink(missing_ok=True)
+        detail = f"Failed to write file {net_file}"
+        print(detail, e, flush=True)
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to write file {net_file}",
+            detail=detail,
+        )
+
+    try:
+        net_data = gzip.decompress(net_file_gz.read_bytes())
+    except Exception as e:
+        detail = f"Failed to read uploaded file {net_file}"
+        print(detail, e, flush=True)
+        raise HTTPException(
+            status_code=500,
+            detail=detail,
+        )
+
+    net_hash = hashlib.sha256(net_data).hexdigest()[:12]
+
+    if net_hash != net_file[3:15]:
+        net_file_gz.unlink()
+        detail = f"Invalid hash for uploaded file {net_file}"
+        print(detail, flush=True)
+        raise HTTPException(
+            status_code=500,
+            detail=detail,
         )
 EOF0
 EOF
@@ -506,7 +531,7 @@ systemctl start net-server.service
 
 cat << EOF
 connect a browser to:
-http://${server_name}/tests
+http://${server_name}
 EOF
 ```
 </details>
