@@ -202,6 +202,8 @@ You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/
 
 ## Standard tests
 
+**Please follow our [testing methodology](#testing-methodology)** unless you have a good reason to do it differently.
+
 1. Go to https://tests.stockfishchess.org/tests/run
 1. Fill in the "**Test repository**" field with the link to the *BASE* Github repo of your fork of Stockfish, with no trailing slash, e.g. `https://github.com/yourname/Stockfish`. This is *NOT* a link to the repo of the test branch itself. Your "test repo" will remain constant for all of your tests across all of your branches.
 1. Fill in the "**Test branch**" field with the name of your branch, e.g. `my_branch`. This *MUST* exactly match the actual name of the branch on Github! It will not be deduced from your test repo link.
@@ -210,14 +212,6 @@ You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/
 1. Click "**Submit test**".
 
     <img src="https://user-images.githubusercontent.com/63931154/220879106-e0de31c2-1ddf-4ef4-a45d-bbc85935bac8.png" width="400">
-
-Please follow the [testing methodology](#testing-methodology) below, unless you have a good reason to do it differently.
-
-* **If your STC test passes**, you can move on to a **LTC test**.
-
-    <img src="https://user-images.githubusercontent.com/63931154/220874235-c695cd70-b182-4bc7-a513-2cf8af0952b8.png" width="400">
-
-* **If your LTC test passes**, congratulations! Now, please [**create a pull request**](#im-ready-for-my-pull-request) against the official-stockfish repository, so your changes can be code reviewed.  Please remember, even if a patch passes STC and LTC, it is not guaranteed to be committed.
 
 ## SPSA tests
 
@@ -260,43 +254,69 @@ The following recommendations to choose the right parameters can be best underst
 
 There are single-threaded tests (e.g., STC, LTC) and multi-threaded (symmetric multiprocessing, "SMP") tests (e.g., STC SMP, LTC SMP) that run exactly on 8 threads. SMP testing is performed monthly as part of [regression testing](https://github.com/official-stockfish/Stockfish/wiki/Regression-Tests) or pre-release testing of Stockfish.
 
-## Standard tests
+## Functional changes
 
-We use these for almost all our tests. It is our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce to the minimum possibility of regression and to avoid adding unnecessary complexity.
+### Standard
 
-## Parameter tweaks tests
+We use these for almost all our tests. It's our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce to the minimum possibility of regression and to avoid adding unnecessary complexity.
+
+1. Run your test with the "**Test Type**": STC
+
+    <img src="https://github.com/glinscott/fishtest/assets/63931154/1717c7a1-e8d2-4a2d-8451-cb33466fb6da" width="400">
+
+1. If your STC test passes, create a new test with the "**Test Type**": LTC
+
+    <img src="https://github.com/glinscott/fishtest/assets/63931154/1a38ca2c-d661-41ba-9abc-91946e4c4be7" width="400">
+
+    Note: If there have been **no new commits to the Stockfish master branch** since you created your first test, you can click the "**Reschedule**" button inside your test so most of the information will be automatically filled for you in the new test.
+
+      <img src="https://github.com/glinscott/fishtest/assets/63931154/aaed8ab4-6a63-40b0-b09d-1fbd57667145" width="400">
+
+1. If your LTC test passes, congratulations! [**Create a pull request**](#im-ready-for-my-pull-request) against the official-stockfish repository, so your changes can be reviewed. Please remember that it is not guaranteed to be committed.
+
+### Simplifications
+
+These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish's strength.
+
+We try to reject an Elo loss and even a neutral patch can fail -- nevertheless because the code under test is simpler/smaller than the original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed in [Discord][discord] and approved in advance to avoid people testing with non-regression mode becoming their preferred toy, instead of using the stricter standard mode.
+
+For the most part, **follow the same procedures as for a [standard test](#standard)** but **changing the SPRT bounds**:
+
+<img src="https://github.com/glinscott/fishtest/assets/63931154/207476b6-658c-4460-9b52-b9aeca2b519b" width="400">
+
+### Scalers
+
+If you suspect that your patch will perform better in very long time controls than in shorter ones you might be able to test it at longer time controls than our standard LTC.
+
+**WIP**
+
+### Unions
 
 Among parameter tweaks, a special sub-case is the so-called **union patch** or **combo patch**, which is a bundling of patches that failed SPRT but with positive or near positive scores. Sometimes retesting the union as a whole passes SPRT. Due to the nature of the approach and because each patch failed already, a union has some constraints:
 
 * Maximum 2 patches per union.
 * Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
 
-## Non-regression functional changing tests
-
-These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish's strength. We try to reject an Elo loss and even a neutral patch can fail -- nevertheless because the code under test is simpler/smaller than the original, we don't require the stricter standard mode. These tests are also used for bug fixes and other special cases, but only after being discussed in [Discord][discord] and approved in advance to avoid people testing with non-regression mode becoming their preferred toy, instead of using the stricter standard mode.
-
-<img src="https://user-images.githubusercontent.com/63931154/234557956-e20c9dfc-5333-44a2-b06a-46a6edfeab01.png" width="400">
-
 ## Non-functional changes
 
-If your patch is a non-functional change, you might still need to run it through Fishtest, but there are exceptions
+If your patch is a non-functional change, you might still need to run it through Fishtest, but there are exceptions:
 
-### Small cleanups
+### Cleanups
 
 Usually, there is an open PR to collect small cleanups. They are trivial, don't change the bench, and are generally non-controversial. This might be typos, variable names, dead code, and similar.
 
-### Code refactoring and non-functional simplifications
+### Refactoring and non-functional simplifications
 
 Code refactoring and non-functional simplifications are a very wide family of patches and, by their nature, more subjective than other kinds of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience, and sensibility.
 
 Anything not fitting the above small cleanup category should typically be tested on Fishtest unless the code is not really exercised on Fishtest (e.g. syzygy) and doesn't change bench. This approach verifies code correctness (no crashes), and makes sure there are no unexpected side effects or slowdowns.
 
-* Regression tests will use [non-regression SPRT bounds](#non-regression-functional-changing-tests) or exceptionally other bounds according to maintainer judgment.
+* Regression tests will use [non-regression SPRT bounds](#simplifications) or exceptionally other bounds according to maintainer judgment.
 * Rejects are always possible if the patch is worse than the original.
 
 These kinds of patches, although very important for long-term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgment by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo-winning idea.
 
-### Speed optimization
+### Speedups
 
 Test it on your machine by running `./stockfish bench`. It is recommended to run it several times and compute a mean and stdev to see if the improvement is statistically significant. For Linux/Windows you can use [psybench](https://github.com/hazzl/pyshbench), for Windows you can use the specialized tools [FishBench](https://github.com/zardav/FishBench/releases/latest) and [BuildTester](http://software.farseer.org/), both excellent.
 
