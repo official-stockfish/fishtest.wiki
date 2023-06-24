@@ -7,7 +7,7 @@ To run cutechess in a way equivalent to fishtest use (linux example below):
 ```
 ./cutechess-cli -repeat -rounds 10000 -games 2 -tournament gauntlet \
                 -resign movecount=3 score=600 -draw movenumber=34 movecount=8 score=20 \
-                -concurrency 8 -openings file=UHO_XXL_+0.90_+1.19.edp format=epd order=random plies=16 \
+                -concurrency 8 -openings file=UHO_4060_v2.edp format=epd order=random plies=16 \
                 -engine name=base cmd=stockfish.base option.EvalFile=/home/user/nn-ad9b42354671.nnue option."Use NNUE=true" \
                 -engine name=test cmd=stockfish.test option.EvalFile=/home/user/nn-ad9b42354671.nnue option."Use NNUE=true" \
                 -ratinginterval 1 -each tc=10.0+0.1 proto=uci option.Threads=1 -pgnout result.pgn
