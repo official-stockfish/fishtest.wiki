@@ -127,7 +127,7 @@ But still... what if the Elo outcome of a regression test is disappointingly low
 
 - Error bars are designed to be right 95% of the time. So, conversely, 1 in 20 tests will be an outlier.
 
-- Selection bias is a book-related effect, Patches are more likely to be selected if they perform well with the testing book. When they are retested with a different book their Elo score may be adversely affected. 
+- Selection bias is a book-related effect, patches are more likely to be selected if they perform well with the testing book. When they are retested with a different book their Elo score may be adversely affected. 
 
 - Elo estimates of single patches (SPRT runs) typically come with large error bars. Take this into account when adding Elo estimates. Furthermore, Elo's estimates of passing patches are biased. The SPRT Elo estimates are only unbiased if one takes _all_ patches into account, both passed and non-passed ones. As a result, the Elo gain measured by a regression test will typically be less than the sum of the estimated Elo gains of the individual patches since the previous regression test.  
 
