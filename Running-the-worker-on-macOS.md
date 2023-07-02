@@ -1,4 +1,4 @@
-Read [[Running the worker]] before installing the worker.
+Read [Running the worker](Running-the-worker) before installing the worker.
 
 # Install the developer tools from Apple
 
