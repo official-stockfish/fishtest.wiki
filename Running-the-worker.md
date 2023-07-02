@@ -10,10 +10,10 @@ Please mind that after the registration you will be automatically redirected to 
 
 In case you have not installed the worker on your computer yet, follow the installation instructions on these pages :
 
-* [Running the worker on Windows](https://github.com/glinscott/fishtest/wiki/Running-the-worker-on-Windows)
-* [Running the worker on Linux](https://github.com/glinscott/fishtest/wiki/Running-the-worker-on-Linux)
-* [Running the worker on macOS](https://github.com/glinscott/fishtest/wiki/Running-the-worker-on-macOS)
-* [Running the worker in the Amazon AWS EC2 cloud](https://github.com/glinscott/fishtest/wiki/Running-the-worker-in-the-Amazon-AWS-EC2-cloud)
+* [Running the worker on Windows](Running-the-worker-on-Windows)
+* [Running the worker on Linux](Running-the-worker-on-Linux)
+* [Running the worker on macOS](Running-the-worker-on-macOS)
+* [Running the worker in the Amazon AWS EC2 cloud](Running-the-worker-in-the-Amazon-AWS-EC2-cloud)
 
 # Launch the worker
 
@@ -78,7 +78,7 @@ Currently, the game-playing program (cutechess-cli) used by the worker will flag
 
 workers with very many threads (e.g. 100) might exceed some of the defaults limits on a Linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
 
-The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (fishtest) is configured so that machines with less than 8 cores do not run the SMP test; machines with more than 32 cores do not run the STC test; machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](https://github.com/glinscott/fishtest/wiki/Creating-my-first-test#testing-methodology) for definitions.
+The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (fishtest) is configured so that machines with less than 8 cores do not run the SMP test; machines with more than 32 cores do not run the STC test; machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](Creating-my-first-test#testing-methodology) for definitions.
 
 ## Running the worker on CPUs with different core types
 
