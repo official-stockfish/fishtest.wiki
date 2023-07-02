@@ -10,10 +10,10 @@ Please mind that after the registration you will be automatically redirected to 
 
 In case you have not installed the worker on your computer yet, follow the installation instructions on these pages :
 
-* [[Running the worker on Windows]]
-* [[Running the worker on Linux]]
-* [[Running the worker on macOS]]
-* [[Running the worker in the Amazon AWS EC2 cloud]]
+* [Running the worker on Windows](https://github.com/glinscott/fishtest/wiki/Running-the-worker-on-Windows)
+* [Running the worker on Linux](https://github.com/glinscott/fishtest/wiki/Running-the-worker-on-Linux)
+* [Running the worker on macOS](https://github.com/glinscott/fishtest/wiki/Running-the-worker-on-macOS)
+* [Running the worker in the Amazon AWS EC2 cloud](https://github.com/glinscott/fishtest/wiki/Running-the-worker-in-the-Amazon-AWS-EC2-cloud)
 
 # Launch the worker
 
