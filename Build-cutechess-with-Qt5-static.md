@@ -85,17 +85,17 @@ zip -j9 ../cutechess-cli-win-64bit.zip COPYING projects/cli/cutechess-cli.exe
 </details>
 
 # Linux
-Use Alpine (tested with version 3.16) to build `cutechess-cli` for fishtest, at example with a `lxd/lxc` container on Ubuntu:
+Use Alpine (tested with version 3.18) to build `cutechess-cli` for fishtest, at example with a `lxd/lxc` container on Ubuntu:
 ```bash
 sudo lxd init    # run once, accept all defaults
-lxc launch images:alpine/3.16 alp
+lxc launch images:alpine/3.18 alp
 lxc file push make_cute.sh alp/root/make_cute.sh
 lxc exec alp -- sh -ic "sh make_cute.sh > out &"
 lxc exec alp -- tail -f out
 lxc file pull alp/root/cutechess-cli-linux-64bit.zip cutechess-cli-linux-64bit.zip
 lxc delete -f alp
 # for 32 bit use:
-# lxc launch images:alpine/3.16/i386 alp
+# lxc launch images:alpine/3.18/i386 alp
 # lxc file pull alp/root/cutechess-cli-linux-32bit.zip cutechess-cli-linux-32bit.zip
 ```
 
@@ -110,7 +110,7 @@ Write and start this script:
 # http://doc.qt.io/qt-5/linux-deployment.html
 # https://github.com/qt/qt5
 
-n_jobs=6
+n_jobs=24
 base_path=${PWD}
 qt_source=${base_path}/qt5
 qt_build=${base_path}/qt5-build
@@ -122,12 +122,12 @@ mkdir -p ${qt_build}
 mkdir -p ${qt_install}
 mkdir -p ${cute_source}
 
-apk add --update perl python3 git zip make g++ linux-headers mesa-dev
+apk add --update perl python3 git zip make cmake g++ linux-headers mesa-dev
 
 # build Qt static
 git clone https://code.qt.io/qt/qt5.git ${qt_source}
 cd ${qt_source}
-git checkout v5.15.5-lts-lgpl
+git switch --detach v5.15.10-lts-lgpl
 perl init-repository --module-subset=default,-qtwebengine
 cd ${qt_build}
 ${qt_source}/configure -static -release -opensource -confirm-license -prefix ${qt_install} -nomake examples -nomake tests -nomake tools
@@ -138,22 +138,22 @@ make -j ${n_jobs} install
 # build cutechess-cli
 git clone https://github.com/cutechess/cutechess.git ${cute_source}
 cd ${cute_source}
+mkdir build
+cd build
 
 # checkout the latest tag
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git checkout ${tag} -b latest
-git log --oneline -n 5 > ../cutechess.git.log
+git switch --detach ${tag}
+git log --oneline -n 5 > cutechess.git.log
 
-# skip gui build
-sed -i "/SUBDIRS =/c\SUBDIRS = lib cli" projects/projects.pro
-sed -i "/gui.depends/d" projects/projects.pro
+# static build
+sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' ../CMakeLists.txt
 
-${qt_install}/bin/qmake "QMAKE_LFLAGS += -static"
-
-make -j ${n_jobs}
-strip projects/cli/cutechess-cli
-zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip COPYING projects/cli/cutechess-cli
+cmake ..
+cmake --build . -j ${n_jobs} 
+strip cutechess-cli
+zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip ../COPYING cutechess-cli
 ```
 </details>
 
