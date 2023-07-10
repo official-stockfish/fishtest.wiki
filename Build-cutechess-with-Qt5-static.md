@@ -181,10 +181,10 @@ lxc delete -f c000
 _test_cute images:almalinux/8 64
 _test_cute images:almalinux/9 64
 
-_test_cute images:alpine/3.13 64
-_test_cute images:alpine/3.14 64
 _test_cute images:alpine/3.15 64
 _test_cute images:alpine/3.16 64
+_test_cute images:alpine/3.17 64
+_test_cute images:alpine/3.18 64
 _test_cute images:alpine/edge 64
 
 _test_cute images:archlinux 64
@@ -192,20 +192,19 @@ _test_cute images:archlinux 64
 _test_cute images:centos/8-Stream 64
 _test_cute images:centos/9-Stream 64
 
-_test_cute images:debian/9 64
 _test_cute images:debian/10 64
 _test_cute images:debian/11 64
 _test_cute images:debian/12 64
 _test_cute images:debian/sid 64
 
-_test_cute images:fedora/34 64
-_test_cute images:fedora/35 64
 _test_cute images:fedora/36 64
+_test_cute images:fedora/37 64
+_test_cute images:fedora/38 64
 
 _test_cute images:gentoo/systemd 64
 
-_test_cute images:opensuse/15.3 64
-_test_cute images:opensuse/15.4 64
+_test_cute images:opensuse/15.4/desktop-kde 64
+_test_cute images:opensuse/15.5/desktop-kde 64
 _test_cute images:opensuse/tumbleweed 64
 
 _test_cute ubuntu:14.04 64
@@ -217,13 +216,11 @@ _test_cute ubuntu:22.04 64
 _test_cute images:voidlinux 64
 _test_cute images:voidlinux/musl 64
 
-_test_cute images:alpine/3.13/i386 32
-_test_cute images:alpine/3.14/i386 32
 _test_cute images:alpine/3.15/i386 32
 _test_cute images:alpine/3.16/i386 32
+_test_cute images:alpine/3.17/i386 32
+_test_cute images:alpine/3.18/i386 32
 _test_cute images:alpine/edge/i386 32
-
-_test_cute images:debian/9/i386 32
 _test_cute images:debian/10/i386 32
 _test_cute images:debian/11/i386 32
 _test_cute images:debian/12/i386 32
