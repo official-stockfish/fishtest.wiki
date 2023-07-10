@@ -147,7 +147,7 @@ tag=$(git describe --tags `git rev-list --tags --max-count=1`)
 git switch --detach ${tag}
 git log --oneline -n 5 > cutechess.git.log
 
-# static build
+# set static build
 sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' ../CMakeLists.txt
 
 cmake ..
@@ -221,6 +221,7 @@ _test_cute images:alpine/3.16/i386 32
 _test_cute images:alpine/3.17/i386 32
 _test_cute images:alpine/3.18/i386 32
 _test_cute images:alpine/edge/i386 32
+
 _test_cute images:debian/10/i386 32
 _test_cute images:debian/11/i386 32
 _test_cute images:debian/12/i386 32
