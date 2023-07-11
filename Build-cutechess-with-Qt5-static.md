@@ -94,9 +94,6 @@ lxc exec alp -- sh -ic "sh make_cute.sh > out &"
 lxc exec alp -- tail -f out
 lxc file pull alp/root/cutechess-cli-linux-64bit.zip cutechess-cli-linux-64bit.zip
 lxc delete -f alp
-# for 32 bit use:
-# lxc launch images:alpine/3.18/i386 alp
-# lxc file pull alp/root/cutechess-cli-linux-32bit.zip cutechess-cli-linux-32bit.zip
 ```
 
 Write and start this script:
@@ -110,7 +107,7 @@ Write and start this script:
 # http://doc.qt.io/qt-5/linux-deployment.html
 # https://github.com/qt/qt5
 
-n_jobs=24
+n_jobs=6
 base_path=${PWD}
 qt_source=${base_path}/qt5
 qt_build=${base_path}/qt5-build
@@ -122,7 +119,7 @@ mkdir -p ${qt_build}
 mkdir -p ${qt_install}
 mkdir -p ${cute_source}
 
-apk add --update perl python3 git zip make cmake g++ linux-headers mesa-dev
+apk add --update perl python3 git zip make cmake ninja g++ linux-headers mesa-dev
 
 # build Qt static
 git clone https://code.qt.io/qt/qt5.git ${qt_source}
@@ -137,9 +134,8 @@ make -j ${n_jobs} install
 
 # build cutechess-cli
 git clone https://github.com/cutechess/cutechess.git ${cute_source}
-cd ${cute_source}
-mkdir build
-cd build
+mkdir -p ${cute_source}/build
+cd ${cute_source}/build
 
 # checkout the latest tag
 git fetch -p --tags --all
@@ -150,8 +146,8 @@ git log --oneline -n 5 > cutechess.git.log
 # set static build
 sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' ../CMakeLists.txt
 
-cmake ..
-cmake --build . -j ${n_jobs} 
+cmake -G Ninja .. -DCMAKE_BUILD_TYPE=Release
+cmake --build . -j ${n_jobs}
 strip cutechess-cli
 zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip ../COPYING cutechess-cli
 ```
@@ -215,19 +211,6 @@ _test_cute ubuntu:22.04 64
 
 _test_cute images:voidlinux 64
 _test_cute images:voidlinux/musl 64
-
-_test_cute images:alpine/3.15/i386 32
-_test_cute images:alpine/3.16/i386 32
-_test_cute images:alpine/3.17/i386 32
-_test_cute images:alpine/3.18/i386 32
-_test_cute images:alpine/edge/i386 32
-
-_test_cute images:debian/10/i386 32
-_test_cute images:debian/11/i386 32
-_test_cute images:debian/12/i386 32
-_test_cute images:debian/sid/i386 32
-
-_test_cute images:opensuse/tumbleweed/i386 32
 
 _test_cute ubuntu:14.04/i386 32
 _test_cute ubuntu:16.04/i386 32
