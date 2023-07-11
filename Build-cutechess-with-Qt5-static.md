@@ -30,26 +30,35 @@ Download and install [MSYS2](https://www.msys2.org/) using the default settings 
 
 ```bash
 #!/bin/bash
-# http://stackoverflow.com/a/34001073/1583123
+# https://stackoverflow.com/questions/1011197/qt-static-linking-and-deployment
+# https://www.msys2.org/docs/cmake/
+
+n_jobs=6
+base_path=${PWD}
+cute_source=${base_path}/cutechess
 
 # update and install packages
-pacman -S --noconfirm git make zip mingw-w64-i686-gcc mingw-w64-i686-jasper mingw-w64-i686-zstd mingw-w64-i686-qt5-static
+pacman -S --needed --noconfirm zip git mingw-w64-i686-cmake mingw-w64-i686-gcc mingw-w64-i686-qt5-static
 
-# build cutechess-cli and cutechess
-git clone https://github.com/cutechess/cutechess.git
-cd cutechess
+# build cutechess-cli
+git clone https://github.com/cutechess/cutechess.git ${cute_source}
+mkdir -p ${cute_source}/build && cd ${cute_source}/build
 
 # checkout the latest tag
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git checkout $tag -b latest
+git switch --detach ${tag}
+git log --oneline -n 5 > cutechess.git.log
 
-git log --oneline -n 5 > ../cutechess.git.log
-/mingw32/qt5-static/bin/qmake.exe -config release
-make -j 4
-strip projects/cli/cutechess-cli.exe
-strip projects/gui/cutechess.exe
-zip -j9 ../cutechess-cli-win.zip COPYING projects/cli/cutechess-cli.exe
+# use static libraries with QT
+sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' ../CMakeLists.txt
+
+# set static build
+cmake -G Ninja .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
+
+cmake --build . -j ${n_jobs}
+strip cutechess-cli.exe
+zip -j9 ${base_path}/cutechess-cli-win.zip  ../COPYING cutechess-cli.exe
 ```
 </details>
 
@@ -61,26 +70,35 @@ zip -j9 ../cutechess-cli-win.zip COPYING projects/cli/cutechess-cli.exe
 
 ```bash
 #!/bin/bash
-# http://stackoverflow.com/a/34001073/1583123
+# https://stackoverflow.com/questions/1011197/qt-static-linking-and-deployment
+# https://www.msys2.org/docs/cmake/
+
+n_jobs=6
+base_path=${PWD}
+cute_source=${base_path}/cutechess
 
 # update and install packages
-pacman -S --noconfirm git make zip mingw-w64-x86_64-gcc mingw-w64-x86_64-jasper mingw-w64-x86_64-zstd mingw-w64-x86_64-qt5-static
+pacman -S --needed --noconfirm zip git mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-x86_64-qt5-static
 
-# build cutechess-cli and cutechess
-git clone https://github.com/cutechess/cutechess.git
-cd cutechess
+# build cutechess-cli
+git clone https://github.com/cutechess/cutechess.git ${cute_source}
+mkdir -p ${cute_source}/build && cd ${cute_source}/build
 
 # checkout the latest tag
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git checkout $tag -b latest
+git switch --detach ${tag}
+git log --oneline -n 5 > cutechess.git.log
 
-git log --oneline -n 5 > ../cutechess.git.log
-/mingw64/qt5-static/bin/qmake.exe -config release
-make -j 4
-strip projects/cli/cutechess-cli.exe
-strip projects/gui/cutechess.exe
-zip -j9 ../cutechess-cli-win-64bit.zip COPYING projects/cli/cutechess-cli.exe
+# use static libraries with QT
+sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' ../CMakeLists.txt
+
+# set static build
+cmake -G Ninja .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
+cmake --build . -j ${n_jobs}
+strip cutechess-cli.exe
+strip cutechess.exe
+zip -j9 ${base_path}/cutechess-cli-win-64bit.zip  ../COPYING cutechess-cli.exe
 ```
 </details>
 
