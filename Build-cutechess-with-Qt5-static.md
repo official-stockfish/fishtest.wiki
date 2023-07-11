@@ -50,7 +50,7 @@ tag=$(git describe --tags `git rev-list --tags --max-count=1`)
 git switch --detach ${tag}
 git log --oneline -n 5 > cutechess.git.log
 
-# use static libraries with QT
+# use static libraries with Qt
 sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' ../CMakeLists.txt
 
 # set static build
@@ -90,7 +90,7 @@ tag=$(git describe --tags `git rev-list --tags --max-count=1`)
 git switch --detach ${tag}
 git log --oneline -n 5 > cutechess.git.log
 
-# use static libraries with QT
+# use static libraries with Qt
 sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' ../CMakeLists.txt
 
 # set static build
