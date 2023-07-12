@@ -125,19 +125,19 @@ Write and start this script:
 # http://doc.qt.io/qt-5/linux-deployment.html
 # https://github.com/qt/qt5
 
+# install packages
+apk add --update perl python3 git zip make cmake ninja g++ linux-headers mesa-dev
+
+# configure
 n_jobs=6
 base_path=${PWD}
 qt_source=${base_path}/qt5
 qt_build=${base_path}/qt5-build
 qt_install=/opt/qt5-static
 cute_source=${base_path}/cutechess
+cute_build=${base_path}/cutechess-build
 
-mkdir -p ${qt_source}
-mkdir -p ${qt_build}
-mkdir -p ${qt_install}
-mkdir -p ${cute_source}
-
-apk add --update perl python3 git zip make cmake ninja g++ linux-headers mesa-dev
+mkdir -p ${qt_source} ${qt_build} ${qt_install} ${cute_source} ${cute_build}
 
 # build Qt static
 git clone https://code.qt.io/qt/qt5.git ${qt_source}
@@ -152,22 +152,22 @@ make -j ${n_jobs} install
 
 # build cutechess-cli
 git clone https://github.com/cutechess/cutechess.git ${cute_source}
-mkdir -p ${cute_source}/build
-cd ${cute_source}/build
+cd ${cute_source}
 
 # checkout the latest tag
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
 git switch --detach ${tag}
-git log --oneline -n 5 > cutechess.git.log
+git log --oneline -n 5 > ${cute_build}/cutechess.git.log
 
 # set static build
-sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' ../CMakeLists.txt
+sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' CMakeLists.txt
 
-cmake -G Ninja .. -DCMAKE_BUILD_TYPE=Release
+cd ${cute_build}
+cmake -G Ninja ${cute_source} -DCMAKE_BUILD_TYPE=Release
 cmake --build . -j ${n_jobs}
 strip cutechess-cli
-zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip ../COPYING cutechess-cli
+zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip ${cute_source}/COPYING cutechess-cli
 ```
 </details>
 
