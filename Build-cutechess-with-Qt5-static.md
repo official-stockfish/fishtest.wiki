@@ -143,7 +143,9 @@ mkdir -p ${qt_source} ${qt_build} ${qt_install} ${cute_source} ${cute_build}
 git clone https://code.qt.io/qt/qt5.git ${qt_source}
 cd ${qt_source}
 git switch --detach v5.15.10-lts-lgpl
-perl init-repository --module-subset=default,-qtwebengine
+# use the default is the fast build should stop working
+# perl init-repository --module-subset=default,-qtwebengine
+perl init-repository --module-subset=qtbase,qttools,qtdeclarative,qtsvg,qttranslations
 cd ${qt_build}
 ${qt_source}/configure -static -release -opensource -confirm-license -prefix ${qt_install} -nomake examples -nomake tests -nomake tools
 
