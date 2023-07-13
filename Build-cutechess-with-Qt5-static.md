@@ -108,7 +108,7 @@ Use Alpine (tested with version 3.18) to build `cutechess-cli` for fishtest, at 
 sudo lxd init    # run once, accept all defaults
 lxc launch images:alpine/3.18 alp
 lxc file push make_cute.sh alp/root/make_cute.sh
-lxc exec alp -- sh -ic "sh make_cute.sh > out &"
+lxc exec alp -- sh -ic "sh make_cute.sh > out 2>&1 &"
 lxc exec alp -- tail -f out
 lxc file pull alp/root/cutechess-cli-linux-64bit.zip cutechess-cli-linux-64bit.zip
 lxc delete -f alp
