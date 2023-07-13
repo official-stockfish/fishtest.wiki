@@ -145,7 +145,7 @@ cd ${qt_source}
 git switch --detach v5.15.10-lts-lgpl
 # use the default is the fast build should stop working
 # perl init-repository --module-subset=default,-qtwebengine
-perl init-repository --module-subset=qtbase,qttools,qtdeclarative,qtsvg,qttranslations
+perl init-repository --module-subset=qtbase,qtsvg
 cd ${qt_build}
 ${qt_source}/configure -static -release -opensource -confirm-license -prefix ${qt_install} -nomake examples -nomake tests -nomake tools
 
