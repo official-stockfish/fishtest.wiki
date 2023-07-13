@@ -170,6 +170,20 @@ cmake -G Ninja ${cute_source} -DCMAKE_BUILD_TYPE=Release
 cmake --build . -j ${n_jobs}
 strip cutechess-cli
 zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip ${cute_source}/COPYING cutechess-cli
+
+# run tests
+echo "testing cutechess"
+for file in ${cute_build}/test_*; do
+    if [ -x "$file" ] && [ ! -d "$file" ]; then
+        base=$(basename -- ${file})
+        ${file} > ${base}.log 2>&1 &
+    fi
+done
+wait
+for file in ${cute_build}/test_*.log; do
+    tail ${file}
+done
+${cute_build}/cutechess-cli --version
 ```
 </details>
 
