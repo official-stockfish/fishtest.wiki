@@ -33,32 +33,51 @@ Download and install [MSYS2](https://www.msys2.org/) using the default settings 
 # https://stackoverflow.com/questions/1011197/qt-static-linking-and-deployment
 # https://www.msys2.org/docs/cmake/
 
-n_jobs=6
-base_path=${PWD}
-cute_source=${base_path}/cutechess
-
 # update and install packages
 pacman -S --needed --noconfirm zip git mingw-w64-i686-cmake mingw-w64-i686-gcc mingw-w64-i686-qt5-static
 
+# configure
+n_jobs=6
+base_path="${PWD}"
+cute_source="${base_path}"/cutechess
+cute_build="${base_path}"/cutechess-build
+
+mkdir -p "${cute_source}" "${cute_build}"
+
 # build cutechess-cli
-git clone https://github.com/cutechess/cutechess.git ${cute_source}
-mkdir -p ${cute_source}/build && cd ${cute_source}/build
+git clone https://github.com/cutechess/cutechess.git "${cute_source}"
 
 # checkout the latest tag
+cd "${cute_source}"
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git switch --detach ${tag}
-git log --oneline -n 5 > cutechess.git.log
+git switch --detach "${tag}"
+git log --oneline -n 5 > "${cute_build}"/cutechess.git.log
 
-# use static libraries with Qt
-sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' ../CMakeLists.txt
+# use static libraries with QT
+sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' "${cute_source}"/CMakeLists.txt
 
-# set static build
-cmake -G Ninja .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
-
+# make static build
+cd "${cute_build}"
+cmake -G Ninja "${cute_source}" -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
 cmake --build . -j ${n_jobs}
 strip cutechess-cli.exe
-zip -j9 ${base_path}/cutechess-cli-win.zip  ../COPYING cutechess-cli.exe
+strip cutechess.exe
+zip -j9 "${base_path}"/cutechess-cli-win.zip  "${cute_source}"/COPYING cutechess-cli.exe
+
+# run tests
+echo "testing cutechess..."
+for file in "${cute_build}"/test_*; do
+    if [ -x "${file}" ] && [ ! -d "${file}" ]; then
+        base=$(basename -- ${file})
+        "${file}" > "${base}".log 2>&1 &
+    fi
+done
+wait
+for file in "${cute_build}"/test_*.log; do
+    tail "${file}"
+done
+"${cute_build}"/cutechess-cli --version
 ```
 </details>
 
@@ -73,32 +92,51 @@ zip -j9 ${base_path}/cutechess-cli-win.zip  ../COPYING cutechess-cli.exe
 # https://stackoverflow.com/questions/1011197/qt-static-linking-and-deployment
 # https://www.msys2.org/docs/cmake/
 
-n_jobs=6
-base_path=${PWD}
-cute_source=${base_path}/cutechess
-
 # update and install packages
 pacman -S --needed --noconfirm zip git mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-x86_64-qt5-static
 
+# configure
+n_jobs=6
+base_path="${PWD}"
+cute_source="${base_path}"/cutechess
+cute_build="${base_path}"/cutechess-build
+
+mkdir -p "${cute_source}" "${cute_build}"
+
 # build cutechess-cli
-git clone https://github.com/cutechess/cutechess.git ${cute_source}
-mkdir -p ${cute_source}/build && cd ${cute_source}/build
+git clone https://github.com/cutechess/cutechess.git "${cute_source}"
 
 # checkout the latest tag
+cd "${cute_source}"
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git switch --detach ${tag}
-git log --oneline -n 5 > cutechess.git.log
+git switch --detach "${tag}"
+git log --oneline -n 5 > "${cute_build}"/cutechess.git.log
 
-# use static libraries with Qt
-sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' ../CMakeLists.txt
+# use static libraries with QT
+sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' "${cute_source}"/CMakeLists.txt
 
-# set static build
-cmake -G Ninja .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
+# make static build
+cd "${cute_build}"
+cmake -G Ninja "${cute_source}" -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
 cmake --build . -j ${n_jobs}
 strip cutechess-cli.exe
 strip cutechess.exe
-zip -j9 ${base_path}/cutechess-cli-win-64bit.zip  ../COPYING cutechess-cli.exe
+zip -j9 "${base_path}"/cutechess-cli-win-64bit.zip  "${cute_source}"/COPYING cutechess-cli.exe
+
+# run tests
+echo "testing cutechess..."
+for file in "${cute_build}"/test_*; do
+    if [ -x "${file}" ] && [ ! -d "${file}" ]; then
+        base=$(basename -- ${file})
+        "${file}" > "${base}".log 2>&1 &
+    fi
+done
+wait
+for file in "${cute_build}"/test_*.log; do
+    tail "${file}"
+done
+"${cute_build}"/cutechess-cli --version
 ```
 </details>
 
@@ -130,60 +168,61 @@ apk add --update perl python3 git zip make cmake ninja g++ linux-headers mesa-de
 
 # configure
 n_jobs=6
-base_path=${PWD}
-qt_source=${base_path}/qt5
-qt_build=${base_path}/qt5-build
+base_path="${PWD}"
+qt_source="${base_path}"/qt5
+qt_build="${base_path}"/qt5-build
 qt_install=/opt/qt5-static
-cute_source=${base_path}/cutechess
-cute_build=${base_path}/cutechess-build
+cute_source="${base_path}"/cutechess
+cute_build="${base_path}"/cutechess-build
 
-mkdir -p ${qt_source} ${qt_build} ${qt_install} ${cute_source} ${cute_build}
+mkdir -p "${qt_source}" "${qt_build}" "${qt_install}" "${cute_source}" "${cute_build}"
 
 # build Qt static
-git clone https://code.qt.io/qt/qt5.git ${qt_source}
-cd ${qt_source}
+git clone https://code.qt.io/qt/qt5.git "${qt_source}"
+cd "${qt_source}"
 git switch --detach v5.15.10-lts-lgpl
 # use the default is the fast build should stop working
 # perl init-repository --module-subset=default,-qtwebengine
 perl init-repository --module-subset=qtbase,qtsvg
-cd ${qt_build}
-${qt_source}/configure -static -release -opensource -confirm-license -prefix ${qt_install} -nomake examples -nomake tests -nomake tools
+cd "${qt_build}"
+"${qt_source}"/configure -static -release -opensource -confirm-license -prefix "${qt_install}" -nomake examples -nomake tests -nomake tools
 
 make -j ${n_jobs}
-make -j ${n_jobs} install
+make install
 
 # build cutechess-cli
-git clone https://github.com/cutechess/cutechess.git ${cute_source}
-cd ${cute_source}
+git clone https://github.com/cutechess/cutechess.git "${cute_source}"
 
 # checkout the latest tag
+cd "${cute_source}"
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git switch --detach ${tag}
-git log --oneline -n 5 > ${cute_build}/cutechess.git.log
+git switch --detach "${tag}"
+git log --oneline -n 5 > "${cute_build}"/cutechess.git.log
 
 # set static build
-sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' CMakeLists.txt
+sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' "${cute_source}"/CMakeLists.txt
 
-cd ${cute_build}
-cmake -G Ninja ${cute_source} -DCMAKE_BUILD_TYPE=Release
+# make static build
+cd "${cute_build}"
+cmake -G Ninja "${cute_source}" -DCMAKE_BUILD_TYPE=Release
 cmake --build . -j ${n_jobs}
 strip cutechess-cli
-zip -j9 ${base_path}/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip ${cute_source}/COPYING cutechess-cli
+zip -j9 "${base_path}"/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip "${cute_source}"/COPYING cutechess-cli
 
 # run tests
-echo "testing cutechess"
-for file in ${cute_build}/test_*; do
-    if [ -x "$file" ] && [ ! -d "$file" ]; then
-        base=$(basename -- ${file})
-        ${file} > ${base}.log 2>&1 &
+echo "testing cutechess..."
+for file in "${cute_build}"/test_*; do
+    if [ -x "${file}" ] && [ ! -d "${file}" ]; then
+        base=$(basename -- "${file}")
+        "${file}" > "${base}".log 2>&1 &
     fi
 done
 wait
-for file in ${cute_build}/test_*.log; do
-    tail ${file}
+for file in "${cute_build}"/test_*.log; do
+    tail "${file}"
 done
-${cute_build}/cutechess-cli --version
+"${cute_build}"/cutechess-cli --version
 ```
 </details>
 
