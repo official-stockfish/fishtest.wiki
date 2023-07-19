@@ -200,6 +200,8 @@ You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/
 
 # Run your test
 
+_Note: Do not run too many tests at the same time. Having too many active tests running [will reduce their internal throughtput](https://github.com/glinscott/fishtest/pull/1747) (ITP) significantly._
+
 ## Standard tests
 
 **Please follow our [testing methodology](#testing-methodology)** unless you have a good reason to do it differently.
@@ -286,9 +288,10 @@ For the most part, **follow the same procedures as for a [standard test](#standa
 
 ### Scalers
 
-If you suspect that your patch will perform better in very long time controls than in shorter ones you might be able to test it at longer time controls than our standard LTC.
+If you think that your patch will perform better in very long time controls than in shorter ones you might be able to test it at longer time controls than our standard LTC.
 
-**WIP**
+* Time control: 180s + 1.8s. Threads: 1.
+* Time control: 60s + 0.6s. Threads: 8.
 
 ### Unions
 
