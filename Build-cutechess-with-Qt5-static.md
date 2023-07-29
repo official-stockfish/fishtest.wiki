@@ -22,10 +22,11 @@ Download and install [MSYS2](https://www.msys2.org/) using the default settings 
 1. `pacman -Syuu` to update the core packages, if request close the console pushing the top-right X button
 2. `pacman -Syuu` to update the other packages
 
-## 32 bit version (use this for fishtest)
+## 32/64 bit version
 
-1. start a *MSYS2 MinGW 32-bit* console
-2. write and start this script:
+1. start a *MSYS2 MinGW32 Shell* for 32 bit or a *MSYS2 MinGW64 Shell* for 64 bit 
+2. write this script, setting the "arch" variable to or 32 or 64
+3. run the script:
 <details><summary>Click to view</summary>
 
 ```bash
@@ -33,117 +34,65 @@ Download and install [MSYS2](https://www.msys2.org/) using the default settings 
 # https://stackoverflow.com/questions/1011197/qt-static-linking-and-deployment
 # https://www.msys2.org/docs/cmake/
 
+# set arch to or 32 or 64
+arch=32
+
 # update and install packages
-pacman -S --needed --noconfirm zip git mingw-w64-i686-cmake mingw-w64-i686-gcc mingw-w64-i686-qt5-static
+if [ "$arch" -eq 32 ]; then
+    pacman -S --needed --noconfirm zip git mingw-w64-i686-cmake mingw-w64-i686-gcc mingw-w64-i686-qt5-static
+else
+    pacman -S --needed --noconfirm zip git mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-x86_64-qt5-static
+fi
 
 # configure
 n_jobs=6
-base_path="${PWD}"
-cute_source="${base_path}"/cutechess
-cute_build="${base_path}"/cutechess-build
+base_path="$PWD"
+cute_source="$base_path"/cutechess
+cute_build="$base_path"/cutechess-build
 
-mkdir -p "${cute_source}" "${cute_build}"
+mkdir -p "$cute_source" "$cute_build"
 
 # build cutechess-cli
-git clone https://github.com/cutechess/cutechess.git "${cute_source}"
+git clone https://github.com/cutechess/cutechess.git "$cute_source"
 
 # checkout the latest tag
-cd "${cute_source}"
+cd "$cute_source"
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git switch --detach "${tag}"
-git log --oneline -n 5 > "${cute_build}"/cutechess.git.log
+git switch --detach "$tag"
+git log --oneline -n 5 > "$cute_build"/cutechess.git.log
 
 # use static libraries with QT
-sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' "${cute_source}"/CMakeLists.txt
+sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' "$cute_source"/CMakeLists.txt
 
 # make static build
-cd "${cute_build}"
-cmake -G Ninja "${cute_source}" -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
-cmake --build . -j ${n_jobs}
+cd "$cute_build"
+cmake -G Ninja "$cute_source" -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
+cmake --build . -j "$n_jobs"
 strip cutechess-cli.exe
 strip cutechess.exe
-zip -j9 "${base_path}"/cutechess-cli-win.zip  "${cute_source}"/COPYING cutechess-cli.exe
+zip -j9 "$base_path"/cutechess-cli-win-"$arch"bit.zip "$cute_source"/COPYING cutechess-cli.exe
 
 # run tests
 echo "testing cutechess..."
-for file in "${cute_build}"/test_*; do
-    if [ -x "${file}" ] && [ ! -d "${file}" ]; then
-        base=$(basename -- ${file})
-        "${file}" > "${base}".log 2>&1 &
+for file in "$cute_build"/test_*; do
+    if [ -x "$file" ] && [ ! -d "$file" ]; then
+        base=$(basename -- "$file")
+        "$file" > "$base".log 2>&1 &
     fi
 done
 wait
-for file in "${cute_build}"/test_*.log; do
-    tail "${file}"
+for file in "$cute_build"/test_*.log; do
+    tail "$file"
 done
-"${cute_build}"/cutechess-cli --version
-```
-</details>
-
-## 64 bit version
-
-1. start a *MSYS2 MinGW 64-bit* console
-2. write and start this script:
-<details><summary>Click to view</summary>
-
-```bash
-#!/bin/bash
-# https://stackoverflow.com/questions/1011197/qt-static-linking-and-deployment
-# https://www.msys2.org/docs/cmake/
-
-# update and install packages
-pacman -S --needed --noconfirm zip git mingw-w64-x86_64-cmake mingw-w64-x86_64-gcc mingw-w64-x86_64-qt5-static
-
-# configure
-n_jobs=6
-base_path="${PWD}"
-cute_source="${base_path}"/cutechess
-cute_build="${base_path}"/cutechess-build
-
-mkdir -p "${cute_source}" "${cute_build}"
-
-# build cutechess-cli
-git clone https://github.com/cutechess/cutechess.git "${cute_source}"
-
-# checkout the latest tag
-cd "${cute_source}"
-git fetch -p --tags --all
-tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git switch --detach "${tag}"
-git log --oneline -n 5 > "${cute_build}"/cutechess.git.log
-
-# use static libraries with QT
-sed -i '/find_package(Qt6 COMPONENTS ${QT_COMPONENTS} Core5Compat QUIET)/i list(PREPEND CMAKE_FIND_LIBRARY_SUFFIXES .a .lib)' "${cute_source}"/CMakeLists.txt
-
-# make static build
-cd "${cute_build}"
-cmake -G Ninja "${cute_source}" -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
-cmake --build . -j ${n_jobs}
-strip cutechess-cli.exe
-strip cutechess.exe
-zip -j9 "${base_path}"/cutechess-cli-win-64bit.zip  "${cute_source}"/COPYING cutechess-cli.exe
-
-# run tests
-echo "testing cutechess..."
-for file in "${cute_build}"/test_*; do
-    if [ -x "${file}" ] && [ ! -d "${file}" ]; then
-        base=$(basename -- ${file})
-        "${file}" > "${base}".log 2>&1 &
-    fi
-done
-wait
-for file in "${cute_build}"/test_*.log; do
-    tail "${file}"
-done
-"${cute_build}"/cutechess-cli --version
+"$cute_build"/cutechess-cli --version
 ```
 </details>
 
 # Linux
 Use Alpine (tested with version 3.18) to build `cutechess-cli` for fishtest, at example with a `lxd/lxc` container on Ubuntu:
 ```bash
-sudo lxd init    # run once, accept all defaults
+sudo lxd init --auto   # run once
 lxc launch images:alpine/3.18 alp
 lxc file push make_cute.sh alp/root/make_cute.sh
 lxc exec alp -- sh -ic "sh make_cute.sh > out 2>&1 &"
@@ -164,65 +113,66 @@ Write and start this script:
 # https://github.com/qt/qt5
 
 # install packages
-apk add --update perl python3 git zip make cmake ninja g++ linux-headers mesa-dev
+apk update && apk add perl python3 git zip make cmake ninja g++ linux-headers mesa-dev
 
 # configure
+arch=64
 n_jobs=6
-base_path="${PWD}"
-qt_source="${base_path}"/qt5
-qt_build="${base_path}"/qt5-build
+base_path="$PWD"
+qt_source="$base_path"/qt5
+qt_build="$base_path"/qt5-build
 qt_install=/opt/qt5-static
-cute_source="${base_path}"/cutechess
-cute_build="${base_path}"/cutechess-build
+cute_source="$base_path"/cutechess
+cute_build="$base_path"/cutechess-build
 
-mkdir -p "${qt_source}" "${qt_build}" "${qt_install}" "${cute_source}" "${cute_build}"
+mkdir -p "$qt_source" "$qt_build" "$qt_install" "$cute_source" "$cute_build"
 
 # build Qt static
-git clone https://code.qt.io/qt/qt5.git "${qt_source}"
-cd "${qt_source}"
+git clone https://code.qt.io/qt/qt5.git "$qt_source"
+cd "$qt_source"
 git switch --detach v5.15.10-lts-lgpl
 # use the default is the fast build should stop working
 # perl init-repository --module-subset=default,-qtwebengine
 perl init-repository --module-subset=qtbase,qtsvg
-cd "${qt_build}"
-"${qt_source}"/configure -static -release -opensource -confirm-license -prefix "${qt_install}" -nomake examples -nomake tests -nomake tools
+cd "$qt_build"
+"$qt_source"/configure -static -release -opensource -confirm-license -prefix "$qt_install" -nomake examples -nomake tests -nomake tools
 
-make -j ${n_jobs}
+make -j "$n_jobs"
 make install
 
 # build cutechess-cli
-git clone https://github.com/cutechess/cutechess.git "${cute_source}"
+git clone https://github.com/cutechess/cutechess.git "$cute_source"
 
 # checkout the latest tag
-cd "${cute_source}"
+cd "$cute_source"
 git fetch -p --tags --all
 tag=$(git describe --tags `git rev-list --tags --max-count=1`)
-git switch --detach "${tag}"
-git log --oneline -n 5 > "${cute_build}"/cutechess.git.log
+git switch --detach "$tag"
+git log --oneline -n 5 > "$cute_build"/cutechess.git.log
 
 # set static build
-sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' "${cute_source}"/CMakeLists.txt
+sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' "$cute_source"/CMakeLists.txt
 
 # make static build
-cd "${cute_build}"
-cmake -G Ninja "${cute_source}" -DCMAKE_BUILD_TYPE=Release
-cmake --build . -j ${n_jobs}
+cd "$cute_build"
+cmake -G Ninja "$cute_source" -DCMAKE_BUILD_TYPE=Release
+cmake --build . -j "$n_jobs"
 strip cutechess-cli
-zip -j9 "${base_path}"/cutechess-cli-linux-$(getconf LONG_BIT)bit.zip "${cute_source}"/COPYING cutechess-cli
+zip -j9 "$base_path"/cutechess-cli-linux-"$arch"bit.zip "$cute_source"/COPYING cutechess-cli
 
 # run tests
 echo "testing cutechess..."
-for file in "${cute_build}"/test_*; do
-    if [ -x "${file}" ] && [ ! -d "${file}" ]; then
-        base=$(basename -- "${file}")
-        "${file}" > "${base}".log 2>&1 &
+for file in "$cute_build"/test_*; do
+    if [ -x "$file" ] && [ ! -d "$file" ]; then
+        base=$(basename -- "$file")
+        "$file" > "$base".log 2>&1 &
     fi
 done
 wait
-for file in "${cute_build}"/test_*.log; do
-    tail "${file}"
+for file in "$cute_build"/test_*.log; do
+    tail "$file"
 done
-"${cute_build}"/cutechess-cli --version
+"$cute_build"/cutechess-cli --version
 ```
 </details>
 
@@ -294,38 +244,77 @@ _test_cute ubuntu:18.04/i386 32
 # MacOs
 Install [Xcode](https://developer.apple.com/xcode/) or 
 1. any other toolset that contains a C++-compiler and 
-2. git (e.g. via [Homebrew](https://brew.sh/index_de): `brew install git`).
+2. git (e.g. via [Homebrew](https://brew.sh/index_de): `brew install git`)
+3. cmake and ninja (`brew install cmake ninja`)
 
 Then start this script:
 <details><summary>Click to view</summary>
 
 ```bash
 #!/bin/sh
+# https://wiki.qt.io/Building_Qt_6_from_Git
+# https://wiki.qt.io/Building_Qt_5_from_Git
+# http://doc.qt.io/qt-5/linux-deployment.html
+# https://github.com/qt/qt5
 
+# configure
+arch=64
 n_jobs=6
+base_path="$PWD"
+qt_source="$base_path"/qt5
+qt_build="$base_path"/qt5-build
+qt_install=/opt/qt5-static
+cute_source="$base_path"/cutechess
+cute_build="$base_path"/cutechess-build
 
-# build Qt5 static
-git clone https://code.qt.io/qt/qt5.git
-cd qt5
-git checkout 5.15
-./init-repository --module-subset=default,-qtwebengine
-mkdir ../qt5-static
-./configure -static -release -opensource -confirm-license -prefix ../qt5-static -nomake examples -nomake tests -nomake tools -skip qtwebengine -no-icu
-make -j ${n_jobs}
-make -j ${n_jobs} install
+mkdir -p "$qt_source" "$qt_build" "$cute_source" "$cute_build"
+sudo mkdir -p "$qt_install"
 
-# build cutechess-cli and cutechess
-cd ..
-git clone https://github.com/cutechess/cutechess.git
-cd cutechess
-../qt5-static/bin/qmake -config release
-make -j ${n_jobs}
-zip -j9 ../cutechess-cli-macos-64bit.zip COPYING projects/cli/cutechess-cli
+# build Qt static
+git clone https://code.qt.io/qt/qt5.git "$qt_source"
+cd "$qt_source"
+git switch --detach v5.15.10-lts-lgpl
+# use the default is the fast build should stop working
+# perl init-repository --module-subset=default,-qtwebengine
+perl init-repository --module-subset=qtbase,qtsvg
+cd "$qt_build"
+"$qt_source"/configure -static -release -opensource -confirm-license -prefix "$qt_install" -nomake examples -nomake tests -nomake tools
 
-# cleanup
-cd ..
-rm -rf qt5
-rm -rf qt5-static
-rm -rf cutechess
+make -j "$n_jobs"
+sudo make install
+
+# build cutechess-cli
+git clone https://github.com/cutechess/cutechess.git "$cute_source"
+
+# checkout the latest tag
+cd "$cute_source"
+git fetch -p --tags --all
+tag=$(git describe --tags `git rev-list --tags --max-count=1`)
+git switch --detach "$tag"
+git log --oneline -n 5 > "$cute_build"/cutechess.git.log
+
+# set static build
+sed -i '/set_target_properties(cli PROPERTIES OUTPUT_NAME cutechess-cli)/a set_target_properties(cli PROPERTIES LINK_SEARCH_START_STATIC ON)\nset_target_properties(cli PROPERTIES LINK_SEARCH_END_STATIC ON)\ntarget_link_options(cli PRIVATE -static-libgcc -static-libstdc++ -static)' "$cute_source"/CMakeLists.txt
+
+# make static build
+cd "$cute_build"
+cmake -G Ninja "$cute_source" -DCMAKE_BUILD_TYPE=Release
+cmake --build . -j "$n_jobs"
+strip cutechess-cli
+zip -j9 "$base_path"/cutechess-cli-linux-"$arch"bit.zip "$cute_source"/COPYING cutechess-cli
+
+# run tests
+echo "testing cutechess..."
+for file in "$cute_build"/test_*; do
+    if [ -x "$file" ] && [ ! -d "$file" ]; then
+        base=$(basename -- "$file")
+        "$file" > "$base".log 2>&1 &
+    fi
+done
+wait
+for file in "$cute_build"/test_*.log; do
+    tail "$file"
+done
+"$cute_build"/cutechess-cli --version
 ```
 </details>
