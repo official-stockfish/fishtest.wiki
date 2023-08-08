@@ -366,7 +366,7 @@ Guidelines for a great pull request:
 * What will be the next **signature of Stockfish** if my patch is accepted?
   * Both the commit message and the pull request comment on GitHub must mention if the patch is a 'No functional change' or changes the search. The last line of the commit message should be either 'No functional change' or 'Bench: XXXXXXX' where 'Nodes searched  : XXXXXXX' can be found in the output of a `./stockfish bench` invocation.
 * Is my patch **portable**?
-  * We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/tree/master/.github/workflows), which will check for standard conformance and reproducibility of search using various compilers.
+  * We have [continuous integration testing](https://github.com/official-stockfish/Stockfish/tree/master/.github/workflows), which will check for standard conformance and reproducibility of search using various compilers. Test your code on your GitHub repository continuous integration pushing your code on the helper branch `github_ci` with the command `git push -f origin HEAD:github_ci` and analyze the [continuous integration logs](https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/using-workflow-run-logs) in case of failure.
 * **How could we continue** after the patch?
   * Write a few words in the commit message to offer perspectives for future work. This is often a nice way to get momentum for continuing research on this subject in Stockfish, and maybe somebody else in the community will pick-up the challenge.
 
