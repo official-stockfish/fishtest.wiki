@@ -17,12 +17,12 @@ The setup installs [Chocolatey](https://chocolatey.org/), a Windows package mana
 If you have already installed MSYS2, please uninstall it: the fishtest worker is expecting to have MSYS2 installed in `C:\tools\msys64`
 
 ### Installation instructions
- 1. Download and unzip the [worker setup archive](https://github.com/ppigazzini/worker-setup/archive/master.zip)
+ 1. Download and unzip the [worker setup archive](https://github.com/ppigazzini/fishtest-worker-setup/archive/master.zip)
  2. Right click on `00_install_choco_msys2_admin.cmd` and select `Run as administrator`
  3. Double click on `02_install_worker.cmd` and write when asked: your fishtest username, your fishtest password, the number of CPU cores to be contributed
  4. Enter the newly created "worker" folder and double click on `fishtest.cmd` to start the fishtest worker. You can move the "worker" folder in your preferred place, you can rename the folder e.g. "worker_3_cores" and redo the point 3 to setup a new worker with a different number of cores
  5. from time to time (suggested monthly) update Chocolatey and the MSYS2 packages:
-    1. Download the up to date [worker setup archive](https://github.com/ppigazzini/worker-setup/archive/master.zip)
+    1. Download the up to date [worker setup archive](https://github.com/ppigazzini/fishtest-worker-setup/archive/master.zip)
     2. Stop the worker
     3. Right click on `04_update_msys2_choco_admin.cmd`, select `Run as administrator`, and click `approve` if requested. This requires a couple of minutes in a system updated regularly
     4. Start the worker
