@@ -22,7 +22,7 @@ Create a fork of the official Stockfish repository at https://github.com/officia
 
 Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the official Stockfish master branch. You can use the following script to ensure this (this script should be used each time the official master branch changes). Save the script in a file named "sync-with-official.sh", then type the following command in a terminal: `sh sync-with-official.sh`
 
-<details><summary>Click to view</summary>
+<details><summary>Click here to view the script</summary>
 
 ```bash
 #!/bin/sh
