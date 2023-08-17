@@ -1,1 +1,0 @@
-# Permanently moved to https://github.com/official-stockfish/Stockfish/wiki/Commands
