@@ -115,7 +115,7 @@ See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff92115
 
 First, note that regression tests are not actually run to detect regressions. SF quality control is very stringent and regressive patches are very unlikely to make it into master. No, they are run to get an idea of SF's progress over time, which is impressive. See
 
-https://github.com/glinscott/fishtest/wiki/Regression-Tests
+https://github.com/official-stockfish/Stockfish/wiki/Regression-Tests
 
 But still... what if the Elo outcome of a regression test is disappointingly low? Usually, there is little reason to worry.
 
