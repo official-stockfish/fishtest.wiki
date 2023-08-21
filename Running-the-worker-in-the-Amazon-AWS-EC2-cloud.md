@@ -45,7 +45,7 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
         apt update && apt full-upgrade -y && apt autoremove -y && apt clean        
         apt install -y python3 build-essential unzip
         useradd -m fishtest
-        sudo -i -u fishtest wget https://github.com/glinscott/fishtest/archive/master.zip
+        sudo -i -u fishtest wget https://github.com/official-stockfish/fishtest/archive/master.zip
         
         # disable hyperthreads
         for cpunum in $(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
