@@ -21,7 +21,7 @@ Developers submit patches with new ideas and improvements, and CPU contributors 
 ## How to contribute to Stockfish/Fishtest
 
 If you are a developer interested in chess, fork [Stockfish](https://github.com/official-stockfish/Stockfish) and write some patches, following the instructions in [[Creating my first test]] to submit tests.
-Or you could contribute to improve the server itself ([Fishtest](https://github.com/glinscott/fishtest)) -- to test a patch locally on your computer simply follow [[Fishtest server setup]]. Developers should read these pages:
+Or you could contribute to improve the server itself ([Fishtest](https://github.com/official-stockfish/fishtest)) -- to test a patch locally on your computer simply follow [[Fishtest server setup]]. Developers should read these pages:
 
 * [[Fishtest FAQ]]
 * [[Creating my first test]]
