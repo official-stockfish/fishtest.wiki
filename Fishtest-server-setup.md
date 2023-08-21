@@ -307,7 +307,7 @@ EOF
 
 # download fishtest
 sudo -i -u ${user_name} << EOF
-git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+git clone --single-branch --branch master https://github.com/official-stockfish/fishtest.git
 cd fishtest
 git config user.email "${git_user_email}"
 git config user.name "${git_user_name}"
@@ -578,7 +578,7 @@ sleep 5
 # download and prepare fishtest
 sudo -i -u ${user_name} << EOF
 rm -rf fishtest
-git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+git clone --single-branch --branch master https://github.com/official-stockfish/fishtest.git
 cd fishtest
 git config user.email 'you@example.com'
 git config user.name 'your_name'
@@ -618,7 +618,7 @@ virtual_env=${test_folder}/env
 rm -rf ${test_folder}
 mkdir -p ${test_folder}
 cd ${test_folder}
-git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+git clone --single-branch --branch master https://github.com/official-stockfish/fishtest.git
 cd fishtest
 git config user.email "you@example.com"
 git config user.name "your_name"
