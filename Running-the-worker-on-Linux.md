@@ -7,7 +7,7 @@ To run the worker on Ubuntu 20.04 install the required packages and clone fishte
 ```
 sudo apt update
 sudo apt install --yes python3 python3-pip python3-requests git build-essential && pip3 install updater
-git clone https://github.com/glinscott/fishtest.git
+git clone https://github.com/official-stockfish/fishtest.git
 ```
 Run the worker with:
 ```
@@ -75,7 +75,7 @@ EOF
 
 # download fishtest
 sudo -i -u ${worker_user} << EOF
-git clone --single-branch --branch master https://github.com/glinscott/fishtest.git
+git clone --single-branch --branch master https://github.com/official-stockfish/fishtest.git
 cd fishtest
 git config user.email "you@example.com"
 git config user.name "your_name"
@@ -223,7 +223,7 @@ apk add g++ git make python3
 adduser -S fishtest
 su fishtest -s /bin/sh
 cd
-git clone https://github.com/glinscott/fishtest.git
+git clone https://github.com/official-stockfish/fishtest.git
 python3 fishtest/worker/worker.py
 ^c
 ```
