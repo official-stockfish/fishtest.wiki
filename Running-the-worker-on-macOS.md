@@ -8,12 +8,12 @@ https://mac-how-to.gadgethacks.com/how-to/install-command-line-developer-tools-w
 
 # Minimal worker setup
 
-You can download fishtest directly from Github at: https://github.com/glinscott/fishtest/archive/master.zip
+You can download fishtest directly from Github at: https://github.com/official-stockfish/fishtest/archive/master.zip
 
 Or, in case you have a git installation, you can clone it from the command line.
 
 ```
-git clone https://github.com/glinscott/fishtest.git
+git clone https://github.com/official-stockfish/fishtest.git
 ```
 
 # Launching the worker
@@ -34,7 +34,7 @@ Option *concurrency* refers to the number of available cores in your system (not
 including Hyperthreaded cores!), leaving one core for the OS.  For example,
 on my 4 cores machine, I use `--concurrency 3`.
 
-On CPUs with different core types, such as Apple M1 with high-performance "Firestorm" cores and energy-efficient but slower "Icestorm" cores, you should additionally implement the requirements about [running the worker on CPUs with different core types](https://github.com/glinscott/fishtest/wiki/Running-the-worker#running-the-worker-on-cpus-with-different-core-types).
+On CPUs with different core types, such as Apple M1 with high-performance "Firestorm" cores and energy-efficient but slower "Icestorm" cores, you should additionally implement the requirements about [running the worker on CPUs with different core types](https://github.com/official-stockfish/fishtest/wiki/Running-the-worker#running-the-worker-on-cpus-with-different-core-types).
 
 
 
