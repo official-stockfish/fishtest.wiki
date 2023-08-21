@@ -196,11 +196,11 @@ Set a smaller `rk` value to limit the evolution range for a parameter.
 1. Commit your changes locally by running the command `git commit -am "My commit message"`
 1. Push your changes to Github with `git push origin my_tuning_branch`
 
-You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/glinscott/fishtest/issues/535).
+You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/official-stockfish/fishtest/issues/535).
 
 # Run your test
 
-_Note: Do not run too many tests at the same time. Having too many active tests running [will reduce their internal throughtput](https://github.com/glinscott/fishtest/pull/1747) (ITP) significantly._
+_Note: Do not run too many tests at the same time. Having too many active tests running [will reduce their internal throughtput](https://github.com/official-stockfish/fishtest/pull/1747) (ITP) significantly._
 
 ## Standard tests
 
@@ -264,15 +264,15 @@ We use these for almost all our tests. It's our workhorse, designed to commit on
 
 1. Run your test with the "**Test Type**": STC
 
-    <img src="https://github.com/glinscott/fishtest/assets/63931154/1717c7a1-e8d2-4a2d-8451-cb33466fb6da" width="400">
+    <img src="https://github.com/official-stockfish/fishtest/assets/63931154/1717c7a1-e8d2-4a2d-8451-cb33466fb6da" width="400">
 
 1. If your STC test passes, create a new test with the "**Test Type**": LTC
 
-    <img src="https://github.com/glinscott/fishtest/assets/63931154/1a38ca2c-d661-41ba-9abc-91946e4c4be7" width="400">
+    <img src="https://github.com/official-stockfish/fishtest/assets/63931154/1a38ca2c-d661-41ba-9abc-91946e4c4be7" width="400">
 
     Note: If there have been **no new commits to the Stockfish master branch** since you created your first test, you can click the "**Reschedule**" button inside your test so most of the information will be automatically filled for you in the new test.
 
-      <img src="https://github.com/glinscott/fishtest/assets/63931154/aaed8ab4-6a63-40b0-b09d-1fbd57667145" width="400">
+      <img src="https://github.com/official-stockfish/fishtest/assets/63931154/aaed8ab4-6a63-40b0-b09d-1fbd57667145" width="400">
 
 1. If your LTC test passes, congratulations! [**Create a pull request**](#im-ready-for-my-pull-request) against the official-stockfish repository, so your changes can be reviewed. Please remember that it is not guaranteed to be committed.
 
@@ -284,7 +284,7 @@ We try to reject an Elo loss and even a neutral patch can fail -- nevertheless b
 
 For the most part, **follow the same procedures as for a [standard test](#standard)** but **changing the SPRT bounds**:
 
-<img src="https://github.com/glinscott/fishtest/assets/63931154/207476b6-658c-4460-9b52-b9aeca2b519b" width="400">
+<img src="https://github.com/official-stockfish/fishtest/assets/63931154/207476b6-658c-4460-9b52-b9aeca2b519b" width="400">
 
 ### Scalers
 
