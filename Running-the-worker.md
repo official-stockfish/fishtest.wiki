@@ -133,3 +133,8 @@ You can test how the fishtest worker works using a free 2 cores instance for max
   ```
 * Start the notebook
 * You can save the notebook on your Google Drive
+
+# Creating multiple workers from the same virtual machine image
+
+When preparing a worker config file (fishtest.cfg) for storing in the image, please make sure that the [private] section is absent. Otherwise all workers will likely get the same name (something like username-3cores-aeb3dfcd) and only one will be able to connect. 
+
