@@ -41,21 +41,3 @@
 ### [[Fishtest Mathematics]]
 
 ### [PGN Files](PGN-files-of-games-played-on-fishtest)
-
----
-
-<details>
-<summary>Moved repos</summary>
-
-### [Stockfish Commands](https://github.com/official-stockfish/Stockfish/wiki/Commands)
-
-### [Building Stockfish on macOS](https://github.com/official-stockfish/Stockfish/wiki/Compiling-from-source#macos)
-
-### [Building Stockfish on Windows](https://github.com/official-stockfish/Stockfish/wiki/Compiling-from-source#windows)
-
-### [Building Stockfish for Android](https://github.com/official-stockfish/Stockfish/wiki/Compiling-from-source#for-android)
-
-### [Regression Tests](https://github.com/official-stockfish/Stockfish/wiki/Regression-Tests)
-
-### [Useful Data](https://github.com/official-stockfish/Stockfish/wiki/Useful-data)
-</details>
