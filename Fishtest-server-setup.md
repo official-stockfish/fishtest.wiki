@@ -3,7 +3,7 @@
 2. Copy the script [setup_fishtest.sh](#server-setup-1):
    1. Write your password in the variable `usr_pwd`
    2. *(Optional to use https)* Write your fully qualified domain name in the variable `server_name` 
-3. Run the setup script with:
+3. Run the setup script using bash as:
    ```bash
    sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
    ```
