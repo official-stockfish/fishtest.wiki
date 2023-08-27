@@ -1,7 +1,8 @@
 # Server setup
 1. Use a clean install of Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), on a virtual machine, cloud instance etc.
    1. If you use VirtualBox on Windows, you will need to disable the Windows Hypervisor.  
-      See: https://forums.virtualbox.org/viewtopic.php?f=25&t=99390 and unplug your PC afterwards!
+      See: https://forums.virtualbox.org/viewtopic.php?f=25&t=99390 and unplug your PC afterwards!  
+      More from Microsoft about this, [here](https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/virtualization-apps-not-work-with-hyper-v).
 2. Copy the script [setup_fishtest.sh](#server-setup-1):
    1. Write your password in the variable `usr_pwd`
    2. *(Optional to use https)* Write your fully qualified domain name in the variable `server_name` 
