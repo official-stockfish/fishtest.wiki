@@ -585,10 +585,10 @@ git config user.email 'you@example.com'
 git config user.name 'your_name'
 # add here the upstream branch to be tested
 #git remote add <your_upstream> https://github.com/<your_username>/fishtest
-#git pull --no-edit <your_upstream> <your_branch>
+#git pull --no-edit --rebase <your_upstream> <your_branch>
 # add here the PR/PRs to be tested
-#git pull --no-edit origin pull/<PR_number>/head
-#git pull --no-edit origin pull/<PR_number>/head
+#git pull --no-edit --rebase origin pull/<PR_number>/head
+#git pull --no-edit --rebase origin pull/<PR_number>/head
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
@@ -626,18 +626,17 @@ git config user.name "your_name"
 
 # add here the upstream branches to be tested
 #git remote add <upstream_0> https://github.com/<username_0>/fishtest
-#git pull --no-edit <upstream_0> <branch_0>
+#git pull --no-edit --rebase <upstream_0> <branch_0>
 #git remote add <upstream_1> https://github.com/<username_1>/fishtest
-#git pull --no-edit <upstream_1> <branch_1>
+#git pull --no-edit --rebase <upstream_1> <branch_1>
 
 # add here the PRs to be tested
-#git pull --no-edit origin pull/<PR_number_0>/head
-#git pull --no-edit origin pull/<PR_number_1>/head
+#git pull --no-edit --rebase origin pull/<PR_number_0>/head
+#git pull --no-edit --rebase origin pull/<PR_number_1>/head
 
 cd worker
 python3 -m venv ${virtual_env}
 ${virtual_env}/bin/python3 -m pip install --upgrade pip setuptools wheel
-${virtual_env}/bin/python3 -m pip install requests
 
 ${virtual_env}/bin/python3 worker.py user00 user00 --protocol http --host <ip-address> --port 80 --concurrency 3 
 ```
@@ -649,7 +648,7 @@ ${virtual_env}/bin/python3 worker.py user00 user00 --protocol http --host <ip-ad
 Use the mongodb tools in a temporary folder, e.g.
 * Backup
   ```
-  mongodump --gzip && tar -cvf dump.tar && rm -rf dump
+  mongodump --gzip && tar -cvf dump.tar dump && rm -rf dump
   ```
 * Restore
   ```
@@ -672,9 +671,13 @@ sudo systemctl stop cron
 Sometime a badly configured worker client may post lots of losses on time during tests, or cause some tests to stop<br />
 The best policy to follow in these cases would be:
 
-1. Raise your concerns about the worker anomalous behavior in the appropiate channel inside the Discord server
-2. Write an email to the user asking to control the worker
-3. In case of failure of previous steps: block the user
+1. Login with your own approver or user username/password
+2. Click on a worker name in either the Events Log or the Workers table
+3. All the workers names are now a hyperlink
+4. You can block/unblock the worker. If you are an approver continue with the other steps
+5. Write in the Message box the reason for the block and some short instruction to solve the issue. If blocked, a worker is not able to get a new task and it shows the Message
+6. Raise your concerns about the worker anomalous behavior in the appropriate channel inside the Discord server
+7. If necessary, write an email to the user asking to control the worker
 
 ## Block a user
 
