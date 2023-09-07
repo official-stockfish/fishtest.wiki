@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 230827
+# 230907
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -202,7 +202,7 @@ server {
         access_log  off;
     }
 
-	location /nn/ {
+    location /nn/ {
         root         ${user_home}/net-server;
         gzip_static  always;
         gunzip       on;
@@ -284,8 +284,6 @@ apt install -y mongodb-org
 #      cacheSizeGB: 1.75
 cp /etc/mongod.conf mongod.conf.bkp
 sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.75/' /etc/mongod.conf
-# set the free cloud monitoring
-sed -i '/^## Enterprise-Only Options:/i\cloud:\n  monitoring:\n    free:\n      state: on\n' /etc/mongod.conf
 # set the memory decommit
 sed -i '/^## Enterprise-Only Options:/i\setParameter:\n  tcmallocAggressiveMemoryDecommit: 1\n' /etc/mongod.conf
 # setup logrotate for mongodb
