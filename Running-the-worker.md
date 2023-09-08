@@ -142,7 +142,7 @@ You can test how the fishtest worker works using a free 2 cores instance for max
 * Start the notebook
 * You can save the notebook on your Google Drive
 
-# Creating multiple workers from the same virtual machine image
+# Starting "docked" workers from copies of a virtual machine image
 
 When preparing a worker config file (`fishtest.cfg`) for storing in the image, please make sure that it does not contain a `[private]` section. Otherwise all workers may get the same name (something like `username-3cores-aeb3dfcd`) and only one will be able to connect. Whether this will actually happen depends on the details of the setup, but it is better to be safe than sorry!
 
