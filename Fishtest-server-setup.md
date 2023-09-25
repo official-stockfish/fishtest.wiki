@@ -379,8 +379,8 @@ ${VENV}/bin/python3 << EOF0
 from fishtest.rundb import RunDb
 rdb = RunDb()
 for i in range(10):
-    user_name = "user{:02d}".format(i)
-    user_mail = "{0}@{0}.{0}".format(user_name)
+    user_name = f"user{i:02d}"
+    user_mail = f"{user_name}@example.org"
     rdb.userdb.create_user(user_name, user_name, user_mail)
     if i == 0:
         rdb.userdb.add_user_group(user_name, 'group:approvers')
