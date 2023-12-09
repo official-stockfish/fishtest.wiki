@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 230907
+# 231209
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -141,7 +141,7 @@ EOF
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
 apt purge -y apache2 apache2-data apache2-doc apache2-utils apache2-bin
-apt install -y  bash-completion cpulimit curl exim4 git mutt nginx pigz procps ufw
+apt install -y bash-completion cpulimit curl exim4 git mutt nginx pigz procps ufw
 
 # configure ufw
 ufw allow ssh
@@ -174,15 +174,15 @@ upstream backend_8000 {
 }
 
 map \$uri \$backends {
-    /upload_net/                               backend_8000;
-    /tests                                     backend_6544;
-    ~^/api/(actions|active_runs|calc_elo)      backend_6545;
-    ~^/api/(download_pgn|download_pgn_100)/    backend_6545;
-    ~^/tests/(finished|machines|tasks/|user/)  backend_6545;
-    ~^/(users|actions)/                        backend_6545;
-    ~^/tests/view/                             backend_6543;
-    ~^/(api|tests)/                            backend_6543;
-    default                                    backend_6544;
+    /upload_net/                              backend_8000;
+    /tests                                    backend_6544;
+    ~^/api/(actions|active_runs|calc_elo)     backend_6545;
+    ~^/api/(download_pgn|download_pgn_100)/   backend_6545;
+    ~^/tests/(finished|machines|tasks/|user)  backend_6545;
+    ~^/(actions/|contributors)                backend_6545;
+    ~^/tests/view/                            backend_6543;
+    ~^/(api|tests)/                           backend_6543;
+    default                                   backend_6544;
 }
 
 server {
@@ -266,7 +266,7 @@ EOF
 # consider to install a newer GCC (https://stackoverflow.com/questions/67298443/when-gcc-11-will-appear-in-ubuntu-repositories)
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.11.5"
+python_ver="3.11.7"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
 EOF
@@ -383,10 +383,11 @@ for i in range(10):
     user_mail = f"{user_name}@example.org"
     rdb.userdb.create_user(user_name, user_name, user_mail)
     if i == 0:
-        rdb.userdb.add_user_group(user_name, 'group:approvers')
+        rdb.userdb.add_user_group(user_name, "group:approvers")
     user = rdb.userdb.get_user(user_name)
-    user['blocked'] = False
-    user['machine_limit'] = 100
+    user["blocked"] = False
+    user["pending"] = False
+    user["machine_limit"] = 100
     rdb.userdb.save_user(user)
 EOF0
 EOF
