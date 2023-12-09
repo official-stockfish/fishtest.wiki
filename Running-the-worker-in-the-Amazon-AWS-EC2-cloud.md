@@ -1,6 +1,6 @@
-**Note that this page might be somewhat outdated, as it reflects the state in ~2018/2019]**
+**This page is updated as of December 2023.**
 
-It's possible to run the fishtest worker using compute instances on [Amazon Web Services (AWS) Elastic Compute Cloud (EC2)](https://aws.amazon.com/ec2/). The cheaper option is to use a [Spot instance](https://aws.amazon.com/ec2/spot/), that allows to get 'spare CPU time' at reduced cost. A Spot instance might be terminated by AWS, but this is no problem for fishtest. This bills your credit card at a rate that you can monitor and control (typically 0.30-0.45$/hour for the high grade instance needed for fishtest).
+It's possible to run the fishtest worker using compute instances on [Amazon Web Services (AWS) Elastic Compute Cloud (EC2)](https://aws.amazon.com/ec2/). Rather than using on-demand" instances, the more cost-effective option is to use a [Spot instance](https://aws.amazon.com/ec2/spot/), that allows to get 'spare CPU time' at a reduced cost. A Spot instance might be terminated by AWS, but this is no problem for fishtest. This bills your credit card at a rate that you can monitor and control (typically 0.50-0.70$/hour for the high grade instance needed for fishtest).
 
 # Get your personal account and password for fishtest 
 
@@ -14,23 +14,31 @@ http://aws.amazon.com/
 
 Creating your Amazon Web Services (AWS) account is free, but requires a credit card. Register for AWS using a name and password that is different from the fishtest one!  Keep your AWS password and username secure.
 
-# Starting instances to contribute to Fishtest
+# Starting fishtest worker instances to contribute to Fishtest
 
 With the above two usernames and passwords, you can launch AWS Elastic Compute Cloud (EC2) instances relatively easily. Ignore the wide variety of options offered by AWS, the defaults will work fine.
 
 ## Create your instance
 
-1. After login to AWS, go to the **EC2 dashboard**.
-1. From the top right-hand corner, select the geographic region where you will be launching your instance.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region.  The lowest prices are typically available in the following geographic regions: Asian Pacific (Seoul), Canada (Central), EU (Ireland).
+1. Open this link https://console.aws.amazon.com/ec2/ and after login to AWS, you will be at your **EC2 dashboard**. 
+1. The default is fine, but you can optionally select the geographic region where you will be launching your fishtest worker instances.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region where it is launched.  The lowest prices are typically, but not always, available in the following geographic regions: Asian Pacific (Seoul), Canada (Central), EU (Ireland).
 1. Go to **INSTANCES / Spot Requests : Pricing History**. To optimize your cost you might iterate between steps 2 and 3 to find the region and zone which seems best for the **instance type c4.8xlarge**. 
-1. Go to **INSTANCES / Spot Requests : Request Spot Instances**. 
+1. Click on the orange button "Launch Instance". 
 1. Go through the various instance configuration steps:
-   1. **Request type: Request**
-   1. **Target capacity** start with 1. The maximum AWS allows by default is 20, but new AWS users have [a lower limit](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-limits.html).
-   1. **AMI: Canonical, Ubuntu, 14.04 LTS**.  Don't choose Ubuntu 16.04 LTS because the tuning branch triggers a GCC bug.
-   1. **Instance type: c4.8xlarge**. It is essential to take this high-quality instance type.
-   1. **Maximum price: set your max price** up to your budget, with a high bid, your instance will start earlier and run longer. Currently 0.30-0.45$/hour seems to work well.
-   1. A crucial step, fill the **User data** section with the following script (just copy and paste), where you replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc. matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
+   1. Under "Name and tags" give it a name, any name will do.
+   1. Under "Application and OS Images (Amazon Machine Image)" click on the third one, "Ubuntu" and leave all other settings in that area at their defaults.
+   1. Under "Instance type" you must select the type of instance. Typically the default is y2.micro, but you should NOT use that. Click on the text describing the t2.micro instance and a drop-down style menu will open and a search bar will appear. Type "c4.8x" and only one instance type will show: the c4.8xlarge instance type. Select this c4.8xlarge instance type.
+   1. Under "Key pair (login)" you can select the first option, "Proceed without a key pair". This just means you need to manage (start, stop, terminate) the worker from the EC2 web screen and will not be logging in via ssh.
+   1. Leave all other things as they are, but very important, expand the "Advanced details" option at the bottom of the page.
+   1. Scroll down under "Advanced details" and find the area "Purchasing option" and check the box for "Request Spot Instances".
+   1. After you click "Request Spot Instances" next to it there will appear a blue link "Customize". Click that and the options will open below.
+   1. Under "Set your maximum price (per instance/hour)" you should indicate the maximum price you are willing to pay, per hour, to have Amazon EC2 launch a worker with the settings you are specifying.
+
+Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-demand instances, like c4.8xlarge, are costly (over $2 per hour) but offer immediate, uninterrupted service. These are ideal for time-sensitive tasks. However, if Amazon has available c4.8xlarge capacity and no on-demand requests, they offer this excess capacity to 'spot' users at a lower rate. Spot instances are less reliable—they're terminated when an on-demand user needs them—but they're cost-effective for tasks that don't require continuous running, like our fishtest worker, where intermittent operation still yields output the fishtest framework can use.
+
+   1. Under "Request type" select "Persistent" so that when your spot instance is launched, but then has to be interrupted because another spot user is willing to pay a higher amount or a "on-demand" user has requested a c4.8xlarge instance, your spot instance will be re-launched when the instance price comes back down below your maximum price you indicated above.
+   1. Under "Interruption behavior" select "Stop".
+   1. Scroll down to the text box under "User data - optional " and copy-paste the script below. Remember that you should replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc., matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
 
         <details><summary>Click to view</summary>
 
@@ -106,8 +114,7 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
         ```
         </details>
 
-  1. Click **Review**, fill the checkbox to ignore the warnings about the key pair.
-  1. Click **Launch**
+  1. Click the orange **Launch Instance** box all the way at the bottom. Wait 2-3 minutes and then check on the status of your instance.
   1. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green: 'active'.
 
 ## Manage your instance
