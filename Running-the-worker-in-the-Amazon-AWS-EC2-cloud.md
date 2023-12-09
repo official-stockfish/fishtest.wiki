@@ -25,7 +25,7 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
 1. Go through the various instance configuration steps:
    1. Under "Name and tags" give it a name, any name will do.
    1. Under "Application and OS Images (Amazon Machine Image)" click on the third one, "Ubuntu" and leave all other settings in that area at their defaults.
-   1. Under "Instance type" you must select the type of instance. Typically the default is y2.micro, but you should NOT use that. Click on the text describing the t2.micro instance and a drop-down style menu will open and a search bar will appear. Type "c4.8x" and only one instance type will show: the c4.8xlarge instance type. Select this c4.8xlarge instance type.
+   1. Under "Instance type" you must select the type of instance. Typically the default is t2.micro, but you should NOT use that. Click on the text describing the t2.micro instance and a drop-down style menu will open and a search bar will appear. Type "c4.8x" and only one instance type will show: the c4.8xlarge instance type. Select this c4.8xlarge instance type.
    1. Under "Key pair (login)" you can select the first option, "Proceed without a key pair". This just means you need to manage (start, stop, terminate) the worker from the EC2 web screen and will not be logging in via ssh.
    1. Leave all other things as they are, but very important, expand the "Advanced details" option at the bottom of the page.
    1. Scroll down under "Advanced details" and find the area "Purchasing option" and check the box for "Request Spot Instances".
