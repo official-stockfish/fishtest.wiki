@@ -1,6 +1,6 @@
 **This page is updated as of December 2023.**
 
-It's possible to run the fishtest worker using compute instances on [Amazon Web Services (AWS) Elastic Compute Cloud (EC2)](https://aws.amazon.com/ec2/). Rather than using on-demand" instances, the more cost-effective option is to use a [Spot instance](https://aws.amazon.com/ec2/spot/), that allows to get 'spare CPU time' at a reduced cost. A Spot instance might be terminated by AWS, but this is no problem for fishtest. This bills your credit card at a rate that you can monitor and control (typically 0.50-0.70$/hour for the high grade instance needed for fishtest).
+It's possible to run the fishtest worker using compute instances on [Amazon Web Services (AWS) Elastic Compute Cloud (EC2)](https://aws.amazon.com/ec2/). Rather than using "on-demand" instances, the more cost-effective option is to use a [Spot instance](https://aws.amazon.com/ec2/spot/), that allows to get 'spare CPU time' at a reduced cost. A Spot instance might be terminated by AWS, but this is no problem for fishtest. This bills your credit card at a rate that you can monitor and control (typically 0.50-0.70$/hour for the high grade instance needed for fishtest).
 
 # Get your personal account and password for fishtest 
 
@@ -21,8 +21,6 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
 ## Create your instance
 
 1. Open this link https://console.aws.amazon.com/ec2/ and after login to AWS, you will be at your **EC2 dashboard**. 
-1. The default is fine, but you can optionally select the geographic region where you will be launching your fishtest worker instances.  Note there are several geographic regions to choose from, and pricing of your instance will depend on the geographic region where it is launched.  The lowest prices are typically, but not always, available in the following geographic regions: Asian Pacific (Seoul), Canada (Central), EU (Ireland).
-1. Go to **INSTANCES / Spot Requests : Pricing History**. To optimize your cost you might iterate between steps 2 and 3 to find the region and zone which seems best for the **instance type c4.8xlarge**. 
 1. Click on the orange button "Launch Instance". 
 1. Go through the various instance configuration steps:
    1. Under "Name and tags" give it a name, any name will do.
