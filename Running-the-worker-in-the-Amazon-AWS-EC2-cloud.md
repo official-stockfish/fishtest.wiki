@@ -20,6 +20,8 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
 
 ## Create your instance
 
+Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-demand instances, like c4.8xlarge, are costly (over  per hour) but offer immediate, uninterrupted service. These are ideal for time-sensitive tasks. However, if Amazon has available c4.8xlarge capacity and no on-demand requests, they offer this excess capacity to 'spot' users at a lower rate. Spot instances are less reliable—they're terminated when an on-demand user needs them—but they're cost-effective for tasks that don't require continuous running, like our fishtest worker, where intermittent operation still yields output the fishtest framework can use. Bellow, we are creating a spot instance that will run the fishtest worker only when the price of a spot instance dips below the amount per hour that we set.
+
 1. Open this link https://console.aws.amazon.com/ec2/ and after login to AWS, you will be at your **EC2 dashboard**. 
 1. Click on the orange button "Launch Instance". 
 1. Go through the various instance configuration steps:
@@ -31,9 +33,6 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
    1. Scroll down under "Advanced details" and find the area "Purchasing option" and check the box for "Request Spot Instances".
    1. After you click "Request Spot Instances" next to it there will appear a blue link "Customize". Click that and the options will open below.
    1. Under "Set your maximum price (per instance/hour)" you should indicate the maximum price you are willing to pay, per hour, to have Amazon EC2 launch a worker with the settings you are specifying.
-
-> > > Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-demand instances, like c4.8xlarge, are costly (over  per hour) but offer immediate, uninterrupted service. These are ideal for time-sensitive tasks. However, if Amazon has available c4.8xlarge capacity and no on-demand requests, they offer this excess capacity to 'spot' users at a lower rate. Spot instances are less reliable—they're terminated when an on-demand user needs them—but they're cost-effective for tasks that don't require continuous running, like our fishtest worker, where intermittent operation still yields output the fishtest framework can use.
-
    1. Under "Request type" select "Persistent" so that when your spot instance is launched, but then has to be interrupted because another spot user is willing to pay a higher amount or a "on-demand" user has requested a c4.8xlarge instance, your spot instance will be re-launched when the instance price comes back down below your maximum price you indicated above.
    1. Under "Interruption behavior" select "Stop".
    1. Scroll down to the text box under "User data - optional " and copy-paste the script below. Remember that you should replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc., matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
