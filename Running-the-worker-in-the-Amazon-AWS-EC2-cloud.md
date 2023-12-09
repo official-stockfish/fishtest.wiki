@@ -111,8 +111,8 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         ```
         </details>
 
-  1. Click the orange **Launch Instance** box all the way at the bottom. Wait 2-3 minutes and then check on the status of your instance.
-  1. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green: 'active'.
+   1. Click the orange **Launch Instance** box all the way at the bottom. Wait 2-3 minutes and then check on the status of your instance.
+   1. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green: 'active'.
 
 ## Manage your instance
    1. See http://tests.stockfishchess.org/tests . Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with two workers, one with 14 and another with 3 cores (depending on the choice of partition in the script, and provided there are pending/running tests). The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
