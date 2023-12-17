@@ -120,3 +120,13 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
    1. To manually terminate a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances. You can right click the instance and select instance state / terminate. Confirm that it is OK to lose all storage.
    1. Note that spot instances can be terminated by AWS at anytime, if the maximum price you selected is not competitive anymore.
    1. To get an overview of your EC2 usage and costs, go to the AWS dashboard / reports / EC2 Instance Usage Report
+
+##Terminating Instances and Cancelling Spot Requests
+
+It's crucial to understand that a spot request and an instance are distinct entities. When you create a spot request as described earlier, it will automatically initiate an instance whenever the cost falls below your set maximum price.
+
+To terminate an active instance, navigate to the "Instances" section in the left side menu. Here, select the checkbox next to the instance you wish to terminate. Then, click on "Instance State" in the menu above the list of instances and choose "Terminate Instance".
+
+**Important: Terminating an instance does not prevent future instances from being launched. This action only stops the current instance.**
+
+To cease future instance launches, you must cancel the spot request itself. To do this, go to "Spot Requests" in the left side menu. Select the checkbox for the spot request you intend to cancel. Then, click on "Actions" and choose "Cancel Request". This will stop any further instances from being initiated under that specific spot request.
