@@ -121,7 +121,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
    1. Note that spot instances can be terminated by AWS at anytime, if the maximum price you selected is not competitive anymore.
    1. To get an overview of your EC2 usage and costs, go to the AWS dashboard / reports / EC2 Instance Usage Report
 
-##Terminating Instances and Cancelling Spot Requests
+## Terminating Instances and Cancelling Spot Requests
 
 It's crucial to understand that a spot request and an instance are distinct entities. When you create a spot request as described earlier, it will automatically initiate an instance whenever the cost falls below your set maximum price.
 
