@@ -156,7 +156,7 @@ if [ \${#} -ne 1 ]; then
 fi
 
 sudo -i -u ${worker_user} << EOF
-\\\${VENV}/bin/python3 \\\${HOME}/fishtest/worker/worker.py --concurrency \${1} --only_config True && echo "concurrency successfully set" || echo "Restart the script using a proper concurrency value"
+\\\${VENV}/bin/python3 \\\${HOME}/fishtest/worker/worker.py --concurrency \${1} --only_config --no_validation && echo "concurrency successfully set" || echo "Restart the script using a proper concurrency value"
 EOF
 EOF0
 chown ${SUDO_USER}:${SUDO_USER} worker_config.sh
