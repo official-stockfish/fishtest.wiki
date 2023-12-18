@@ -48,6 +48,9 @@ On Linux and Macintosh, you can use the `nohup` command to run the worker as a b
 nohup python3 worker.py &
 ```
 
+If this is your only long running `python3` process then you can stop the worker quickly and cleanly with `killall python3`. Otherwise you have to find the relevant `PID` via `ps` and use `kill [PID]`.
+
+
 ## Worker parameters
 ```
 python3 worker.py [<username> <password>] [-h] [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-u <uuid>] [-t <test min thread number>] [-f <fleet flag>] [-c <compiler>] [-w] [-v]
