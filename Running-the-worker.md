@@ -132,19 +132,6 @@ The lower rate is perfectly fine for the majority of CPU contributors, to switch
   password <personal-access-token>
   ```
 
-# Run the worker on Google Colaboratory
-
-You can test how the fishtest worker works using a free 2 cores instance for max 6 hours on [Google Colaboratory](https://colab.research.google.com/):
-* **Signup** for a free account
-* **Create** a new notebook
-* **Paste** this text writing your fishtest username/password:
-  ```
-  !git clone --depth=1 --single-branch --branch master https://github.com/official-stockfish/fishtest.git
-  !python3 fishtest/worker/worker.py <username> <password> --concurrency MAX --max_memory MAX
-  ```
-* Start the notebook
-* You can save the notebook on your Google Drive
-
 # Starting "docked" workers from copies of a virtual machine image
 
 When preparing a worker config file (`fishtest.cfg`) for storing in the image, please make sure that it does not contain a `[private]` section. Otherwise the internal algorithm may assign the same name to all workers (something like `username-3cores-aeb3dfcd`) and only one will be able to connect. Whether this will actually happen depends on the details of the setup, but it is better to be safe than sorry!
