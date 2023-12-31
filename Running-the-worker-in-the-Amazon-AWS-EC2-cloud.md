@@ -41,12 +41,31 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
 
         ```bash
         #!/bin/bash
-        # replace USERNAME and PASSWORD with your fishtest username and password
-        # the double quotes deal with symbols in username or password: don't delete them
+
+        # ===================== parameter section ===================== 
+      
+        # Replace USERNAME and PASSWORD with your fishtest username and password.
+        # The double quotes deal with symbols in username or password: don't delete them.
+        
         username="USERNAME"
         password="PASSWORD"
-        # important: if you run multiple instances, use a different name for each one
-        name=awsec2
+
+        # Partition the available cores into independent Fishtest workers.
+        # The sum of the parts should be the number of physical cores-1.
+        # Order the parts in descending order to minimize the time control error
+        # for the first batch of games (the time control is adjusted according to
+        # the CPU load).        
+        
+        core_partition="14 3"  # suitable for the c4.8xlarge instance
+
+        # If you run multiple instances, change this into a different
+        # uuid_prefix for each one. For a single instance you can leave this at
+        # the default.
+        # Currently the uuid_prefix can be at most 8 alpha-numeric characters
+
+        uuid_prefix=ec2w  # note: the worker number will be appended to this 
+
+        # ===================== start boot script ===================== 
         
         # update software
         apt update && apt full-upgrade -y && apt autoremove -y && apt clean        
@@ -79,14 +98,9 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         cat << EOF > runscript.sh
         #!/bin/bash
         partitionid=0
-        name=$name
-        # partition the available cores in independent fishtest workers
-        # the sum of the partitions should be 17 = the number of physical cores - 1
-        # the choice 14 3 is optimized for allowing both 7 threads and 1 thread runs
-        # start the workers in descending order wrt the number of cores
-        # to minimize the time control error for the first batch of games
-        # (the time control is adjusted according to the CPU load)
-        for partition in 14 3
+        uuid_prefix=$uuid_prefix
+
+        for partition in $core_partition
         do
           partitionid=\$((partitionid+1))
           mkdir part_\$partitionid
@@ -97,7 +111,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
           while [ true ]; do
             # some random delay to avoid starting too many fishtest workers at the same time
             sleep "\$((RANDOM%20)).\$((RANDOM%100))"
-            timeout 4h python3 fishtest-master/worker/worker.py "$username" "$password" --concurrency \$partition -u \$partitionid\$name  >& out
+            timeout 4h python3 fishtest-master/worker/worker.py "$username" "$password" --concurrency \$partition -u \$uuid_prefix\$partitionid  >& out
           done
           ) &
           cd ..
