@@ -96,7 +96,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
           while [ true ]; do
             # some random delay to avoid starting too many fishtest workers at the same time
             sleep "\$((RANDOM%20)).\$((RANDOM%100))"
-            timeout 4h python3 fishtest-master/worker/worker.py --concurrency \$partition -u \$partitionid$name "$username" "$password" >& out
+            timeout 4h python3 fishtest-master/worker/worker.py "$username" "$password" --concurrency \$partition -u \$partitionid$name  >& out
           done
           ) &
           cd ..
