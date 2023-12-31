@@ -14,6 +14,7 @@ In case you have not installed the worker on your computer yet, follow the insta
 * [Running the worker on Linux](Running-the-worker-on-Linux)
 * [Running the worker on macOS](Running-the-worker-on-macOS)
 * [Running the worker in the Amazon AWS EC2 cloud](Running-the-worker-in-the-Amazon-AWS-EC2-cloud)
+* [Running the worker on Google Colaboratory](Run-the-worker-on-Google-Colaboratory)
 
 # Launch the worker
 
