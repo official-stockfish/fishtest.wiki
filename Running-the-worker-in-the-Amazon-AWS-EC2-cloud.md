@@ -45,6 +45,8 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         # the double quotes deal with symbols in username or password: don't delete them
         username="USERNAME"
         password="PASSWORD"
+        # important: if you run multiple instances, use a different name for each one
+        name=awsec2
         
         # update software
         apt update && apt full-upgrade -y && apt autoremove -y && apt clean        
@@ -94,7 +96,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
           while [ true ]; do
             # some random delay to avoid starting too many fishtest workers at the same time
             sleep "\$((RANDOM%20)).\$((RANDOM%100))"
-            timeout 4h python3 fishtest-master/worker/worker.py --concurrency \$partition "$username" "$password" >& out
+            timeout 4h python3 fishtest-master/worker/worker.py --concurrency \$partition -u \$partitionid\$name "$username" "$password" >& out
           done
           ) &
           cd ..
