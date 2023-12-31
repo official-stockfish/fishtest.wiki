@@ -1,5 +1,3 @@
-# Run the worker on Google Colaboratory
-
 You can test how the fishtest worker works using a free 2 cores instance for max 6 hours on [Google Colaboratory](https://colab.research.google.com/):
 * **Signup** for a free account
 * **Create** a new notebook
