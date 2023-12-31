@@ -50,7 +50,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         username="USERNAME"
         password="PASSWORD"
 
-        # Partition the available cores into independent Fishtest workers.
+        # Partition the available cores into independent fishtest workers.
         # The sum of the parts should be the number of physical cores-1.
         # Order the parts in descending order to minimize the time control error
         # for the first batch of games (the time control is adjusted according to
