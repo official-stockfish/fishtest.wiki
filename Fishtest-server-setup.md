@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 231209
+# 231231
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -141,7 +141,7 @@ EOF
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
 apt purge -y apache2 apache2-data apache2-doc apache2-utils apache2-bin
-apt install -y bash-completion cpulimit curl exim4 git mutt nginx pigz procps ufw
+apt install -y bash-completion cpulimit curl exim4 git gnupg mutt nginx pigz procps ufw
 
 # configure ufw
 ufw allow ssh
@@ -272,9 +272,9 @@ pyenv global ${python_ver}
 EOF
 
 # install mongodb community edition for Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
-wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -
+curl -fsSL https://pgp.mongodb.com/server-6.0.asc | gpg -o /usr/share/keyrings/mongodb-server-6.0.gpg --dearmor
 ubuntu_release=$(lsb_release -c | awk '{print $2}')
-echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-6.0.gpg ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list
 apt update
 apt install -y mongodb-org
 
@@ -658,7 +658,7 @@ Use the mongodb tools in a temporary folder, e.g.
 
 Stop fishtest and cron services before a mongodb restore:
 ```
-sudo systemctl stop fishtest@{6543..6544}
+sudo systemctl stop fishtest@{6543..6545}
 sudo systemctl stop cron
 ```
 </details>
