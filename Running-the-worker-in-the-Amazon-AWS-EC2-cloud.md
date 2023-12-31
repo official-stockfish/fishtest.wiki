@@ -63,7 +63,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         # the default.
         # Currently the uuid_prefix can be at most 8 alpha-numeric characters
 
-        uuid_prefix=ec2w  # note: the worker number will be appended to this 
+        uuid_prefix=ec2wrk  # note: the worker number will be appended to this 
 
         # ===================== start boot script ===================== 
         
