@@ -29,7 +29,7 @@
 * [Windows](Running-the-worker-on-Windows)
 * [macOS](Running-the-worker-on-macOS)
 * [Amazon AWS EC2 Cloud](Running-the-worker-in-the-Amazon-AWS-EC2-cloud)
-* [Colab](Run-the-worker-on-Google-Colaboratory)
+* [Google Colaboratory](Run-the-worker-on-Google-Colaboratory)
 
 ### [Server Setup](Fishtest-server-setup)
 
