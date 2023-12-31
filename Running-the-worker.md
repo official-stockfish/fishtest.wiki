@@ -133,7 +133,8 @@ The lower rate is perfectly fine for the majority of CPU contributors, to switch
   password <personal-access-token>
   ```
 
-# Starting "docked" workers from copies of a virtual machine image
+# Cloud and container considerations
 
-When preparing a worker config file (`fishtest.cfg`) for storing in the image, please make sure that it does not contain a `[private]` section. Otherwise the internal algorithm may assign the same name to all workers (something like `username-3cores-aeb3dfcd`) and only one will be able to connect. Whether this will actually happen depends on the details of the setup, but it is better to be safe than sorry!
-
+- When storing a config file (`fishtest.cfg`) in an image, please make sure that it does not contain a `[private]` section. Otherwise the internal algorithm may assign the same name to all workers (something like `username-3cores-aeb3dfcd`) and only one will be able to connect. Whether this will actually happen depends on the details of the setup, but it is better to be safe than sorry!
+- If you are using a container that is frequently recreated from scratch (e.g. an EC2 spot instance) please consider running the worker with a hand crafted UUID prefix (via the -u option). This makes it possible for the server to track this worker across restarts. The script
+for running the worker on EC2 already does this for you (see [Running-the-worker-in-the-Amazon-AWS-EC2-cloud](Running-the-worker-in-the-Amazon-AWS-EC2-cloud)). Note that if you run multiple workers in this way then each of them should have a different UUID prefix.
