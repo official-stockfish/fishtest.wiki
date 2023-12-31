@@ -49,7 +49,7 @@ On Linux and Macintosh, you can use the `nohup` command to run the worker as a b
 nohup python3 worker.py &
 ```
 
-If this is your only background python3-process then you can stop the worker quickly and cleanly with `killall python3`. Otherwise you have to find the relevant PID via `ps` and use `kill [PID]`.
+If this is your only background python3 process then you can stop the worker quickly and cleanly with `killall python3`. Otherwise you have to find the PID of the worker process via `ps` and use `kill [PID]`.
 
 
 ## Worker parameters
