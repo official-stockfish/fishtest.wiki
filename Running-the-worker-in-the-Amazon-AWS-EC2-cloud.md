@@ -79,6 +79,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         cat << EOF > runscript.sh
         #!/bin/bash
         partitionid=0
+        name=$name
         # partition the available cores in independent fishtest workers
         # the sum of the partitions should be 17 = the number of physical cores - 1
         # the choice 14 3 is optimized for allowing both 7 threads and 1 thread runs
@@ -96,7 +97,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
           while [ true ]; do
             # some random delay to avoid starting too many fishtest workers at the same time
             sleep "\$((RANDOM%20)).\$((RANDOM%100))"
-            timeout 4h python3 fishtest-master/worker/worker.py "$username" "$password" --concurrency \$partition -u \$partitionid$name  >& out
+            timeout 4h python3 fishtest-master/worker/worker.py "$username" "$password" --concurrency \$partition -u \$partitionid\$name  >& out
           done
           ) &
           cd ..
