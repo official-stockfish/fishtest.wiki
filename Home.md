@@ -37,3 +37,4 @@ Even if you do not know how to program yet, you can help the Stockfish developer
 * [[Running the worker on Linux]]
 * [[Running the worker on macOS]]
 * [[Running the worker in the Amazon AWS EC2 cloud]]
+* [Running the worker on Google Colaboratory](Run-the-worker-on-Google-Colaboratory)
