@@ -83,14 +83,15 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         (
           cores=`echo "${core_partition// /+}" | bc`
           min_load=`bc <<< "scale=2; $cores/7"`
+          echo "cores=$cores min_load=$min_load" >> loadlog
           # ignore first 5min
           sleep 300
           while [ true ]; do
             sleep 60
-            loaded=`awk -v min_load=$min_load '{if ($2 > $min_load) {print 1} else {print 0}}' /proc/loadavg`
-            if (( $loaded )); then
-               echo `date` `cat /proc/loadavg` >> loadlog
-            else
+            echo `date` `cat /proc/loadavg` >> loadlog
+            not_loaded=`awk -v min_load=$min_load '{if ($2 > $min_load) {print 0} else {print 1}}' /proc/loadavg`
+            if (( $not_loaded )); then
+               echo "load average too low: powering off" >> loadlog
                poweroff
             fi
           done
