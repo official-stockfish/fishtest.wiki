@@ -78,14 +78,16 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
              echo 0 > /sys/devices/system/cpu/cpu$cpunum/online
         done
     
-        # if the 5min load average gets below 2.5 poweroff the instance
+        # if the 5min load average gets below cores/7 poweroff the instance
         # currently poweroff leads to (the expected) termination of the instance
         (
+          cores=`echo "${core_partition// /+}" | bc`
+          min_load=`bc <<< "scale=2; $cores/7"`
           # ignore first 5min
           sleep 300
           while [ true ]; do
             sleep 60
-            loaded=`awk '{if ($2 > 2.5) {print 1} else {print 0}}' /proc/loadavg`
+            loaded=`awk -v min_load=$min_load '{if ($2 > $min_load) {print 1} else {print 0}}' /proc/loadavg`
             if (( $loaded )); then
                echo `date` `cat /proc/loadavg` >> loadlog
             else
