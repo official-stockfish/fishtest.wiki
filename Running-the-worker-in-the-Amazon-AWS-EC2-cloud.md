@@ -82,7 +82,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         # currently poweroff leads to (the expected) termination of the instance
         (
           cores=`echo "${core_partition// /+}" | bc`
-          min_load=`bc <<< "scale=2; $cores/7"`
+          min_load=`echo "scale=2; $cores/7" | bc`
           echo "cores=$cores min_load=$min_load" >> loadlog
           # ignore first 5min
           sleep 300
@@ -92,6 +92,8 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
             not_loaded=`awk -v min_load=$min_load '{if ($2 > min_load) {print 0} else {print 1}}' /proc/loadavg`
             if (( $not_loaded )); then
                echo "load average too low: powering off" >> loadlog
+               killall -u fishtest python3
+               sleep 1
                poweroff
             fi
           done
@@ -113,7 +115,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
           # put fishtest in a loop restarting every 4h to deal with eventual hangs or crashes
           while [ true ]; do
             # some random delay to avoid starting too many fishtest workers at the same time
-            sleep "\$((RANDOM%20)).\$((RANDOM%100))"
+            sleep "\$((2+RANDOM%20)).\$((RANDOM%100))"
             timeout 4h python3 fishtest-master/worker/worker.py "$username" "$password" --concurrency \$partition -u \$uuid_prefix\$partitionid  >& out
           done
           ) &
