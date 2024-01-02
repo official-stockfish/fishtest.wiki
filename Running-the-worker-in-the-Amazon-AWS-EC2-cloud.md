@@ -43,10 +43,10 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         #!/bin/bash
 
         # ===================== parameter section ===================== 
-      
+
         # Replace USERNAME and PASSWORD with your fishtest username and password.
         # The double quotes deal with symbols in username or password: don't delete them.
-        
+
         username="USERNAME"
         password="PASSWORD"
 
@@ -55,7 +55,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         # Order the parts in descending order to minimize the time control error
         # for the first batch of games (the time control is adjusted according to
         # the CPU load).        
-        
+
         core_partition="14 3"  # suitable for the c4.8xlarge instance
 
         # If you run multiple instances, change this into a different
@@ -65,72 +65,128 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
 
         uuid_prefix=ec2wrk  # note: the worker number will be appended to this 
 
-        # ===================== start boot script ===================== 
-        
+        # ===================== start install script ===================== 
+
+        # Output for this script can be found at
+        # /var/log/cloud-init-output.log
+
         # update software
-        apt update && apt full-upgrade -y && apt autoremove -y && apt clean        
+        apt update && apt full-upgrade -y && apt autoremove -y && apt clean
         apt install -y python3 build-essential unzip
-        useradd -m fishtest
-        sudo -i -u fishtest wget https://github.com/official-stockfish/fishtest/archive/master.zip
-        
-        # disable hyperthreads
-        for cpunum in $(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
-             echo 0 > /sys/devices/system/cpu/cpu$cpunum/online
-        done
-    
-        # if the 5min load average gets below cores/7 poweroff the instance
-        # currently poweroff leads to (the expected) termination of the instance
-        (
-          core_partition=`echo $core_partition`  # trim core_partition
-          cores=`echo "${core_partition// /+}" | bc`
-          min_load=`echo "scale=2; $cores/7" | bc`
-          echo "cores=$cores min_load=$min_load" >> loadlog
-          # ignore first 5min
-          sleep 300
-          while [ true ]; do
-            sleep 60
-            echo `date` `cat /proc/loadavg` >> loadlog
-            not_loaded=`awk -v min_load=$min_load '{if ($2 > min_load) {print 0} else {print 1}}' /proc/loadavg`
-            if (( $not_loaded )); then
-               echo "load average too low: powering off" >> loadlog
-               killall -u fishtest python3
-               sleep 1
-               poweroff
-            fi
-          done
-        )&
-        
-        # generate a script for running fishtest
-        cat << EOF > runscript.sh
-        #!/bin/bash
+
+
+        worker_user=fishtest
+        useradd -m -s /bin/bash ${worker_user}
+        # get the worker_user $HOME
+        worker_user_home=$(sudo -i -u ${worker_user} << 'EOF'
+          echo ${HOME}
+        EOF
+        )
+
+        # create directories
+
+        sudo -i -u ${worker_user} << EOF
+        wget https://github.com/official-stockfish/fishtest/archive/master.zip
         partitionid=0
         uuid_prefix=$uuid_prefix
-
-        for partition in $core_partition
+        for partition in ${core_partition}
         do
           partitionid=\$((partitionid+1))
-          mkdir part_\$partitionid
-          cd part_\$partitionid
+          mkdir worker\$partitionid
+          cd worker\$partitionid
           unzip ../master.zip
-          (
-          # put fishtest in a loop restarting every 4h to deal with eventual hangs or crashes
-          while [ true ]; do
-            # some random delay to avoid starting too many fishtest workers at the same time
-            sleep "\$((2+RANDOM%20)).\$((RANDOM%100))"
-            timeout 4h python3 fishtest-master/worker/worker.py "$username" "$password" --concurrency \$partition -u \$uuid_prefix\$partitionid  >& out
-          done
-          ) &
-          cd ..
+          cd fishtest-master/worker
+          python3 worker.py "$username" "$password" --concurrency \$partition -u \$uuid_prefix\$partitionid --no_validation --only_config
+          cd ../../..
         done
-        wait
         EOF
-        chmod a+rx runscript.sh
-        
-        # execute script
-        sudo -i -u fishtest /bin/bash `pwd`/runscript.sh
-        
-        # if we come here, terminate
-        poweroff
+
+        # Create monitoring script.
+        # If the 5min load average gets below cores/7 stop the instance.
+
+        cat << EOF > ${worker_user_home}/monitoring.sh
+        #!/bin/bash
+        # disable hyperthreads 
+        for cpunum in \$(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
+          echo 0 > /sys/devices/system/cpu/cpu\$cpunum/online
+        done
+
+        core_partition="`echo $core_partition`"
+        cores=\`echo "\${core_partition// /+}" | bc\`
+        min_load=\`echo "scale=2; \$cores/7" | bc\`
+        echo "cores=\$cores min_load=\$min_load" 
+        # ignore first 5min
+        sleep 300
+        while [ true ]; do
+          sleep 60   
+          echo \`date\` \`cat /proc/loadavg\`
+          not_loaded=\`awk -v min_load=\$min_load '{if (\$2 > min_load) {print 0} else {print 1}}' /proc/loadavg\`
+          if (( \$not_loaded )); then
+      	    echo "load average too low: powering off"
+	    poweroff
+          fi
+        done
+        EOF
+
+        chmod 755 ${worker_user_home}/monitoring.sh
+
+        cat << EOF > /etc/systemd/system/fishtest-monitoring.service
+        [Unit]
+        Description=Fishtest monitoring
+        After=multi-user.target
+
+        [Service]
+        Type=simple
+        StandardOutput=file:${worker_user_home}/monitoring.log
+        StandardError=inherit
+        ExecStart=${worker_user_home}/monitoring.sh
+        WorkingDirectory=${worker_user_home}
+
+        [Install]
+        WantedBy=multi-user.target
+        EOF
+
+        systemctl daemon-reload
+        systemctl enable fishtest-monitoring
+        systemctl start fishtest-monitoring
+
+        # Install the fishtest-workers as systemd service.
+        # Start/stop the worker with:
+        # sudo systemctl start fishtest-worker@[nr] 
+        # sudo systemctl stop fishtest-worker@[nr]
+        # Check the log with:
+        # sudo journalctl -u fishtest-worker@[nr]
+        # The service uses the worker configuration file ${worker_user_home}/worker[nr]/fishtest-master/worker/fishtest.cfg".
+        # Output can be found in ${worker_user_home}/worker[nr]/fishtest-master/worker/worker.log
+
+        cat << EOF > /etc/systemd/system/fishtest-worker@.service
+        [Unit]
+        Description=Fishtest worker %i
+        After=multi-user.target
+
+        [Service]
+        Type=simple
+        StandardOutput=file:${worker_user_home}/worker%i/fishtest-master/worker/worker.log
+        StandardError=inherit
+        ExecStart=python3 ${worker_user_home}/worker%i/fishtest-master/worker/worker.py
+        User=${worker_user}
+        WorkingDirectory=${worker_user_home}/worker%i/fishtest-master/worker
+
+        [Install]
+        WantedBy=multi-user.target
+        EOF
+
+        systemctl daemon-reload
+
+
+        # enable and start services
+        partitionid=0
+        for partition in ${core_partition}
+        do
+          partitionid=$((partitionid+1))
+          systemctl enable fishtest-worker@$partitionid
+          systemctl start fishtest-worker@$partitionid
+        done  
         ```
         </details>
 
