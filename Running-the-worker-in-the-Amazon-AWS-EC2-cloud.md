@@ -81,6 +81,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         # if the 5min load average gets below cores/7 poweroff the instance
         # currently poweroff leads to (the expected) termination of the instance
         (
+          core_partition=`echo $core_partition`  # trim core_partition
           cores=`echo "${core_partition// /+}" | bc`
           min_load=`echo "scale=2; $cores/7" | bc`
           echo "cores=$cores min_load=$min_load" >> loadlog
