@@ -71,9 +71,11 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         # /var/log/cloud-init-output.log
 
         # update software
+
         apt update && apt full-upgrade -y && apt autoremove -y && apt clean
         apt install -y python3 build-essential unzip
 
+        # create the worker user
 
         worker_user=fishtest
         useradd -m -s /bin/bash ${worker_user}
@@ -156,8 +158,10 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         # sudo systemctl stop fishtest-worker@[nr]
         # Check the log with:
         # sudo journalctl -u fishtest-worker@[nr]
-        # The service uses the worker configuration file ${worker_user_home}/worker[nr]/fishtest-master/worker/fishtest.cfg".
-        # Output can be found in ${worker_user_home}/worker[nr]/fishtest-master/worker/worker.log
+        # The service uses the worker configuration file
+        # ${worker_user_home}/worker[nr]/fishtest-master/worker/fishtest.cfg.
+        # Output can be found in
+        # ${worker_user_home}/worker[nr]/fishtest-master/worker/worker.log.
 
         cat << EOF > /etc/systemd/system/fishtest-worker@.service
         [Unit]
@@ -178,8 +182,8 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
 
         systemctl daemon-reload
 
-
         # enable and start services
+
         partitionid=0
         for partition in ${core_partition}
         do
