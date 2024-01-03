@@ -98,6 +98,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
           cd worker\$partitionid
           unzip ../master.zip
           cd fishtest-master/worker
+          # create config file
           python3 worker.py "$username" "$password" --concurrency \$partition -u \$uuid_prefix\$partitionid --no_validation --only_config
           cd ../../..
         done
