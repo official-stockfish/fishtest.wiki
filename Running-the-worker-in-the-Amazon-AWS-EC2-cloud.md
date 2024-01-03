@@ -103,7 +103,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
         done
         EOF
 
-        # Create monitoring script.
+        # Create monitoring script/service.
         # If the 5min load average gets below cores/7 stop the instance.
 
         cat << EOF > ${worker_user_home}/monitoring.sh
