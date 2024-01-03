@@ -36,167 +36,200 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
    1. Under "Request type" select "Persistent" so that when your spot instance is launched, but then has to be interrupted because another spot user is willing to pay a higher amount or a "on-demand" user has requested a c4.8xlarge instance, your spot instance will be re-launched when the instance price comes back down below your maximum price you indicated above.
    1. Under "Interruption behavior" select "Stop".
    1. Scroll down to the text box under "User data - optional " and copy-paste the script below. Remember that you should replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc., matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
-
-        <details><summary>Click to view</summary>
-
-        ```bash
-        #!/bin/bash
-
-        # ===================== parameter section ===================== 
-
-        # Replace USERNAME and PASSWORD with your fishtest username and password.
-        # The double quotes deal with symbols in username or password: don't delete them.
-
-        username="USERNAME"
-        password="PASSWORD"
-
-        # Partition the available cores into independent fishtest workers.
-        # The sum of the parts should be the number of physical cores-1.
-        # Order the parts in descending order to minimize the time control error
-        # for the first batch of games (the time control is adjusted according to
-        # the CPU load).        
-
-        core_partition="14 3"  # suitable for the c4.8xlarge instance
-
-        # If you run multiple instances, change this into a different
-        # uuid_prefix for each one. For a single instance you can leave this at
-        # the default.
-        # Currently the uuid_prefix can be at most 8 alpha-numeric characters
-
-        uuid_prefix=ec2wrk  # note: the worker number will be appended to this 
-
-        # ===================== start install script ===================== 
-
-        # Output for this script can be found at
-        # /var/log/cloud-init-output.log
-
-        # update software
-
-        apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-        apt install -y python3 build-essential unzip
-
-        # create the worker user
-
-        worker_user=fishtest
-        useradd -m -s /bin/bash ${worker_user}
-        # get the worker_user $HOME
-        worker_user_home=$(sudo -i -u ${worker_user} << 'EOF'
-          echo ${HOME}
-        EOF
-        )
-
-        # create directories
-
-        sudo -i -u ${worker_user} << EOF
-        wget https://github.com/official-stockfish/fishtest/archive/master.zip
-        partitionid=0
-        uuid_prefix=$uuid_prefix
-        for partition in ${core_partition}
-        do
-          partitionid=\$((partitionid+1))
-          mkdir worker\$partitionid
-          cd worker\$partitionid
-          unzip ../master.zip
-          cd fishtest-master/worker
-          # create config file
-          python3 worker.py "$username" "$password" --concurrency \$partition -u \$uuid_prefix\$partitionid --no_validation --only_config
-          cd ../../..
-        done
-        EOF
-
-        # Create monitoring script/service.
-        # If the 5min load average gets below cores/7 stop the instance.
-
-        cat << EOF > ${worker_user_home}/monitoring.sh
-        #!/bin/bash
-        # disable hyperthreads 
-        for cpunum in \$(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
-          echo 0 > /sys/devices/system/cpu/cpu\$cpunum/online
-        done
-
-        core_partition="`echo $core_partition`"
-        cores=\`echo "\${core_partition// /+}" | bc\`
-        min_load=\`echo "scale=2; \$cores/7" | bc\`
-        echo "cores=\$cores min_load=\$min_load" 
-        # ignore first 5min
-        sleep 300
-        while [ true ]; do
-          sleep 60   
-          echo \`date\` \`cat /proc/loadavg\`
-          not_loaded=\`awk -v min_load=\$min_load '{if (\$2 > min_load) {print 0} else {print 1}}' /proc/loadavg\`
-          if (( \$not_loaded )); then
-      	    echo "load average too low: powering off"
-            poweroff
-          fi
-        done
-        EOF
-
-        chmod 755 ${worker_user_home}/monitoring.sh
-
-        cat << EOF > /etc/systemd/system/fishtest-monitoring.service
-        [Unit]
-        Description=Fishtest monitoring
-        After=multi-user.target
-
-        [Service]
-        Type=simple
-        StandardOutput=file:${worker_user_home}/monitoring.log
-        StandardError=inherit
-        ExecStart=${worker_user_home}/monitoring.sh
-        WorkingDirectory=${worker_user_home}
-
-        [Install]
-        WantedBy=multi-user.target
-        EOF
-
-        systemctl daemon-reload
-        systemctl enable fishtest-monitoring
-        systemctl start fishtest-monitoring
-
-        # Install the fishtest-workers as systemd service.
-        # Start/stop the worker with:
-        # sudo systemctl start fishtest-worker@[nr] 
-        # sudo systemctl stop fishtest-worker@[nr]
-        # Check the log with:
-        # sudo journalctl -u fishtest-worker@[nr]
-        # The service uses the worker configuration file
-        # ${worker_user_home}/worker[nr]/fishtest-master/worker/fishtest.cfg.
-        # Output can be found in
-        # ${worker_user_home}/worker[nr]/fishtest-master/worker/worker.log.
-
-        cat << EOF > /etc/systemd/system/fishtest-worker@.service
-        [Unit]
-        Description=Fishtest worker %i
-        After=multi-user.target
-
-        [Service]
-        Type=simple
-        StandardOutput=file:${worker_user_home}/worker%i/fishtest-master/worker/worker.log
-        StandardError=inherit
-        ExecStart=python3 ${worker_user_home}/worker%i/fishtest-master/worker/worker.py
-        User=${worker_user}
-        WorkingDirectory=${worker_user_home}/worker%i/fishtest-master/worker
-
-        [Install]
-        WantedBy=multi-user.target
-        EOF
-
-        systemctl daemon-reload
-
-        # enable and start services
-
-        partitionid=0
-        for partition in ${core_partition}
-        do
-          partitionid=$((partitionid+1))
-          systemctl enable fishtest-worker@$partitionid
-          systemctl start fishtest-worker@$partitionid
-        done  
-        ```
-        </details>
-
    1. Click the orange **Launch Instance** box all the way at the bottom. Wait 2-3 minutes and then check on the status of your instance.
    1. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green: 'active'.
+
+<details><summary>Script (click to view)</summary>
+
+```bash
+#!/bin/bash
+
+# ===================== parameter section ===================== 
+
+# Replace USERNAME and PASSWORD with your fishtest username and password.
+# The double quotes deal with symbols in username or password: don't delete them.
+
+username="USERNAME"
+password="PASSWORD"
+
+# Partition the available cores into independent fishtest workers.
+# The sum of the parts should be the number of physical cores-1.
+# Order the parts in descending order to minimize the time control error
+# for the first batch of games (the time control is adjusted according to
+# the CPU load).        
+
+core_partition="14 3"  # suitable for the c4.8xlarge instance
+
+# If you run multiple instances, change this into a different
+# uuid_prefix for each one (e.g. ec2awrk, ec2bwrk, ...). For a single
+# instance you can leave this at the default.
+# Currently the uuid_prefix can be at most 8 alpha-numeric characters
+
+uuid_prefix=ec2wrk  # note: the worker number will be appended to this 
+
+# ===================== start install script ===================== 
+
+# Output for this script can be found at
+# /var/log/cloud-init-output.log
+
+# update software
+
+apt update && apt full-upgrade -y && apt autoremove -y && apt clean
+apt install -y python3 build-essential unzip
+
+# create the worker user
+
+worker_user=fishtest
+useradd -m -s /bin/bash ${worker_user}
+# get the worker_user $HOME
+worker_user_home=$(sudo -i -u ${worker_user} << 'EOF'
+  echo ${HOME}
+EOF
+)
+
+# create directories
+
+sudo -i -u ${worker_user} << EOF
+wget https://github.com/official-stockfish/fishtest/archive/master.zip
+partitionid=0
+uuid_prefix=$uuid_prefix
+for partition in ${core_partition}
+do
+  partitionid=\$((partitionid+1))
+  mkdir worker\$partitionid
+  cd worker\$partitionid
+  unzip ../master.zip
+  cd fishtest-master/worker
+  # create config file
+  python3 worker.py "$username" "$password" --concurrency \$partition -u \$uuid_prefix\$partitionid --no_validation --only_config
+  cd ../../..
+done
+EOF
+
+# Create script/service to disable ht
+
+cat << EOF > ${worker_user_home}/disable-ht.sh
+#!/bin/bash
+# disable hyperthreads 
+for cpunum in \$(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
+  echo 0 > /sys/devices/system/cpu/cpu\$cpunum/online
+done
+EOF
+
+chmod 755 ${worker_user_home}/disable-ht.sh
+
+cat << EOF > /etc/systemd/system/disable-ht.service
+[Unit]
+Description=Disable hyperthreading
+After=multi-user.target
+[Service]
+Type=oneshot
+ExecStart=${worker_user_home}/disable-ht.sh
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable disable-ht
+systemctl start disable-ht
+
+# Create monitoring script/service.
+# If the 5min load average gets below cores/7 stop the instance.
+
+core_partition="`echo $core_partition`"   # trim core_partition
+cores=`echo "${core_partition// /+}" | bc`
+min_load=`echo "scale=2; $cores/7" | bc`
+
+cat << EOF > ${worker_user_home}/monitoring.sh
+#!/bin/bash
+echo cores=$cores min_load=$min_load  \`date\` \`cat /proc/loadavg\`
+not_loaded=\`awk '{if (\$2 > $min_load) {print 0} else {print 1}}' /proc/loadavg\`
+if (( \$not_loaded )); then
+  echo "load average too low: powering off"
+  poweroff
+fi
+EOF
+
+chmod 755 ${worker_user_home}/monitoring.sh
+
+cat << EOF > /etc/systemd/system/fishtest-monitoring.service
+[Unit]
+Description=Fishtest monitoring
+After=multi-user.target
+
+[Service]
+Type=oneshot
+StandardOutput=append:${worker_user_home}/monitoring.log
+StandardError=inherit
+ExecStart=${worker_user_home}/monitoring.sh
+WorkingDirectory=${worker_user_home}
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+cat << EOF > /etc/systemd/system/fishtest-monitoring.timer
+[Unit]
+Description=Fishtest monitoring timer
+After=multi-user.target
+
+[Timer]
+OnBootSec=300
+OnUnitActiveSec=60
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable fishtest-monitoring.timer
+systemctl start fishtest-monitoring.timer
+
+# Install the fishtest-workers as systemd service.
+# Start/stop a worker with:
+# sudo systemctl start fishtest-worker@[nr] 
+# sudo systemctl stop fishtest-worker@[nr]
+# Check the status of a worker
+# sudo systemctl status fishtest-worker@[nr] 
+# Check the log with:
+# sudo journalctl -u fishtest-worker@[nr]
+# The service uses the worker configuration file
+# ${worker_user_home}/worker[nr]/fishtest-master/worker/fishtest.cfg.
+# Output can be found in
+# ${worker_user_home}/worker[nr]/fishtest-master/worker/worker.log.
+
+cat << EOF > /etc/systemd/system/fishtest-worker@.service
+[Unit]
+Description=Fishtest worker %i
+After=multi-user.target
+
+[Service]
+Type=simple
+StandardOutput=file:${worker_user_home}/worker%i/fishtest-master/worker/worker.log
+StandardError=inherit
+ExecStart=python3 ${worker_user_home}/worker%i/fishtest-master/worker/worker.py
+User=${worker_user}
+WorkingDirectory=${worker_user_home}/worker%i/fishtest-master/worker
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+
+# enable and start services
+
+partitionid=0
+for partition in ${core_partition}
+do
+  partitionid=$((partitionid+1))
+  systemctl enable fishtest-worker@$partitionid
+  systemctl start fishtest-worker@$partitionid
+done  
+```
+
+</details>
 
 ## Manage your instance
    1. See http://tests.stockfishchess.org/tests . Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with two workers, one with 14 and another with 3 cores (depending on the choice of partition in the script, and provided there are pending/running tests). The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
