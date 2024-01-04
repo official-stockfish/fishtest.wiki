@@ -190,7 +190,7 @@ systemctl start fishtest-monitoring.timer
 # Start/stop a worker with:
 # sudo systemctl start fishtest-worker@[nr] 
 # sudo systemctl stop fishtest-worker@[nr]
-# Check the status of a worker
+# Check the status of a worker with:
 # sudo systemctl status fishtest-worker@[nr] 
 # Check the log with:
 # sudo journalctl -u fishtest-worker@[nr]
