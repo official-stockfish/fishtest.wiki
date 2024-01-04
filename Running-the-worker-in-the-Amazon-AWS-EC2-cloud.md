@@ -108,7 +108,7 @@ EOF
 
 # Create script/service to disable ht
 
-cat << EOF > ${worker_user_home}/disable-ht.sh
+cat << EOF > /usr/bin/disable-ht.sh
 #!/bin/bash
 # disable hyperthreads 
 for cpunum in \$(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
@@ -116,7 +116,7 @@ for cpunum in \$(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list 
 done
 EOF
 
-chmod 755 ${worker_user_home}/disable-ht.sh
+chmod 755 /usr/bin/disable-ht.sh
 
 cat << EOF > /etc/systemd/system/disable-ht.service
 [Unit]
@@ -124,7 +124,7 @@ Description=Disable hyperthreading
 After=multi-user.target
 [Service]
 Type=oneshot
-ExecStart=${worker_user_home}/disable-ht.sh
+ExecStart=/usr/bin/disable-ht.sh
 
 [Install]
 WantedBy=multi-user.target
@@ -141,7 +141,7 @@ core_partition="`echo $core_partition`"   # trim core_partition
 cores=`echo "${core_partition// /+}" | bc`
 min_load=`echo "scale=2; $cores/7" | bc`
 
-cat << EOF > ${worker_user_home}/monitoring.sh
+cat << EOF > /usr/bin/fishtest-monitoring.sh
 #!/bin/bash
 echo cores=$cores min_load=$min_load  \`date\` \`cat /proc/loadavg\`
 not_loaded=\`awk '{if (\$2 > $min_load) {print 0} else {print 1}}' /proc/loadavg\`
@@ -151,7 +151,7 @@ if (( \$not_loaded )); then
 fi
 EOF
 
-chmod 755 ${worker_user_home}/monitoring.sh
+chmod 755 /usr/bin/fishtest-monitoring.sh
 
 cat << EOF > /etc/systemd/system/fishtest-monitoring.service
 [Unit]
@@ -160,10 +160,9 @@ After=multi-user.target
 
 [Service]
 Type=oneshot
-StandardOutput=append:${worker_user_home}/monitoring.log
+StandardOutput=append:/var/log/fishtest-monitoring.log
 StandardError=inherit
-ExecStart=${worker_user_home}/monitoring.sh
-WorkingDirectory=${worker_user_home}
+ExecStart=/usr/bin/fishtest-monitoring.sh
 
 [Install]
 WantedBy=multi-user.target
@@ -226,7 +225,9 @@ do
   partitionid=$((partitionid+1))
   systemctl enable fishtest-worker@$partitionid
   systemctl start fishtest-worker@$partitionid
-done  
+done
+
+
 ```
 
 </details>
