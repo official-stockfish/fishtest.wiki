@@ -40,7 +40,6 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
    1. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green: 'active'.
 
 <details><summary>Script (click to view)</summary>
-
 ```bash
 #!/bin/bash
 
@@ -143,8 +142,12 @@ min_load=`echo "scale=2; $cores/7" | bc`
 
 cat << EOF > /usr/bin/fishtest-monitoring.sh
 #!/bin/bash
-echo cores=$cores min_load=$min_load  \`date\` \`cat /proc/loadavg\`
-not_loaded=\`awk '{if (\$2 > $min_load) {print 0} else {print 1}}' /proc/loadavg\`
+# The process ext4lazyinit is always in the D state, so it adds 1 to
+# the load average.
+ext4lazyinit=\`ps -eo pid,stat,comm | grep " D" |grep ext4lazyinit | wc -l\`
+min_load=\`echo "scale=2; $min_load+\$ext4lazyinit" | bc\` 
+echo cores=$cores min_load=\$min_load  \`date\` \`cat /proc/loadavg\`
+not_loaded=\`awk -v min_load=\$min_load '{if (\$2 > min_load) {print 0} else {print 1}}' /proc/loadavg\`
 if (( \$not_loaded )); then
   echo "load average too low: powering off"
   poweroff
@@ -226,10 +229,7 @@ do
   systemctl enable fishtest-worker@$partitionid
   systemctl start fishtest-worker@$partitionid
 done
-
-
 ```
-
 </details>
 
 ## Manage your instance
