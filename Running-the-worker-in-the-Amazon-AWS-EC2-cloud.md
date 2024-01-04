@@ -175,7 +175,7 @@ Description=Fishtest monitoring timer
 After=multi-user.target
 
 [Timer]
-OnBootSec=300
+OnActiveSec=300
 OnUnitActiveSec=60
 
 [Install]
