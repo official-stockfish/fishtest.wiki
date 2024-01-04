@@ -40,6 +40,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
    1. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green: 'active'.
 
 <details><summary>Script (click to view)</summary>
+
 ```bash
 #!/bin/bash
 
