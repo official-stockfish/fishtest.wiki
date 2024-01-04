@@ -207,7 +207,7 @@ After=multi-user.target
 Type=simple
 StandardOutput=file:${worker_user_home}/worker%i/fishtest-master/worker/worker.log
 StandardError=inherit
-ExecStart=python3 ${worker_user_home}/worker%i/fishtest-master/worker/worker.py
+ExecStart=python3 -u ${worker_user_home}/worker%i/fishtest-master/worker/worker.py
 User=${worker_user}
 WorkingDirectory=${worker_user_home}/worker%i/fishtest-master/worker
 
