@@ -20,7 +20,7 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
 
 ## Create your instance
 
-Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-demand instances, like c4.8xlarge, are costly (over  per hour) but offer immediate, uninterrupted service. These are ideal for time-sensitive tasks. However, if Amazon has available c4.8xlarge capacity and no on-demand requests, they offer this excess capacity to 'spot' users at a lower rate. Spot instances are less reliable—they're stopped when an on-demand user needs them—but they're cost-effective for tasks that don't require continuous running, like our fishtest worker, where intermittent operation still yields output the fishtest framework can use. Bellow, we are creating a spot instance that will run the fishtest worker only when the price of a spot instance dips below the amount per hour that we set.
+Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-demand instances, like c4.8xlarge, are costly (over  per hour) but offer immediate, uninterrupted service. These are ideal for time-sensitive tasks. However, if Amazon has available c4.8xlarge capacity and no on-demand requests, they offer this excess capacity to 'spot' users at a lower rate. Spot instances are less reliable—they're stopped when an on-demand user needs them—but they're cost-effective for tasks that don't require continuous running, like our fishtest worker, where intermittent operation still yields output the fishtest framework can use. Below, we are creating a spot instance that will run the fishtest worker only when the price of a spot instance dips below the amount per hour that we set.
 
 1. Open this link https://console.aws.amazon.com/ec2/ and after login to AWS, you will be at your **EC2 dashboard**. 
 1. Click on the orange button "Launch Instance". 
@@ -32,12 +32,12 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
    1. Leave all other things as they are, but very important, expand the "Advanced details" option at the bottom of the page.
    1. Scroll down under "Advanced details" and find the area "Purchasing option" and check the box for "Request Spot Instances".
    1. After you click "Request Spot Instances" next to it there will appear a blue link "Customize". Click that and the options will open below.
-   1. Under "Set your maximum price (per instance/hour)" you should indicate the maximum price you are willing to pay, per hour, to have Amazon EC2 launch a worker with the settings you are specifying.
-   1. Under "Request type" select "Persistent" so that when your spot instance is launched, but then has to be interrupted because another spot user is willing to pay a higher amount or a "on-demand" user has requested a c4.8xlarge instance, your spot instance will be re-launched when the instance price comes back down below your maximum price you indicated above.
-   1. Under "Interruption behavior" select "Stop".
+   1. Under "Maximum price" you should indicate the maximum price you are willing to pay, per hour, to have Amazon EC2 launch a worker with the settings you are specifying. It is simplest to choose "No maximum price". You will be paying the spot price which is typically less than 40% of the on-demand price. You will never pay more than the on-demand price.
+   1. Under "Request type" select "Persistent" so that when your spot instance is interrupted (because your maximum price falls below the spot price or because AWS needs the capacity) your spot instance will be re-launched when it can be run again.
+   1. Under "Interruption behavior" select "Stop". 
    1. Scroll down to the text box under "User data - optional " and copy-paste the script below. Remember that you should replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc., matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it disables hyperthreading as preferred for running fishtest.
    1. Click the orange **Launch Instance** box all the way at the bottom. Wait 2-3 minutes and then check on the status of your instance.
-   1. View spot Instances. Here you see if/when your bid is successful, typically takes a few minutes to start (use the reload sign to reload the page as needed). Wait till the state becomes green: 'active'.
+
 
 <details><summary>Script (click to view)</summary>
 
@@ -249,13 +249,13 @@ reboot
    1. See http://tests.stockfishchess.org/tests . Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with two workers, one with 14 and another with 3 cores (depending on the choice of partition in the script, and provided there are pending/running tests). The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, or does not display non-zero MNps, termination might be in order.
    1. The instance will be stopped if no tests are available, or if fishtest is down. In that case you will have to restart it manually.
    1. To manually stop a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances. You can right click the instance and select instance state / stop.
-   1. Note that spot instances can be stopped by AWS at anytime, if the maximum price you selected is not competitive anymore.
-   1. To get an overview of your EC2 usage and costs, go to the AWS dashboard / reports / EC2 Instance Usage Report
+   1. Note that spot instances can be stopped by AWS at anytime.
+   1. To get an overview of your EC2 usage and costs, go to the AWS dashboard / Billing and Cost Management
 
 ## Terminating Instances and Cancelling Spot Requests
 
-It's crucial to understand that a spot request and an instance are distinct entities. When you create a spot request as described earlier, it will automatically initiate an instance whenever the cost falls below your set maximum price.
+It's crucial to understand that a spot request and an instance are distinct entities. When you create a spot request as described earlier, it will automatically initiate an instance whenever spot price falls below your maximum price.
 
-**Important: Terminating an instance does not prevent future instances from being launched. This action only terminates the current instance.**
+**Important: Terminating a spot instance does not prevent future instances from being launched. This action only terminates the current instance.**
 
 To cease future instance launches, you must cancel the spot request itself. To do this, go to "Spot Requests" in the left side menu. Select the checkbox for the spot request you intend to cancel. Then, click on "Actions" and choose "Cancel Request". This will stop any further instances from being initiated under that specific spot request.
