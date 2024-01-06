@@ -56,7 +56,7 @@ password="PASSWORD"
 # The sum of the parts should be the number of physical cores-1.
 # Order the parts in descending order to minimize the time control error
 # for the first batch of games (the time control is adjusted according to
-# the CPU load).        
+# the CPU load).
 
 core_partition="14 3"  # suitable for the c4.8xlarge instance
 
@@ -69,15 +69,25 @@ uuid_prefix=ec2wrk  # note: the worker number will be appended to this
 
 # ===================== start install script ===================== 
 
-# Output for this script can be found at
+# Output for this script goes to
 # /var/log/cloud-init-output.log
+# Check this file for errors if things do not work as intended.
 
-# update software
+echo "Updating software..."
 
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
 apt install -y python3 build-essential unzip
 
-# create the worker user
+echo "Disabling the attached storage..."
+
+# The storage that AWS attaches to some instances may create a long
+# running kernel process ext4lazyinit which increases the load average
+# by 1, complicating our monitoring (see below). Since we do not need
+# the extra storage, we attempt to simply disable it.
+
+sed -Ei '/\/mnt/{s/^#//;s/^/#/}' /etc/fstab
+
+echo "Creating the worker user..."
 
 worker_user=fishtest
 useradd -m -s /bin/bash ${worker_user}
@@ -87,7 +97,7 @@ worker_user_home=$(sudo -i -u ${worker_user} << 'EOF'
 EOF
 )
 
-# create directories
+echo "Creating the worker directories and filling them..."
 
 sudo -i -u ${worker_user} << EOF
 wget https://github.com/official-stockfish/fishtest/archive/master.zip
@@ -106,11 +116,11 @@ do
 done
 EOF
 
-# Create script/service to disable ht
+echo "Creating a script/service to disable hyper-threading"
 
 cat << EOF > /usr/bin/disable-ht.sh
 #!/bin/bash
-# disable hyperthreads 
+# disable hyper-threads 
 for cpunum in \$(cat /sys/devices/system/cpu/cpu*/topology/thread_siblings_list | cut -s -d, -f2- | tr ',' '\n' | sort -un); do
   echo 0 > /sys/devices/system/cpu/cpu\$cpunum/online
 done
@@ -120,7 +130,7 @@ chmod 755 /usr/bin/disable-ht.sh
 
 cat << EOF > /etc/systemd/system/disable-ht.service
 [Unit]
-Description=Disable hyperthreading
+Description=Disable hyper-threading
 After=multi-user.target
 [Service]
 Type=oneshot
@@ -132,10 +142,9 @@ EOF
 
 systemctl daemon-reload
 systemctl enable disable-ht
-systemctl start disable-ht
 
-# Create monitoring script/service.
-# If the 5min load average gets below cores/7 stop the instance.
+echo "Creating the monitoring script/service..."
+echo "If the 5 minutes load average gets below cores/7 we stop the instance..."
 
 core_partition="`echo $core_partition`"   # trim core_partition
 cores=`echo "${core_partition// /+}" | bc`
@@ -187,14 +196,13 @@ EOF
 
 systemctl daemon-reload
 systemctl enable fishtest-monitoring.timer
-systemctl start fishtest-monitoring.timer
 
 # Install the fishtest-workers as systemd service.
 # Start/stop a worker with:
-# sudo systemctl start fishtest-worker@[nr] 
+# sudo systemctl start fishtest-worker@[nr]
 # sudo systemctl stop fishtest-worker@[nr]
 # Check the status of a worker with:
-# sudo systemctl status fishtest-worker@[nr] 
+# sudo systemctl status fishtest-worker@[nr]
 # Check the log with:
 # sudo journalctl -u fishtest-worker@[nr]
 # The service uses the worker configuration file
@@ -221,15 +229,19 @@ EOF
 
 systemctl daemon-reload
 
-# enable and start services
+echo "Enabling the worker service..."
 
 partitionid=0
 for partition in ${core_partition}
 do
   partitionid=$((partitionid+1))
   systemctl enable fishtest-worker@$partitionid
-  systemctl start fishtest-worker@$partitionid
 done
+
+echo "Worker installed! Rebooting..."
+
+reboot
+
 ```
 </details>
 
