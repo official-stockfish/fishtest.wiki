@@ -116,7 +116,7 @@ do
 done
 EOF
 
-echo "Creating a script/service to disable hyper-threading"
+echo "Creating a script/service to disable hyper-threading..."
 
 cat << EOF > /usr/bin/disable-ht.sh
 #!/bin/bash
