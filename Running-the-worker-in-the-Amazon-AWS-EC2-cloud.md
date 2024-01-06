@@ -173,8 +173,6 @@ After=multi-user.target
 
 [Service]
 Type=oneshot
-StandardOutput=append:/var/log/fishtest-monitoring.log
-StandardError=inherit
 ExecStart=/usr/bin/fishtest-monitoring.sh
 
 [Install]
