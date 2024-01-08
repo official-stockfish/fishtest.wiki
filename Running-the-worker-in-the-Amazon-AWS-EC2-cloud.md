@@ -126,7 +126,7 @@ EOF
 
 echo "Creating a script/service to disable hyper-threading..."
 
-#See https://aws.amazon.com/blogs/compute/disabling-intel-hyper-threading-technology-on-amazon-linux/
+# See https://aws.amazon.com/blogs/compute/disabling-intel-hyper-threading-technology-on-amazon-linux/
 cat << EOF > /usr/bin/disable-ht.sh
 #!/bin/bash
 # disable hyper-threads 
