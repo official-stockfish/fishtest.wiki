@@ -42,6 +42,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
 <details><summary>Script (click to view)</summary>
 
 ```bash
+
 #!/bin/bash
 
 # ===================== parameter section ===================== 
@@ -53,7 +54,9 @@ username="USERNAME"
 password="PASSWORD"
 
 # Partition the available cores into independent fishtest workers.
-# The sum of the parts should be the number of physical cores-1.
+# The sum of the parts should be the number of physical cores - 1
+# when hyper threading is disabled (see below). Otherwise it
+# should be the number of virtual cores - 1.
 # Order the parts in descending order to minimize the time control error
 # for the first batch of games (the time control is adjusted according to
 # the CPU load).
@@ -65,7 +68,12 @@ core_partition="14 3"  # suitable for the c4.8xlarge instance
 # instance you can leave this at the default.
 # Currently the uuid_prefix can be at most 8 alpha-numeric characters
 
-uuid_prefix=ec2wrk  # note: the worker number will be appended to this 
+uuid_prefix=ec2wrk  # note: the worker number will be appended to this
+
+# The default is to disable hyper-threading. If you enable it, check
+# that there are no time losses or crashes.
+
+disable_ht=1 # 0 to enable hyper-threading
 
 # ===================== start install script ===================== 
 
@@ -141,7 +149,9 @@ WantedBy=multi-user.target
 EOF
 
 systemctl daemon-reload
-systemctl enable disable-ht
+if (( disable_ht==1 )); then
+    systemctl enable disable-ht
+fi
 
 echo "Creating the monitoring script/service..."
 echo "If the 5 minutes load average gets below cores/7 we stop the instance..."
@@ -240,6 +250,7 @@ done
 echo "Worker installed! Rebooting..."
 
 reboot
+
 
 ```
 </details>
