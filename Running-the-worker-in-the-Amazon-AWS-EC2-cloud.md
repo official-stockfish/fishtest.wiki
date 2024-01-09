@@ -42,7 +42,6 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
 <details><summary>Script (click to view)</summary>
 
 ```bash
-
 #!/bin/bash
 
 # ===================== parameter section ===================== 
@@ -54,14 +53,16 @@ username="USERNAME"
 password="PASSWORD"
 
 # Partition the available cores into independent fishtest workers.
-# The sum of the parts should be the number of physical cores - 1
+# The sum of the parts should at most the number of physical cores
 # when hyper threading is disabled (see below). Otherwise it
-# should be the number of virtual cores - 1.
+# should be at most the number of virtual cores.
+# You may consider leaving one core free for OS tasks but this
+# is likely not necessary.
 # Order the parts in descending order to minimize the time control error
 # for the first batch of games (the time control is adjusted according to
 # the CPU load).
 
-core_partition="14 3"  # suitable for the c4.8xlarge instance
+core_partition="18 18"  # suitable for the c4.8xlarge instance
 
 # If you run multiple instances, change this into a different
 # uuid_prefix for each one (e.g. ec2awrk, ec2bwrk, ...). For a single
@@ -70,16 +71,18 @@ core_partition="14 3"  # suitable for the c4.8xlarge instance
 
 uuid_prefix=ec2wrk  # note: the worker number will be appended to this
 
-# The default is to disable hyper-threading. If you enable it, check
-# that there are no time losses or crashes.
+# The default is to enable hyper-threading. If there are time losses
+# or crashes then you should disable it.
 
-disable_ht=1 # 0 to enable hyper-threading
+disable_ht=0 # 1 to disable hyper-threading
 
 # ===================== start install script ===================== 
 
 # Output for this script goes to
 # /var/log/cloud-init-output.log
 # Check this file for errors if things do not work as intended.
+# Alternatvely you can follow the progress using
+# sudo journalctl -f 
 
 echo "Updating software..."
 
@@ -119,14 +122,14 @@ do
   unzip ../master.zip
   cd fishtest-master/worker
   # create config file
-  python3 worker.py "$username" "$password" --concurrency \$partition -u \$uuid_prefix\$partitionid --no_validation --only_config
+  # the strange value for --concurrency is a workaround for the prohibition in the worker against concurrency==cores
+  python3 worker.py "$username" "$password" --concurrency "\$partition if 1 else MAX" -u \$uuid_prefix\$partitionid --no_validation --only_config
   cd ../../..
 done
 EOF
 
 echo "Creating a script/service to disable hyper-threading..."
 
-# See https://aws.amazon.com/blogs/compute/disabling-intel-hyper-threading-technology-on-amazon-linux/
 cat << EOF > /usr/bin/disable-ht.sh
 #!/bin/bash
 # disable hyper-threads 
@@ -156,6 +159,9 @@ fi
 
 echo "Creating the monitoring script/service..."
 echo "If the 5 minutes load average gets below cores/7 we stop the instance..."
+
+# You can follow the monitoring service via
+# sudo journalctl -u fishtest-monitoring
 
 core_partition="`echo $core_partition`"   # trim core_partition
 cores=`echo "${core_partition// /+}" | bc`
@@ -250,14 +256,14 @@ done
 
 echo "Worker installed! Rebooting..."
 
+sleep 1
 reboot
-
 
 ```
 </details>
 
 ## Manage your instance
-   1. See http://tests.stockfishchess.org/tests . Within a few minutes of your spot instance starting, your username should appear in the list of Active machines, with two workers, one with 14 and another with 3 cores (depending on the choice of partition in the script, and provided there are pending/running tests). The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, termination might be in order.
+   1. See http://tests.stockfishchess.org/tests . Within a few minutes of your spot instance starting, your username should appear in the list of Active machines with a sequence of workers corresponding to the choice of the core partition in the script, provided there are pending/running tests. The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, termination might be in order.
    1. The instance will be stopped if no tests are available, or if fishtest is down. In that case you will have to restart it manually.
    1. To manually stop a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances. You can right click the instance and select instance state / stop.
    1. Note that spot instances can be stopped by AWS at anytime.
