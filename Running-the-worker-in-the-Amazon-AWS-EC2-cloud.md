@@ -53,7 +53,7 @@ username="USERNAME"
 password="PASSWORD"
 
 # Partition the available cores into independent fishtest workers.
-# The sum of the parts should at most the number of physical cores
+# The sum of the parts should be at most the number of physical cores
 # when hyper threading is disabled (see below). Otherwise it
 # should be at most the number of virtual cores.
 # You may consider leaving one core free for OS tasks but this
