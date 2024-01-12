@@ -122,8 +122,7 @@ do
   unzip ../master.zip
   cd fishtest-master/worker
   # create config file
-  # the strange value for --concurrency is a workaround for the prohibition in the worker against concurrency==cores
-  python3 worker.py "$username" "$password" --concurrency "\$partition if 1 else MAX" -u \$uuid_prefix\$partitionid --no_validation --only_config
+  python3 worker.py "$username" "$password" --concurrency "min(\$partition,MAX)" -u \$uuid_prefix\$partitionid --no_validation --only_config
   cd ../../..
 done
 EOF
