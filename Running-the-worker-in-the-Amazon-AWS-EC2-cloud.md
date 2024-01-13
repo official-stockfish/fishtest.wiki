@@ -72,8 +72,8 @@ core_partition="10000"   # one worker using all available cores
 
 uuid_prefix=ec2wrk  # note: the worker number will be appended to this
 
-# If there are time losses or crashes then you should disable it
-# hyper-threading
+# If there are time losses or crashes then you should disable
+# hyper-threading. Note that this reduces the amount of available cores.
 
 disable_ht=0 # 1 to disable hyper-threading
 
