@@ -20,7 +20,7 @@ With the above two usernames and passwords, you can launch AWS Elastic Compute C
 
 ## Create your instance
 
-Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-demand instances, like c4.8xlarge, are costly (over  per hour) but offer immediate, uninterrupted service. These are ideal for time-sensitive tasks. However, if Amazon has available c4.8xlarge capacity and no on-demand requests, they offer this excess capacity to 'spot' users at a lower rate. Spot instances are less reliable—they're stopped when an on-demand user needs them—but they're cost-effective for tasks that don't require continuous running, like our fishtest worker, where intermittent operation still yields output the fishtest framework can use. Below, we are creating a spot instance that will run the fishtest worker only when the price of a spot instance dips below the amount per hour that we set.
+Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-demand instances, like c4.8xlarge, are costly but offer immediate, uninterrupted service. These are ideal for time-sensitive tasks. However, if Amazon has available c4.8xlarge capacity and no on-demand requests, they offer this excess capacity to 'spot' users at a lower rate. Spot instances are less reliable—they're stopped when an on-demand user needs them—but they're cost-effective for tasks that don't require continuous running, like our fishtest worker, where intermittent operation still yields output the fishtest framework can use. Below, we are creating a spot instance that will run the fishtest worker only when the price of a spot instance dips below the amount per hour that we set.
 
 1. Open this link https://console.aws.amazon.com/ec2/ and after login to AWS, you will be at your **EC2 dashboard**. 
 1. Click on the orange button "Launch Instance". 
@@ -35,7 +35,7 @@ Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-d
    1. Under "Maximum price" you should indicate the maximum price you are willing to pay, per hour, to have Amazon EC2 launch a worker with the settings you are specifying. It is simplest to choose "No maximum price". You will be paying the spot price which is typically less than 40% of the on-demand price. You will never pay more than the on-demand price.
    1. Under "Request type" select "Persistent" so that when your spot instance is interrupted (because your maximum price falls below the spot price or because AWS needs the capacity) your spot instance will be re-launched when it can be run again.
    1. Under "Interruption behavior" select "Stop". 
-   1. Scroll down to the text box under "User data - optional " and copy-paste the script below. Remember that you should replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc., matter. The script updates the software and installs the essential tools, including fishtest. Furthermore, it optionally disables hyperthreading.
+   1. Scroll down to the text box under "User data - optional " and copy-paste the script below. Remember that you should replace USERNAME and PASSWORD (at the start of the script) with your fishtest username and password. Note that spaces, line breaks, etc., matter. The script updates the software and installs the essential tools, including fishtest.
    1. Click the orange **Launch Instance** box all the way at the bottom. Wait 2-3 minutes and then check on the status of your instance.
 
 
@@ -53,6 +53,7 @@ username="USERNAME"
 password="PASSWORD"
 
 # Partition the available cores into independent fishtest workers.
+# E.g. core_partition="18 18" (do not delete the quotes).
 # The sum of the parts should be at most the number of physical cores
 # when hyper threading is disabled (see below). Otherwise it
 # should be at most the number of virtual cores.
@@ -62,7 +63,7 @@ password="PASSWORD"
 # for the first batch of games (the time control is adjusted according to
 # the CPU load).
 
-core_partition="18 18"  # suitable for the c4.8xlarge instance
+core_partition="10000"   # one worker using all available cores  
 
 # If you run multiple instances, change this into a different
 # uuid_prefix for each one (e.g. ec2awrk, ec2bwrk, ...). For a single
@@ -71,8 +72,8 @@ core_partition="18 18"  # suitable for the c4.8xlarge instance
 
 uuid_prefix=ec2wrk  # note: the worker number will be appended to this
 
-# The default is to enable hyper-threading. If there are time losses
-# or crashes then you should disable it.
+# If there are time losses or crashes then you should disable it
+# hyper-threading
 
 disable_ht=0 # 1 to disable hyper-threading
 
@@ -262,10 +263,10 @@ reboot
 </details>
 
 ## Manage your instance
-   1. See http://tests.stockfishchess.org/tests . Within a few minutes of your spot instance starting, your username should appear in the list of Active machines with a sequence of workers corresponding to the choice of the core partition in the script, provided there are pending/running tests. The flag will depend on the region you selected in AWS EC2. If your instance does not appear after a couple of minutes, termination might be in order.
-   1. The instance will be stopped if no tests are available, or if fishtest is down. In that case you will have to restart it manually.
-   1. To manually stop a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances. You can right click the instance and select instance state / stop.
-   1. Note that spot instances can be stopped by AWS at anytime.
+   1. See http://tests.stockfishchess.org/tests . A few minutes after creating your instance the workers you have configured should appear in the list of machines (assuming there are pending/running tests). The flag will depend on the region you selected in AWS EC2. If your instance does not appear, cancel the spot request and debug.
+   1. The instance will be stopped (after 5 minutes or so) if no tests are available, or if fishtest is down. In that case you will have to restart it manually.
+   1. To manually stop a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances and perform the required action.
+   1. Note that spot instances can be temporarily stopped by AWS at any time.
    1. To get an overview of your EC2 usage and costs, go to the AWS dashboard / Billing and Cost Management
 
 ## Terminating Instances and Cancelling Spot Requests
