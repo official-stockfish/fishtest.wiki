@@ -66,11 +66,11 @@ password="PASSWORD"
 core_partition="10000"   # one worker using all available cores  
 
 # If you run multiple instances, change this into a different
-# uuid_prefix for each one (e.g. ec2awrk, ec2bwrk, ...). For a single
+# uuid_prefix for each one (e.g. ec2a, ec2b, ...). For a single
 # instance you can leave this at the default.
 # Currently the uuid_prefix can be at most 8 alpha-numeric characters
 
-uuid_prefix=ec2wrk  # note: the worker number will be appended to this
+uuid_prefix=ec2a  # note: the worker number will be appended to this
 
 # If there are time losses or crashes then you should disable
 # hyper-threading. Note that this reduces the amount of available cores.
