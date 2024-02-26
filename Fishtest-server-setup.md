@@ -228,7 +228,6 @@ server {
 
         proxy_pass http://\$backends;
     }
-    }
 }
 EOF
 
