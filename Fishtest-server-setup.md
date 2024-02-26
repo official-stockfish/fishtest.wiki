@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 240226
+# 230226
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -217,16 +217,17 @@ server {
 
         client_max_body_size        120m;
         client_body_buffer_size     128k;
-        client_body_timeout         300s;
-        proxy_connect_timeout       60s;
-        proxy_send_timeout          90s;
-        proxy_read_timeout          300s;
-        proxy_buffering             off;
-        proxy_temp_file_write_size  64k;
+        proxy_connect_timeout       5s;
+        proxy_send_timeout          30s;
+        proxy_read_timeout          30s;
+        proxy_max_temp_file_size    0;
         proxy_redirect              off;
         proxy_http_version          1.1;
 
+        gunzip on;
+
         proxy_pass http://\$backends;
+    }
     }
 }
 EOF
@@ -266,7 +267,7 @@ EOF
 # consider to install a newer GCC (https://stackoverflow.com/questions/67298443/when-gcc-11-will-appear-in-ubuntu-repositories)
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.11.7"
+python_ver="3.11.8"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
 EOF
