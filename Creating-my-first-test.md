@@ -119,8 +119,8 @@ Where:
     ```
 The Fishtest page for a new SPSA test requires for each parameter:
 * The starting value of `parameter_value`
-* The clipping `min` value of `parameter_value` and `parameter_value - ck`
-* The clipping `max` value of `parameter_value` and `parameter_value + ck`
+* The clipping `min` value, applied on `parameter_value` and `parameter_value - ck`
+* The clipping `max` value, applied on `parameter_value` and `parameter_value + ck`
 * The final value of `ck` (i.e. when `k = total_games / 2 - 1`)
 * The final value of `rk` (i.e. when `k = total_games / 2 - 1`)
 
