@@ -124,9 +124,6 @@ The Fishtest page for a new SPSA test requires for each parameter:
 * The final value of `ck` (i.e. when `k = total_games / 2 - 1`)
 * The final value of `rk` (i.e. when `k = total_games / 2 - 1`)
 
-The clipping `min` and `max` must create the largest possible range of values in which the parameter makes sense. Setting that range too small could trigger an unnecessary clipping, reducing the Elo sensitivity during the mini match.
-Instead, Set a smaller `rk` value to limit the evolution range for a parameter.
-
 The `min` and `max` clipping values should establish the broadest feasible range within which the parameter is meaningful. If this range is set too narrowly, it could lead to unwarranted clipping, thereby diminishing the sensitivity of Elo during the mini match.
 To confine the evolution range for a parameter, simply set a smaller `rk` value.
 
