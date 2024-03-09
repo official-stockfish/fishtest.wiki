@@ -146,6 +146,19 @@ To confine the evolution range for a parameter, simply set a smaller `rk` value.
 
     The type of the variables must be one of `int`, `Score`, or `Value`. They can be arrays of arbitrary dimensions. Note that the variables will only be allowed to vary in the range[0, 2*v], where v is the initial value. See also point 6.
 
+    Note that the c value must be above 1. For example if we have the following:
+    ```c++
+    int bonus1 = 1; int bonus2 = 2;
+    int totalBonus = bonus1 + bonus2;
+    ```
+    We can instead multiple up the values to be used in the tuner:
+    ```c++
+    int bonus1 = 10; int bonus2 = 20;
+    int totalBonus = (bonus1 + bonus2) / 10;
+    TUNE(bonus1, bonus2);
+    ```
+    In this case, we have multiplied up the values by 10x and can now use a c value of 5.
+
     You can have multiple invocations of `TUNE` in different places. For example, the code below is equivalent to the one above:
     ```c++
     TUNE(myKing);
