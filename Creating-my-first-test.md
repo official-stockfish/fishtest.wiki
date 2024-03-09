@@ -149,12 +149,12 @@ To confine the evolution range for a parameter, simply set a smaller `rk` value.
     Note that the c value must be above 1. For example if we have the following:
     ```c++
     int bonus1 = 1; int bonus2 = 2;
-    int totalBonus = bonus1 + bonus2;
+    int totalBonus = bonus1 * term1 + bonus2 * term2;
     ```
     We can instead multiple up the values to be used in the tuner:
     ```c++
     int bonus1 = 10; int bonus2 = 20;
-    int totalBonus = (bonus1 + bonus2) / 10;
+    int totalBonus = (bonus1 * term1 + bonus2 * term2) / 10;
     TUNE(bonus1, bonus2);
     ```
     In this case, we have multiplied up the values by 10x and can now use a c value of 5.
