@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 240226
+# 240401
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -85,8 +85,7 @@ user_name='fishtest'
 user_pwd='<your_password>'
 # try to find the ip address
 server_name=$(hostname --all-ip-addresses)
-server_name="${server_name#"${server_name%%[![:space:]]*}"}"
-server_name="${server_name%"${server_name##*[![:space:]]}"}"
+server_name=$(echo $server_name)
 # use a fully qualified domain names (http/https)
 # server_name='<fully_qualified_domain_name>'
 
@@ -191,10 +190,6 @@ server {
 
     server_name ${server_name};
 
-    location = / {
-        return 301 http://\$host/tests;
-    }
-
     location ~ ^/(css/|html/|img/|js/|favicon.ico\$|robots.txt\$) {
         root        ${user_home}/fishtest/server/fishtest/static;
         expires     1y;
@@ -209,6 +204,7 @@ server {
     }
 
     location / {
+        rewrite ^/$ /tests permanent;
         proxy_set_header Connection "";
         proxy_set_header X-Forwarded-Proto  \$scheme;
         proxy_set_header X-Forwarded-For    \$proxy_add_x_forwarded_for;
@@ -266,7 +262,7 @@ EOF
 # consider to install a newer GCC (https://stackoverflow.com/questions/67298443/when-gcc-11-will-appear-in-ubuntu-repositories)
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
 sudo -i -u ${user_name} << 'EOF'
-python_ver="3.11.8"
+python_ver="3.12.2"
 pyenv install ${python_ver}
 pyenv global ${python_ver}
 EOF
@@ -281,9 +277,9 @@ apt install -y mongodb-org
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 1.75
+#      cacheSizeGB: 2.25
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 1.75/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.25/' /etc/mongod.conf
 # set the memory decommit
 sed -i '/^## Enterprise-Only Options:/i\setParameter:\n  tcmallocAggressiveMemoryDecommit: 1\n' /etc/mongod.conf
 # setup logrotate for mongodb
