@@ -415,7 +415,7 @@ sudo -i -u ${user_name} << 'EOF'
 mkdir -p ${HOME}/net-server/nn
 python3 -m venv ${NSVENV}
 ${NSVENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
-${NSVENV}/bin/python3 -m pip install --upgrade fastapi uvicorn[standard] gunicorn python-multipart
+${NSVENV}/bin/python3 -m pip install --upgrade fastapi gunicorn orjson python-multipart uvicorn[standard]
 
 cat << EOF0 > ${HOME}/net-server/net_server.py
 import gzip
