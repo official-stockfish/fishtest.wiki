@@ -60,12 +60,12 @@ If you have already installed MSYS2 in another folder, please uninstall it: the 
 ## Windows 7 instructions
 
 Update Windows 7 with the latest Service Pack.
-MSYS2 must be manually installed as Chocolatey installation on Windows 7 is not simple to automate.
+MSYS2 must be manually installed and updated.
 
 ### Installation instructions
  1. Download and unzip the [winget - fishtest worker setup archive](https://github.com/ppigazzini/fishtest-worker-setup/archive/refs/heads/winget.zip)
  2. Download and start the [one-click installer for MSYS2](https://www.msys2.org/)
- 3. Double click on `04_update_msys2.cmd` to update the core packages.
+ 3. Double click on `04_update_msys2.cmd` to update the MSYS2 core packages
  4. Double click on `02_install_worker.cmd`. You will be prompted to provide your fishtest username, your fishtest password, the number of CPU cores to contribute
  5. Navigate to your newly created "worker" folder and double click on `fishtest.cmd` to start the fishtest worker. You can move the "worker" folder to your preferred destination, you can rename the folder e.g. "worker_3_cores" and redo point 3 to setup a new worker with a different number of CPU cores
  6. from time to time (suggested monthly) update the MSYS2 packages:
