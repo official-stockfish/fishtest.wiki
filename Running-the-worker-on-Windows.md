@@ -63,16 +63,16 @@ Update Windows 7 with the latest Service Pack.
 MSYS2 must be manually installed and updated.
 
 ### Installation instructions
- 1. Download and unzip the [winget - fishtest worker setup archive](https://github.com/ppigazzini/fishtest-worker-setup/archive/refs/heads/winget.zip)
- 2. Download and start the [one-click installer for MSYS2](https://www.msys2.org/)
- 3. Double click on `04_update_msys2.cmd` to update the MSYS2 core packages
- 4. Double click on `02_install_worker.cmd`. You will be prompted to provide your fishtest username, your fishtest password, the number of CPU cores to contribute
- 5. Navigate to your newly created "worker" folder and double click on `fishtest.cmd` to start the fishtest worker. You can move the "worker" folder to your preferred destination, you can rename the folder e.g. "worker_3_cores" and redo point 3 to setup a new worker with a different number of CPU cores
- 6. from time to time (suggested monthly) update the MSYS2 packages:
-    1. Download the up to date [winget - fishtest worker setup archive](https://github.com/ppigazzini/fishtest-worker-setup/archive/refs/heads/winget.zip)
-    2. Stop the worker
-    3. Double click on `04_update_msys2.cmd`. This requires a couple of minutes in a system updated regularly. Execute the script twice: the first run updates the core packages, the second one the applications packages.
-    4. Start the worker
+ 1. Download and unzip the [choco - fishtest worker setup archive](https://github.com/ppigazzini/fishtest-worker-setup/archive/master.zip)
+ 2. Download and start the [one-click installer for MSYS2](https://www.msys2.org/), change the installation folder to `C:\tools\msys64`
+ 3. Double click on `02_install_worker.cmd`. You will be prompted to provide your fishtest username, your fishtest password, the number of CPU cores to contribute
+ 4. Navigate to your newly created "worker" folder and double click on `fishtest.cmd` to start the fishtest worker. You can move the "worker" folder to your preferred destination, you can rename the folder e.g. "worker_3_cores" and redo point 3 to setup a new worker with a different number of CPU cores
+ 5. from time to time (suggested monthly) update the MSYS2 packages:
+    1. Stop the worker
+    2. Double click on `C:\tools\msys64\mingw64.exe`
+    3. Execute the command `pacman -Syuu --noconfirm`
+    4. if asked to restart MSYS2 system: close the mingw64 window and repeat the previous 2 steps
+    5. Start the worker
 
 ### Uninstall the worker and MSYS2
 1. Delete the `worker` folder
