@@ -37,7 +37,7 @@
 
 ### [Advanced Topics](Advanced-topics)
 
-### [Build Cutechess](Build-cutechess-with-Qt5-static)
+### [Build Cutechess](Static-builds-of-cutechess-cli)
 
 ### [[Fishtest Mathematics]]
 
