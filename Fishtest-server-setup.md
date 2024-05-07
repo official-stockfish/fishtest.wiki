@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 240401
+# 240507
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -176,10 +176,9 @@ map \$uri \$backends {
     /upload_net/                              backend_8000;
     /tests                                    backend_6544;
     ~^/api/(actions|active_runs|calc_elo)     backend_6545;
-    ~^/api/(nn|pgn|run_pgns)/                 backend_6545;
-    ~^/tests/(finished|machines|tasks/|user)  backend_6545;
+    ~^/api/(nn/|pgn/|run_pgns/|upload_pgn)    backend_6545;
+    ~^/tests/(finished|machines|user)         backend_6545;
     ~^/(actions/|contributors)                backend_6545;
-    ~^/tests/view/                            backend_6543;
     ~^/(api|tests)/                           backend_6543;
     default                                   backend_6544;
 }
