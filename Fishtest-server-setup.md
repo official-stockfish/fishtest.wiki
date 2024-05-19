@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 240507
+# 240519
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -203,7 +203,8 @@ server {
     }
 
     location / {
-        rewrite ^/$ /tests permanent;
+        rewrite ^/$       /tests permanent;
+        rewrite ^/tests/$ /tests permanent;
         proxy_set_header Connection "";
         proxy_set_header X-Forwarded-Proto  \$scheme;
         proxy_set_header X-Forwarded-For    \$proxy_add_x_forwarded_for;
