@@ -418,4 +418,9 @@ The section advanced options in the test creation page contain options that shou
 * **Custom book**: Use a custom opening book for tests.
 * **Disable adjudication**: Disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
 
+## Useful Resources
+
+* [Zugzwang Test Suite](https://github.com/official-stockfish/Stockfish/files/1558563/Zugzwang-Allgeuer.zip) must be used on patches that affect verification search.
+* [More Bench Positions](https://gist.github.com/AndrovT/7eae6918eb50764227e2bafe7938953c)
+
 [discord]: https://discord.gg/GWDRS3kU6R
