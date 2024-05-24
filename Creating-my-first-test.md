@@ -303,8 +303,8 @@ For the most part, **follow the same procedures as for a [standard test](#standa
 
 If you think that your patch will perform better in very long time controls than in shorter ones you might be able to test it at longer time controls than our standard LTC.
 
-* Time control: 180s + 1.8s. Threads: 1.
-* Time control: 60s + 0.6s. Threads: 8.
+* Time control: 180s + 1.8s, Threads: 1.
+* Time control: 60s + 0.6s, Threads: 8 or 70s + 0.7s, Threads: 7. Depending on the availability of 8-thread workers.
 
 ### Unions
 
