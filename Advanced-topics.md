@@ -59,3 +59,17 @@ update-alternatives --config clang
 # sudo apt purge -y clang-$LLVM_VERSION lldb-$LLVM_VERSION lld-$LLVM_VERSION clangd-$LLVM_VERSION && sudo apt autoremove -y
 ```
 </details>
+
+# Install a pull request
+The following script fetches and checks out a pull request
+<details><summary>Click to view</summary>
+
+```sh
+#!/bin/sh
+BRANCH_NAME=PR$1
+git checkout master
+git branch $BRANCH_NAME -D
+git fetch origin pull/$1/head:$BRANCH_NAME
+git checkout $BRANCH_NAME
+```
+</details>
