@@ -61,7 +61,7 @@ update-alternatives --config clang
 </details>
 
 # Install a pull request
-The script below fetches and checks out a pull request. Assuming the script is named `pull.sh` and is the current directory, it is used as
+The script below fetches and checks out a pull request. Assuming the script is named `pull.sh` and is in the current directory, it is used as
 ```sh
 ./pull.sh PULL_ID
 ```
