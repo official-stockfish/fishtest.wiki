@@ -131,6 +131,7 @@ To confine the evolution range for a parameter, simply set a smaller `rk` value.
 
 1. In the terminal, browse to the Stockfish folder
 1. Create a branch for your work `git checkout -b my_tuning_branch`
+1. Make the definition of the variables to the global scope of the Stockfish namespace.
 1. Remove `const` qualifiers from the variables in the source code that you want to tune.
 1. Flag the variables you want to tune with the `TUNE` macro. For example, if you have:
     ```c++
