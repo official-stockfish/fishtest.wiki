@@ -135,6 +135,8 @@ To confine the evolution range for a parameter, simply set a smaller `rk` value.
 1. Remove `const` qualifiers from the variables in the source code that you want to tune.
 1. Flag the variables you want to tune with the `TUNE` macro. For example, if you have:
     ```c++
+    namespace Stockfish {
+
     int myKing = 10, myQueen = 20;
     Score myBonus = S(5, 15);
     Value myValue[][2] = { { V(100), V(20) }, { V(7), V(78) } };
