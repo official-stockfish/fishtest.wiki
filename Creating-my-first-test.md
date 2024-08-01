@@ -206,7 +206,7 @@ To confine the evolution range for a parameter, simply set a smaller `rk` value.
 
     _Note: you can also change the range of each parameter manually as you input them to Fishtest, as will be shown below. However, that range must be within the allowed range for the parameter (so reduced from what stockfish prints out)._
 
-1. After you are done specifying what you want to tune and how, compile the source by running `make build ARCH=x86-64-modern` (run `make help` to learn more about compiling).
+1. After you are done specifying what you want to tune and how, [compile the source](https://github.com/official-stockfish/Stockfish/wiki/Compiling-from-source).
 1. Run the following command `./stockfish`. You will notice a comma-separated list printed. Copy that list somewhere.
 1. Get the branch signature from `./stockfish bench`, which will look like `Nodes searched  : 4190940`. Here, 4190940 is the signature.
 1. Commit your changes locally by running the command `git commit -am "My commit message"`
