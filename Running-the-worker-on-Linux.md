@@ -211,7 +211,7 @@ python3 fishtest-master/worker/worker.py
 EOF
 fi
 ```
-And use that to launch the worker.
+And use that to launch the worker with `bash fishtest.sh <n_cores> <username> <password>`
 
 
 ## Running the worker on Alpine Linux
