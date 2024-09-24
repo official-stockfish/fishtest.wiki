@@ -41,4 +41,4 @@
 
 ### [[Fishtest Mathematics]]
 
-### [PGN Files](PGN-files-of-games-played-on-fishtest)
+### [PGN Files](PGN-Files)
