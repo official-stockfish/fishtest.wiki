@@ -70,7 +70,8 @@ echo "Done."
 
 # Create your test
 
-For instructions on **how to create your test in Fishtest** go to [run your test](#run-your-test).
+> [!TIP]
+> For instructions on **how to create your test in Fishtest** go to [run your test](#run-your-test).
 
 ## Standard tests
 
@@ -216,7 +217,8 @@ You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/
 
 # Run your test
 
-_Note: Do not run too many tests at the same time. Having too many active tests running [will reduce their internal throughtput](https://github.com/official-stockfish/fishtest/pull/1747) (ITP) significantly._
+> [!WARNING]
+> Do not run too many tests at the same time. Having too many active tests running [will reduce their internal throughtput](https://github.com/official-stockfish/fishtest/pull/1747) (ITP) significantly.
 
 ## Standard tests
 
@@ -243,14 +245,16 @@ _Note: Do not run too many tests at the same time. Having too many active tests 
 
 1. **A good tune run exhibits a significant change in the tuned values while minimizing random change.** As a general rule, tuning many values at once (like a PSQT table) generates random change; while values that are only rarely used to score a position can have a hard time moving at all. Tweaking the ck value often helps to get a better result, with a higher ck forcing value change and a lower one reducing random change.
 
-    _Note: If you use the default range with an initial value of 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0, and empty intervals are not tuned._
-
 1. Make sure your test repo is correct (e.g., https://github.com/yourname/Stockfish)
 1. Fill in the info describing your change
 1. Click "Submit test".
 1. If after a few thousand games the values are barely changing at all, the tuning run is useless and should be stopped. This usually happens when the ck value is too low for the parameter changes to influence the tuning result more than random noise.
 
-    _Note: Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm._
+> [!NOTE]
+> If you use the default range with an initial value of 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0, and empty intervals are not tuned.
+
+> [!CAUTION]
+> Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm.
 
 # Testing methodology
 
@@ -354,7 +358,8 @@ This command will run the bench 5 times, counting instructions and cycles and av
       4,331400608 seconds time elapsed                               ( +-  0,11% )
 ```
 
-Note the very small error, in case you get a sensibly bigger one, please run the test twice. If you run Linux behind a VM, like VMWare, you have to enable performance counters in virtual machine settings.
+> [!IMPORTANT]
+> Note the very small error, in case you get a sensibly bigger one, please run the test twice. If you run Linux behind a VM, like VMWare, you have to enable performance counters in virtual machine settings.
 
 If the code is a trivial change, send us a pull request. Speedups need to be further verified, for at least 2 reasons:
 
