@@ -253,8 +253,8 @@ You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/
 > [!NOTE]
 > If you use the default range with an initial value of 0, the parameter will not be tuned since 2 * 0 and 0 / 2 are both 0, and empty intervals are not tuned.
 
-> [!CAUTION]
-> Do not modify the number of games in an SPSA test while it's running. This breaks the algorithm.
+> [!NOTE]
+> You cannot modify the number of games for SPSA tests, SPSA hyperparams are based off the initial number of games.
 
 # Testing methodology
 
