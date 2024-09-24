@@ -1,3 +1,5 @@
+# PGN files of games played on fishtest
+
 Since 26-05-2018 the fishtest server stores the PGN files of played games, but only for a limited time: a few days for STC tests and a bit longer for LTC tests.
 
 PGN files can be downloaded from each individual test page by clicking on the link under the `Idx` column for each games task assigned at the workers.  
