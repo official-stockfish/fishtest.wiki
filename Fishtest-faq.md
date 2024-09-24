@@ -103,14 +103,58 @@ In this case, commits `A` and `A'` contain identical code, but in separate commi
 # How to disable NUMA?
 
 > [!IMPORTANT]
-> Note for **patch authors**: it is necessary, when testing **patches with more than 8 threads**, to **disable "thread binding" in thread.cpp**. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores, due to the parallelization of our test scripts for fishtest. This would bias the statistical value of the test.
+> Note for **patch authors**: it is necessary, when testing **patches with more than 8 threads**, to **disable "thread binding" in engine.cpp**. Not doing so would have a negative effect on multi NUMA node (more than one physical CPU) Windows contributors machines with more than 8 cores, due to the parallelization of our test scripts for fishtest. This would bias the statistical value of the test.
 
-The lines to comment out in thread.cpp are the following:
-```C++
-if (Options["Threads"] > 8)
-    WinProcGroup::bindThisThread(idx);
+Diff:
+```diff
+
+diff --git a/src/engine.cpp b/src/engine.cpp
+index 81bb260b..bf3ebc12 100644
+--- a/src/engine.cpp
++++ b/src/engine.cpp
+@@ -184,23 +184,23 @@ void Engine::set_position(const std::string& fen, const std::vector<std::string>
+ // modifiers
+
+ void Engine::set_numa_config_from_option(const std::string& o) {
+-    if (o == "auto" || o == "system")
+-    {
+-        numaContext.set_numa_config(NumaConfig::from_system());
+-    }
+-    else if (o == "hardware")
+-    {
+-        // Don't respect affinity set in the system.
+-        numaContext.set_numa_config(NumaConfig::from_system(false));
+-    }
+-    else if (o == "none")
+-    {
+-        numaContext.set_numa_config(NumaConfig{});
+-    }
+-    else
+-    {
+-        numaContext.set_numa_config(NumaConfig::from_string(o));
+-    }
++    // if (o == "auto" || o == "system")
++    // {
++    //     numaContext.set_numa_config(NumaConfig::from_system());
++    // }
++    // else if (o == "hardware")
++    // {
++    //     // Don't respect affinity set in the system.
++    //     numaContext.set_numa_config(NumaConfig::from_system(false));
++    // }
++    // else if (o == "none")
++    // {
++    numaContext.set_numa_config(NumaConfig{}); // <-------------
++    // }
++    // else
++    // {
++    //     numaContext.set_numa_config(NumaConfig::from_string(o));
++    // }
+
+     // Force reallocation of threads in case affinities need to change.
+     resize_threads();
+
 ```
-See for instance https://github.com/WOnder93/Stockfish/commit/97c95b7cf63ff9211544195f7621091ffbcbb459
 
 # Why is the regression test bad?
 
