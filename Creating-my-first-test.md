@@ -6,7 +6,7 @@
 1. **Never submit** a test that is **a bundle of multiple ideas**. Submit each idea individually as its own test.
 1. **Participate in the [Stockfish Discord server][discord]**. This is the place to communicate with moderators and other developers.
 
-# Requirements
+## Requirements
 
 To write patches for Stockfish and test them in the framework, you will need:
 * A recent **C++ compiler**
@@ -14,11 +14,11 @@ To write patches for Stockfish and test them in the framework, you will need:
 * A **GitHub account**
 * A **git client** on your computer (we recommend GitHub Desktop, for its simplicity)
 
-# Initial setup
+## Initial setup
 
 Create a fork of the official Stockfish repository at https://github.com/official-stockfish/Stockfish and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
 
-# Synchronize your master branch with the official master branch
+## Synchronize your master branch with the official master branch
 
 Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the official Stockfish master branch. You can use the following script to ensure this (this script should be used each time the official master branch changes). Save the script in a file named "sync-with-official.sh", then type the following command in a terminal: `sh sync-with-official.sh`
 
@@ -68,12 +68,12 @@ echo "Done."
 ```
 </details>
 
-# Create your test
+## Create your test
 
 > [!TIP]
 > For instructions on **how to create your test in Fishtest** go to [run your test](#run-your-test).
 
-## Standard tests
+### Standard tests
 
 1. In terminal, **browse** to the Stockfish folder
 1. **Create a branch** for your work `git checkout -b my_branch`
@@ -83,7 +83,7 @@ echo "Done."
 1. **Commit** your changes locally with `git commit -am "My commit message"`
 1. **Push** your branch to Github: `git push origin my_branch`
 
-## NNUE net tests
+### NNUE net tests
 
 To test new nets, first, upload these nets to [Fishtest](https://tests.stockfishchess.org/upload) (account needed).
 By uploading you license your network under a [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) license.
@@ -97,9 +97,9 @@ On a Stockfish git branch, change the default value of `EvalFileDefaultName` (se
 
 Elo measurements will be done as part of the usual progression/regression tests, which will probably be more frequent.
 
-## Tuning with SPSA
+### Tuning with SPSA
 
-### SPSA algorithm in Fishtest
+#### SPSA algorithm in Fishtest
 
 The simultaneous perturbation stochastic approximation ([SPSA](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation)) algorithm implementation in Fishtest can be (extremely) simplified in a loop based on these two steps:
  * **Evaluation step**: play a mini match using 2 different values of the parameter to be optimized:
@@ -128,7 +128,7 @@ The Fishtest page for a new SPSA test requires for each parameter:
 The `min` and `max` clipping values should establish the broadest feasible range within which the parameter is meaningful. If this range is set too narrowly, it could lead to unwarranted clipping, thereby diminishing the sensitivity of Elo during the mini match.
 To confine the evolution range for a parameter, simply set a smaller `rk` value.
 
-### Prepare the code for SPSA
+#### Prepare the code for SPSA
 
 1. In the terminal, browse to the Stockfish folder
 1. Create a branch for your work `git checkout -b my_tuning_branch`
@@ -215,12 +215,12 @@ To confine the evolution range for a parameter, simply set a smaller `rk` value.
 
 You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/official-stockfish/fishtest/issues/535).
 
-# Run your test
+## Run your test
 
 > [!WARNING]
 > Do not run too many tests at the same time. Having too many active tests running [will reduce their internal throughtput](https://github.com/official-stockfish/fishtest/pull/1747) (ITP) significantly.
 
-## Standard tests
+### Standard tests
 
 **Please follow our [testing methodology](#testing-methodology)** unless you have a good reason to do it differently.
 
@@ -233,7 +233,7 @@ You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/
 
     <img src="https://user-images.githubusercontent.com/63931154/220879106-e0de31c2-1ddf-4ef4-a45d-bbc85935bac8.png" width="400">
 
-## SPSA tests
+### SPSA tests
 
 1. Go to https://tests.stockfishchess.org/tests/run
 1. Nodestime allows SF to use a budgeted node count management, removing noise introduced by inconsistent hardware speed. If the value you're tuning is not susceptible to change significantly the nps, change `Test options` to read `Hash=128 nodestime=600`. With `nodestime` set to 600 the workers should be able to search at least 600 nodes per milliseconds (that is 0.6 Mnps) per thread which is above the fishtest minimum (540 nodes per millisecond per thread) for a node to be considered too slow. 
@@ -256,7 +256,7 @@ You can read more about SPSA in Fishtest at the [Issue #535](https://github.com/
 > [!NOTE]
 > You cannot modify the number of games for SPSA tests, SPSA hyperparams are based off the initial number of games.
 
-# Testing methodology
+## Testing methodology
 
 <details>
 <summary>Definitions</summary>
@@ -276,9 +276,9 @@ The following recommendations to choose the right parameters can be best underst
 
 There are single-threaded tests (e.g., STC, LTC) and multi-threaded (symmetric multiprocessing, "SMP") tests (e.g., STC SMP, LTC SMP) that run exactly on 8 threads. SMP testing is performed monthly as part of [regression testing](https://github.com/official-stockfish/Stockfish/wiki/Regression-Tests) or pre-release testing of Stockfish.
 
-## Functional changes
+### Functional changes
 
-### Standard
+#### Standard
 
 We use these for almost all our tests. It's our workhorse, designed to commit only robust patches that almost surely work. Our goal is to reduce to the minimum possibility of regression and to avoid adding unnecessary complexity.
 
@@ -296,7 +296,7 @@ We use these for almost all our tests. It's our workhorse, designed to commit on
 
 1. If your LTC test passes, congratulations! [**Create a pull request**](#im-ready-for-my-pull-request) against the official-stockfish repository, so your changes can be reviewed. Please remember that it is not guaranteed to be committed.
 
-### Simplifications
+#### Simplifications
 
 These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish's strength.
 
@@ -306,29 +306,29 @@ For the most part, **follow the same procedures as for a [standard test](#standa
 
 <img src="https://github.com/official-stockfish/fishtest/assets/63931154/207476b6-658c-4460-9b52-b9aeca2b519b" width="400">
 
-### Scalers
+#### Scalers
 
 If you think that your patch will perform better in very long time controls than in shorter ones you might be able to test it at longer time controls than our standard LTC.
 
 * Time control: 180s + 1.8s, Threads: 1.
 * Time control: 60s + 0.6s, Threads: 8 or 70s + 0.7s, Threads: 7. Depending on the availability of 8-thread workers.
 
-### Unions
+#### Unions
 
 Among parameter tweaks, a special sub-case is the so-called **union patch** or **combo patch**, which is a bundling of patches that failed SPRT but with positive or near positive scores. Sometimes retesting the union as a whole passes SPRT. Due to the nature of the approach and because each patch failed already, a union has some constraints:
 
 * Maximum 2 patches per union.
 * Each patch shall be trivial, like a parameter tweak. Patches that add/remove a concept/idea/feature shall pass individually.
 
-## Non-functional changes
+### Non-functional changes
 
 If your patch is a non-functional change, you might still need to run it through Fishtest, but there are exceptions:
 
-### Cleanups
+#### Cleanups
 
 Usually, there is an open PR to collect small cleanups. They are trivial, don't change the bench, and are generally non-controversial. This might be typos, variable names, dead code, and similar.
 
-### Refactoring and non-functional simplifications
+#### Refactoring and non-functional simplifications
 
 Code refactoring and non-functional simplifications are a very wide family of patches and, by their nature, more subjective than other kinds of patches. So also the acceptance guidelines rely more on maintainer knowledge, experience, and sensibility.
 
@@ -339,7 +339,7 @@ Anything not fitting the above small cleanup category should typically be tested
 
 These kinds of patches, although very important for long-term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgment by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo-winning idea.
 
-### Speedups
+#### Speedups
 
 Test it on your machine by running `./stockfish bench`. It is recommended to run it several times and compute a mean and stdev to see if the improvement is statistically significant. For Linux/Windows you can use [psybench](https://github.com/hazzl/pyshbench), for Windows you can use the specialized tools [FishBench](https://github.com/zardav/FishBench/releases/latest) and [BuildTester](http://software.farseer.org/), both excellent.
 
@@ -368,7 +368,7 @@ If the code is a trivial change, send us a pull request. Speedups need to be fur
 
 To be considered for inclusion, the speedup should be around 0.5%. If the patch is more complex, then the patch will go under normal STC+LTC Fishtest tests. This will require about 0.25% speedup at STC and about 0.7% speedup at LTC for a 50% passing chance. 1% speedups pass with an 85% chance. The rationale is that a speed-up is totally comparable to a normal patch: it adds complexity with the aim to improve Elo, so it makes sense to test under the same conditions. Some data and discussion in the following issue: https://github.com/official-stockfish/Stockfish/issues/2593
 
-# I'm ready for my pull request!
+## I'm ready for my pull request!
 
 Once you are ready, once the tests with your nice idea have passed and/or you have enough speed data to support your improvements, congratulations: you can now open a pull request against the master branch of official-stockfish.
 
@@ -418,7 +418,7 @@ No functional change
 ```
 You can find more examples in the [commit history](https://github.com/official-stockfish/Stockfish/commits/master).
 
-## Advanced options
+### Advanced options
 
 The section advanced options in the test creation page contain options that should be toggled on/off only by advanced users. Currently, the advanced options are:
 * **Auto-purge**: Toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manners.
@@ -426,7 +426,7 @@ The section advanced options in the test creation page contain options that shou
 * **Custom book**: Use a custom opening book for tests.
 * **Disable adjudication**: Disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
 
-## Useful Resources
+### Useful Resources
 
 * [Zugzwang Test Suite](https://github.com/official-stockfish/Stockfish/files/1558563/Zugzwang-Allgeuer.zip) must be used on patches that affect verification search.
 * [More Bench Positions](https://gist.github.com/AndrovT/7eae6918eb50764227e2bafe7938953c)
