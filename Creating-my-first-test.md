@@ -1,4 +1,4 @@
-# Contributor Guidelines
+## Contributor Guidelines
 
 1. Always **be polite**, respectful, and kind: https://css-tricks.com/open-source-etiquette-guidebook/
 1. Keep your final change as **small and neat** as possible: https://tirania.org/blog/archive/2010/Dec-31.html
