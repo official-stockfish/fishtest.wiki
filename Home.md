@@ -8,8 +8,8 @@ for testing the chess engine [Stockfish](https://github.com/official-stockfish/S
 Developers submit patches with new ideas and improvements, and CPU contributors install the fishtest worker on their computers to play some chess games in the background to help the developers test their patches.
 
 ### The worker
-- Automatically connects to the server to download a chess opening book, the [cutechess-cli](https://cutechess.com) chess game manager, and the chess engine sources (both for the current Stockfish and for the patch with the new idea). The sources will be compiled according to the platform of the worker.
-- Starts a batch of games using cutechess-cli.
+- Automatically connects to the server to download a chess opening book, the [fastchess](https://github.com/Disservin/fastchess) chess game manager, and the chess engine sources (both for the current Stockfish and for the patch with the new idea). The sources will be compiled according to the platform of the worker.
+- Starts a batch of games using fastchess.
 - Uploads the results of the games to the server.
 
 ### The server
@@ -27,7 +27,6 @@ Or you could contribute to improve the server itself ([Fishtest](https://github.
 * [[Creating my first test]]
 * [[Advanced topics]]
 * [[Fishtest server setup]]
-* [Static Builds of Cutechess‐Cli](Static-Builds-of-Cutechess‐Cli)
 
 Even if you do not know how to program yet, you can help the Stockfish developers to improve the chess engine by installing the Fishtest worker and letting it play some games on your PC. Simply follow these instructions:
 
