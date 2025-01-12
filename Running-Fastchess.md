@@ -1,14 +1,14 @@
 Fishtest uses [fastchess](https://github.com/Disservin/fastchess), a command-line interface for managing chess games.
 
 ### Supported Platforms
-| Operating System | CPU | Workflow |
-| --- | --- | --- |
-| Linux | x86_64, x86_32 | linux |
-| Linux | aarch64, armv7 | arm |
-| macOS | x86_64, arm64 | macos |
-| Windows: WSL | x86_64 | linux |
-| Windows: MSYS2, Cygwin | x86_64, x86_32 | windows |
-| Windows | x86_64, x86_32 | windows |
+| Operating System | CPU |
+| --- | --- |
+| Linux | x86_64, x86_32 |
+| Linux | aarch64, armv7 |
+| macOS | x86_64, arm64 |
+| Windows: WSL | x86_64 |
+| Windows: MSYS2, Cygwin | x86_64, x86_32 |
+| Windows | x86_64, x86_32 |
 
 To run `fastchess` in a way equivalent to fishtest use (linux example below):
 
