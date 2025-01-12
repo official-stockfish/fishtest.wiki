@@ -86,11 +86,9 @@ python3 worker.py a a --only_config --no_validation
 
 ## Worker limitations for systems with a large number of cores
 
-Currently, the game-playing program (cutechess-cli) used by the worker will flag games as lost on time in case of a very large (>32) concurrency for very fast games. Hardware with more than 32 cores will therefore be assigned to tests running at long time control (LTC). In very rare cases, no LTC tests run on fishtest, in which case the worker might be idle.
-
 workers with very many threads (e.g. 100) might exceed some of the defaults limits on a Linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
 
-The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (fishtest) is configured so that machines with less than 8 cores do not run the SMP test; machines with more than 32 cores do not run the STC test; machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](Creating-my-first-test#testing-methodology) for definitions.
+The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (fishtest) is configured so that machines with less than 8 cores do not run the SMP test; machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](Creating-my-first-test#testing-methodology) for definitions.
 
 ## Running the worker on CPUs with different core types
 
