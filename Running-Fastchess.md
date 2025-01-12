@@ -13,7 +13,7 @@ Fishtest uses [fastchess](https://github.com/Disservin/fastchess), a command-lin
 To run `fastchess` in a way equivalent to fishtest use (linux example below):
 
 ```
-./fastchess -repeat -rounds 10000 -games 2 -tournament gauntlet \
+./fastchess -repeat -rounds 10000 -games 2 \
                 -resign movecount=3 score=600 -draw movenumber=34 movecount=8 score=20 \
                 -concurrency 8 -openings file=UHO_4060_v3.epd format=epd order=random plies=16 \
                 -engine name=base cmd=stockfish.base option.EvalFile=/home/user/nn-ad9b42354671.nnue option."Use NNUE=true" \
