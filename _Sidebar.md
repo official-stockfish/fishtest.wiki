@@ -37,7 +37,7 @@
 
 ### [Advanced Topics](Advanced-topics)
 
-### [Build Cutechess](Static-Builds-of-Cutechess‐Cli)
+### [Running Fastchess](Running-Fastchess)
 
 ### [[Fishtest Mathematics]]
 
