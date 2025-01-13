@@ -13,15 +13,15 @@ Fishtest uses [fastchess](https://github.com/Disservin/fastchess), a command-lin
 To run `fastchess` in a way equivalent to fishtest use (linux example below):
 
 ```
-./fastchess -recover -repeat -games 2 -rounds 10 -ratinginterval 1 -scoreinterval 1 -autosaveinterval 0 -report penta=true\
-            -pgnout results.pgn -site https://tests.stockfishchess.org/tests/view/678435a84fe0ba5930ec15c6\
+./fastchess -recover -repeat -games 2 -rounds 10 -ratinginterval 1 -scoreinterval 1 -autosaveinterval 0\
+            -report penta=true -pgnout results.pgn -site https://tests.stockfishchess.org/tests/view/678\
             -event Batch 153: master vs master -srand 5895699939700649196 -resign movecount=3 score=600\
             -draw movenumber=34 movecount=8 score=20 -variant standard -concurrency 3\
             -openings file=UHO_Lichess_4852_v1.epd format=epd order=random plies=16 start=15619\
             -engine name=New tc=1.0+0.01 cmd=./stockfish_new dir=. option.Hash=16\
              option.EvalFile=nn-1c0000000000.nnue option.EvalFileSmall=nn-37f18f62d772.nnue\
-            -engine name=Base tc=1.0+0.01 cmd=./stockfish_base dir=. option.Hash=16 option.EvalFile=nn-1c0000000000.nnue\
-             option.EvalFileSmall=nn-37f18f62d772.nnue\
+            -engine name=Base tc=1.0+0.01 cmd=./stockfish_base dir=. option.Hash=16\
+             option.EvalFile=nn-1c0000000000.nnue option.EvalFileSmall=nn-37f18f62d772.nnue\
             -each proto=uci option.Threads=1 -pgnout result.pgn
 ```
 
