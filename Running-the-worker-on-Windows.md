@@ -3,7 +3,7 @@ Read [Running the worker](Running-the-worker) before installing the worker.
 # Windows Subsystem for Linux
 
 If you are a Linux user with a supported Windows platform, you can run the worker by:
-* Enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) (suggested Ubuntu 22.04), and
+* Enabling [Windows Subsystem for Linux](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) (suggested Ubuntu 24.04), and
 * Simply following the [Running the worker](Running-the-worker-on-Linux)
 
 # MSYS2
