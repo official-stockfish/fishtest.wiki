@@ -25,7 +25,7 @@ To run `fastchess` in a way equivalent to fishtest use (linux example below):
             -each proto=uci option.Threads=1 -pgnout result.pgn
 ```
 
-The book `UHO_4060_v3.epd` can be downloaded from the [books repo](https://github.com/official-stockfish/books).
+The book `UHO_Lichess_4852_v1.epd` can be downloaded from the [books repo](https://github.com/official-stockfish/books).
 The `EvalFile` is specific to the binary, can be downloaded from [the network server](https://tests.stockfishchess.org/nns), and must be specified with the full path. Look at `./fastchess --help` for more options.
 
 In certain WSL2 workers, fastchess will encounter a lot of time losses, this is most likely due to a bugged patch for WSL2 that caused it be non-responsive in some systems, details of the issue can be found [here](https://github.com/carlfriedrich/wsl-kernel-build/issues/1). The temporary fix for this is by downgrading the WSL2 kernel to an older stable version. The process for doing this is simple: Open `%USERPROFILE%/.wslconfig` or `C:\Users\UserName/.wslconfig` and add `[wsl2]
