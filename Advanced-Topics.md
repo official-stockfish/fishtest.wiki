@@ -1,30 +1,26 @@
 ## Install several GCC versions on Ubuntu
 
-Launch the following script to have several versions of GCC on Ubuntu alongside the default one: install some GCC versions using the [Ubuntu Toolchain Uploads repository](https://launchpad.net/~ubuntu-toolchain-r/+archive/ubuntu/test?field.series_filter=xenial) and manage the different GCC versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
+Launch the following script to have several versions of GCC on Ubuntu alongside the default one, manage the different GCC versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
 This works also for Windows Subsystem for Linux.
 <details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
-# add gcc 10 and gcc 11 to Ubuntu 20.04
+# add gcc 13 and gcc 14 to Ubuntu 24.04
 # launch this script using "sudo"
+# check for non official gcc versions on:
+# https://launchpad.net/~ubuntu-toolchain-r/+archive/ubuntu/test?field.series_filter=
 
 # install the default building tools
 apt update
 apt install -y build-essential software-properties-common
 
-# add the repository "ubuntu-toolchain-r/test"
-apt update
-add-apt-repository -y ppa:ubuntu-toolchain-r/test
-apt update
-
 # install other GCC versions
-apt install -y gcc-10 g++-10 gcc-11 g++-11
+apt install -y gcc-14 g++-14
 
 # configure the alternatives for gcc and g++, setting a higher priority to a newer version (ymmv)
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 50 --slave /usr/bin/g++ g++ /usr/bin/g++-9
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60 --slave /usr/bin/g++ g++ /usr/bin/g++-10
-update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 70 --slave /usr/bin/g++ g++ /usr/bin/g++-11
+update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 50 --slave /usr/bin/g++ g++ /usr/bin/g++-13
+update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 60 --slave /usr/bin/g++ g++ /usr/bin/g++-14
 
 # check or change the alternatives configuration
 update-alternatives --config gcc
@@ -40,22 +36,21 @@ This works also for Windows Subsystem for Linux.
 
 ```bash
 #!/bin/bash
-# add Clang 14 and Clang 16 to a clean Ubuntu
-# Ubuntu 18.04 (used by Colab) needs "sudo add-apt-repository ppa:ubuntu-toolchain-r/test"
+# add Clang 18 and Clang 19 to a clean Ubuntu
 wget https://apt.llvm.org/llvm.sh
 sudo apt update
-sudo bash llvm.sh 14
-sudo bash llvm.sh 16
+sudo bash llvm.sh 18
+sudo bash llvm.sh 19
 
 # configure the alternatives for clang and llvm-profdata, setting a higher priority to a newer version (ymmv)
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-16 60 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-16 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-16
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-14 40 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-14 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-14
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-19 60 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-19 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-19
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 40 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-18 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-18
 
 # check or change the alternatives configuration
-update-alternatives --config clang
+sudo update-alternatives --config clang
 
 # to uninstall a Clang version
-# LLVM_VERSION=14
+# LLVM_VERSION=18
 # sudo apt purge -y clang-$LLVM_VERSION lldb-$LLVM_VERSION lld-$LLVM_VERSION clangd-$LLVM_VERSION && sudo apt autoremove -y
 ```
 </details>
