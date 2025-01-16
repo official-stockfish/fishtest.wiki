@@ -102,7 +102,7 @@ The exact requirement applies for Apple M1 CPUs with fast and slow cores: given 
 
 To stop the worker gracefully, create a file named *fish.exit* in the directory of the *worker.py* script. On Linux, this can be achieved by running the command `touch fish.exit`. In this case, the worker will stop after finishing the current batch of games, and the worker will delete the *fish.exit* file on exit.
 
-If you are fine with losing the games played by your worker after the last update you can stop the worker immediately by killing the process gracefully. To do this type `CRTL+C` in the command window or use the `kill -15` command on Linux to send the `SIGTERM` signal. Please do not use `SIGKILL` (`kill -9`) as this leaves the current task lingering on the server until a timeout occurs.
+If you are fine with losing the games played by your worker after the last update you can stop the worker immediately by killing the process. To do this press `CRTL+C` in the command window or use the `kill -15` command on Linux to send the `SIGTERM` signal. Please do not use `SIGKILL` (`kill -9`) as this leaves the current task lingering on the server until a timeout occurs.
 
 # GitHub API requests rate limit
 
