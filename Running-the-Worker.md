@@ -29,9 +29,9 @@ the command line:
 ```
 python3 worker.py username password
 ```
-Add the option *concurrency* to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS.
+Add the option `--concurrency` to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS.
 
-On a PC dedicated only to fishtest it's possible to set *concurrency* to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
+On a PC dedicated only to fishtest it's possible to set `--concurrency` to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
 
 ```
 python3 worker.py --concurrency MAX-1
@@ -78,8 +78,7 @@ See the available [expressions](https://github.com/lhelwerd/expression-parser).
 
 ## Generate a `sri.txt` to open a PR for the fishtest worker code
 
-The fishtest worker writes in the `sri.txt` file the hash of the worker files, the GitHub fishtest Continuous Integration stops if the hash is invalid.
-To generate a new `sri.txt` before opening a PR for the fishtest worker code, simply run:
+The fishtest worker writes in the `sri.txt` file the hash of the worker files, the GitHub fishtest Continuous Integration stops if the hash is invalid. To generate a new `sri.txt` before opening a PR for the fishtest worker code, simply run:
 ```bash
 python3 worker.py a a --only_config --no_validation
 ```
@@ -103,7 +102,7 @@ The exact requirement applies for Apple M1 CPUs with fast and slow cores: given 
 
 To stop the worker gracefully, create a file named *fish.exit* in the directory of the *worker.py* script. On Linux, this can be achieved by running the command `touch fish.exit`. In this case, the worker will stop after finishing the current batch of games, and the worker will delete the *fish.exit* file on exit.
 
-If you would like to stop the worker immediately, you can simply kill the process gracefully. In that case, the framework will still use most of the completed games played by your worker. To kill the process gracefully either use CRTL+C in the command window or use the `kill -15` command on Linux to send the "SIGTERM" signal. Do not use "SIGKILL" (`kill -9`)!
+If you are fine with losing the games played by your worker after the last update you can stop the worker immediately by killing the process gracefully. To do this type `CRTL+C` in the command window or use the `kill -15` command on Linux to send the `SIGTERM` signal. Please do not use `SIGKILL` (`kill -9`) as this leaves the current task lingering on the server until a timeout occurs.
 
 # GitHub API requests rate limit
 
