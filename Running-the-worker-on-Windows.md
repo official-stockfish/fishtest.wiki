@@ -10,6 +10,8 @@ If you are a Linux user with a supported Windows platform, you can run the worke
 
 [MSYS2](https://www.msys2.org/) is a software distribution and building platform for Windows. It provides a Unix-like environment, a command line interface, and a software repository, making it easy to install software on Windows or build software on Windows with the GCC compiler.
 The first setup may take between 8-20 minutes depending on your download bandwidth.
+> [!NOTE]
+> The default maximum path length on Windows is 260 characters. For more information see [here](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=registry). It's better to avoid having the worker folder nested too deeply
 
 ## Windows 11/10 instructions with winget
 
