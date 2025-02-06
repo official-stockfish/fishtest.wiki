@@ -74,12 +74,15 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 240519
+# 250206
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
 # to use fishtest connect a browser to:
 # http://<ip_address> or http://<fully_qualified_domain_name>
+
+set -euo pipefail
+IFS=$'\n\t'
 
 user_name='fishtest'
 user_pwd='<your_password>'
@@ -116,8 +119,7 @@ cat << 'EOF0' >> .profile
 export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
-export VENV="$HOME/fishtest/server/env"
-export NSVENV="$HOME/net-server/env"
+export VENV="$HOME/fishtest/server/.venv"
 EOF0
 EOF
 
@@ -125,7 +127,6 @@ EOF
 sudo -i -u ${user_name} << EOF
 echo '' > fishtest.secret
 echo '' > fishtest.captcha.secret
-echo 'http://127.0.0.1/upload_net/' > fishtest.upload
 
 cat << EOF0 > .netrc
 # GitHub authentication to raise API rate limit
@@ -139,8 +140,7 @@ EOF
 
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-apt purge -y apache2 apache2-data apache2-doc apache2-utils apache2-bin
-apt install -y bash-completion cpulimit curl exim4 git gnupg mutt nginx pigz procps ufw
+apt install -y bash-completion curl exim4 git gnupg mutt procps ufw
 
 # configure ufw
 ufw allow ssh
@@ -150,98 +150,14 @@ ufw allow 6542
 ufw --force enable
 ufw status verbose
 
-# configure nginx
-# check connections: netstat -anp | grep python3 | grep ESTAB | wc -l
-cat << EOF > /etc/nginx/sites-available/fishtest.conf
-upstream backend_6543 {
-    server 127.0.0.1:6543;
-    keepalive 64;
-}
-
-upstream backend_6544 {
-    server 127.0.0.1:6544;
-    keepalive 64;
-}
-
-upstream backend_6545 {
-    server 127.0.0.1:6545;
-    keepalive 64;
-}
-
-upstream backend_8000 {
-    server 127.0.0.1:8000;
-}
-
-map \$uri \$backends {
-    /upload_net/                              backend_8000;
-    /tests                                    backend_6544;
-    ~^/api/(actions|active_runs|calc_elo)     backend_6545;
-    ~^/api/(nn/|pgn/|run_pgns/|upload_pgn)    backend_6545;
-    ~^/tests/(finished|machines|user)         backend_6545;
-    ~^/(actions/|contributors)                backend_6545;
-    ~^/(api|tests)/                           backend_6543;
-    default                                   backend_6544;
-}
-
-server {
-    listen 80;
-    listen [::]:80;
-
-    server_name ${server_name};
-
-    location ~ ^/(css/|html/|img/|js/|favicon.ico\$|robots.txt\$) {
-        root        ${user_home}/fishtest/server/fishtest/static;
-        expires     1y;
-        add_header  Cache-Control public;
-        access_log  off;
-    }
-
-    location /nn/ {
-        root         ${user_home}/net-server;
-        gzip_static  always;
-        gunzip       on;
-    }
-
-    location / {
-        rewrite ^/$       /tests permanent;
-        rewrite ^/tests/$ /tests permanent;
-        proxy_set_header Connection "";
-        proxy_set_header X-Forwarded-Proto  \$scheme;
-        proxy_set_header X-Forwarded-For    \$proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host   \$host:\$server_port;
-        proxy_set_header X-Forwarded-Port   \$server_port;
-
-        client_max_body_size        120m;
-        client_body_buffer_size     128k;
-        proxy_connect_timeout       5s;
-        proxy_send_timeout          30s;
-        proxy_read_timeout          30s;
-        proxy_max_temp_file_size    0;
-        proxy_redirect              off;
-        proxy_http_version          1.1;
-
-        gunzip on;
-
-        proxy_pass http://\$backends;
-    }
-}
-EOF
-
-unlink /etc/nginx/sites-enabled/default
-ln -sf /etc/nginx/sites-available/fishtest.conf /etc/nginx/sites-enabled/fishtest.conf
-usermod -aG ${user_name} www-data
-systemctl enable nginx.service
-systemctl restart nginx.service
-
 # setup pyenv and install the latest python version
 # https://github.com/pyenv/pyenv
 apt update
-apt install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+apt install -y build-essential pkg-config libb2-dev libbz2-dev libffi-dev libgdbm-dev libgdbm-compat-dev liblzma-dev libncurses5-dev libreadline6-dev libsqlite3-dev libssl-dev lzma-dev tk-dev uuid-dev zlib1g-dev
 
 sudo -i -u ${user_name} << 'EOF'
 git clone https://github.com/pyenv/pyenv.git "${HOME}/.pyenv"
-
-cat << 'EOF0' >> ${HOME}/.profile
+cat << 'EOF0' >> "${HOME}/.profile"
 
 # pyenv: keep at the end of the file
 export PYENV_ROOT="$HOME/.pyenv"
@@ -249,7 +165,7 @@ command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
 EOF0
 
-cat << 'EOF0' >> ${HOME}/.bashrc
+cat << 'EOF0' >> "${HOME}/.bashrc"
 
 # pyenv: keep at the end of the file
 export PYENV_ROOT="$HOME/.pyenv"
@@ -259,27 +175,27 @@ EOF0
 EOF
 
 # optimized python build: LTO takes some time to run the tests and make the second optimized build
-# consider to install a newer GCC (https://stackoverflow.com/questions/67298443/when-gcc-11-will-appear-in-ubuntu-repositories)
+# consider to install a newer GCC or CLANG
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
-sudo -i -u ${user_name} << 'EOF'
-python_ver="3.12.3"
+python_ver="3.13.2"
+sudo -i -u ${user_name} << EOF
 pyenv install ${python_ver}
 pyenv global ${python_ver}
 EOF
 
-# install mongodb community edition for Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
-curl -fsSL https://pgp.mongodb.com/server-6.0.asc | gpg -o /usr/share/keyrings/mongodb-server-6.0.gpg --dearmor
+# install mongodb community edition for Ubuntu 20.04 and 22.04 (jammy)
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
 ubuntu_release=$(lsb_release -c | awk '{print $2}')
-echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-6.0.gpg ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
 apt update
 apt install -y mongodb-org
 
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
-#      cacheSizeGB: 2.25
+#      cacheSizeGB: 2.00
 cp /etc/mongod.conf mongod.conf.bkp
-sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.25/' /etc/mongod.conf
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.00/' /etc/mongod.conf
 # set the memory decommit
 sed -i '/^## Enterprise-Only Options:/i\setParameter:\n  tcmallocAggressiveMemoryDecommit: 1\n' /etc/mongod.conf
 # setup logrotate for mongodb
@@ -315,7 +231,7 @@ sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
 ${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 cd ${HOME}/fishtest/server
-${VENV}/bin/python3 -m pip install -e .
+${VENV}/bin/python3 -m pip install --use-pep517 -e .
 EOF
 
 # install fishtest as systemd service
@@ -326,7 +242,7 @@ After=network.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=${user_home}/fishtest/server/env/bin/pserve production.ini http_port=%i
+ExecStart=${user_home}/fishtest/server/.venv/bin/pserve production.ini http_port=%i
 Restart=on-failure
 RestartSec=3
 User=${user_name}
@@ -344,7 +260,7 @@ After=network.target mongod.service
 
 [Service]
 Type=simple
-ExecStart=${user_home}/fishtest/server/env/bin/pserve development.ini --reload
+ExecStart=${user_home}/fishtest/server/.venv/bin/pserve development.ini --reload
 User=${user_name}
 WorkingDirectory=${user_home}/fishtest/server
 
@@ -377,7 +293,8 @@ rdb = RunDb()
 for i in range(10):
     user_name = f"user{i:02d}"
     user_mail = f"{user_name}@example.org"
-    rdb.userdb.create_user(user_name, user_name, user_mail)
+    user_repo = "https://github.com/official-stockfish/Stockfish"
+    rdb.userdb.create_user(user_name, user_name, user_mail, user_repo)
     if i == 0:
         rdb.userdb.add_user_group(user_name, "group:approvers")
     user = rdb.userdb.get_user(user_name)
@@ -390,142 +307,157 @@ EOF
 
 sudo -i -u ${user_name} << 'EOF'
 (crontab -l; cat << EOF0
-VENV=${HOME}/fishtest/server/env
+VENV=${HOME}/fishtest/server/.venv
 UPATH=${HOME}/fishtest/server/utils
 
 # Backup mongodb database and upload to s3
 # keep disabled on dev server
-# 3 */6 * * * /usr/bin/nice -n 10 /usr/bin/cpulimit -l 50 -f -m -- sh \${UPATH}/backup.sh
+# 3 */6 * * * /usr/bin/nice -n 10 -- sh \${UPATH}/backup.sh
 
 # Update the users table
-1,16,31,46 * * * * /usr/bin/nice -n 10 /usr/bin/cpulimit -l 50 -f -m -- \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
+# 1,16,31,46 * * * * /usr/bin/nice -n 10 -- \${VENV}/bin/python3 \${UPATH}/delta_update_users.py
 
 # Purge old pgn files
-33 3 * * *  /usr/bin/nice -n 10 /usr/bin/cpulimit -l 20 -f -m -- \${VENV}/bin/python3 \${UPATH}/purge_pgns.py
+# 33 3 * * *  /usr/bin/nice -n 10 -- \${VENV}/bin/python3 \${UPATH}/purge_pgns.py
 
 # Clean up old mail (more than 9 days old)
-33 5 * * * /usr/bin/nice -n 10 screen -D -m mutt -e 'push D~d>9d<enter>qy<enter>'
+# 33 5 * * * /usr/bin/nice -n 10 screen -D -m mutt -e 'push D~d>9d<enter>qy<enter>'
+
+# Backup new nets on aws s3
+# keep disabled on dev server
+# 5 */6 * * * /usr/bin/nice -n 10 -- \${NPATH}/.venv/bin/python3 \${UPATH}/aws_nets_sync.py --backup
+
+# Verify nets hashes
+# 35 2 * * * /usr/bin/nice -n 10 -- \${VENV}/bin/python3 \${UPATH}/aws_nets_sync.py --check
 
 EOF0
 ) | crontab -
 EOF
 
-# setup net-server
-sudo -i -u ${user_name} << 'EOF'
-mkdir -p ${HOME}/net-server/nn
-python3 -m venv ${NSVENV}
-${NSVENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
-${NSVENV}/bin/python3 -m pip install --upgrade fastapi gunicorn orjson python-multipart uvicorn[standard]
+# create folder tree for nginx
+mkdir -p /var/www/fishtest/nn
+chown ${user_name}:${user_name} /var/www/fishtest/nn
+ln -sf ${user_home}/fishtest/server/fishtest/static  /var/www/fishtest/static
 
-cat << EOF0 > ${HOME}/net-server/net_server.py
-import gzip
-import hashlib
-from pathlib import Path
+# install mainline nginx packages
+# http://nginx.org/en/linux_packages.html#Ubuntu
+apt install -y curl gnupg2 ca-certificates lsb-release ubuntu-keyring
+curl https://nginx.org/keys/nginx_signing.key | gpg --dearmor | tee /usr/share/keyrings/nginx-archive-keyring.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg arch=amd64] http://nginx.org/packages/mainline/ubuntu `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
+echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n" | sudo tee /etc/apt/preferences.d/99nginx
+apt update && apt install -y nginx
+mkdir -p /etc/nginx/{sites-available,sites-enabled}
 
-from fastapi import FastAPI, HTTPException, UploadFile
+# configure nginx
+# check connections: netstat -anp | grep python3 | grep ESTAB | wc -l
+cp /etc/nginx/nginx.conf nginx.conf.bkp
+# use ubuntu default user for nginx
+sed -i 's/^user  nginx;/user  www-data;/' /etc/nginx/nginx.conf
+# change worker_processes from auto to 2
+sed -i 's/^worker_processes  auto;/worker_processes  2;/' /etc/nginx/nginx.conf
+# add worker_rlimit_nofile 8192;
+#sed -i '/^pid        \/var\/run\/nginx.pid;/a\\nworker_rlimit_nofile 8192;' /etc/nginx/nginx.conf
+# raise worker_connections from 1024 to 4096
+#sed -i 's/worker_connections  1024;/worker_connections  4096;/' /etc/nginx/nginx.conf
+# enable gzip
+sed -i 's/^    #gzip  on;/    gzip  on;/' /etc/nginx/nginx.conf
+# load site-enabled
+sed -i '/^    include \/etc\/nginx\/conf.d\/\*.conf;/a\    include \/etc\/nginx\/sites-enabled\/*.conf;' /etc/nginx/nginx.conf
+# log upstream response time
+sed -i 's/\("\$http_user_agent" "\$http_x_forwarded_for"\)/\1 $upstream_response_time/' /etc/nginx/nginx.conf
 
-app = FastAPI()
-
-
-@app.post("/upload_net/", status_code=201)
-async def create_upload_net(upload: UploadFile) -> None:
-    net_file = upload.filename
-    net_file_gz = Path("${HOME}/net-server/nn/") / (net_file + ".gz")
-    try:
-        with gzip.open(net_file_gz, "xb") as f:
-            f.write(await upload.read())
-    except FileExistsError as e:
-        detail = f"File {net_file} already uploaded"
-        print(detail, e, flush=True)
-        raise HTTPException(
-            status_code=409,
-            detail=detail,
-        )
-    except Exception as e:
-        net_file_gz.unlink(missing_ok=True)
-        detail = f"Failed to write file {net_file}"
-        print(detail, e, flush=True)
-        raise HTTPException(
-            status_code=500,
-            detail=detail,
-        )
-
-    try:
-        net_data = gzip.decompress(net_file_gz.read_bytes())
-    except Exception as e:
-        detail = f"Failed to read uploaded file {net_file}"
-        print(detail, e, flush=True)
-        raise HTTPException(
-            status_code=500,
-            detail=detail,
-        )
-
-    net_hash = hashlib.sha256(net_data).hexdigest()[:12]
-
-    if net_hash != net_file[3:15]:
-        net_file_gz.unlink()
-        detail = f"Invalid hash for uploaded file {net_file}"
-        print(detail, flush=True)
-        raise HTTPException(
-            status_code=500,
-            detail=detail,
-        )
-EOF0
-EOF
-
-# script to set the server from which to download the nets
-sudo -i -u ${user_name} << EOF
-cat << EOF0 > \${HOME}/net-server/set_net_server.sh
-#!/bin/bash
-
-_usage () {
-cat << EOF1
-usage: bash \\\${0} <o|l>
-  set the server to download the nets from:
-  o: the "official" server used in fishtest
-  l: this development "local" server
-EOF1
-exit
+cat << EOF > /etc/nginx/sites-available/fishtest.conf
+upstream backend_6543 {
+    server 127.0.0.1:6543;
+    keepalive 64;
 }
 
-if [[ \\\${#} == '0' ]] ; then
-  _usage
-fi
+upstream backend_6544 {
+    server 127.0.0.1:6544;
+    keepalive 64;
+}
 
-if [[ \\\${1} == 'l' ]]; then
-  sed -i 's/"https:\/\/data.stockfishchess.org\/nn\/"/"http:\/\/${server_name}\/nn\/"/' \\\${HOME}/fishtest/server/fishtest/api.py
-elif [[ \\\${1} == 'o' ]]; then
-  sed -i 's/"http:\/\/${server_name}\/nn\/"/"https:\/\/data.stockfishchess.org\/nn\/"/' \\\${HOME}/fishtest/server/fishtest/api.py
-else
-  _usage
-fi
+upstream backend_6545 {
+    server 127.0.0.1:6545;
+    keepalive 64;
+}
 
-echo 'fishtest restart to apply the new setting:'
-sudo systemctl restart fishtest@{6543..6545}
-EOF0
+map \$uri \$backends {
+    /tests                                    backend_6544;
+    ~^/api/(actions|active_runs|calc_elo)     backend_6545;
+    ~^/api/(nn/|pgn/|run_pgns/|upload_pgn)    backend_6545;
+    ~^/tests/(finished|machines|user)         backend_6545;
+    ~^/(actions/|contributors)                backend_6545;
+    ~^/(api|tests)/                           backend_6543;
+    default                                   backend_6544;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name ${server_name};
+
+    location ~ ^/(css/|html/|img/|js/|favicon.ico\$|robots.txt\$) {
+        root        /var/www/fishtest/static;
+        expires     1y;
+        add_header  Cache-Control public;
+        access_log  off;
+    }
+
+    location /nn/ {
+        root         /var/www/fishtest;
+        gzip_static  always;
+        gunzip       on;
+    }
+
+    location / {
+        rewrite ^/$       /tests permanent;
+        rewrite ^/tests/$ /tests permanent;
+        proxy_set_header Connection "";
+        proxy_set_header X-Forwarded-Proto  \$scheme;
+        proxy_set_header X-Forwarded-For    \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Host   \$host:\$server_port;
+        proxy_set_header X-Forwarded-Port   \$server_port;
+
+        client_max_body_size        120m;
+        client_body_buffer_size     128k;
+        proxy_connect_timeout       5s;
+        proxy_send_timeout          30s;
+        proxy_read_timeout          30s;
+        proxy_max_temp_file_size    0;
+        proxy_redirect              off;
+        proxy_http_version          1.1;
+
+        gunzip on;
+
+        proxy_pass http://\$backends;
+    }
+}
 EOF
 
-### install net-server as systemd service
-cat << EOF > /etc/systemd/system/net-server.service
-[Unit]
-Description=fastapi server for chess engine networks
-After=network.target
+mv /etc/nginx/conf.d/*.conf /etc/nginx/sites-available
+ln -sf /etc/nginx/sites-available/fishtest.conf /etc/nginx/sites-enabled/fishtest.conf
 
-[Service]
-Type=simple
-ExecStart=${user_home}/net-server/env/bin/gunicorn net_server:app --timeout 120 --workers 4 --worker-class uvicorn.workers.UvicornWorker
-Restart=on-failure
-RestartSec=3
-User=${user_name}
-WorkingDirectory=${user_home}/net-server
+# create cidr.conf
+${user_home}/fishtest/server/.venv/bin/python3 ${user_home}/fishtest/server/utils/nginx_cidr_builder.py --output /etc/nginx/conf.d/cidr.conf
 
-[Install]
-WantedBy=multi-user.target
-EOF
+# set number of file limit for a service managed by systemd
+# interactive way: sudo systemctl edit nginx
+# check limits with:
+# pgrep nginx
+# cat /proc/<PID>/limits
+#mkdir -p /etc/systemd/system/nginx.service.d
+#cat << EOF > /etc/systemd/system/nginx.service.d/override.conf
+#[Service]
+#LimitNOFILE=16384
+#EOF
 
+# restart nginx
+usermod -aG ${user_name} www-data
 systemctl daemon-reload
-systemctl enable net-server.service
-systemctl start net-server.service
+systemctl enable nginx.service
+systemctl restart nginx.service
 
 cat << EOF
 connect a browser to:
@@ -566,13 +498,15 @@ EOF
 # to use fishtest connect a browser to:
 # http://<ip_address>
 user_name='fishtest'
-# backup
-sudo -i -u ${user_name} << EOF
-tar -czvf fishtest.$(date +%Y%m%d%H%M%S --utc).tgz fishtest
+
+echo "previous requirements"
+sudo -i -u ${user_name} << 'EOF'
+${VENV}/bin/python3 -m pip list
 EOF
+
 systemctl stop cron
 systemctl stop fishtest@{6543..6545}
-sleep 5
+
 # download and prepare fishtest
 sudo -i -u ${user_name} << EOF
 rm -rf fishtest
@@ -591,7 +525,7 @@ sudo -i -u ${user_name} << 'EOF'
 python3 -m venv ${VENV}
 ${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
 cd ${HOME}/fishtest/server
-${VENV}/bin/python3 -m pip install -e .
+${VENV}/bin/python3 -m pip install --use-pep517 -e .
 EOF
 # start fishtest
 systemctl start cron
@@ -611,7 +545,7 @@ EOF
 # sudo apt update && sudo apt install -y python3 python3-pip python3-venv git build-essential libnuma-dev
 
 test_folder=/<full_path>/__test_folder
-virtual_env=${test_folder}/env
+virtual_env=${test_folder}/.venv
 
 rm -rf ${test_folder}
 mkdir -p ${test_folder}
