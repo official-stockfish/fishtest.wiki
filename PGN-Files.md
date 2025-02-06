@@ -1,16 +1,13 @@
 # PGN files of games played on fishtest
 
-Since 26-05-2018 the fishtest server stores the PGN files of played games, but only for a limited time: a few days for STC tests and a bit longer for LTC tests.
+The fishtest server stores the PGN files of played games, but only for a limited time: a day for STC tests and ten days for LTC tests.
 
-PGN files can be downloaded from each individual test page by clicking on the link under the `Idx` column for each games task assigned at the workers.  
-For a recent test the number of games in a PGN file depends on the number of cores of the worker and the test time control, for an older test the PGN file contains a fixed number of games.
+PGN files can be downloaded from each individual test page by either clicking on the link in the `Idx` column for the task overview. This will download a PGN file with the games for this particular task. Approvers can alternatively download all the games for a test by clicking on the `Download games` button in the Actions panel on the right. This uses the `run_pgns` API of the fishtest server, which is also available to any user at `https://tests.stockfishchess.org/api/run_pgns/<test-Id>.pgn.gz`, where `test-Id` is the SHA of the individual test. A convenient way to bulk-download many PGN files at once is provided by the [`download_fishtest_pgns.py`](https://raw.githubusercontent.com/official-stockfish/WDL_model/refs/heads/master/download_fishtest_pgns.py) script from the [WDL Model](https://github.com/official-stockfish/WDL_model) repo.
 
-Note that tuning games are NOT stored and that PGN files are not available until the games task is completed by the worker. If you try to download a non existing file you will get a 404-error.
+Note that games from tuning tests are generally NOT stored and that PGN files for a task become only available once the task is completed by the worker. If you try to download a nonexistent file you will get a 404-error.
 
-All LTC games are archived in a compressed format (.bz2) on a Google drive:
+Some early LTC games are available in `.bz2` format on this [Google drive](https://drive.google.com/drive/folders/1fR2gmzKpxjomb4GhyOLcNDFCodzSXq-O). 
+Yearly collections for 2018 to 2022 are available in `.zip` format on this [Google drive](
+https://drive.google.com/drive/folders/1OcJHHOOjSsKehZRmQbf8o5lgBFlpFyhz).
 
-https://drive.google.com/drive/folders/1fR2gmzKpxjomb4GhyOLcNDFCodzSXq-O
-
-Yearly collections are available as .zip:
-
-https://drive.google.com/drive/folders/1OcJHHOOjSsKehZRmQbf8o5lgBFlpFyhz
+LTC games from August 2023 onwards are avialable in `.gz` format on this [Hugging Face repo](https://huggingface.co/datasets/robertnurnberg/fishtest_pgns).
