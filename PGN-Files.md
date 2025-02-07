@@ -10,4 +10,4 @@ Some early LTC games are available in `.bz2` format on this [Google drive](https
 Yearly collections for 2018 to 2022 are available in `.zip` format on this [Google drive](
 https://drive.google.com/drive/folders/1OcJHHOOjSsKehZRmQbf8o5lgBFlpFyhz).
 
-LTC games from August 2023 onwards are available in `.gz` format on this [Hugging Face repo](https://huggingface.co/datasets/robertnurnberg/fishtest_pgns).
+LTC games from December 2019 onwards are available in `.gz` format on this [Hugging Face repo](https://huggingface.co/datasets/robertnurnberg/fishtest_pgns).
