@@ -6,9 +6,8 @@ PGN files can be downloaded from each individual test page by either clicking on
 
 Note that games from tuning tests are generally NOT stored and that PGN files for a task become only available once the task is completed by the worker. If you try to download a nonexistent file you will get a 404-error.
 
-Some early LTC games are available in `.bz2` format on this [Google drive](https://drive.google.com/drive/folders/1fR2gmzKpxjomb4GhyOLcNDFCodzSXq-O). 
-Yearly collections for 2018 to 2022 are available in `.zip` format on this [Google drive](
-https://drive.google.com/drive/folders/1OcJHHOOjSsKehZRmQbf8o5lgBFlpFyhz).
-
-LTC games from December 2019 onwards are available in `.gz` format on this [Hugging Face repo](https://huggingface.co/datasets/robertnurnberg/fishtest_pgns). The direct download link for a particular test is
+LTC games from May 2018 onwards are available in `.gz` format on this [Hugging Face repo](https://huggingface.co/datasets/robertnurnberg/fishtest_pgns). The direct download link for a particular test is
 `https://huggingface.co/datasets/robertnurnberg/fishtest_pgns/resolve/main/YY-MM-DD/<test-Id>/<test-Id>.pgn.gz`, where `YY-MM-DD` is the day the test started, as stated under `start time` on the individual test page.
+The Hugging Face repo also includes the legacy PGN files curated by Tom Vijlbrief and offered for download on his Google drive
+[here](https://drive.google.com/drive/folders/1fR2gmzKpxjomb4GhyOLcNDFCodzSXq-O) and [here](
+https://drive.google.com/drive/folders/1OcJHHOOjSsKehZRmQbf8o5lgBFlpFyhz).
