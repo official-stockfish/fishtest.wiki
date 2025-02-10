@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 250206
+# 250210
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -149,6 +149,13 @@ ufw allow https
 ufw allow 6542
 ufw --force enable
 ufw status verbose
+
+# install uv
+sudo -i -u ${user_name} << 'EOF'
+mkdir -p .local/bin
+. .profile
+curl -LsSf https://astral.sh/uv/install.sh | sh
+EOF
 
 # setup pyenv and install the latest python version
 # https://github.com/pyenv/pyenv
@@ -228,10 +235,8 @@ EOF
 
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
-python3 -m venv ${VENV}
-${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
-cd ${HOME}/fishtest/server
-${VENV}/bin/python3 -m pip install --use-pep517 -e .
+cd fishtest/server
+uv sync
 EOF
 
 # install fishtest as systemd service
@@ -325,7 +330,7 @@ UPATH=${HOME}/fishtest/server/utils
 
 # Backup new nets on aws s3
 # keep disabled on dev server
-# 5 */6 * * * /usr/bin/nice -n 10 -- \${NPATH}/.venv/bin/python3 \${UPATH}/aws_nets_sync.py --backup
+# 5 */6 * * * /usr/bin/nice -n 10 -- \${VENV}/bin/python3 \${UPATH}/aws_nets_sync.py --backup
 
 # Verify nets hashes
 # 35 2 * * * /usr/bin/nice -n 10 -- \${VENV}/bin/python3 \${UPATH}/aws_nets_sync.py --check
@@ -501,7 +506,8 @@ user_name='fishtest'
 
 echo "previous requirements"
 sudo -i -u ${user_name} << 'EOF'
-${VENV}/bin/python3 -m pip list
+cd fishtest/server
+uv pip list
 EOF
 
 systemctl stop cron
@@ -522,10 +528,8 @@ git config user.name 'your_name'
 #git pull --no-edit --rebase origin pull/<PR_number>/head
 # setup fishtest
 sudo -i -u ${user_name} << 'EOF'
-python3 -m venv ${VENV}
-${VENV}/bin/python3 -m pip install --upgrade pip setuptools wheel
-cd ${HOME}/fishtest/server
-${VENV}/bin/python3 -m pip install --use-pep517 -e .
+cd fishtest/server
+uv sync
 EOF
 # start fishtest
 systemctl start cron
