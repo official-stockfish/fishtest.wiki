@@ -74,7 +74,7 @@ For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
 
 ```bash
 #!/bin/bash
-# 250210
+# 250306
 # to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -116,18 +116,14 @@ EOF
 sudo -i -u ${user_name} << 'EOF'
 cat << 'EOF0' >> .profile
 
-export FISHTEST_HOST=127.0.0.1
 export AWS_ACCESS_KEY_ID=
 export AWS_SECRET_ACCESS_KEY=
 export VENV="$HOME/fishtest/server/.venv"
 EOF0
 EOF
 
-# set secrets
+# set GitHub token
 sudo -i -u ${user_name} << EOF
-echo '' > fishtest.secret
-echo '' > fishtest.captcha.secret
-
 cat << EOF0 > .netrc
 # GitHub authentication to raise API rate limit
 # create a <personal-access-token> https://github.com/settings/tokens
@@ -140,7 +136,7 @@ EOF
 
 # install required packages
 apt update && apt full-upgrade -y && apt autoremove -y && apt clean
-apt install -y bash-completion curl exim4 git gnupg mutt procps ufw
+apt install -y bash-completion curl exim4 git gnupg mutt openssl procps ufw
 
 # configure ufw
 ufw allow ssh
@@ -240,6 +236,8 @@ uv sync
 EOF
 
 # install fishtest as systemd service
+auth_secret="$(openssl rand -base64 $(( 40 * 5 )) | tr -dc '[:alnum:]' | head -c 40)"
+
 cat << EOF > /etc/systemd/system/fishtest@.service
 [Unit]
 Description=Fishtest Server port %i
@@ -247,6 +245,11 @@ After=network.target mongod.service
 
 [Service]
 Type=simple
+Environment="FISHTEST_URL="
+Environment="FISHTEST_NN_URL="
+Environment="FISHTEST_AUTHENTICATION_SECRET=${auth_secret}"
+Environment="FISHTEST_CAPTCHA_SECRET="
+
 ExecStart=${user_home}/fishtest/server/.venv/bin/pserve production.ini http_port=%i
 Restart=on-failure
 RestartSec=3
@@ -265,6 +268,10 @@ After=network.target mongod.service
 
 [Service]
 Type=simple
+Environment="FISHTEST_URL="
+Environment="FISHTEST_NN_URL="
+Environment="FISHTEST_AUTHENTICATION_SECRET=${auth_secret}"
+Environment="FISHTEST_CAPTCHA_SECRET="
 ExecStart=${user_home}/fishtest/server/.venv/bin/pserve development.ini --reload
 User=${user_name}
 WorkingDirectory=${user_home}/fishtest/server
@@ -468,6 +475,7 @@ cat << EOF
 connect a browser to:
 http://${server_name}
 EOF
+
 ```
 </details>
 
