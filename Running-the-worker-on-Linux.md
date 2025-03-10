@@ -29,7 +29,7 @@ Run the script with:
 sudo bash setup_worker.sh 2>&1 | tee setup_worker.sh.log
 ```
 
-_(Optional)_ If in view of (Running-the-worker#running-the-worker-on-cpus-with-different-core-types) you need to restrict the fishtest worker to a subset of identical cores, then you can edit `/etc/systemd/system/fishtest-worker.service` and add under `[Service]` the line e.g. `CPUAffinity=0-15`.
+_(Optional)_ If in view of [different core types](Running-the-worker#running-the-worker-on-cpus-with-different-core-types) you need to restrict the fishtest worker to a subset of identical cores, then you can edit `/etc/systemd/system/fishtest-worker.service` and add under `[Service]` the line e.g. `CPUAffinity=0-15`.
 
 <details><summary>Click to view</summary>
 
