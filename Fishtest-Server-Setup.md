@@ -1,5 +1,5 @@
 # Server setup
-1. Use a clean install of Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), on a virtual machine, cloud instance etc.
+1. Use a clean install of Ubuntu 20.04 (focal), 22.04 (jammy) or 24.04 (noble), on a virtual machine, cloud instance etc.
    1. If you use VirtualBox on Windows, you will need to disable the Windows Hypervisor.  
       See: https://forums.virtualbox.org/viewtopic.php?f=25&t=99390 and unplug your PC afterwards!  
       More from Microsoft about this, [here](https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/virtualization-apps-not-work-with-hyper-v).
@@ -69,13 +69,13 @@ Using the Pyramid Debug Toolbar
 
 ## Server setup
 
-For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
+For Ubuntu 20.04 (focal) 22.04 (jammy) or 24.04 (noble)
 <details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
-# 250306
-# to setup a fishtest server on Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy), simply run:
+# 250313
+# to setup a fishtest server on Ubuntu 20.04 (focal), 22.04 (jammy) or 24.04 (noble), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
 # to use fishtest connect a browser to:
@@ -186,10 +186,12 @@ pyenv install ${python_ver}
 pyenv global ${python_ver}
 EOF
 
-# install mongodb community edition for Ubuntu 20.04 and 22.04 (jammy)
-curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+# install mongodb community edition for Ubuntu 20.04 - 24.04
+# https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/
+mongodb_ver="8.0"
 ubuntu_release=$(lsb_release -c | awk '{print $2}')
-echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-${mongodb_ver}.gpg --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-${mongodb_ver}.gpg ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/${mongodb_ver} multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-${mongodb_ver}.list
 apt update
 apt install -y mongodb-org
 
@@ -475,7 +477,6 @@ cat << EOF
 connect a browser to:
 http://${server_name}
 EOF
-
 ```
 </details>
 
