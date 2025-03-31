@@ -36,8 +36,8 @@ There are several ways to download PGNs for recent tests directly from the Fisht
 
 For accessing older games, particularly LTC games, a long-term archive is maintained:
 
- - **Source:** [Hugging Face Datasets - fishtest_pgns](https://huggingface.co/datasets/robertnurnberg/fishtest_pgns)
- - **Content:** Contains LTC games from **May 2018 onwards**.
+ - **Source:** https://huggingface.co/datasets/robertnurnberg/fishtest_pgns
+ - **Content:** LTC games from **May 2018 onwards**.
  - **Direct Download URL Structure:**
     ```
     https://huggingface.co/datasets/robertnurnberg/fishtest_pgns/resolve/main/YY-MM-DD/<test-Id>/<test-Id>.pgn.gz
