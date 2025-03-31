@@ -1,13 +1,55 @@
-# PGN files of games played on fishtest
+# PGN Files of Games Played on Fishtest
 
-The fishtest server stores the PGN files of played games, but only for a limited time: a day for STC tests and ten days for LTC tests.
+This page explains how to access and download PGN files of chess games played on Fishtest.
 
-PGN files can be downloaded from each individual test page by either clicking on the link in the `Idx` column for the task overview. This will download a PGN file with the games for this particular task. A PGN file with all the games for a test can be downloaded by clicking on the `Download games` button in the Actions panel on the right. This uses the `run_pgns` API of the fishtest server, which is also available at `https://tests.stockfishchess.org/api/run_pgns/<test-Id>.pgn.gz`, where `<test-Id>` is the SHA of the individual test. A convenient way to bulk-download many PGN files at once is provided by the [`download_fishtest_pgns.py`](https://raw.githubusercontent.com/official-stockfish/WDL_model/refs/heads/master/download_fishtest_pgns.py) script from the [WDL Model](https://github.com/official-stockfish/WDL_model) repo.
+## Downloading PGNs Directly from Fishtest
 
-Note that games from tuning tests are generally NOT stored and that PGN files for a task become only available once the task is completed by the worker. If you try to download a nonexistent file you will get a 404-error.
+There are several ways to download PGNs for recent tests directly from the Fishtest interface or API:
 
-LTC games from May 2018 onwards are available from this [Hugging Face repo](https://huggingface.co/datasets/robertnurnberg/fishtest_pgns). The direct download link for a particular test is
-`https://huggingface.co/datasets/robertnurnberg/fishtest_pgns/resolve/main/YY-MM-DD/<test-Id>/<test-Id>.pgn.gz`, where `YY-MM-DD` is the day the test started, as stated under `start time` on the individual test page.
-The Hugging Face repo also includes the legacy PGN files curated by Tom Vijlbrief and offered for download on his Google drive
-[here](https://drive.google.com/drive/folders/1fR2gmzKpxjomb4GhyOLcNDFCodzSXq-O) and [here](
-https://drive.google.com/drive/folders/1OcJHHOOjSsKehZRmQbf8o5lgBFlpFyhz).
+> [!IMPORTANT]
+> - **STC tests** are available for **1 day**.
+> - **LTC tests** are available for **10 days**.
+> - **Tuning Tests:** Games from tuning tests are generally **NOT** stored or made available for download.
+> - **Task Completion:** PGN files for a specific task only become available **after** the worker running that task has completed it and reported back.
+> - **Availability Errors:** If you attempt to download a PGN file that doesn't exist (either because the test/task isn't complete, the PGN has expired, or the ID is incorrect), you will typically receive a `404 Not Found` error.
+
+ - **Individual Task PGNs:**
+    - Navigate to the specific test page.
+    - In the task overview table, click the link in the `Idx` column for the desired task.
+    - This downloads a PGN file containing only the games for that specific task.
+ - **Full Test PGNs (Web Interface):**
+    - Navigate to the specific test page.
+    - Click the `Download games` button in the "Actions" panel (usually on the right).
+    - This provides a compressed PGN file (`.pgn.gz`) containing all games for the test.
+ - **Full Test PGNs (API):**
+    - Use the `run_pgns` API endpoint:
+        ```
+        https://tests.stockfishchess.org/api/run_pgns/<test-Id>.pgn.gz
+        ```
+    - Replace `<test-Id>` with the unique ID (SHA) of the test.
+    - This provides a compressed PGN file (`.pgn.gz`) containing all games for the test.
+ - **Bulk Downloading (Script):**
+    - For downloading PGNs from multiple tests efficiently, use the [`download_fishtest_pgns.py`](https://github.com/official-stockfish/WDL_model/blob/master/download_fishtest_pgns.py) script.
+
+
+## Long-Term Archive (Hugging Face)
+
+For accessing older games, particularly LTC games, a long-term archive is maintained:
+
+ - **Source:** [Hugging Face Datasets - fishtest_pgns](https://huggingface.co/datasets/robertnurnberg/fishtest_pgns)
+ - **Content:** Contains LTC games from **May 2018 onwards**.
+ - **Direct Download URL Structure:**
+    ```
+    https://huggingface.co/datasets/robertnurnberg/fishtest_pgns/resolve/main/YY-MM-DD/<test-Id>/<test-Id>.pgn.gz
+    ```
+    - Replace `YY-MM-DD` with the date the test started (e.g., `23-10-26`). This date is listed under `start time` on the individual test page on Fishtest.
+    - Replace `<test-Id>` with the unique ID (SHA) of the test.
+
+### Legacy Archives
+
+The Hugging Face repository also incorporates the legacy PGN archives previously curated by Tom Vijlbrief. These were originally hosted on Google Drive:
+
+ - [Google Drive Folder 1](https://drive.google.com/drive/folders/1fR2gmzKpxjomb4GhyOLcNDFCodzSXq-O)
+ - [Google Drive Folder 2](https://drive.google.com/drive/folders/1OcJHHOOjSsKehZRmQbf8o5lgBFlpFyhz)
+
+**Note:** While these links are provided for historical context, the recommended source for archived games (including these legacy ones) is the Hugging Face repository mentioned above.
