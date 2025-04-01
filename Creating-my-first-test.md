@@ -1,12 +1,12 @@
 ## Contributor Guidelines
 
-1. Always **be polite**, respectful, and kind: https://css-tricks.com/open-source-etiquette-guidebook/
-1. Keep your final change as **small and neat** as possible: https://tirania.org/blog/archive/2010/Dec-31.html
-1. **Even if a change passes** the Fishtest tests, **it is not a guarantee that it will be merged**. Patches that add significant complexity will need to show a big benefit to be considered.
-1. **Never submit** a test that is **a bundle of multiple ideas**. Submit each idea individually as its own test.
-1. **Participate in the [Stockfish Discord server][discord]**. This is the place to communicate with moderators and other developers.
+*   **Be respectful:** Always interact politely and kindly with others. See the [Open Source Etiquette Guidebook](https://css-tricks.com/open-source-etiquette-guidebook/).
+*   **Keep changes small:** Submit focused, atomic changes. Large changes are harder to review and test. Aim for small, self-contained patches that are easy to understand and review.
+*   **One test per idea:** Adding to the previous point, each test should focus on a single idea or change. Avoid bundling multiple ideas into one patch. Submit each distinct idea as a separate test.
+*   **Passing tests ≠ Automatic merge:** Even if your change passes the tests, it needs review. Complex patches require significant benefits to be considered.
+*   **Join the Discord:** Participate in the [Stockfish Discord server][discord]. This is the place to communicate with moderators and other developers.
 
-## Requirements
+## Prerequisites
 
 To write patches for Stockfish and test them in the framework, you will need:
 * A recent **C++ compiler**
@@ -16,55 +16,67 @@ To write patches for Stockfish and test them in the framework, you will need:
 
 ## Initial setup
 
-Create a fork of the official Stockfish repository at https://github.com/official-stockfish/Stockfish and create a git clone of your forked version. Github has good help on this process: https://help.github.com/articles/fork-a-repo
+1.  **Fork the Repository:** Create your own copy (a "fork") of the official Stockfish repository on GitHub.
+    *   Go to: https://github.com/official-stockfish/Stockfish
+    *   Click the "Fork" button.
+    *   GitHub Help: [Fork a Repo](https://help.github.com/articles/fork-a-repo)
+1.  **Clone Your Fork:** Create a local copy of *your* forked repository on your computer using your git client.
 
-## Synchronize your master branch with the official master branch
+## Keep your fork updated
 
-Before creating a new patch, you have to make sure that your master branch is up to date and has all the newest commits from the official Stockfish master branch. You can use the following script to ensure this (this script should be used each time the official master branch changes). Save the script in a file named "sync-with-official.sh", then type the following command in a terminal: `sh sync-with-official.sh`
+Before starting any new work, ensure your local `master` branch is synchronized with the official Stockfish `master` branch. This prevents conflicts and ensures you're working on the latest code.
+
+You can use the provided script or perform the steps manually using git commands.
+
+1. Save the script below as `sync-with-official.sh` in a convenient location.
+1. **Important:** Edit the `cd ./chess/stockfish/src` line inside the script to point to the `src` directory of your *local Stockfish clone*.
+1. Open a terminal or command prompt, navigate to where you saved the script, and run: `sh sync-with-official.sh`
 
 <details><summary>Click here to view the script</summary>
 
 ```bash
 #!/bin/sh
 
-# change directory to the path of the script
+# Change directory to the path of the script
+# Ensures the script knows where it is relative to your setup
 cd "${0%/*}"
 
-# go to the src directory for Stockfish on my hard drive (edit accordingly)
+# !!! EDIT THIS LINE !!!
+# Go to the src directory for Stockfish on your hard drive
+# Example: cd /path/to/your/Stockfish/src
 cd ./chess/stockfish/src
 
 echo
-echo "This command will sync with master of official-stockfish"
+echo "Syncing local master branch with official-stockfish/master..."
 echo
 
-echo "Adding official Stockfish's public GitHub repository URL as a remote in my local git repository..."
+echo "--> Setting up 'official' remote..."
+# Add the official repo as a remote named 'official' if it doesn't exist
 git remote add     official https://github.com/official-stockfish/Stockfish.git
+# Ensure the URL is correct
 git remote set-url official https://github.com/official-stockfish/Stockfish.git
 
-echo
-echo "Going to my local master branch..."
+echo "--> Switching to local 'master' branch..."
 git checkout master
 
-echo
-echo "Downloading official Stockfish's branches and commits..."
+echo "--> Fetching latest changes from 'official'..."
 git fetch official
 
-echo
-echo "Updating my local master branch with the new commits from official Stockfish's master..."
+echo "--> Resetting local 'master' to match 'official/master'..."
+# WARNING: This discards any local changes on your master branch!
 git reset --hard official/master
 
-echo
-echo "Pushing my local master branch to my online GitHub repository..."
+echo "--> Pushing updated 'master' to your GitHub fork ('origin')..."
+# Force push is needed because the history was rewritten by the reset
 git push origin master --force
 
-echo
-echo "Compiling new master..."
+echo "--> Recompiling Stockfish..."
 make clean
 make build -j
 make net
 
 echo
-echo "Done."
+echo "Sync complete."
 ```
 </details>
 
