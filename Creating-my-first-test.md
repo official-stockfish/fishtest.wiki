@@ -83,7 +83,7 @@ echo "Sync complete."
 ## Create your test
 
 > [!TIP]
-> For instructions on **how to create your test in Fishtest** go to [run your test](#run-your-test).
+> For instructions on **how to submit your prepared branch to Fishtest**, see [Run your test](#run-your-test).
 
 ### Standard tests
 
