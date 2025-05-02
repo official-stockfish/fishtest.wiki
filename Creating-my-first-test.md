@@ -17,6 +17,9 @@ To write patches for Stockfish and test them in the framework, you will need:
 ## Initial setup
 
 1.  **Fork the Repository:** Create your own copy (a "fork") of the official Stockfish repository on GitHub.
+    
+    ![fork](https://github.com/user-attachments/assets/e427b012-f065-4d77-bb40-e07755bc5d19)
+
     *   Go to: https://github.com/official-stockfish/Stockfish
     *   Click the "Fork" button.
     *   GitHub Help: [Fork a Repo](https://help.github.com/articles/fork-a-repo)
