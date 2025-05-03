@@ -433,7 +433,7 @@ No functional change
 ```
 You can find more examples in the [commit history](https://github.com/official-stockfish/Stockfish/commits/master).
 
-### Advanced options
+## Advanced options
 
 The section advanced options in the test creation page contain options that should be toggled on/off only by advanced users. Currently, the advanced options are:
 * **Auto-purge**: Toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manners.
@@ -441,9 +441,47 @@ The section advanced options in the test creation page contain options that shou
 * **Custom book**: Use a custom opening book for tests.
 * **Disable adjudication**: Disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
 
-### Useful Resources
+## Useful Resources
 
 * [Zugzwang Test Suite](https://github.com/official-stockfish/Stockfish/files/1558563/Zugzwang-Allgeuer.zip) must be used on patches that affect verification search.
 * [More Bench Positions](https://gist.github.com/AndrovT/7eae6918eb50764227e2bafe7938953c)
 
 [discord]: https://discord.gg/GWDRS3kU6R
+
+## Git Hooks
+
+Place the following the file into `.git/hooks/commit-msg` and make it executable with `chmod +x .git/hooks/commit-msg`. This can automatically build and fill bench if a keyword (default: `autobench`) is found inside the commit message.
+
+```bash
+#!/bin/sh
+
+set -e
+
+if [ -z "$1" ]; then
+    exit 1
+fi
+
+if ! git diff --exit-code --quiet; then
+    echo "Working directory is not clean; cannot generate bench" >&2
+    exit 0
+fi
+
+# Keyword to replace with bench message
+ACTIVATION="autobench"
+
+# Look for keyword in commit message to replace
+if ! grep -q -- "$ACTIVATION" "$1"; then
+    exit 0
+fi
+
+# Build Stockfish
+cd src
+make -j build debug=yes
+cd ..
+
+# Obtain signature
+signature=`eval "$WINE_PATH ./src/stockfish bench 2>&1" | grep "Nodes searched  : " | awk '{print $4}'`
+
+# Replace keyword with bench message
+sed -i "/^${ACTIVATION}\$/c\bench $signature" "$1"
+```
