@@ -36,11 +36,11 @@ There are several ways to download PGNs for recent tests directly from the Fisht
 
 For accessing older games from LTC tests, a long-term archive is maintained:
 
- - **Source:** https://huggingface.co/datasets/robertnurnberg/fishtest_pgns
+ - **Source:** https://huggingface.co/datasets/official-stockfish/fishtest_pgns
  - **Content:** _Strict_ LTC games, that is at least 40 seconds base time control for _each_ side. The oldest available PGNs are from May 2018, whilst from **September 2023 onwards** the archive is nearly complete.
  - **Direct Download URL Structure:**
     ```
-    https://huggingface.co/datasets/robertnurnberg/fishtest_pgns/resolve/main/YY-MM-DD/<test-Id>/<test-Id>.pgn.gz
+    https://huggingface.co/datasets/official-stockfish/fishtest_pgns/resolve/main/YY-MM-DD/<test-Id>/<test-Id>.pgn.gz
     ```
     - Replace `YY-MM-DD` with the date the test started (e.g., `23-10-26`). This date is listed under `start time` on the individual test page on Fishtest.
     - Replace `<test-Id>` with the unique ID (SHA) of the test. (twice)
