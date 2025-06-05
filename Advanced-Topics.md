@@ -65,9 +65,9 @@ The script below fetches and checks out a pull request. Assuming the script is n
 ```sh
 #!/bin/sh
 BRANCH_NAME=PR$1
-git checkout master
-git branch $BRANCH_NAME -D
-git fetch origin pull/$1/head:$BRANCH_NAME
-git checkout $BRANCH_NAME
+git switch master
+git branch -D $BRANCH_NAME
+git fetch -p origin pull/$1/head:$BRANCH_NAME
+git switch $BRANCH_NAME
 ```
 </details>
