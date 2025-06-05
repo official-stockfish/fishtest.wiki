@@ -1,3 +1,71 @@
+## Setup development environment
+
+### Python
+[Python Official Style Guide](https://peps.python.org/pep-0008/)
+
+Tools list:
+ - project management: [uv](https://docs.astral.sh/uv)
+ - code format, sort imports, lint: [ruff](https://docs.astral.sh/ruff)
+ - git hooks: [pre-commit](https://pre-commit.com/)
+
+To setup/use on Ubuntu the toolchain configured in `pyproject.toml`
+1. install `uv`
+```bash
+mkdir -p $HOME/.local/bin
+curl -LsSf https://astral.sh/uv/install.sh | sh
+. $HOME/.profile
+```
+2. sync the project:
+```bash
+cd $HOME/fishtest
+uv sync
+```
+3. install/uninstall the git hook to automate the code format, sort, lint:
+```bash
+cd $HOME/fishtest
+uv run pre-commit install
+
+# uninstall the git hook
+uv run pre-commit uninstall
+# skip temporary the hook during a commit
+git commit --no-verify -a -m "bad syntax commit"
+```
+4. (optional) if you want format, sort imports, lint, by hand:
+```bash
+uv run ruff format
+uv run ruff check --select I --fix
+uv run ruff check
+```
+5. (optional) if `ruff` start formatting in wrong way, clean the cache:
+```bash
+uv run ruff clean
+```
+---
+### Python version
+ - [pyenv](https://github.com/pyenv/pyenv) simple Python version management for Linux/WSL
+ - fishtest server: Python 3.13
+ - fishtest worker: Python 3.6
+---
+### CSS, HTML, Javascript
+[Google HTML/CSS Style Guide](https://google.github.io/styleguide/htmlcssguide.html)
+[Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html)
+
+Tools list:
+ - [Node Version Manager](https://github.com/nvm-sh/nvm)
+ - auto-formatter: [Prettier](https://prettier.io/)
+ - [W3C markup validator](https://validator.w3.org/)
+
+Command line:
+```bash
+npx prettier --write 'server/fishtest/static/{css/*.css,html/*.html,js/*.js}'
+```
+---
+
+### Shell
+[Google Shell Style Guide](https://google.github.io/styleguide/shellguide.html)
+
+---
+
 ## Install several GCC versions on Ubuntu
 
 Launch the following script to have several versions of GCC on Ubuntu alongside the default one, manage the different GCC versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
@@ -27,6 +95,7 @@ update-alternatives --config gcc
 ```
 </details>
 
+---
 ## Install several Clang versions on Ubuntu
 
 Launch the following script to have several versions of Clang on Ubuntu alongside the default one: install some Clang versions using the [LLVM Ubuntu/Debian packages](https://apt.llvm.org/) and manage the different Clang versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
@@ -55,6 +124,7 @@ sudo update-alternatives --config clang
 ```
 </details>
 
+---
 ## Install a pull request
 The script below fetches and checks out a pull request. Assuming the script is named `pull.sh` and is in the current directory, it is used as
 ```sh
