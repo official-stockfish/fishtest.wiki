@@ -33,7 +33,7 @@
 
 ### [Server Setup](Fishtest-server-setup)
 
-### [Development setup](Development-setup)
+### [Development Setup](Development-setup)
 
 ---
 
