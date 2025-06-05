@@ -1,5 +1,3 @@
-## Setup development environment
-
 ### Python
 [Python Official Style Guide](https://peps.python.org/pep-0008/)
 
