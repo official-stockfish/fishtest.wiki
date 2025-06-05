@@ -25,16 +25,16 @@ uv run pre-commit install
 
 # uninstall the git hook
 uv run pre-commit uninstall
-# skip temporary the hook during a commit
+# skip temporarily the hook during a commit
 git commit --no-verify -a -m "bad syntax commit"
 ```
-4. (optional) if you want format, sort imports, lint, by hand:
+4. (optional) if you want to format, sort imports, lint, by hand:
 ```bash
 uv run ruff format
 uv run ruff check --select I --fix
 uv run ruff check
 ```
-5. (optional) if `ruff` start formatting in wrong way, clean the cache:
+5. (optional) if `ruff` starts formatting in a wrong way, clean the cache:
 ```bash
 uv run ruff clean
 ```
