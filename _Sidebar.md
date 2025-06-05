@@ -35,7 +35,7 @@
 
 ---
 
-### [Advanced Topics](Advanced-topics)
+### [Development setup](Development-setup)
 
 ### [Running Fastchess](Running-Fastchess)
 
