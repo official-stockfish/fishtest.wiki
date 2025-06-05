@@ -33,9 +33,9 @@
 
 ### [Server Setup](Fishtest-server-setup)
 
----
-
 ### [Development setup](Development-setup)
+
+---
 
 ### [Running Fastchess](Running-Fastchess)
 
