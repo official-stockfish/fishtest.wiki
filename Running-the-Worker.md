@@ -76,13 +76,6 @@ CONCURRENCY and MAX_MEMORY can be set with an expression, also involving MAX, eg
 ```
 See the available [expressions](https://github.com/lhelwerd/expression-parser).
 
-## Generate a `sri.txt` to open a PR for the fishtest worker code
-
-The fishtest worker writes in the `sri.txt` file the hash of the worker files, the GitHub fishtest Continuous Integration stops if the hash is invalid. To generate a new `sri.txt` before opening a PR for the fishtest worker code, simply run:
-```bash
-python3 worker.py a a --only_config --no_validation
-```
-
 ## Worker limitations for systems with a large number of cores
 
 workers with very many threads (e.g. 100) might exceed some of the defaults limits on a Linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
