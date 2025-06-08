@@ -63,6 +63,13 @@ npx prettier --write 'server/fishtest/static/{css/*.css,html/*.html,js/*.js}'
 [Google Shell Style Guide](https://google.github.io/styleguide/shellguide.html)
 
 ---
+## Generate a `sri.txt` to open a PR for the fishtest worker code
+
+The fishtest worker writes in the `sri.txt` file the hash of the worker files, the GitHub fishtest Continuous Integration stops if the hash is invalid. To generate a new `sri.txt` before opening a PR for the fishtest worker code, simply run:
+```bash
+python3 worker.py a a --only_config --no_validation
+```
+---
 
 ## Install several GCC versions on Ubuntu
 
