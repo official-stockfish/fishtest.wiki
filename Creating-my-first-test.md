@@ -480,7 +480,7 @@ make -j build debug=yes
 cd ..
 
 # Obtain signature
-signature=`eval "$WINE_PATH ./src/stockfish bench 2>&1" | grep "Nodes searched  : " | awk '{print $4}'`
+signature=`eval "./src/stockfish bench 2>&1" | grep "Nodes searched  : " | awk '{print $4}'`
 
 # Replace keyword with bench message
 sed -i "/^${ACTIVATION}\$/c\Bench: $signature" "$1"
