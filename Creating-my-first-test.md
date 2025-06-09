@@ -438,7 +438,7 @@ You can find more examples in the [commit history](https://github.com/official-s
 The section advanced options in the test creation page contain options that should be toggled on/off only by advanced users. Currently, the advanced options are:
 * **Auto-purge**: Toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manners.
 * **Time odds**: Use different time controls for the test and the base.
-* **Custom book**: Use a custom opening book for tests.
+* **Custom book**: Use a [custom opening book](https://github.com/official-stockfish/fishtest/wiki/Fishtest-faq#how-to-use-custom-books) for tests.
 * **Disable adjudication**: Disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
 
 ## Useful Resources
