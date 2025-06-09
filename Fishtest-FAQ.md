@@ -146,7 +146,7 @@ If a book is new, first make a PR against the Stockfish book repository https://
 ```
 python update_json.py
 ```
-in order to update the metadata contained in `books.json`. Once the book is committed, it can be selected when creating a new test in Fishtest.
+in order to update the metadata contained in `books.json`. Once a book is available through the book repository, it can be selected when creating a new test in Fishtest.
 
 ## How to compare opening books
 
