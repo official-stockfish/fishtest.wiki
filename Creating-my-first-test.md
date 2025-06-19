@@ -25,6 +25,8 @@ To write patches for Stockfish and test them in the framework, you will need:
     *   GitHub Help: [Fork a Repo](https://help.github.com/articles/fork-a-repo)
 1.  **Clone Your Fork:** Create a local copy of *your* forked repository on your computer using your git client.
 
+Note: it is important to *fork* the Stockfish repository. Creating a new repository which is a copy of the Stockfish repository will not work. 
+
 ## Keep your fork updated
 
 Before starting any new work, ensure your local `master` branch is synchronized with the official Stockfish `master` branch. This prevents conflicts and ensures you're working on the latest code.
