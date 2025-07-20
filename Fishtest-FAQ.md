@@ -144,7 +144,7 @@ But still... what if the Elo outcome of a regression test is disappointingly low
 
 If a book is new, first make a PR against the Stockfish book repository https://github.com/official-stockfish/books and wait for a maintainer to commit it. Note that before submitting the PR it is necessary to run
 ```
-python update_json.py && update_readme.py
+python update_json.py && python update_readme.py
 ```
 in order to update the metadata contained in `books.json` and the readme. Once a book is available through the book repository, it can be selected when creating a new test in Fishtest.
 
