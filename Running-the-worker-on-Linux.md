@@ -6,7 +6,7 @@ To run the worker on Ubuntu 20.04 install the required packages and clone fishte
 
 ```
 sudo apt update
-sudo apt install --yes python3 python3-pip python3-requests git build-essential && pip3 install updater
+sudo apt install --yes python3 python3-pip python3-requests git build-essential cython3 && pip3 install updater
 git clone https://github.com/official-stockfish/fishtest.git
 ```
 Run the worker with:
