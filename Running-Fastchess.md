@@ -1,4 +1,4 @@
-Fishtest uses [fastchess](https://github.com/Disservin/fastchess), a command-line interface for managing chess games.
+Fishtest uses [Fastchess](https://github.com/Disservin/fastchess), a command-line interface for managing chess games.
 
 ### Supported Platforms
 | Operating System | CPU |
@@ -28,4 +28,4 @@ To run `fastchess` in a way equivalent to fishtest use (linux example below):
 The book `UHO_Lichess_4852_v1.epd` can be downloaded from the [books repo](https://github.com/official-stockfish/books).
 The `EvalFile` is specific to the binary, can be downloaded from [the network server](https://tests.stockfishchess.org/nns), and must be specified with the full path. Look at `./fastchess --help` for more options.
 
-On certain WSL2 workers, fastchess encountered a lot of time losses, this was most likely due to a bugged patch for WSL2 that caused it to be non-responsive in some systems, details of the issue could be found [here](https://github.com/carlfriedrich/wsl-kernel-build/issues/1). To fix this users needed to install the latest version of WSL (at least [version 2.5.1](https://github.com/microsoft/WSL/releases/tag/2.5.1)).
+On certain WSL2 workers, Fastchess encountered a lot of time losses, this was most likely due to a bugged patch for WSL2 that caused it to be non-responsive in some systems, details of the issue could be found [here](https://github.com/carlfriedrich/wsl-kernel-build/issues/1). To fix this users needed to install the latest version of WSL (at least [version 2.5.1](https://github.com/microsoft/WSL/releases/tag/2.5.1)).
