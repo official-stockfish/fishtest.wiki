@@ -37,13 +37,13 @@ For efficient sequential testing (determining if a change is statistically signi
 ## Parameter Tuning
 
 Fishtest uses the [Simultaneous Perturbation Stochastic Approximation (SPSA)](https://en.wikipedia.org/wiki/Simultaneous_perturbation_stochastic_approximation) algorithm for parameter tuning process:
-- Normalized parameter space
+- **Normalized parameter space:**
   - Users choose per‑axis `c_i` so `θ_i ± c_i Δ_i` gives a small, measurable Elo gap (≈ a few Elo); this is equivalent to use normalized parameters `φ_i = θ_i / c_i`.
   - Gradient signal. `wins − losses` over the task supplies the two‑sided finite‑difference signal; for small Elo gaps, `g_φ_i ≈ `wins − losses` · Δ_i` (constant coefficients absorbed into `r_i`).
   - In φ-space the learning rate `r_i` has the same magnitude order, we can use a global learning rate value.
   - Mapped back to the θ-space, the θ‑update is `Δθ_i = r_i · c_i · g_φ_i`.
   - Newton‑like behavior. Per‑axis `c_i` encodes axis scale/curvature, yielding diagonal quasi‑Newton steps in θ (larger on flatter axes, smaller on steeper ones) even while tuning with a global learning rate.
-- Parallel/out‑of‑order updates
+- **Parallel/out‑of‑order updates:**
   - Many heterogeneous workers run in parallel.
   - Each task is tied to its dispatch snapshot and applies its update on arrival (order‑agnostic).
 
