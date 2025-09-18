@@ -1,4 +1,4 @@
-Read [Running the worker](Running-the-worker) before installing the worker.
+Read [Running the worker](Running-the-Worker) before installing the worker.
 
 # Minimal worker setup
 
