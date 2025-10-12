@@ -180,7 +180,7 @@ EOF
 # optimized python build: LTO takes some time to run the tests and make the second optimized build
 # consider to install a newer GCC or CLANG
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
-python_ver="3.13.2"
+python_ver="3.14.0"
 sudo -i -u ${user_name} << EOF
 pyenv install ${python_ver}
 pyenv global ${python_ver}
