@@ -74,7 +74,7 @@ For Ubuntu 20.04 (focal) 22.04 (jammy) or 24.04 (noble)
 
 ```bash
 #!/bin/bash
-# 250313
+# 251030
 # to setup a fishtest server on Ubuntu 20.04 (focal), 22.04 (jammy) or 24.04 (noble), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -155,8 +155,19 @@ EOF
 
 # setup pyenv and install the latest python version
 # https://github.com/pyenv/pyenv
+
+# PPA for Ubuntu 24.04 (missing libmpdec-dev)
+# https://launchpad.net/~ondrej/+archive/ubuntu/php
+# https://deb.sury.org/
+if [[ "$(lsb_release -rs)" == "24.04" ]]; then
+    add-apt-repository -y ppa:ondrej/php
+fi
+
+# dependencies according to python build doc dropping packages used in CI (ccache, cmake, gdb, inetutils-inetd, lcov, lzma, strace, xvfb)
+# https://devguide.python.org/getting-started/setup-building/index.html#build-dependencies
+# https://github.com/python/cpython/blob/main/.github/workflows/posix-deps-apt.sh
 apt update
-apt install -y build-essential pkg-config libb2-dev libbz2-dev libffi-dev libgdbm-dev libgdbm-compat-dev liblzma-dev libncurses5-dev libreadline6-dev libsqlite3-dev libssl-dev lzma-dev tk-dev uuid-dev zlib1g-dev
+apt install -y build-essential pkg-config libb2-dev libbz2-dev libffi-dev libgdbm-dev libgdbm-compat-dev liblzma-dev libncurses5-dev libreadline6-dev libsqlite3-dev libssl-dev lzma-dev tk-dev uuid-dev zlib1g-dev libzstd-dev libmpdec-dev
 
 sudo -i -u ${user_name} << 'EOF'
 git clone https://github.com/pyenv/pyenv.git "${HOME}/.pyenv"
@@ -180,6 +191,7 @@ EOF
 # optimized python build: LTO takes some time to run the tests and make the second optimized build
 # consider to install a newer GCC or CLANG
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
+# CC="clang" CXX="clang++" LDFLAGS="${LDFLAGS:+$LDFLAGS }-fuse-ld=lld" PYTHON_CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv
 python_ver="3.14.0"
 sudo -i -u ${user_name} << EOF
 pyenv install ${python_ver}
