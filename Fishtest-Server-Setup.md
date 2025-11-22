@@ -74,7 +74,7 @@ For Ubuntu 20.04 (focal) 22.04 (jammy) or 24.04 (noble)
 
 ```bash
 #!/bin/bash
-# 251030
+# 251122
 # to setup a fishtest server on Ubuntu 20.04 (focal), 22.04 (jammy) or 24.04 (noble), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -199,11 +199,12 @@ pyenv global ${python_ver}
 EOF
 
 # install mongodb community edition for Ubuntu 20.04 - 24.04
-# https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/
-mongodb_ver="8.0"
+# https://www.mongodb.com/docs/manual/administration/install-community/?linux-distribution=ubuntu&linux-package=default&operating-system=linux&search-linux=with-search-linux
+mongodb_gpg="8.0"
+mongodb_ver="8.2"
 ubuntu_release=$(lsb_release -c | awk '{print $2}')
-curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-${mongodb_ver}.gpg --dearmor
-echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-${mongodb_ver}.gpg ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/${mongodb_ver} multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-${mongodb_ver}.list
+curl -fsSL https://www.mongodb.org/static/pgp/server-${mongodb_gpg}.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-${mongodb_gpg}.gpg --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-${mongodb_gpg}.gpg ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/${mongodb_ver} multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-${mongodb_ver}.list
 apt update
 apt install -y mongodb-org
 
@@ -446,11 +447,11 @@ server {
         proxy_set_header X-Forwarded-Host   \$host:\$server_port;
         proxy_set_header X-Forwarded-Port   \$server_port;
 
-        client_max_body_size        120m;
-        client_body_buffer_size     128k;
-        proxy_connect_timeout       5s;
-        proxy_send_timeout          30s;
-        proxy_read_timeout          30s;
+        client_max_body_size        200m;
+        client_body_buffer_size     5m;
+        proxy_connect_timeout       60s;
+        proxy_send_timeout          60s;
+        proxy_read_timeout          60s;
         proxy_max_temp_file_size    0;
         proxy_redirect              off;
         proxy_http_version          1.1;
