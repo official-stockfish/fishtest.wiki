@@ -41,7 +41,7 @@ uv run ruff clean
 ---
 ### Python version
  - [pyenv](https://github.com/pyenv/pyenv) simple Python version management for Linux/WSL
- - fishtest server: Python 3.13
+ - fishtest server: Python 3.14
  - fishtest worker: Python 3.6
 ---
 ### CSS, HTML, Javascript
