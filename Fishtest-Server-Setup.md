@@ -495,7 +495,7 @@ EOF
 
 ## Let's Encrypt setup
 
-For Ubuntu 18.04 (bionic), 20.04 (focal) or 22.04 (jammy)
+For Ubuntu 20.04 (focal), 22.04 (jammy) or 24.04 (noble)
 <details><summary>Click to view</summary>
 
 ```bash
