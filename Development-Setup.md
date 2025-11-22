@@ -103,29 +103,31 @@ update-alternatives --config gcc
 ---
 ## Install several Clang versions on Ubuntu
 
-Launch the following script to have several versions of Clang on Ubuntu alongside the default one: install some Clang versions using the [LLVM Ubuntu/Debian packages](https://apt.llvm.org/) and manage the different Clang versions using [`update-alternatives`](http://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
-This works also for Windows Subsystem for Linux.
+You can install and manage several versions of Clang on Ubuntu (or Windows Subsystem for Linux) alongside the default compiler. The recommended approach is to use the [LLVM Ubuntu/Debian packages](https://apt.llvm.org/) and configure version switching with [`update-alternatives`](https://manpages.ubuntu.com/manpages/trusty/en/man8/update-alternatives.8.html).
+
+Note: For complex C++ projects, you should register all relevant LLVM/Clang tools as slaves in `update-alternatives`. The required list of tools varies with each LLVM release. The example below sets only the minimum required for `Stockfish/fishtest`
 
 <details><summary>Click to view</summary>
 
 ```bash
 #!/bin/bash
-# add Clang 18 and Clang 19 to a clean Ubuntu
+# add Clang 19 and Clang 21 to a clean Ubuntu
 wget https://apt.llvm.org/llvm.sh
 sudo apt update
-sudo bash llvm.sh 18
 sudo bash llvm.sh 19
+sudo bash llvm.sh 21
 
 # configure the alternatives for clang and llvm-profdata, setting a higher priority to a newer version (ymmv)
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-19 60 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-19 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-19
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 40 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-18 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-18
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-19 19 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-19 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-19
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-21 21 --slave /usr/bin/clang++ clang++ /usr/bin/clang++-21 --slave /usr/bin/llvm-profdata llvm-profdata /usr/bin/llvm-profdata-21
 
 # check or change the alternatives configuration
 sudo update-alternatives --config clang
 
 # to uninstall a Clang version
-# LLVM_VERSION=18
+# LLVM_VERSION=19
 # sudo apt purge -y clang-$LLVM_VERSION lldb-$LLVM_VERSION lld-$LLVM_VERSION clangd-$LLVM_VERSION && sudo apt autoremove -y
+# sudo update-alternatives --config clang
 ```
 </details>
 
