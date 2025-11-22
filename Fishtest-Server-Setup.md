@@ -619,6 +619,73 @@ sudo systemctl stop cron
 ```
 </details>
 
+## Mongodb: upgrade version
+<details><summary>Click to view</summary>
+
+```bash
+#!/bin/bash
+# time sudo bash mongodb_version_upgrade.sh | tee mongodb_version_upgrade.sh.log
+# https://www.mongodb.com/docs/manual/release-notes/8.2-upgrade-standalone/
+# https://www.mongodb.com/docs/manual/administration/install-community/?operating-system=linux&linux-distribution=ubuntu&linux-package=default&search-linux=with-search-linux
+
+old_gpg="8.0"
+old_ver="8.0"
+mongodb_gpg="8.0"
+mongodb_ver="8.2"
+
+mongosh << EOF
+db.adminCommand( { setFeatureCompatibilityVersion: "${old_ver}", confirm: true } )
+exit
+EOF
+
+echo "stopping cron and fishtest ..."
+systemctl stop cron
+systemctl stop fishtest@{6543..6545}
+sleep 20
+
+echo "uninstalling mongodb ${old_ver} and gpg ${old_gpg}..."
+systemctl stop mongod
+apt purge -y mongodb-org*
+apt autoremove -y
+rm /etc/apt/sources.list.d/mongodb-org-${old_ver}.list
+rm /usr/share/keyrings/mongodb-server-${old_gpg}.gpg
+mv /etc/mongod.conf mongod.conf.bkp
+
+echo "installing mongodb ${mongodb_ver} with gpg ${mongodb_gpg}..."
+ubuntu_release=$(lsb_release -c | awk '{print $2}')
+curl -fsSL https://www.mongodb.org/static/pgp/server-${mongodb_gpg}.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-${mongodb_gpg}.gpg --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-${mongodb_gpg}.gpg ] https://repo.mongodb.org/apt/ubuntu ${ubuntu_release}/mongodb-org/${mongodb_ver} multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-${mongodb_ver}.list
+apt update
+apt install -y mongodb-org
+
+# set the cache size in /etc/mongod.conf
+#  wiredTiger:
+#    engineConfig:
+#      cacheSizeGB: 2.00
+cp /etc/mongod.conf mongod.conf.default
+sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.00/' /etc/mongod.conf
+# set the memory decommit
+sed -i '/^## Enterprise-Only Options:/i\setParameter:\n  tcmallocAggressiveMemoryDecommit: 1\n' /etc/mongod.conf
+# setup logrotate for mongodb
+sed -i '/^  logAppend: true/a\  logRotate: reopen' /etc/mongod.conf
+
+echo "starting mongod fishtest and cron ..."
+systemctl start mongod
+sleep 20
+systemctl start fishtest@{6543..6545}
+systemctl start cron
+
+cat << EOT
+Set the new compatibility level only after some burn-in with the new version:
+mongosh << EOF
+db.adminCommand( { setFeatureCompatibilityVersion: "${mongodb_ver}", confirm: true } )
+exit
+EOF
+EOT
+
+```
+</details>
+
 ---
 
 # FAQ
