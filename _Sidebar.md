@@ -30,6 +30,7 @@
 * [macOS](Running-the-worker-on-macOS)
 * [Amazon AWS EC2 Cloud](Running-the-worker-in-the-Amazon-AWS-EC2-cloud)
 * [Google Colaboratory](Run-the-worker-on-Google-Colaboratory)
+* [Docker](Run-the-worker-using-docker)
 
 ### [Server Setup](Fishtest-server-setup)
 
