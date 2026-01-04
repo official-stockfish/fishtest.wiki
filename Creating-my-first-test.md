@@ -314,6 +314,8 @@ We use these for almost all our tests. It's our workhorse, designed to commit on
 
 1. If your LTC test passes, congratulations! [**Create a pull request**](#im-ready-for-my-pull-request) against the official-stockfish repository, so your changes can be reviewed. Please remember that it is not guaranteed to be committed.
 
+1. Unless you have made a critical bug very early in a running test that you wish to fix and resubmit, you should never stop a Standard test. Fishtest employs SPRT and will automatically run as many games as needed until the test reaches a statistically definitive result (pass, fail, or yellow), ensuring that other developers can rely on conclusive data when evaluating patches.
+
 #### Simplifications
 
 These must be used for all **functional changing** simplifications, even one-liners, to test if the removal of the code is detrimental to Stockfish's strength.
