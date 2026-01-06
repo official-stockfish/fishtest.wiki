@@ -440,11 +440,15 @@ You can find more examples in the [commit history](https://github.com/official-s
 
 ## Advanced options
 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/140a383e-5078-451f-8704-523984d62a0a" />
+
 The section advanced options in the test creation page contain options that should be toggled on/off only by advanced users. Currently, the advanced options are:
 * **Auto-purge**: Toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manners.
 * **Time odds**: Use different time controls for the test and the base.
+* **No adjudication**: Disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
+* **Arch filter**: Assigns the test only to workers whose architecture string matches a given regular expression. Eg `^armv(7|8)(?:-.*)?$
+`, `^x86-64-(avx|vnni)512.*$`
 * **Custom book**: Use a [custom opening book](https://github.com/official-stockfish/fishtest/wiki/Fishtest-faq#how-to-use-custom-books) for tests.
-* **Disable adjudication**: Disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
 
 ## Useful Resources
 
