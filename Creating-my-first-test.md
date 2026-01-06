@@ -446,8 +446,8 @@ The section advanced options in the test creation page contain options that shou
 * **Auto-purge**: Toggles auto-purge on and off. Having it off can be beneficial when testing for time-management patches or for patches affecting different OS in different manners.
 * **Time odds**: Use different time controls for the test and the base.
 * **No adjudication**: Disables [adjudication](https://en.wikipedia.org/wiki/Glossary_of_chess#adjudication) for testing.
-* **Arch filter**: Assigns the test only to workers whose architecture string matches a given regular expression. Examples: `^armv(7|8)(?:-.*)?$
-`, `^x86-64-(avx|vnni)512.*$`
+* **Arch filter**: Assigns the test only to workers whose architecture string matches a given regular expression pattern. The matching is done by "search". So the pattern `bmi` matches all architectures containing the string "bmi". But of course regular expressions can be much more powerful.  Examples: `^armv(7|8)(?:-.*)?$
+`, `^x86-64-(avx|vnni)512.*$`. Note: the architecture string of an active worker is shown on the Fishtest homepage under the "Workers" section.
 * **Custom book**: Use a [custom opening book](https://github.com/official-stockfish/fishtest/wiki/Fishtest-faq#how-to-use-custom-books) for tests.
 
 ## Useful Resources
