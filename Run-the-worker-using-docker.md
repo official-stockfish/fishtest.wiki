@@ -33,3 +33,4 @@ Notes:
 - The container will auto start in the background after a reboot
 - New updates to the compose might be made which can be applied by pulling `git pull` the latest changes
 and running `docker compose up -d --build`
+- If your want to use your own Docker container, include the `--shm-size 1g` flag. This allows Stockfish to utilize shared memory, which can significantly improves worker performance.
