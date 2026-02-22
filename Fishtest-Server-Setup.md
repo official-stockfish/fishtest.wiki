@@ -74,7 +74,7 @@ For Ubuntu 20.04 (focal) 22.04 (jammy) or 24.04 (noble)
 
 ```bash
 #!/bin/bash
-# 251122
+# 260221
 # to setup a fishtest server on Ubuntu 20.04 (focal), 22.04 (jammy) or 24.04 (noble), simply run:
 # sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
 #
@@ -142,7 +142,6 @@ apt install -y bash-completion curl exim4 git gnupg mutt openssl procps ufw
 ufw allow ssh
 ufw allow http
 ufw allow https
-ufw allow 6542
 ufw --force enable
 ufw status verbose
 
@@ -192,7 +191,7 @@ EOF
 # consider to install a newer GCC or CLANG
 # CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv install ${python_ver}
 # CC="clang" CXX="clang++" LDFLAGS="${LDFLAGS:+$LDFLAGS }-fuse-ld=lld" PYTHON_CONFIGURE_OPTS="--enable-optimizations --with-lto" MAKE_OPTS="--jobs 2" PYTHON_CFLAGS="-march=native -mtune=native" pyenv
-python_ver="3.14.0"
+python_ver="3.14.3"
 sudo -i -u ${user_name} << EOF
 pyenv install ${python_ver}
 pyenv global ${python_ver}
@@ -208,11 +207,11 @@ echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-${mong
 apt update
 apt install -y mongodb-org
 
+cp /etc/mongod.conf mongod.conf.$(date +%Y%m%d_%H%M%S)
 # set the cache size in /etc/mongod.conf
 #  wiredTiger:
 #    engineConfig:
 #      cacheSizeGB: 2.00
-cp /etc/mongod.conf mongod.conf.bkp
 sed -i 's/^#  wiredTiger:/  wiredTiger:\n    engineConfig:\n      cacheSizeGB: 2.00/' /etc/mongod.conf
 # set the memory decommit
 sed -i '/^## Enterprise-Only Options:/i\setParameter:\n  tcmallocAggressiveMemoryDecommit: 1\n' /etc/mongod.conf
@@ -260,54 +259,42 @@ After=network.target mongod.service
 
 [Service]
 Type=simple
+
+Environment="UVICORN_WORKERS=1"
 Environment="FISHTEST_URL="
 Environment="FISHTEST_NN_URL="
 Environment="FISHTEST_AUTHENTICATION_SECRET=${auth_secret}"
 Environment="FISHTEST_CAPTCHA_SECRET="
 
-ExecStart=${user_home}/fishtest/server/.venv/bin/pserve production.ini http_port=%i
+# Port of *this* instance
+Environment="FISHTEST_PORT=%i"
+# Fixed primary port for the cluster
+Environment="FISHTEST_PRIMARY_PORT=8000"
+
+WorkingDirectory=${user_home}/fishtest/server
+User=${user_name}
+
+ExecStart=${user_home}/fishtest/server/.venv/bin/python -m uvicorn fishtest.app:app --host 127.0.0.1 --port %i --proxy-headers --forwarded-allow-ips=127.0.0.1 --backlog 1024 --log-level warning --workers \$UVICORN_WORKERS
 Restart=on-failure
 RestartSec=3
-User=${user_name}
-WorkingDirectory=${user_home}/fishtest/server
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-# install also fishtest debug as systemd service
-cat << EOF > /etc/systemd/system/fishtest_dbg.service
-[Unit]
-Description=Fishtest Server Debug port 6542
-After=network.target mongod.service
-
-[Service]
-Type=simple
-Environment="FISHTEST_URL="
-Environment="FISHTEST_NN_URL="
-Environment="FISHTEST_AUTHENTICATION_SECRET=${auth_secret}"
-Environment="FISHTEST_CAPTCHA_SECRET="
-ExecStart=${user_home}/fishtest/server/.venv/bin/pserve development.ini --reload
-User=${user_name}
-WorkingDirectory=${user_home}/fishtest/server
 
 [Install]
 WantedBy=multi-user.target
 EOF
 
 # enable the autostart for mongod.service and fishtest@.service
-# check the log with: sudo journalctl -u fishtest@6543.service --since "2 days ago"
+# check the log with: sudo journalctl -u fishtest@8000.service --since "2 days ago"
 systemctl daemon-reload
 systemctl enable mongod.service
-systemctl enable fishtest@{6543..6545}.service
+systemctl enable fishtest@{8000..8003}.service
 
 # start fishtest server
 systemctl start mongod.service
-systemctl start fishtest@{6543..6545}.service
+systemctl start fishtest@{8000..8003}.service
 
 # add mongodb indexes
 sudo -i -u ${user_name} << 'EOF'
-${VENV}/bin/python3 ${HOME}/fishtest/server/utils/create_indexes.py actions flag_cache pgns runs users
+${VENV}/bin/python3 ${HOME}/fishtest/server/utils/create_indexes.py users workers actions runs pgns nns
 EOF
 
 # add some default users:
@@ -377,7 +364,7 @@ mkdir -p /etc/nginx/{sites-available,sites-enabled}
 
 # configure nginx
 # check connections: netstat -anp | grep python3 | grep ESTAB | wc -l
-cp /etc/nginx/nginx.conf nginx.conf.bkp
+cp /etc/nginx/nginx.conf nginx.conf.$(date +%Y%m%d_%H%M%S)
 # use ubuntu default user for nginx
 sed -i 's/^user  nginx;/user  www-data;/' /etc/nginx/nginx.conf
 # change worker_processes from auto to 2
@@ -393,43 +380,80 @@ sed -i '/^    include \/etc\/nginx\/conf.d\/\*.conf;/a\    include \/etc\/nginx\
 # log upstream response time
 sed -i 's/\("\$http_user_agent" "\$http_x_forwarded_for"\)/\1 $upstream_response_time/' /etc/nginx/nginx.conf
 
-cat << EOF > /etc/nginx/sites-available/fishtest.conf
-upstream backend_6543 {
-    server 127.0.0.1:6543;
-    keepalive 64;
+cat << 'EOF' > /etc/nginx/sites-available/fishtest.conf
+upstream backend_8000 {
+    server 127.0.0.1:8000;
+    keepalive 256;
+    keepalive_requests 10000;
+    keepalive_timeout 60s;
 }
 
-upstream backend_6544 {
-    server 127.0.0.1:6544;
-    keepalive 64;
+upstream backend_8001 {
+    server 127.0.0.1:8001;
+    keepalive 256;
+    keepalive_requests 10000;
+    keepalive_timeout 60s;
 }
 
-upstream backend_6545 {
-    server 127.0.0.1:6545;
-    keepalive 64;
+upstream backend_8002 {
+    server 127.0.0.1:8002;
+    keepalive 256;
+    keepalive_requests 10000;
+    keepalive_timeout 60s;
 }
 
-map \$uri \$backends {
-    /tests                                    backend_6544;
-    ~^/api/(actions|active_runs|calc_elo)     backend_6545;
-    ~^/api/(nn/|pgn/|run_pgns/|upload_pgn)    backend_6545;
-    ~^/tests/(finished|machines|user)         backend_6545;
-    ~^/(actions/|contributors)                backend_6545;
-    ~^/(api|tests)/                           backend_6543;
-    default                                   backend_6544;
+upstream backend_8003 {
+    server 127.0.0.1:8003;
+    keepalive 256;
+    keepalive_requests 10000;
+    keepalive_timeout 60s;
+}
+
+map $uri $backends {
+    /tests                                 backend_8001;
+    ~^/api/(actions|active_runs|calc_elo)  backend_8002;
+    ~^/api/(nn|pgn|run_pgns)/              backend_8002;
+    ~^/api/upload_pgn                      backend_8003;
+    ~^/tests/(finished|machines|user)      backend_8002;
+    ~^/(actions/|contributors)             backend_8002;
+    ~^/(api|tests)/                        backend_8000;
+    default                                backend_8001;
 }
 
 server {
-    listen 80;
+    listen      80;
     listen [::]:80;
+    server_name _;
 
-    server_name ${server_name};
+    location = /nginx_status {
+        stub_status  on;
+        allow        127.0.0.1;
+        allow        ::1;
+        deny         all;
+    }
 
-    location ~ ^/(css/|html/|img/|js/|favicon.ico\$|robots.txt\$) {
-        root        /var/www/fishtest/static;
-        expires     1y;
-        add_header  Cache-Control public;
+    location = /        { return 308 /tests; }
+    location = /tests/  { return 308 /tests; }
+
+    location = /robots.txt {
+        alias       /var/www/fishtest/static/robots.txt;
         access_log  off;
+    }
+
+    location = /favicon.ico {
+        alias       /var/www/fishtest/static/favicon.ico;
+        access_log  off;
+        expires     1y;
+        add_header  Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    location ^~ /static/ {
+        alias       /var/www/fishtest/static/;
+        try_files   $uri =404;
+        access_log  off;
+        etag        on;
+        expires     1y;
+        add_header  Cache-Control "public, max-age=31536000, immutable";
     }
 
     location /nn/ {
@@ -439,26 +463,39 @@ server {
     }
 
     location / {
-        rewrite ^/$       /tests permanent;
-        rewrite ^/tests/$ /tests permanent;
-        proxy_set_header Connection "";
-        proxy_set_header X-Forwarded-Proto  \$scheme;
-        proxy_set_header X-Forwarded-For    \$proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Host   \$host:\$server_port;
-        proxy_set_header X-Forwarded-Port   \$server_port;
+        # Canonical upstream identity
+        proxy_set_header Host               $http_host;
+        proxy_set_header X-Real-IP          $remote_addr;
 
-        client_max_body_size        200m;
-        client_body_buffer_size     5m;
-        proxy_connect_timeout       60s;
-        proxy_send_timeout          60s;
-        proxy_read_timeout          60s;
-        proxy_max_temp_file_size    0;
-        proxy_redirect              off;
-        proxy_http_version          1.1;
+        # Forwarded chain
+        proxy_set_header X-Forwarded-For    $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto  $scheme;
+        proxy_set_header X-Forwarded-Host   $host;
+        proxy_set_header X-Forwarded-Port   $server_port;
 
-        gunzip on;
+        # Custom metadata
+        proxy_set_header X-Country-Code     $region;
 
-        proxy_pass http://\$backends;
+        # Timeouts
+        proxy_connect_timeout    2s;
+        proxy_send_timeout       30s;
+        proxy_read_timeout       60s;
+
+        # Buffering
+        proxy_request_buffering  on;
+        proxy_buffering          on;
+        proxy_next_upstream      off;
+
+        client_max_body_size     200m;
+        client_body_buffer_size  512k;
+
+        proxy_redirect           off;
+        proxy_http_version       1.1;
+
+        # Decompression
+        gunzip                   on;
+
+        proxy_pass http://$backends;
     }
 }
 EOF
@@ -468,17 +505,6 @@ ln -sf /etc/nginx/sites-available/fishtest.conf /etc/nginx/sites-enabled/fishtes
 
 # create cidr.conf
 ${user_home}/fishtest/server/.venv/bin/python3 ${user_home}/fishtest/server/utils/nginx_cidr_builder.py --output /etc/nginx/conf.d/cidr.conf
-
-# set number of file limit for a service managed by systemd
-# interactive way: sudo systemctl edit nginx
-# check limits with:
-# pgrep nginx
-# cat /proc/<PID>/limits
-#mkdir -p /etc/systemd/system/nginx.service.d
-#cat << EOF > /etc/systemd/system/nginx.service.d/override.conf
-#[Service]
-#LimitNOFILE=16384
-#EOF
 
 # restart nginx
 usermod -aG ${user_name} www-data
@@ -490,6 +516,7 @@ cat << EOF
 connect a browser to:
 http://${server_name}
 EOF
+
 ```
 </details>
 
