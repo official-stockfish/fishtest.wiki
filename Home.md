@@ -25,7 +25,7 @@ Or you could contribute to improve the server itself ([Fishtest](https://github.
 
 * [Fishtest FAQ](Fishtest-FAQ)
 * [Creating my first test](Creating-my-first-test)
-* [Development setup](Development-setup)
+* [Contributing to Fishtest](Contributing-to-Fishtest)
 * [Fishtest server setup](Fishtest-server-setup)
 * [Running Fastchess](Running-Fastchess)
 

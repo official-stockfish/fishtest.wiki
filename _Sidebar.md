@@ -34,7 +34,7 @@
 
 ### [Server Setup](Fishtest-server-setup)
 
-### [Development Setup](Development-setup)
+### [Contributing to Fishtest](Contributing-to-Fishtest)
 
 ---
 
