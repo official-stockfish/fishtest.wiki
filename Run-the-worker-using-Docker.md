@@ -1,6 +1,5 @@
 Docker can be used to convienently run the fishtest worker without having to worry about the local environment and dependencies.  
-The worker uses an archlinux:latest base image and runs pacman updates in the background to  
-keep the software stack up to date.  
+The worker uses an `archlinux:latest` base image and runs pacman updates in the background to keep the software stack up to date.  
 This is useful to get the latest compilers and tools for running the worker.  
 
 1. Clone the repository
