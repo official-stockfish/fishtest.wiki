@@ -30,6 +30,11 @@ docker compose up -d
 Notes:
 
 - The container will auto start in the background after a reboot
-- New updates to the compose might be made which can be applied by pulling `git pull` the latest changes
-and running `docker compose up -d --build`
-- If your want to use your own Docker container, include the `--shm-size 1g` flag. This allows Stockfish to utilize shared memory, which can significantly improves worker performance.
+- When using the image from our container registry, the following to commands can be run to update the worker image.  
+  Generally it shouldn't be required to update the git repo itself after the first clone.
+```
+docker compose pull
+docker compose up -d
+```
+
+- If your want to use your own container, include the `--shm-size 1g` flag. This allows Stockfish to utilize shared memory, which can significantly improves worker performance.
