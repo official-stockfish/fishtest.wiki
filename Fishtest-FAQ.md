@@ -1,5 +1,21 @@
 # Fishtest FAQ
 
+- [How can I give computer time to the Stockfish community?](#how-can-i-give-computer-time-to-the-stockfish-community)
+- [Can I take my computer off at any time without wasting work?](#can-i-take-my-computer-off-at-any-time-without-wasting-work)
+- [What is a "residual"?](#what-is-a-residual)
+- [Can I program or run any test I want?](#can-i-program-or-run-any-test-i-want)
+- [What time-control/method should I use for my test?](#what-time-controlmethod-should-i-use-for-my-test)
+- [What is SPRT?](#what-is-sprt)
+- [What if my test is tuning parameters?](#what-if-my-test-is-tuning-parameters)
+- [How many tries on an idea are too many?](#how-many-tries-on-an-idea-are-too-many)
+- [Can I test a fork of SF?](#can-i-test-a-fork-of-sf)
+- [What is a union patch?](#what-is-a-union-patch)
+- [How can I test commits N-1, N-2, ... of a branch?](#how-can-i-test-commits-n-1-n-2--of-a-branch)
+- [How to disable NUMA?](#how-to-disable-numa)
+- [Why is the regression test bad?](#why-is-the-regression-test-bad)
+- [How to use custom books](#how-to-use-custom-books)
+- [How to compare opening books](#how-to-compare-opening-books)
+
 ## How can I give computer time to the Stockfish community?
 
 Even if you don't know programming yet, you can help the Stockfish developers to improve the chess engine by connecting your computer to the fishnet. Your computer will then play some chess games in the background to help the developers testing ideas and improvements.
