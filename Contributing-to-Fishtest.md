@@ -1,3 +1,5 @@
+# Contributing to Fishtest
+
 This guide is for contributors to the [fishtest](https://github.com/official-stockfish/fishtest) codebase (server and worker). For submitting Stockfish patches see [[Creating my first test]]. For production deployment see [[Fishtest server setup]].
 
 The fishtest worker must support multiple OSes, Python versions (>= 3.8), and C++ compilers (GCC, Clang). Test your changes locally before opening a PR.
