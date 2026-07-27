@@ -1,4 +1,4 @@
-# [[Home]]
+# [Home](Home)
 
 ### [FAQ](Fishtest-faq)
 
@@ -40,6 +40,6 @@
 
 ### [Running Fastchess](Running-Fastchess)
 
-### [[Fishtest Mathematics]]
+### [Fishtest Mathematics](Fishtest-Mathematics)
 
 ### [PGN Files](PGN-Files)
