@@ -1,12 +1,16 @@
-# Get username/password for fishtest
+# Running the Fishtest Worker
 
-In case you have not done so already, get a new account/password registering on fishtest:
+A guide for configuring, launching, and managing a Fishtest worker process to contribute CPU power to Stockfish development.
+
+## Get username/password for Fishtest
+
+In case you have not done so already, get a new account/password registering on Fishtest:
 
 https://tests.stockfishchess.org/signup
 
 Please mind that after the registration you will be automatically redirected to the [login page](https://tests.stockfishchess.org/login). The message "Permission Required. Creating or modifying tests requires you to be logged in. If you don't have an account, please Register." is an information, not an error message.
 
-# Install the worker
+## Install the worker
 
 In case you have not installed the worker on your computer yet, follow the installation instructions on these pages :
 
@@ -17,7 +21,7 @@ In case you have not installed the worker on your computer yet, follow the insta
 * [Running the worker on Google Colaboratory](Run-the-worker-on-Google-Colaboratory)
 * [Running the worker using Docker (*recommended*)](Run-the-worker-using-Docker)
 
-# Launch the worker
+## Launch the worker
 
 To launch the worker using the default parameters (e.g. using 3 CPU cores) simply open a console window in *worker* directory and run the following command:
 
@@ -32,7 +36,7 @@ python3 worker.py username password
 ```
 Add the option `--concurrency` to control the number of CPU cores allocated to the worker. The safest max setting suggested is to use the number of *physical cores* leaving one core for the OS.
 
-On a PC dedicated only to fishtest it's possible to set `--concurrency` to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
+On a PC dedicated only to Fishtest it's possible to set `--concurrency` to the number of *virtual cores* leaving one core for the OS, but with the number of workers contributed today to the framework this is not strictly necessary.
 
 ```
 python3 worker.py --concurrency MAX-1
@@ -53,7 +57,7 @@ nohup python3 worker.py &
 If this is your only background python3 process then you can stop the worker quickly and cleanly with `killall python3`. Otherwise you have to find the PID of the worker process via `ps` and use `kill [PID]`.
 
 
-## Worker parameters
+### Worker parameters
 ```
 python3 worker.py [<username> <password>] [-h] [-P <URL protocol>] [-n <URL domain>] [-p <URL port>] [-c <number of cores>] [-m <memory>] [-u <uuid>] [-t <test min thread number>] [-f <fleet flag>] [-c <compiler>] [-w] [-v]
 
@@ -77,28 +81,28 @@ CONCURRENCY and MAX_MEMORY can be set with an expression, also involving MAX, eg
 ```
 See the available [expressions](https://github.com/lhelwerd/expression-parser).
 
-## Worker limitations for systems with a large number of cores
+### Worker limitations for systems with a large number of cores
 
 workers with very many threads (e.g. 100) might exceed some of the defaults limits on a Linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
 
-The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (fishtest) is configured so that machines with less than 8 cores do not run the SMP test; machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](Creating-my-first-test#testing-methodology) for definitions.
+The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (Fishtest) is configured so that machines with less than 8 cores do not run the SMP test; machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](Creating-my-first-test#testing-methodology) for definitions.
 
-## Running the worker on CPUs with different core types
+### Running the worker on CPUs with different core types
 
-Some CPUs (e.g., Apple M1 or those based on Intel Alder Lake microarchitecture) feature cores of different strengths (named P and E cores in case of Intel). To avoid playing matches between engines running on different types of cores, one has to restrict the fishtest worker to a subset of identical cores. Under Linux, this is achieved with the `taskset` command (for an 8 P + 8 E setup like i9-12900K):
+Some CPUs (e.g., Apple M1 or those based on Intel Alder Lake microarchitecture) feature cores of different strengths (named P and E cores in case of Intel). To avoid playing matches between engines running on different types of cores, one has to restrict the Fishtest worker to a subset of identical cores. Under Linux, this is achieved with the `taskset` command (for an 8 P + 8 E setup like i9-12900K):
 ```
 taskset -c 0-15 python3 fishtest/worker/worker.py foo bar --concurrency 16
 taskset -c 16-23 python3 fishtest/worker/worker.py foo bar --concurrency 8 (or 7)
 ```
 The exact same requirement applies to Apple M1 CPUs with fast and slow cores: given that there is no `taskset` command on Mac, just set the `--concurrency` parameter to not exceed the number of fast cores to prevent the worker from running on slow cores, which would lead to inconsistent results.
 
-# Stop the worker
+## Stop the worker
 
 To stop the worker gracefully, create a file named *fish.exit* in the directory of the *worker.py* script. On Linux, this can be achieved by running the command `touch fish.exit`. In this case, the worker will stop after finishing the current batch of games, and the worker will delete the *fish.exit* file on exit.
 
 If you are fine with losing the games played by your worker after the last update you can stop the worker immediately by killing the process. To do this press `CRTL+C` in the command window or use the `kill -15` command on Linux to send the `SIGTERM` signal. Please do not use `SIGKILL` (`kill -9`) as this leaves the current task lingering on the server until a timeout occurs.
 
-# GitHub API requests rate limit
+## GitHub API requests rate limit
 
 The worker makes some GitHub API requests.
 GitHub sets these [rate limits](https://docs.github.com/en/rest/overview/resources-in-the-rest-api#rate-limiting):
@@ -124,7 +128,7 @@ The lower rate is perfectly fine for the majority of CPU contributors, to switch
   password <personal-access-token>
   ```
 
-# Cloud and container considerations
+## Cloud and container considerations
 
 - When storing a config file (`fishtest.cfg`) in an image, please make sure that it does not contain a `[private]` section. Otherwise the internal algorithm may assign the same name to all workers (something like `username-3cores-aeb3dfcd`) and only one will be able to connect. Whether this will actually happen depends on the details of the setup, but it is better to be safe than sorry!
 - If you are using a container that is frequently recreated from scratch (e.g. an EC2 spot instance) please consider running the worker with a hand crafted UUID prefix (via the -u option). This makes it possible for the server to track this worker even if the container is recreated. The script for running the worker on EC2 already does this for you (see [Running-the-worker-in-the-Amazon-AWS-EC2-cloud](Running-the-worker-in-the-Amazon-AWS-EC2-cloud)). Note that if you run multiple workers in this way, each of them should have a different UUID prefix.
