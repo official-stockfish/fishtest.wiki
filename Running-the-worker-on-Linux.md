@@ -1,3 +1,5 @@
+# Running the worker on Linux
+
 Read [Running the worker](Running-the-Worker) before installing the worker.
 
 # Minimal worker setup
