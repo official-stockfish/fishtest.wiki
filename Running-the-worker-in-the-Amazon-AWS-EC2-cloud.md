@@ -1,3 +1,5 @@
+Running the worker in the Amazon AWS EC2 cloud
+
 **This page is up to date, as of January 2024.**
 
 It's possible to run the fishtest worker using compute instances on [Amazon Web Services (AWS) Elastic Compute Cloud (EC2)](https://aws.amazon.com/ec2/). Rather than using "on-demand" instances, the more cost-effective option is to use a [Spot instance](https://aws.amazon.com/ec2/spot/), that allows to get 'spare CPU time' at a reduced cost. A Spot instance might be stopped by AWS, but this is no problem for fishtest. This bills your credit card at a rate that you can monitor and control (typically 0.50-0.70$/hour for the high grade instance needed for fishtest).
