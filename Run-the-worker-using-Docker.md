@@ -38,5 +38,3 @@ Notes:
 docker compose pull
 docker compose up -d
 ```
-
-- If your want to use your own container, include the `--shm-size 1g` flag. This allows Stockfish to utilize shared memory, which can significantly improves worker performance.
