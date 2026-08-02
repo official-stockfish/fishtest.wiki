@@ -32,7 +32,7 @@ docker compose up -d
 Notes:
 
 - The container will auto start in the background after a reboot
-- When using the image from our container registry, the following to commands can be run to update the worker image.  
+- When using the image from our container registry, the following two commands can be run to update the worker image.  
   Generally it shouldn't be required to update the git repo itself after the first clone.
 ```
 docker compose pull
