@@ -1,26 +1,26 @@
-Running the worker in the Amazon AWS EC2 cloud
+# Running the worker in the Amazon AWS EC2 cloud
 
 **This page is up to date, as of January 2024.**
 
 It's possible to run the fishtest worker using compute instances on [Amazon Web Services (AWS) Elastic Compute Cloud (EC2)](https://aws.amazon.com/ec2/). Rather than using "on-demand" instances, the more cost-effective option is to use a [Spot instance](https://aws.amazon.com/ec2/spot/), that allows to get 'spare CPU time' at a reduced cost. A Spot instance might be stopped by AWS, but this is no problem for fishtest. This bills your credit card at a rate that you can monitor and control (typically 0.50-0.70$/hour for the high grade instance needed for fishtest).
 
-# Get your personal account and password for fishtest 
+## Get your personal account and password for fishtest 
 
 http://tests.stockfishchess.org/signup
 
 Make a note of your username and password, you will need them later.
 
-# Get your personal account at Amazon Web Services (AWS)
+## Get your personal account at Amazon Web Services (AWS)
 
 http://aws.amazon.com/
 
 Creating your Amazon Web Services (AWS) account is free, but requires a credit card. Register for AWS using a name and password that is different from the fishtest one!  Keep your AWS password and username secure.
 
-# Starting fishtest worker instances to contribute to Fishtest
+## Starting fishtest worker instances to contribute to Fishtest
 
 With the above two usernames and passwords, you can launch AWS Elastic Compute Cloud (EC2) instances relatively easily. Ignore the wide variety of options offered by AWS, the defaults will work fine.
 
-## Create your instance
+### Create your instance
 
 Pricing for Amazon EC2 operates on two main models: 'on-demand' and 'spot'. On-demand instances, like c4.8xlarge, are costly but offer immediate, uninterrupted service. These are ideal for time-sensitive tasks. However, if Amazon has available c4.8xlarge capacity and no on-demand requests, they offer this excess capacity to 'spot' users at a lower rate. Spot instances are less reliable—they're stopped when an on-demand user needs them—but they're cost-effective for tasks that don't require continuous running, like our fishtest worker, where intermittent operation still yields output the fishtest framework can use. Below, we are creating a spot instance that will run the fishtest worker only when the price of a spot instance dips below the amount per hour that we set.
 
@@ -264,14 +264,14 @@ reboot
 ```
 </details>
 
-## Manage your instance
+### Manage your instance
    1. See http://tests.stockfishchess.org/tests . A few minutes after creating your instance the workers you have configured should appear in the list of machines (assuming there are pending/running tests). The flag will depend on the region you selected in AWS EC2. If your instance does not appear, cancel the spot request and debug.
    1. The instance will be stopped (after 5 minutes or so) if no tests are available, or if fishtest is down. In that case you will have to restart it manually.
    1. To manually stop a running instance (and stop billing your credit card), go to the AWS dashboard / instances / instances and perform the required action.
    1. Note that spot instances can be temporarily stopped by AWS at any time.
    1. To get an overview of your EC2 usage and costs, go to the AWS dashboard / Billing and Cost Management
 
-## Terminating Instances and Cancelling Spot Requests
+### Terminating Instances and Cancelling Spot Requests
 
 It's crucial to understand that a spot request and an instance are distinct entities. When you create a spot request as described earlier, it will automatically initiate an instance whenever spot price falls below your maximum price.
 
