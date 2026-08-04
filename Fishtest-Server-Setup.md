@@ -11,7 +11,7 @@
    sudo bash setup_fishtest.sh 2>&1 | tee setup_fishtest.sh.log
    ```
 
-# Nets workflow setup
+## Nets workflow setup
 1. Download the nets required by the tests (e.g. the default one) from the official fishtest server [NN Stats page](https://tests.stockfishchess.org/nns)  
 2. Open a web browser using the ip_address of the fishtest server (http://ip_address/login)
 3. Login as `user01` (with password `user01`)
@@ -19,7 +19,7 @@
 5. Upload the net. The net is written in `/home/fishtest/net-server/nn`
 6. *(Optional)* Use the script `/home/fishtest/net-server/set_net_server.sh` to set the server (the official server or the local development server) from which to download the nets during the tests
 
-# Create tests
+## Create tests
 Use these users
 * To approve test:
   * User: `user00`
@@ -28,14 +28,14 @@ Use these users
   * User: `user01`
   * Password: `user01`
 
-# Connect a worker
+## Connect a worker
 Use the ip_address of the fishtest server<br />
 To have multiple workers make some copies of the *worker* folder.
 ```
 python3 worker.py <username> <password> --protocol <http/https> --host <ip_address> --port <80/443/custom> --concurrency <n_cores> 
 ```
 
-# Start/stop fishtest services
+## Start/stop fishtest services
 * Start the services
   ```bash
   sudo systemctl start fishtest@{6543..6544}.service
@@ -49,7 +49,7 @@ python3 worker.py <username> <password> --protocol <http/https> --host <ip_addre
   sudo systemctl restart fishtest@{6543..6544}.service
   ```
 
-# Debug the server
+## Debug the server
 Using the Pyramid Debug Toolbar
 1. Login on Ubuntu
 2. Use the following commands to start/stop the `fishtest_dbg.service`
@@ -65,9 +65,9 @@ Using the Pyramid Debug Toolbar
 
 ---
 
-# Scripts
+## Scripts
 
-## Server setup
+### Server setup
 
 For Ubuntu 20.04 (focal) 22.04 (jammy) or 24.04 (noble)
 <details><summary>Click to view</summary>
@@ -715,9 +715,9 @@ EOT
 
 ---
 
-# FAQ
+## FAQ
 
-## Bad worker
+### Bad worker
 
 Sometime a badly configured worker client may post lots of losses on time during tests, or cause some tests to stop<br />
 The best policy to follow in these cases would be:
@@ -730,7 +730,7 @@ The best policy to follow in these cases would be:
 6. Raise your concerns about the worker anomalous behavior in the appropriate channel inside the Discord server
 7. If necessary, write an email to the user asking to control the worker
 
-## Block a user
+### Block a user
 
 Approvers (and only approvers) can now block malicious users on fishtest:
 
