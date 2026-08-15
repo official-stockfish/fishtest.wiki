@@ -85,7 +85,7 @@ See the available [expressions](https://github.com/lhelwerd/expression-parser).
 
 Workers with very many threads (e.g. 100) might exceed some of the default limits on a Linux server. Ensure that `max user processes (ulimit -u)` and `open files (ulimit -n)` are sufficiently large.
 
-The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (Fishtest) is configured such that machines with less than 8 cores do not run the SMP test; machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](Creating-my-first-test#testing-methodology) for definitions).
+The [Stockfish Testing Framework server](https://tests.stockfishchess.org/tests) (Fishtest) is configured such that machines with less than 8 cores do not run the SMP test (with [exception](https://github.com/official-stockfish/fishtest/wiki/Creating-my-first-test#scalers)); machines with low RAM (below 4GB) do not run the LTC test (please refer to the [Testing Methodology](Creating-my-first-test#testing-methodology) for definitions).
 
 ### Running the worker on CPUs with different core types
 
