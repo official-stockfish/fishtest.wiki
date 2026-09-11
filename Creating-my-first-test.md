@@ -361,7 +361,7 @@ Anything not fitting the above small cleanup category should typically be tested
 * Regression tests will use [non-regression SPRT bounds](#simplifications) or exceptionally other bounds according to maintainer judgment.
 * Rejects are always possible if the patch is worse than the original.
 
-These kinds of patches, although very important for long-term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgment by the maintainer: it is not easy for him, indeed it is a hard job for him to judge on these, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo-winning idea.
+These kinds of patches, although very important for long-term code quality, are also the ones that can raise discussions because code style is subjective in large parts. So be prepared to accept a negative judgment by the maintainers: it is not easy for them. Indeed it is a hard job for them to judge these, so please do not take it personally or start an endless discussion in case your patch is rejected. Simply move on to your next Elo-winning idea.
 
 #### Speedups
 
