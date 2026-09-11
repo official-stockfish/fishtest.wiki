@@ -385,7 +385,12 @@ This command will run the bench 5 times, counting instructions and cycles and av
 > [!IMPORTANT]
 > Note the very small error, in case you get a sensibly bigger one, please run the test twice. If you run Linux behind a VM, like VMWare, you have to enable performance counters in virtual machine settings.
 
-If the code is a trivial change, send us a pull request. Speedups need to be further verified, for at least 2 reasons:
+Speedups, should generally be submitted to fishtest and their PR should include all relevant information.
+This includes which speedup scripts were used, on which hardware and with which compiler verion.
+
+If the speedup is too small to be verified on fishtest but is otherwise verifiable (i.e. inspecting asm changes) a PR can be opened instead.
+
+Speedups need to be further verified, for at least 2 reasons:
 
 1. The speedup needs to be statistically significant and not just random noise.
 1. The speedup needs to be confirmed on different machines. Sometimes a speedup on one machine is a slowdown on another.
