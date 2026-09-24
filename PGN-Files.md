@@ -2,6 +2,9 @@
 
 This page explains how to access and download PGN files of chess games played on Fishtest.
 
+- [Downloading PGNs Directly from Fishtest](#downloading-pgns-directly-from-fishtest)
+- [Long-Term Archive (🤗 Hugging Face)](#long-term-archive-hugging-face)
+
 ## Downloading PGNs Directly from Fishtest
 
 There are several ways to download PGNs for recent tests directly from the Fishtest interface or API:
