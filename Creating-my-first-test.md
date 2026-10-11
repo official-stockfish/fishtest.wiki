@@ -121,9 +121,11 @@ Elo measurements will be done as part of the usual progression/regression tests,
 
 ### Using `nodestime`
 
-Nodestime allows SF to use a budgeted node count management, making testing results independent of engine speed. To enable nodestime, change `Test options` to read `Hash=<...> nodestime=<...>`. With `nodestime` set to 600 the workers should be able to search at least 600 nodes per milliseconds (that is 0.6 Mnps) per thread which is above the fishtest minimum (540 nodes per millisecond per thread) for a node to be considered too slow.
+Nodestime allows SF to use a budgeted node count management, making testing results independent of engine speed. To enable nodestime, change `Test options` to read `Hash=<...> nodestime=<...>`. The total time budget under nodestime is `nodestime×TC` nodes. With `nodestime` set to 600 the workers should be able to search at least 600 nodes per milliseconds (that is 0.6 Mnps) per thread which is above the fishtest minimum (540 nodes per millisecond per thread) for a node to be considered too slow.
 
-If using `nodestime`, the total time budget is `nodestime×TC` nodes. Start with `nodestime=600` and `60+0.6`, scale down nodestime by a factor, and scale up TC by the same factor (for example, `nodestime=60` and `600+6`). The `nodestime` games will usually finish long before the time is up, provided that the workers are able to search more nodes per milliseconds than specified in the `nodestime` parameter; otherwise your games will end on time.
+Fastchess adjudicate timeouts based on the TC parameter alone. To prevent timeouts on slower machines, start with the standard nodestime configuration (`nodestime=600` and `60+0.6`), scale down nodestime by a factor, and scale up TC by the same factor (e.g. 10x factor: `nodestime=60` and `600+6`). The `nodestime` games will usually finish long before the time is up, provided that the workers are able to search more nodes per milliseconds than specified in the `nodestime` parameter; otherwise your games will end on time.
+
+Common uses of nodestime includes testing new NNUE architectures, where gauging the intrinsic strength of a network helps developers judge if longer TC testing (where speed-related gains diminish) can gain. Nodestime tests do not substitute tests under real TC.
 
 ### Tuning with SPSA
 
